@@ -33,13 +33,13 @@ function mix.design(s)
     s.fx("room",{db=-52})
     s.radio("music/neon_drive.wav",{start=.75,at=0,["until"]="moment.bang",db=-33.4,under=.67,heard="near",fade=.004,pan=-.1})
     local knock=s.effect("knock",.24,rng(6502))
-    for _,f in ipairs{115,when("moment.knock")} do
+    for _,f in ipairs{125,when("moment.knock")} do
         put(knock,f,-29,-.14)
         strike(463,f,-34,-.12,33)
     end
     for i=1,11 do
         local p=.44*sin(i*4)
-        put(s.effect("knock",.22,rng(66+i)),114+i%8,-38,p,123*i)
+        put(s.effect("knock",.22,rng(66+i)),124+i%8,-39,p,123*i)
     end
     fx("cloth",173,-37)
     fx("cloth",201,-34)
@@ -47,21 +47,21 @@ function mix.design(s)
     fx("knock",209,-31)
     for _,f in ipairs{385,397,421,984,997,1009,1022,1034} do strike(826,f,-43,-.21,82) end
     shuffle(463,.37,144,755,-36,-.21)
-    shuffle(554,1.92,311,1800,-39,.34)
-    for i=0,9 do strike(82,554+i*7,-41,-.2,30) end
+    shuffle(554,1.92,311,1800,-43,.34)
+    for i=0,9 do strike(82,554+i*7,-44,-.2,30) end
     for _,v in ipairs(aim.views) do
-        if v.draw then shuffle(v.draw,.25,341,3818,-36,-.21) end
-        shuffle(v.start,.36,220,1260,v.draw and -34 or -31,.29*v.direction)
-        if v.person=="P" then fx("cloth",v.start,-35) end
+        if v.draw then shuffle(v.draw,.25,341,3818,-39,-.21) end
+        shuffle(v.start,.36,220,1260,v.draw and -38 or -31,.29*v.direction)
+        if v.person=="P" then fx("cloth",v.start,v.draw and -39 or -35) end
     end
     fx("latch",750,-32)
     fx("click",760,-32)
     fx("knock",767,-33)
-    for _,f in ipairs{895,1004,1298} do fx("click",f,-35,-.15) end
+    for _,f in ipairs{879,993,1298} do fx("click",f,-35,-.15) end
     for i,f in ipairs{776,780,785,791,797} do fx("click",f,-36,.37*sin(i*4)) end
     keys(1214,-29)
     bang(when("moment.bang"))
-    keys(1306,-36)
+    keys(1303,-36)
     shuffle(1466,.25,341,3818,-30,-.21)
     fx("click",1517,-30)
     fx("paper",1522,-32)
@@ -69,8 +69,12 @@ function mix.design(s)
     fx("knock",1610,-35)
     shuffle(1611,.38,133,873,-35,.4)
     fx("cloth",1733,-36)
-    strike(1533,1747,-33,-.12,30)
-    strike(2209,1748,-37,-.12,44)
-    for _,f in ipairs{1770,1783} do fx("cloth",f,-32,.16) strike(234,f,-36,.16,39) end
+    shuffle(1746,.053,1450,3720,-36,-.12)
+    strike(1183,1747,-39,-.12,65)
+    for _,f in ipairs{1770,1783} do
+        shuffle(f-3,.19,160,1060,-38,.16)
+        shuffle(f,.042,320,3400,-31,.16)
+        strike(213,f,-33,.16,48)
+    end
 end
 return mix

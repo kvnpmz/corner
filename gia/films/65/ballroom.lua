@@ -64,9 +64,13 @@ function b.stage(m)
     end)
 end
 
+function b.bid(f)
+    return f<879 and "85" or f<993 and "212" or f<1298 and "213" or "sold"
+end
+
 function b.board(m,f)
     if f<842 then return end
-    local n=f<895 and "85" or f<1004 and "212" or f<1298 and "213" or "sold"
+    local n=b.bid(f)
     m:at({-.48,.927,.553},rx(-6),function()
         m:box({0,0,0},{.467,.333,.029},oak,"elm",1,60)
         m:hang("bid"..n,.46,.318,{0,0,.016},false,-1)

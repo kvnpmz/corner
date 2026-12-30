@@ -12,7 +12,7 @@ function a.pair(f)
     end
 end
 function a.recoil(v,f)
-    return ease(f,v.start,v.start+(v.draw and 13 or 11))
+    return ease(f,v.start,v.start+(v.draw and 14 or 11))
 end
 function a.blink(v,f)
     return ease(f,v.start-1,v.start+4)

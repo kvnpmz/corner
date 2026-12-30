@@ -11,8 +11,8 @@ function x.pistol(p,f)
 end
 
 local function handOver(p,f)
-    local rise=ease(f,1305,1321)
-    local w=mix(vec(-.323,1.189,.258),p.S+p.C*{.196,.046,.216},rise)
+    local rise=ease(f,1301,1317)
+    local w=mix(vec(-.323,1.217+.036*(1-ease(f,1296,1301)),.258),p.S+p.C*{.196,.046,.216},rise)
     return d.spec(w,p.C*{.59,-1,-.26},mix(vec(-.135,-.71,.89),vec(-.38,.46,.8),rise),{-.92,0,-.27},"hold")
 end
 
@@ -33,6 +33,14 @@ local function plaster(m,p)
     end
 end
 
+function x.ring(p,f)
+    local tip=d.grip(p,"L",{5})
+    local swing=sin((f-1301)*.35)*math.exp(-.039*(f-1301))
+    local lift=ease(f,1301,1307)
+    local pos=mix(vec(-.356,1.127+.088*lift,.296),tip+vec(.007,-.026,.008),lift)
+    return pos,rx(-84*(1-ease(f,1303,1313))),33*swing*ease(f,1301,1306)-16
+end
+
 function x.gavel(m,p,f)
     if f<1200 then
         m:at(d.grip(p,"L"),p.C*rx(-21)*rz(-7),function()
@@ -44,10 +52,9 @@ function x.gavel(m,p,f)
     local pos,r=x.pistol(p,f)
     m:at(pos,r,function() d.pistol({"moment.bang"},.87)(m,f) end)
     plaster(m,p)
-    if f>=1305 then
-        local tip=d.grip(p,"L",{5})
-        local swing=sin((f-1304)*.35)*math.exp(-.039*(f-1305))
-        m:at(tip+vec(.007,-.026,.008),rx(-64*(1-ease(f,1305,1318))),function() o.keys(m,33*swing-12) end)
+    if f>=1301 then
+        local at,rot,angle=x.ring(p,f)
+        m:at(at,rot,function() o.keys(m,angle) end)
     end
 end
 
@@ -60,6 +67,7 @@ function x.marv(p,f)
     local finish=past and 0 or ease(f,1544,1561)
     local w=p.S+p.C*mix(vec(-.318,-.501,.126),vec(past and -.251 or -.303,.014,past and .274 or .423),draw)
     w=mix(w,p.S+p.C*{-.255,.016,.259},finish)
+    if not past then w=w+vec(0,.059*(ease(f,1475,1483)-ease(f,1551,1562)),0) end
     local a=d.spec(w,p.C*{-.54,-1,-.31},p.C*{.86,.23,.32},p.C*{.27,.09,-1},"cup")
     local feet
     if past then

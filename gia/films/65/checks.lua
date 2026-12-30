@@ -21,7 +21,7 @@ local checks={
         P={adapter="formal",seed=653,tie="bow"},H={adapter="formal",seed=654,tie="bow"},
         W={adapter="women",seed=655,band="911b35",locks_tint={7,7,8},dress=true}}
 }
-checks.silence={{"music","moment.bang",null},{"dialogue","line.rest.end",null},{"foley","line.name.end","line.order.start"}}
+checks.silence={{"music","moment.bang",null},{"dialogue","line.rest.end",null},{"foley",0,"line.terms.end"},{"foley","line.name.end","line.order.start"}}
 checks.match={115,399,505,514,585,597,635,799,1036,1115,1214,1238,1315,1478,1494,1516,1531,1545,1559,1659,1715,1749,1783}
 function checks.test_pistol(play)
     local bang=when("moment.bang")
@@ -100,5 +100,23 @@ function checks.test_aim(play)
     end
     assert(groups[1]==6 and groups[2]==4 and groups[3]==2 and play.shot(when("moment.clear")).id=="clear","Leave a clean shirt")
     return "PASS 12 steady sights through the order. Six, four and two depart with their owners and stay off."
+end
+
+function checks.test_keys(play)
+    local b=require("ballroom")
+    for f=879,play.N-1 do
+        local id=play.shot(f).id
+        local expected=({price="212",dollar="213",keys="sold"})[id]
+        if expected then assert(b.bid(f)==expected,"Incorrect bid in "..id.." at "..f) end
+        if f>=1301 then assert(b.bid(f)=="sold","Do not reopen the sale") end
+    end
+    local last=vec(-.356,1.127,.296)
+    for f=1301,1314 do
+        local pos=x.ring(play.pose("A",f),f)
+        assert(pos.y>=last.y-.001 and length(pos-last)<.06,"Keep the key ring with the auctioneer's hand at "..f)
+        last=pos
+    end
+    assert(last.y>1.35 and play.shot(when("line.say.start")).id=="buyer","Lift the keys before Gus checks the terms")
+    return "PASS The board agrees with both bids. The auctioneer lifts the keys and the sale stays closed."
 end
 return checks
