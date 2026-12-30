@@ -419,7 +419,7 @@ function b.window(f)
     local fall = ease(t,20,32)
     local inside = f>=at("shot.count.start") and 1 or 0
     local p = d.perform({x=-1.62+.215*lean+.325*inside,y=.90-.17*lean+.18*inside,z=.06+.09*inside,seat=0,hips=78,by=76,bx=22+50*lean+14*inside,bz=0,
-        yaw=62-10*reach-90*inside,pitch=20-6*lean-60*inside,roll=0,gazeX=-7*reach,gazeY=-13*reach,blink=0,brow=.12,smile=-.12},f)
+        yaw=62-2*reach-98*inside,pitch=20-6*lean-60*inside,roll=0,gazeX=-15*reach+8*inside,gazeY=-13*reach,blink=0,brow=.12,smile=-.12},f)
     -- He starts it and lets go. The lid drops the rest of the way by itself.
     local goal = mix(vec(-.68,1.0,.16),prop.lid(math.min(fall,.2)),reach)
     local R = d.touching("R",goal,{-.4,.6,.9},{.9,-.32,.36},{.1,-.85,-.5},"cup","fingers")
