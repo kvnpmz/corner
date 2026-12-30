@@ -95,6 +95,13 @@ function b.pose(k,f)
         if f<761 then
             local o,r=b.beer(f)
             arms.L=jar(p,o,r*ry(50*(ease(f,568,613)-ease(f,696,721))),"L")
+        elseif f>=889 and f<929 then
+            local lift=ease(f,901,913)
+            for _,side in ipairs{"R","L"} do
+                local far=side=="R" and 1-lift or 0
+                local brace=d.thigh(p,side=="R" and -1 or 1,"rest",.173+.01*far,.292-.095*lift+.063*far,.399-.096*lift+.042*far,.38)
+                arms[side]=d.blend(brace,{ease(f,907,929),d.settled(p,side)})
+            end
         end
         if f<250 then
             local o,r=b.card(f)
@@ -107,6 +114,7 @@ function b.pose(k,f)
             local pos=mix({.18,1.13,.36},{.356,1.376,.356},read)
             local reach=d.spec(pos,{-1,-1,0},{1,.21,0},{0,-.5,-1},"loose")
             arms.R=d.blend(d.hang(p,-1),{read,reach})
+            arms.R.wrist=arms.R.wrist+vec(-.029,0,.159)*(ease(f,237,248)-ease(f,249,269))
         end
     end
     return d.repose(p,arms)
