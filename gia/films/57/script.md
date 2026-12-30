@@ -72,4 +72,4 @@ Marv peels the electrodes off his forehead. He looks at the bottle in Gus's hand
 
 The radio cuts out. Nothing happens to Marv. He blinks. His eyes go to Gus and wait there.
 
-The same shot from the other side. Gus stands the way he has stood all day. Then his face empties, his spine snaps straight and his arm shoots out with number 1 at the end of it. Nobody moves. Marv takes it by the base. The radio comes back. Gus blinks and looks at his empty hand. Cut.
+The same shot from the other side. Gus has his head on one side and is still working that out. Then his face empties, his spine snaps straight and his arm shoots out with number 1 at the end of it. Nobody moves. Marv takes it by the base. The radio comes back. Gus blinks and looks at his empty hand. Cut.
