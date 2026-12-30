@@ -20,8 +20,8 @@ public class BatchRunnerTests
         var make=world.Text("Make-54.prompts");
         Assert.DoesNotContain(page,make);
         Assert.StartsWith("Make Studio Sample Part 54 ",make);
-        Assert.Contains(world.Rows("starts"),s=>s.Contains("claude-acp fable 1 Write Studio Sample Part 54"));
-        Assert.Contains(world.Rows("starts"),s=>s.Contains("codex-acp gpt-6.3-astra") && s.Contains("Plan Studio Sample Part 54"));
+        Assert.Contains(world.Rows("starts"),s=>s.Contains("claude-acp opus 1 Write Studio Sample Part 54"));
+        Assert.Contains(world.Rows("starts"),s=>s.Contains("claude-acp opus") && s.Contains("Plan Studio Sample Part 54"));
         const string fixedLine="Goon or gooning is said within the first 10 seconds.";
         Assert.Contains(fixedLine,world.Text("films/54/script.md"));
         Assert.Contains("Fixed: "+fixedLine,world.Text("films/54/brief.md"));

@@ -20,7 +20,7 @@ return ordered{
   },
   "describe", ordered{
     "provider", "claude-acp",
-    "model", "sonnet",
+    "model", "opus",
     "minutes", 20,
     "at_once", 3,
   },

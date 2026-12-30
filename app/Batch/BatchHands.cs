@@ -7,6 +7,7 @@ namespace Gia;
 public sealed class BatchHands(BatchStore store,int part)
 {
     public const int Busy=75;
+    const string ChatProvider="claude-acp",ChatModel="opus";
     readonly BatchServices services=new(store);
     readonly BatchPlans plans=new(store);
     readonly string number=part>0 ? part.ToString() : throw Failure.Usage("Give a positive film number.");
@@ -51,7 +52,7 @@ public sealed class BatchHands(BatchStore store,int part)
     void WriteScript(string direction)
     {
         if (Written(plans.Script(part))) { Note("keeping the script that is there"); return; }
-        Chat("writing","1_writing",Timeout("WRITE",1500),"claude-acp","fable","Write "+Title,
+        Chat("writing","1_writing",Timeout("WRITE",1500),ChatProvider,ChatModel,"Write "+Title,
             $"Write {Title} on your own, following {Guide("WRITE_ALONE")}.{direction}");
         if (!Written(plans.Script(part))) Stop($"no script at films/{part}/script.md");
     }
@@ -59,7 +60,7 @@ public sealed class BatchHands(BatchStore store,int part)
     void WriteBrief(string direction)
     {
         if (Written(plans.Brief(part))) { Note("keeping the brief that is there"); return; }
-        Chat("planning","2_planning",Timeout("PLAN",1800),"codex-acp","gpt-6.3-astra","Plan "+Title,
+        Chat("planning","2_planning",Timeout("PLAN",1800),ChatProvider,ChatModel,"Plan "+Title,
             $"Plan {Title} using {plans.Script(part)}, following {Guide("PLAN_ALONE")}.{direction}");
         if (!Written(plans.Brief(part))) Stop($"no brief at films/{part}/brief.md");
     }
@@ -80,7 +81,7 @@ public sealed class BatchHands(BatchStore store,int part)
         if (HasMovie()) { Note("keeping the review movie that is there"); return; }
         string kickoff=Answer(services.Run("prompt","produce",number));
         if (!kickoff.StartsWith("Make ",StringComparison.Ordinal)) Stop("gia prompt produce gave no kickoff line");
-        Chat("build","3_build",Timeout("BUILD",7200),"codex-acp","gpt-6.3-astra","Make "+Title,kickoff);
+        Chat("build","3_build",Timeout("BUILD",7200),ChatProvider,ChatModel,"Make "+Title,kickoff);
         if (!HasMovie()) Stop("the build chat ended without a finished review movie");
     }
 
@@ -110,7 +111,7 @@ public sealed class BatchHands(BatchStore store,int part)
             string message=Repair(notes);
             if (!message.StartsWith("Continue ",StringComparison.Ordinal)) { Note("it cannot go back for a repair now"); return; }
             string name="Continue "+Title+(count==1 ? "" : $" repair {count}");
-            Chat("repair","4_repair",Timeout("BUILD",7200),"codex-acp","gpt-6.3-astra",name,message);
+            Chat("repair","4_repair",Timeout("BUILD",7200),ChatProvider,ChatModel,name,message);
             if (!HasMovie()) Stop("the repair chat ended without a finished review movie");
         }
         Note("something is still broken after two repairs");
@@ -176,7 +177,7 @@ public sealed class BatchHands(BatchStore store,int part)
         string kick=store.Write(At($"revision_{round}_kickoff.txt"),Repair(path,error));
         if (!Written(kick)) Stop($"gia prompt iterate gave no kickoff, see revision_{round}.err");
         Note("revision chat starts: "+name);
-        var info=services.Chat.Start(store.Context,"codex-acp","gpt-6.3-astra",name,File.ReadAllText(kick));
+        var info=services.Chat.Start(store.Context,ChatProvider,ChatModel,name,File.ReadAllText(kick));
         int code=services.Logged(info,7200,At($"revision_{round}.txt"),error,File.ReadAllText(error));
         Note($"revision chat ended with code {code}");
         _=HasMovie();
