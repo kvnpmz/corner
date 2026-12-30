@@ -13,7 +13,7 @@ local checks={
     },
     silence={{"music",0,1581*1600},{"dialogue","line.done.end+2"}},
     audible={{"music",1584*1600},{"foley","moment.first","moment.first+16"},{"foley","moment.second","moment.second+16"},{"foley","moment.back","moment.back+16"},{"foley","moment.print","moment.print+8"},{"foley","moment.bang","moment.bang+8"}},
-    match={0,45,304,337,638,842,974,1006,1067,1167,1260,1333,1347,1488,1556,1687,1714,1789},
+    match={0,45,304,337,638,686,834,842,974,1006,1067,1167,1260,1333,1347,1488,1556,1687,1714,1746,1789},
     blue={"eyes"}
 }
 function checks.floor(k,f,info)
@@ -149,5 +149,24 @@ function checks.test_chase(play)
     end
     assert(play.row("H",play.N-1).pitch>15,"End on the hurt look")
     return string.format("PASS coupe passes Hank and closes from %.2f m to %.2f m on Gus. Hank lowers both hands.",first,last)
+end
+function checks.test_wrists(play)
+    local function bend(k,first,last,limit)
+        local worst=0
+        for f=first,last do
+            local p=play.pose(k,f).P
+            local arm=norm(p["wrist.L"]-p["lowerarm01.L"])
+            local hand=norm(p["finger3-1.L"]-p["wrist.L"])
+            local angle=deg(acos(clip(dot(arm,hand),-1,1)))
+            assert(angle<limit,string.format("%s left wrist bent %.1f degrees on %d",k,angle,f))
+            worst=math.max(worst,angle)
+        end
+        return worst
+    end
+    local reach=bend("M",674,684,60)
+    local lift=bend("M",685,707,40)
+    local surrender=bend("H",1630,1655,35)
+    local drop=bend("H",1735,1758,35)
+    return string.format("PASS left wrist bends in degrees. Marv reaches %.1f and lifts %.1f. Hank surrenders %.1f and lowers his hand %.1f.",reach,lift,surrender,drop)
 end
 return checks

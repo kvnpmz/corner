@@ -44,7 +44,13 @@ local function raises(p,s,f)
         start=d.spec(p.S+vec(-.267,-.33,.12+.20*lap),vec(-.85,-1,-.6),vec(.2,.13,1),vec(1,.05,0),"hold")
     end
     local up=d.spec(p.S+vec(s*.312,.228,.120),vec(s*.9,-1,.1),s==1 and vec(-.10,1,.05) or vec(.95,.18,.34),s==1 and vec(-.12,-.04,1) or vec(-.3,0,1),s==1 and "flat" or "hold")
-    return d.blend(start,{lift,up,vec(s*.107,0,.16)})
+    local arm=d.blend(start,{lift,up,vec(s*.107,0,.16)})
+    if s==1 and lift>0 and lift<1 then
+        local reach=sin(pi*lift)
+        arm.fwd=norm(vec(.25*reach-.1,-cos(pi*lift),.09+.86*reach^2))
+        arm.palm=norm(mix(arm.palm,vec(-1,-.16,.12),reach^2))
+    end
+    return arm
 end
 --- The arm opposite the leading foot comes up as Gus pushes off.
 function curb.running(p,f)

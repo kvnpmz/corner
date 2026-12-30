@@ -36,8 +36,8 @@ function mix.design(s)
     s.fx("traffic",{at=0,["until"]=592,db=-47,seed=6417})
     s.fx("traffic",{at=754,["until"]=1490,db=-49,seed=6418})
     s.fx("traffic",{at=1578,db=-45,seed=6419})
-    for _,f in ipairs{35,56,697,1036,1049,1063,1158,1322,1341,1358,1501,1512} do
-        s.fx("paper",{at=f,db=f==1063 and -34 or -40,seconds=f==1063 and .41 or .25,pan=f>658 and f<1161 and .25 or -.18,seed=640+f})
+    for _,f in ipairs{35,56,697,1036,1049,1063,1160,1322,1341,1358,1501,1512} do
+        s.fx("paper",{at=f,db=f==1063 and -39 or -40,seconds=f==1063 and .41 or .25,pan=f>658 and f<1161 and .25 or -.18,seed=640+f})
     end
     local paper=a.effect("paper",.53,rng(288))
     local snap=a.effect("paper",.13,rng(1535))

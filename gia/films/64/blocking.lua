@@ -10,7 +10,7 @@ end
 function b.base(k,f)
     if f>=1578 then return curb.base(k,f) end
     if k=="M" then
-        if f<675 then
+        if f<674 then
             local yr,pt,by=keys(f,{{0,-38,-26,-28},{47,-45,-22,-32},{73,-40,-29,-28},{148,-41,-22,-28},{214,-43,-26,-30},{272,-43,-20,-27},{298,-40,-17,-35},{330,-45,-19,-32},{346,-39,-27,-26},{594,-39,-25,-26},{650,-37,-23,-27},{673,32,-8,19}})
             local t=ease(f,646,651)
             return chin(yr-15*(1-ease(f,642,668)),pt,by,-19+37*t,13-9*t)
@@ -41,7 +41,7 @@ function b.base(k,f)
             return {x=.15-.20*down,by=179-21*down,hips=179-21*down,yaw=168-38*down,bx=3+4*down,pitch=10+22*down,gazeX=-7,gazeY=-8}
         elseif f<1338 then
             local y,a,r,e,u=keys(f,{
-                {830,14,13,2,-9,-8},{839,8,3,3,-2,2},{856,8,1,3,-3,2},{862,5,0,2,-19,6},{875,-22,-5,-8,-15,8},
+                {830,14,9,2,-9,-12},{836,9,3,3,-3,-2},{839,8,3,3,-2,2},{856,8,1,3,-3,2},{862,5,0,2,-19,6},{875,-22,-5,-8,-15,8},
                 {911,-22,-3,-7,-13,4},{933,-10,13,-3,3,-11},{954,-9,12,2,9,-10},{960,7,0,6,18,1},{973,24,-8,12,10,6},
                 {990,-12,0,1,-11,-2},{1058,26,4,16,7,-2},{1088,29,3,16,-14,-1},{1104,-19,0,-3,-9,0},
                 {1160,-20,2,-5,-7,1},{1199,-22,9,-5,-8,-9},{1215,-25,8,-6,-10,9},{1233,-31,-7,-8,-12,7},
@@ -135,8 +135,18 @@ local function left(p,f)
         return d.touching("L",o+r*vec(.242,.126,.003),vec(.87,-1,-.25),vec(-.72,.15,.61),vec(-.63,-.06,-.85),"pinch","pinch")
     end
     local o,r=b.tx(f)
-    local hold=d.touching("L",o+r*vec(.058,-.031,.025),vec(1,-.38,-.42),r*vec(-.73,.12,.66),r*vec(-.74,.05,-.71),"hold","palm")
-    return d.blend(d.thigh(p,1),{ease(f,665,685),hold,vec(.104,.069,.07)})
+    local lift=ease(f,687,704)
+    local edge=mix(vec(.055,.008,.010),vec(.058,-.031,.025),lift)
+    local guide=mix(vec(.91,.19,.12),vec(1,-.38,-.42),lift)
+    local fingers=mix(vec(-.19,-.93,.33),vec(-.73,.12,.66),lift)
+    local palm=mix(vec(-.95,.16,-.15),vec(-.74,.05,-.71),lift)
+    local hold=d.touching("L",o+r*edge,guide,r*fingers,r*palm,"hold","palm")
+    local arm=d.blend(d.thigh(p,1),{ease(f,665,685),hold,vec(.132,.069,.156)})
+    if f<685 then
+        arm.guide=mix(vec(.85,.06,1.23),guide,ease(f,675,683))
+        arm.wrist=arm.wrist+vec(.036,.015,.008)*pulse(f,680,5)*(1-ease(f,681,685))
+    end
+    return arm
 end
 function b.pose(k,f)
     if f>=1578 then return curb.pose(k,f) end
