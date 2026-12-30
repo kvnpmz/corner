@@ -41,23 +41,36 @@ local function struck(random,seconds,size,modes,snap)
     return x*a.minimum(1,t*5200)
 end
 
+--- One slip of tight plastic. It rubs as it moves, and its pitch sags as the skin lets go.
+local SKIN = {{395,70,.9},{720,95,1},{1170,135,.8},{1880,200,.5},{2840,300,.28}}
+local function slip(random,seconds,size)
+    local t = a.clock(seconds)
+    local sag = a.cumsum(1+.16*a.exp(-85*t))/a.rate
+    local x = .22*a.air(random,#t,1100,4200)*a.exp(-420*t)
+    for _,m in ipairs(SKIN) do
+        local hz = m[1]*size*random:uniform(.93,1.07)
+        x = x+m[3]*random:uniform(.4,1)*(.55*a.sin(T*hz*sag)+.95*a.air(random,#t,hz*.78,hz*1.28))*a.exp(-m[2]*t)
+    end
+    return x*a.minimum(1,t*1500)
+end
+
 --- Plastic that sticks, slips and sticks again. No 2 slips are the same size or evenly spaced. They come faster and
---- higher as the skin tightens.
-local SKIN = {{395,88,.8},{720,112,1},{1170,150,.85},{1880,215,.55},{2840,320,.32}}
+--- higher as the skin tightens, over a dry rub.
 local function creak(random,seconds,from,to,size)
     local tail = a.clock(seconds)*0
     local made = {}
-    for i=1,6 do made[i] = a.concat(struck(random,.055,size*(.84+.046*i),SKIN,.35),tail) end
+    for i=1,9 do made[i] = a.concat(slip(random,.070,size*(.80+.036*i)),tail) end
     local x = made[1]*0
     local at = .002
     while at<seconds do
         local u = at/seconds
         local loud = math.sin(math.pi*math.min(1,.06+.94*u))^.6*random:uniform(.28,1)
-        local tight = math.max(0,math.min(1,u+random:uniform(-.22,.22)))
-        x = x+a.shift(made[1+math.floor(5.99*tight)],math.floor(at*a.rate))*loud
+        local tight = math.max(0,math.min(1,u+random:uniform(-.25,.25)))
+        x = x+a.shift(made[1+math.floor(8.99*tight)],math.floor(at*a.rate))*loud
         at = at+random:uniform(.45,1.6)/mix.lerp(from,to,u)
     end
-    return x
+    local rub = a.air(random,#x,480,2300)*a.gaussian(a.abs(x),260)
+    return x+1.1*rub
 end
 
 --- A thumb across a balloon.
