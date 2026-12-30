@@ -142,7 +142,7 @@ Problems that a better camera position has solved:
 
 **Write for one breath.** Cut words instead of speeding up a line.
 
-**Keep the performance separate from the words.** The script holds what is said. A separate direction says how. Writing the emphasis into the words can backfire: "What DROP?" in capitals came out as spelled letters.
+**Keep the performance separate from the words.** The script holds what is said. A separate direction says how. Writing the emphasis into the words can backfire: "What DROP?" in capitals came out as spelled letters. An exclamation mark makes Marv sound eager, so end his reads with a period, even where one would make a consonant crisper.
 
 **Choose between real alternatives.** Make several readings and compare them in the scene, next to the lines around them. Listen for the stressed word, for whether it sounds like one thought, and for whether it suits the face on screen. "Where's Daddy's little meatball?" had a half-second hole in the middle until one continuous reading replaced it.
 
