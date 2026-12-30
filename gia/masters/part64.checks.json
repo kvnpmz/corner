@@ -1,0 +1,330 @@
+{
+  "episode": 64,
+  "approval": {
+    "episode": 64,
+    "approved_sha256": "55b16a63694a491c2b268e604849161c7e5d0faab65d49c20ce04e4078347d09",
+    "candidate_sha256": "55b16a63694a491c2b268e604849161c7e5d0faab65d49c20ce04e4078347d09",
+    "candidate_sidecar_sha256": "d3d0fd610efe5996e8c083d3b822be24efcfce97ec4b65f1d51dd51208a2aad0",
+    "commit": "2da9fee1206cf07c5435fd72f60341294c7b2434"
+  },
+  "verified": {
+    "master_sha256": "55b16a63694a491c2b268e604849161c7e5d0faab65d49c20ce04e4078347d09",
+    "checks": 11,
+    "status": "ok",
+    "at": "2026-12-30T18:19:40.4254100Z"
+  },
+  "checks": {
+    "shots": 38,
+    "voices": 30,
+    "cast": {
+      "G": "javert",
+      "M": "marv"
+    },
+    "onscreen_curves": [
+      "M",
+      "G",
+      "H"
+    ],
+    "camera_frames": 1799,
+    "silent_shots": [
+      "nightstand",
+      "quiet",
+      "street",
+      "surrender",
+      "pass",
+      "pursuit",
+      "alone"
+    ],
+    "no_dialogue_ranges": [
+      [
+        0,
+        1
+      ],
+      [
+        51,
+        54
+      ],
+      [
+        109,
+        112
+      ],
+      [
+        151,
+        154
+      ],
+      [
+        208,
+        211
+      ],
+      [
+        245,
+        250
+      ],
+      [
+        302,
+        306
+      ],
+      [
+        334,
+        346
+      ],
+      [
+        381,
+        383
+      ],
+      [
+        420,
+        424
+      ],
+      [
+        480,
+        484
+      ],
+      [
+        520,
+        531
+      ],
+      [
+        568,
+        572
+      ],
+      [
+        597,
+        625
+      ],
+      [
+        660,
+        699
+      ],
+      [
+        730,
+        733
+      ],
+      [
+        765,
+        770
+      ],
+      [
+        795,
+        799
+      ],
+      [
+        829,
+        834
+      ],
+      [
+        867,
+        871
+      ],
+      [
+        916,
+        923
+      ],
+      [
+        955,
+        971
+      ],
+      [
+        1024,
+        1028
+      ],
+      [
+        1076,
+        1100
+      ],
+      [
+        1158,
+        1164
+      ],
+      [
+        1195,
+        1201
+      ],
+      [
+        1273,
+        1284
+      ],
+      [
+        1314,
+        1318
+      ],
+      [
+        1333,
+        1355
+      ],
+      [
+        1404,
+        1410
+      ],
+      [
+        1483,
+        1799
+      ]
+    ],
+    "overlaps": [],
+    "offscreen_lines": [
+      "bed",
+      "notwanted",
+      "fine",
+      "suspect",
+      "shirt",
+      "pants",
+      "eyes",
+      "duty",
+      "list",
+      "charge",
+      "hank",
+      "who",
+      "rhyme"
+    ],
+    "across_cuts": [
+      "bed",
+      "notwanted",
+      "fine",
+      "duty",
+      "list",
+      "charge",
+      "hank",
+      "who",
+      "rhyme",
+      "done"
+    ],
+    "min_median_max_gap_seconds": [
+      0.07333,
+      0.18333,
+      1.32667
+    ],
+    "file": "masters/part64.mp4",
+    "sha256": "55b16a63694a491c2b268e604849161c7e5d0faab65d49c20ce04e4078347d09",
+    "bytes": 23427462,
+    "faststart": true,
+    "frames": 1799,
+    "duration_seconds": 59.96666666666667,
+    "track_seconds": {
+      "video": 59.966667,
+      "audio": 59.966,
+      "file": 59.966667
+    },
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0,
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 263618,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.3,
+    "true_peak_dBTP": -2,
+    "mix_samples_per_channel": 2878400,
+    "decoded_samples_including_padding": 2878464,
+    "sync_windows": [
+      {
+        "start_sample": 850624,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9997966770599058
+      },
+      {
+        "start_sample": 1391808,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999913052806396
+      },
+      {
+        "start_sample": 2259392,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9996947456727062
+      }
+    ],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "noncut_extrema_frame_value": {
+      "mean": [
+        [
+          1485,
+          39.902016488413544
+        ],
+        [
+          970,
+          147.31840277777778
+        ]
+      ],
+      "contrast": [
+        [
+          829,
+          16.917776224063864
+        ],
+        [
+          794,
+          88.19842587065622
+        ]
+      ],
+      "motion": [
+        [
+          1580,
+          0.01140625
+        ],
+        [
+          1056,
+          23.68996680191811
+        ]
+      ],
+      "near_black": [
+        [
+          58,
+          0
+        ],
+        [
+          660,
+          0.010259333143345683
+        ]
+      ],
+      "near_white": [
+        [
+          1,
+          0
+        ],
+        [
+          794,
+          0.12670789587228534
+        ]
+      ]
+    },
+    "min_std_any_frame": 16.917776224063864,
+    "darkest": 1477,
+    "brightest": 970,
+    "suspect_exposure": [],
+    "large_changes": [],
+    "intentional_holds": [],
+    "duplicate_frames": [],
+    "unexpected_duplicates": [],
+    "zero_motion_noncut_frames": 0,
+    "still_ranges": [],
+    "undeclared_stills": [],
+    "near_freeze_ranges": [],
+    "status": "pass",
+    "failures": [],
+    "verification_seconds": 27.2
+  },
+  "render": {
+    "movie": "55b16a63694a491c2b268e604849161c7e5d0faab65d49c20ce04e4078347d09",
+    "frames": 1799,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "contract": {
+    "schema": 1,
+    "episode": 64,
+    "contract": "gia-directed-v1",
+    "style": "style-1",
+    "definition_sha256": "649a661be951bea02eab8194cb57fb11074ba551882074076ad7bd0cb08000e3",
+    "templates_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "manifest_sha256": "9ac65440aa562863821da6758027e38d0e62b5e9f2980b84e20768a7a0ee4396"
+}
