@@ -5,7 +5,7 @@ Showrunner learns from how your published episodes did and uses it to plan and m
 ## Your part
 
 1. Post your films as always. There is nothing to enter anywhere. Films that go up on the same day teach the most, because they are compared with each other.
-2. Run `reel-analytics` in a terminal on your desktop, best once a day. It works through your signed-in Firefox, so only you can do it.
+2. Run `reel-analytics`, or let its scheduled job run, best once a day. It uses your signed-in Firefox profile in the background, so the desktop stays free.
 3. Open a new chat and send:
 
    > Produce The Corner Parts 54 to 58, following /workspace/corner/PRODUCING.md.

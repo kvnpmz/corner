@@ -13,7 +13,17 @@ def profile(page, folder, day, started=False):
     if not started:
         owner = page.wait("document.body.innerText.includes('Edit profile') && location.pathname==='/@realkevbase'",
                           message="Open the signed-in TikTok @realkevbase profile")
-        if not owner or not script(page,'tiktok',int(datetime.combine(first,datetime.min.time(),TZ).timestamp())):
+        if not owner:
+            raise Unavailable('Wrong TikTok profile')
+        for attempt in range(2):
+            if not page.read("document.body.innerText.includes('Something went wrong')"):
+                break
+            if attempt == 1:
+                raise Unavailable('TikTok profile did not load')
+            page.go('/@realkevbase')
+            page.wait("document.body.innerText.includes('Edit profile') && location.pathname==='/@realkevbase'",
+                      message="Open the signed-in TikTok @realkevbase profile")
+        if not script(page,'tiktok',int(datetime.combine(first,datetime.min.time(),TZ).timestamp())):
             raise Unavailable('Wrong TikTok profile')
     raw = grid(page)
     followers, following, likes = page.read("window.__reelRead.counts")
@@ -183,9 +193,14 @@ def panels(page,folder,rows,started=False):
 
 
 def collect(folder,day):
-    with browser(HOME+'/@realkevbase') as p:
-        rows=profile(p,folder,day)
-        p.go('/tiktokstudio/analytics')
-        p.wait("document.body.innerText.includes('Download data')")
-        studio(p,folder,day)
-        return panels(p,folder,rows)
+    for attempt in range(2):
+        try:
+            with browser(HOME+'/@realkevbase') as p:
+                rows=profile(p,folder,day)
+                p.go('/tiktokstudio/analytics')
+                p.wait("document.body.innerText.includes('Download data')")
+                studio(p,folder,day)
+                return panels(p,folder,rows)
+        except Unavailable as exc:
+            if attempt or isinstance(exc,SignIn) or any(folder.iterdir()):
+                raise

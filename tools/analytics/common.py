@@ -60,10 +60,10 @@ def native(path, member='Table data.csv'):
 
 
 def download(path, member, click):
-    downloads = Path.home() / 'Downloads'
+    from firefox import downloads
+    folder = downloads()
     def files():
-        return {f for f in downloads.glob('*.zip') if HANDLE in f.name.lower()
-                and f.is_file() and not f.is_symlink()}
+        return {f for f in folder.glob('*.zip') if f.is_file() and not f.is_symlink()}
     before = files()
     if not click():
         raise Unavailable('Export control unavailable for ' + path.name)

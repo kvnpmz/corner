@@ -85,8 +85,8 @@ def do_refresh(place, args):
         say(now['text'])
         return FINISHED if code == 0 else TROUBLE
     say(now['text'])
-    if fresh.can_collect():
-        say('This is the desktop with the signed-in browser. If the owner agrees to leave it alone for a while, run: showrunner refresh --collect')
+    if fresh.can_collect(place):
+        say('This is the desktop with the signed-in browser profile. The background collector can run without using the desktop; run: showrunner refresh --collect')
     else:
         say(f'Only the owner can collect new numbers. Tell them: "{fresh.REQUEST}"')
     if args.wait:

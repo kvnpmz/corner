@@ -1,6 +1,6 @@
 # Daily video review
 
-Run **reel-analytics** in a terminal on Kevin's desktop. The first run each Chicago day opens dedicated Firefox windows, collects @realkevbase's owner metrics, and prints the review. Further runs that day reuse the completed report. The data stays in `~/src/reel/realkevbase_analytics/`, excluded from Git. Open `LATEST.md` for the last review with any successful capture. Check its date and incomplete sections.
+Run **reel-analytics** in a terminal on Kevin's desktop, or let its scheduled job run. The first run each Chicago day uses the signed-in Firefox profile named kevin in a background headless browser, collects @realkevbase's owner metrics, and prints the review. It opens no windows and does not use the keyboard, mouse or clipboard, so the desktop stays available. Further runs that day reuse the completed report. The data stays in `~/src/reel/realkevbase_analytics/`, excluded from Git. Open `LATEST.md` for the last review with any successful capture. Check its date and incomplete sections.
 
 | Command | Result |
 | --- | --- |
@@ -14,11 +14,13 @@ Run **reel-analytics** in a terminal on Kevin's desktop. The first run each Chic
 
 ## Running a pull
 
-Use the signed-in Firefox profile named kevin, with @realkevbase selected on all three sites and English dashboards. Allow time for the individual post reports and scrolling grids. Keep the desktop available. The collector uses the foreground, keyboard, mouse and clipboard. It replaces clipboard contents. Do not type, switch workspaces or copy other data during collection. This is an interactive desktop command. There is no unattended background job.
+Use the signed-in Firefox profile named kevin, with @realkevbase selected on all three sites and English dashboards. The collector runs Firefox headlessly in an isolated temporary copy of that profile's login state. Allow time for the individual post reports and scrolling grids. The desktop, keyboard, mouse and clipboard stay free. Native downloads go to a temporary folder for the run and are moved into the snapshot.
 
-The bridge expects the current Linux Wayland desktop with Argen, separate Firefox developer tools windows, automatic downloads to ~/Downloads, Python 3.10+, wtype, wlrctl, wl-copy and wl-paste. It uses the signed-in pages and moves newly downloaded analytics ZIPs. It does not read browser credentials or use a third-party analytics service. Browser page structure and menu labels can change.
+The bridge expects Firefox, geckodriver, Python 3.10+ and Linux. It does not use argenctl, wtype, wlrctl or wl-clipboard. It uses the signed-in pages and moves newly downloaded analytics ZIPs. It does not read browser credentials or use a third-party analytics service. Browser page structure and menu labels can change.
 
-If a login, verification or account selection is needed, handle it in Firefox. After checking the account and closing any leftover collector windows, run the command again. Exit code 1 means incomplete collection. Check `status.json` and retained partial files. If the desktop was interrupted, retry the missing platform. Use the report command to read saved results without opening the browser.
+The user crontab runs `reel-analytics` once a day at 08:00 Chicago time. If the computer was off then, a catch-up runs five minutes after boot once the hour is 08:00 or later; the collector skips days already captured, so it collects at most once a day. Output goes to `~/.local/state/reel-analytics.log`.
+
+If a login, verification or account selection is needed, handle it in the normal signed-in Firefox window, then run the command again or wait for the next scheduled run. The collector stops that platform safely and records why. Exit code 1 means incomplete collection. Check `status.json` and retained partial files. If the run was interrupted, retry the missing platform. Use the report command to read saved results without opening the browser.
 
 A channel marked `ok` has an account total, follower count and a post inventory with view counts. Optional fields can still be missing. Check the coverage notes in the report. If Instagram supplies a confirmed 30-day account panel while the requested 90-day panel fails to update, the command records the shorter period and labels it. Unavailable saves stay blank. Use `reel-analytics pull --platform instagram` to request those fields again.
 

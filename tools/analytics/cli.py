@@ -62,7 +62,7 @@ def collect(root, force=False, only=None):
         return 0
     out=today/now().strftime('%H%M%S')
     out.mkdir(parents=True,exist_ok=False)
-    print('Using signed-in Firefox, keyboard focus and clipboard. Keep this workspace free until finished.',flush=True)
+    print('Collecting in a background headless Firefox with the signed-in profile.',flush=True)
     print(out,flush=True)
     state={}
     jobs={'youtube':youtube.collect,'instagram':instagram.collect,'tiktok':tiktok.collect}

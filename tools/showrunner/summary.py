@@ -89,7 +89,7 @@ def build(place, name):
                 '* To release one, send: "I approve Part N for release, SHA-256" and the full code from above.',
                 '* Post them on the same day if you can, because films are compared with others from that day.'
                 + ''.join(f' {fresh.parts(group)} try out both sides of one question, so they belong together.' for group in together(place, done)),
-                '* After posting, run `reel-analytics` on your desktop now and then. The next batch learns from these films by itself.', '']
+                '* After posting, run `reel-analytics` now and then, or let its scheduled job run. The next batch learns from these films by itself.', '']
     against = for_the_owner(place, name)
     if against:
         out += ['## What only you can decide', '', 'These numbers point away from something you asked for. No agent acts on them.', '', *against, '']

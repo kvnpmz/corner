@@ -4,7 +4,7 @@ import time
 from datetime import datetime
 
 from common import ROOT, grid, inventory, load, now, script, table, times, write
-from firefox import browser, focus, check_focus, run, SignIn, Unavailable
+from firefox import browser, focus, SignIn, Unavailable
 
 HOME='https://www.instagram.com'
 PROFILE='/realkevbase/'
@@ -176,25 +176,19 @@ def account(p,folder,info):
 
 
 def date_control(p, label):
-    """Use Firefox's actual date menu. Verify its label and hit target first."""
+    """Use the page's actual date menu. Verify its label and hit target first."""
     if label not in ('Last 7 days','Last 14 days','Last 30 days','Last 90 days'):
         raise Unavailable('Unknown Instagram date option')
-    rect=p.wait("""(()=>{if(!location.pathname.startsWith('/accounts/insights/'))return false;
+    point=p.wait("""(()=>{if(!location.pathname.startsWith('/accounts/insights/'))return false;
         const e=[...document.querySelectorAll('body *')].findLast(e=>e.innerText===%s && e.offsetWidth);
         if(!e)return false;
         const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);
         if(!t||(!e.contains(t)&&!t.contains(e)))return false;
-        return [Math.round((window.mozInnerScreenX+x)*devicePixelRatio),
-          Math.round((window.mozInnerScreenY+y)*devicePixelRatio)]})()"""%json.dumps(label),
+        return [x,y]})()"""%json.dumps(label),
           8,'Instagram date option not visible')
     focus(p.main)
     time.sleep(.55)
-    run('wlrctl','pointer','move','-3800','-2400')
-    time.sleep(.1)
-    run('wlrctl','pointer','move',str(rect[0]),str(rect[1]))
-    time.sleep(.15)
-    check_focus(p.main)
-    run('wlrctl','pointer','click','left')
+    p.pointer_click(point[0],point[1])
     time.sleep(1)
 
 

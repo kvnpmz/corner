@@ -18,14 +18,19 @@
   }
   let previous = -1, same = 0, loops = 0;
   function scan(){
-    if (location.pathname !== '/@realkevbase' || [...document.querySelectorAll('input[type=password],[role=dialog]')].some(e=>e.checkVisibility() && e.offsetWidth)) {
+    if (location.pathname !== '/@realkevbase' || [...document.querySelectorAll('input[type=password],[role=dialog]')].some(e =>
+      e.checkVisibility() && e.offsetWidth && (e.matches('input[type=password]') || /verify|captcha|security check|log in|sign up/i.test(e.innerText || '')))) {
       data.error='dialog';return;
     }
     document.querySelectorAll('a[href*="/@realkevbase/video/"],a[href*="/@realkevbase/photo/"]').forEach(card);
     const rows=Object.values(data.rows);
+    loops++;
+    if(!rows.length && (document.body.innerText.includes('Something went wrong') || loops>=30)) {
+      data.error='load';return;
+    }
     same = rows.length === previous ? same+1 : 0;
     previous = rows.length;
-    if(rows.filter(v=>Number(v[2])<cutoff).length>=4 || same>=8 || ++loops>120) {
+    if((rows.length && (rows.filter(v=>Number(v[2])<cutoff).length>=4 || same>=8)) || loops>120) {
       data.done=true;return;
     }
     scrollTo(0,document.scrollingElement.scrollHeight);

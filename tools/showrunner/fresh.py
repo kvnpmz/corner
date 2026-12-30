@@ -1,8 +1,10 @@
 """How current the analytics are, what they cover, and how to get newer ones."""
 import os
+import re
 import shutil
 import subprocess
 import time
+from pathlib import Path
 
 import learn
 import posts as post_data
@@ -11,10 +13,11 @@ from posts import LABELS, PLATFORMS
 from results import VIEWS_FROM
 from store import Problem, read_json
 
-REQUEST = ('Please run reel-analytics in a terminal on your desktop. It works through your signed-in Firefox and uses the keyboard, '
-           'mouse and clipboard, so leave the computer alone until it prints the review.')
-NEEDS = ('firefox', 'wtype', 'wlrctl', 'wl-copy')
-"""What the collector drives. A container or a server has none of it."""
+REQUEST = ('Please run reel-analytics in a terminal on your desktop, or let its scheduled job run. '
+           'It uses your signed-in Firefox profile in a background headless browser and does not use the keyboard, '
+           'mouse or clipboard, so you can keep using the computer.')
+NEEDS = ('firefox', 'geckodriver')
+"""What the collector needs. A container or a server has none of it."""
 
 
 def listed(names):
@@ -92,14 +95,42 @@ def parts(numbers):
     return ('Part ' if len(numbers) == 1 else 'Parts ') + listed(str(n) for n in numbers)
 
 
-def can_collect():
-    """Whether this computer is the desktop with the signed-in browser."""
-    return bool(os.environ.get('WAYLAND_DISPLAY')) and all(shutil.which(tool) for tool in NEEDS)
+def _profile_available():
+    override = os.environ.get('REEL_ANALYTICS_PROFILE')
+    if override:
+        return Path(override).expanduser().is_dir()
+    base = Path.home() / '.mozilla' / 'firefox'
+    config = base / 'profiles.ini'
+    if not config.is_file():
+        return False
+    for block in config.read_text(errors='replace').split('[')[1:]:
+        if not re.search(r'^Name=kevin\s*$', block, re.M):
+            continue
+        found = re.search(r'^Path=(.+)$', block, re.M)
+        if not found:
+            continue
+        path = Path(found[1].strip())
+        if not re.search(r'^IsRelative=0\s*$', block, re.M):
+            path = base / path
+        if path.is_dir():
+            return True
+    return False
+
+
+def can_collect(place=None):
+    """Whether this computer has the owner's collector and signed-in Firefox profile."""
+    if place is not None and not (Path(place.root) / 'tools' / 'analytics' / 'reel-analytics').exists():
+        return False
+    tools = {'firefox': ('/usr/sbin/firefox', '/usr/lib/firefox/firefox'),
+             'geckodriver': (str(Path.home() / '.local' / 'bin' / 'geckodriver'), '/usr/bin/geckodriver')}
+    return (_profile_available()
+            and all(shutil.which(tool) or any(Path(path).is_file() for path in extra)
+                    for tool, extra in tools.items()))
 
 
 def collect(place):
     """Run the owner's collector. Only on the desktop, and only when somebody asked for it."""
-    if not can_collect():
+    if not can_collect(place):
         raise Problem('This computer has no signed-in Firefox. Only the owner can collect new numbers, on the desktop. '
                       f'Tell them: "{REQUEST}"')
     return subprocess.run([place.root / 'tools' / 'analytics' / 'reel-analytics']).returncode
