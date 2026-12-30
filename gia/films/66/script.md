@@ -50,7 +50,7 @@ Gus sets the beer beside its mate. He lifts Marv's denim cuff and turns the box.
 
 Both of Gus's brown shoes outside. His monitor inside, on Marv.
 
-**M / rescue** You got 10 years for breaking me out of that van in Berlin.
+**M / rescuevan** You got 10 years for breaking me out of that prison van in Berlin.
 
 Berlin. From his pink coupe, Gus shoots the padlock clear of the prison van. The gun goes down. Marv cracks the door, raises one finger, lotion in hand, and closes it. Two honks.
 
@@ -58,7 +58,11 @@ Back home. Gus offers his bare ankle across the line.
 
 **G / offer** Give it back. I'll do my time.
 
-Marv gently unrolls the plaid. Gus stays.
+Marv gently unrolls the plaid.
+
+**M / keep** I'm keeping it.
+
+Gus stays.
 
 **G / here** Then we'll have that beer right here.
 **M / right** You got me out. It's only right.

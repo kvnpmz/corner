@@ -39,7 +39,7 @@ local function take(name,f,people,cam,set,caption,why)
 end
 take("card",0,"G","open","flat",1040)
 take("ink",120,"M","printed")
-take("month",142,nil,"calendar","calendar",1030)
+take("month",142,nil,"calendar","calendar",1030,"Read the circled date and the repeated booking before pulling back to the year.")
 take("whole",173,nil,"widepage","calendar",1040)
 take("free",204,"M","marv")
 take("prop",226,nil,"toe","ground")
@@ -71,8 +71,8 @@ take("arrest",944,"G","gus")
 take("serving",970,"M","marv")
 take("wholeterm",1018,"G","gus")
 take("ankle",1075,"M","marv")
-take("freefeet",1094,nil,"outside","ground","high","Both of Gus's shoes are outside while the monitor stays home.")
-take("why",1134,"M","marv")
+take("freefeet",1088,nil,"outside","ground","high","Both of Gus's shoes are outside while the monitor stays home.")
+take("why",1128,"M","marv")
 take("lock",1184,nil,"transport","van")
 take("shot",1205,"G","coupe","car")
 take("breaks",1214,nil,"chain","van")
@@ -81,27 +81,27 @@ take("minute",1231,"M","prison","van")
 take("horn",1296,"G","wheel","car")
 take("lean",1318,"G","coupe","car")
 take("swap",1338,nil,"handback","ground","high")
-take("offered",1371,"G","gus")
+take("offered",1368,"G","gus")
 take("cuff",1396,nil,"handback","ground","high")
-take("here",1429,"G","gus")
-take("lager",1462,nil,"ledge")
-take("right",1484,"M","marv")
+take("here",1433,"G","gus")
+take("lager",1471,nil,"ledge")
+take("right",1492,"M","marv")
 take("together",1529,"MG","step")
 take("cheers",1565,"MG","seated")
-take("unhook",1612,nil,"liftpage","calendar",1040)
+take("unhook",1615,nil,"liftpage","calendar",1040)
 take("tonight",1630,"MG","step")
 take("trade",1657,nil,"hands","lap")
 take("tomorrow",1739,nil,"writing","lap",nil,"One last stroke, then let the exact time register.")
 local scene={
     version=1,title="Pencil Me In",["end"]=1800,shots=shots,cameras=c,
-    moments={shut=342,opens=432,beep=717,bang=1213,honk=1303,cheers=1590,click=1706},
+    moments={shut=342,opens=432,beep=717,bang=1213,honk=1303,cheers=1595,click=1706},
     actors=ordered{"M",{stand={.407,0,-28},idle="calm"},"G",{stand={-.407,0,28},idle="still"}},
     base=b.base,
     subtitles={
         date={"10 years before we can go out for a beer?"},
         punctual={"Every night at 6,","right on the..."},
         stoop={"Forget the bar.","Sit out here."},
-        rescue={"You got 10 years for breaking me out","of that van in Berlin."},
+        rescuevan={"You got 10 years for breaking me out","of that prison van in Berlin."},
         offer={"Give it back.","I'll do my time."}
     },
     actions={

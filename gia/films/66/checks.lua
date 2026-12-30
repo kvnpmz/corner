@@ -8,11 +8,20 @@ local checks={
  silence={{"music",0,"shot.lock.start"},{"music","shot.swap.start"},{"dialogue","line.step.end+1","line.curfew.start"},{"dialogue","line.curfew.end+1","line.mine.start"},{"dialogue","line.night.end+1"}},
  audible={{"music","shot.lock.start+1","shot.swap.start-1"},{"foley","moment.beep","moment.beep+17"}},
  lands={{"foley","moment.beep"},{"foley","moment.bang"},{"foley","moment.honk"},{"foley","moment.cheers"},{"foley","moment.click"}},
- match={0,344,724,871,1116,1213,1255,1415,1545,1590,1715,1799}
+ match={0,344,724,871,1116,1213,1255,1415,1545,1595,1715,1799}
 }
 function checks.floor(k,f,info)
     if f>=1184 and f<1338 and k=="G" then return info.car end
     return 0
+end
+--- Hold the toast clear of both the opposite hand and the opposite sleeve.
+function checks.crossings(f,people)
+    if f<1529 or f>=1615 or not people.G or not people.M then return {} end
+    local g,m=d.hand_shapes("G"),d.hand_shapes("M")
+    return {
+        {"Gus's hand",g.L,"Marv's hand",m.R,0},
+        {"Gus",people.G.mesh,"Marv",people.M.mesh,.002}
+    }
 end
 --- Given the two shut doors, when Gus loses patience, then each wait lasts exactly three seconds.
 function checks.test_three(play)
@@ -43,12 +52,14 @@ function checks.test_sentence(play)
     says("arrest","G","got me out of house arrest")
     says("serving","M","i'm doing your time")
     says("whole","G","all 10 years")
-    says("rescue","M","you got 10 years for breaking me out of that van in berlin")
+    says("rescuevan","M","you got 10 years for breaking me out of that prison van in berlin")
+    says("keep","M","i'm keeping it")
+    assert(events.offer["end"]<events.keep.start and events.keep["end"]<events.here.start)
     assert(arrests==1 and events.mine.start-events.curfew["end"]>=52)
     assert(play.shot(events.mine.start).id=="turn" and events.serving["end"]<events.whole.start)
     assert(when("shot.turn.end")-850>=38 and t.turn(850)==1 and t.cuffs(850)==1)
     assert(when("shot.freefeet.end")-when("shot.freefeet.start")>=39)
-    assert(when("word.rescue.van")>=when("shot.lock.start") and when("word.rescue.berlin")<when("shot.shot.start"))
+    assert(when("word.rescuevan.van")>=when("shot.lock.start") and when("word.rescuevan.berlin")<when("shot.shot.start"))
     return "PASS one house arrest, Gus's name on Marv's ankle, explicit substitution and cause, van in view on Berlin."
 end
 --- Given an outboard padlock, when Gus fires, then the barrel points at the lock and down before the door moves.
@@ -98,7 +109,7 @@ function checks.test_tonight(play)
             local miss=length(vec(grip.x,0,grip.z))
             worst=math.max(worst,miss)
             assert(grip.y>.05 and grip.y<.165 and miss<.055,k.." beer grip at "..f.." gap "..miss)
-            rim[k]=o+r*vec(0,.23,0)
+            rim[k]=o+r*vec(0,.228,0)
         end
         local gap=length(rim.M-rim.G)
         assert(gap>=.0319 and rim.M.x>0 and rim.G.x<0)

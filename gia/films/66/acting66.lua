@@ -83,7 +83,7 @@ function b.pose(k,f)
     if f>=1184 and f<1338 then
         if b.berlin then return b.berlin.pose(k,f,p) end
         return p
-    elseif f>=1529 and f<1612 then
+    elseif f>=1529 and f<1615 then
         return toast.hold(k,f,p)
     elseif f>=1630 then
         local s=k=="G" and 1 or -1
@@ -114,6 +114,7 @@ end
 function b.details(k,m,p)
     local f=p.frame
     if k=="G" then
+        if f>=889 and f<944 then return end
         for _,s in ipairs{"L","R"} do
             local w=p.P["wrist."..s]
             local n=norm(w-p.P["lowerarm01."..s])
@@ -142,7 +143,7 @@ function b.props(m,f)
             m:box({s*.351,.298,-.535},{.703,.035,.756},s==1 and "b97849" or "8a95a8",s==1 and "elm" or "plaster")
         end
         m:box({0,.15,-.152},{.054,.31,.011},"ca9a5b","metal")
-        if f<1612 then
+        if f<1615 then
             toast.draw(m,f)
             return
         end

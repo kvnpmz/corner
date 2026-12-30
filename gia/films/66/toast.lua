@@ -9,12 +9,12 @@ function toast.bottle(k,f)
     local tap=ease(t,-13,0)
     local back=ease(t,0,5)
     local lower=ease(t,7,27)
-    local tilt=3+4*ready+11*tap-4*back-14*lower
+    local tilt=3+4*ready+20*tap-9*back-18*lower
     local r=rz(s*tilt)
     local rim=vec(s*(.221-.087*ready-.118*tap+.028*back+.179*lower),
         .813+.165*ready+.018*tap-.011*back-.159*lower+.021*s*(1-ready+lower),
         .163+.057*ready-.042*lower)
-    return rim-r*vec(0,.23,0),r
+    return rim-r*vec(0,.228,0),r
 end
 function toast.draw(m,f)
     for _,k in ipairs{"G","M"} do
@@ -27,7 +27,8 @@ function toast.hold(k,f,p)
     local side=s==1 and "L" or "R"
     local o,r=toast.bottle(k,f)
     local hands={}
-    hands[side]=d.touching(side,o+r*vec(.012*s,.105,.023),p.C*vec(.38*s,-1,-.37),r*vec(-.26*s,.24,.94),r*vec(-s,0,-.31),"hold","fingers")
+    local hold=r*ry(s*(44+42*ease(f,1571,1594)-42*ease(f,1598,1618)))
+    hands[side]=d.touching(side,o+hold*vec(.012*s,.097,.023),p.C*vec(-.3*s,-1,-.53),hold*vec(-.26*s,.24,.94),hold*vec(-s,0,-.31),"hold","fingers")
     hands[s==1 and "R" or "L"]=d.thigh(p,-s,"rest",.17,.118,.25,.12)
     return d.repose(p,hands)
 end

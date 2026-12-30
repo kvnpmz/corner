@@ -110,7 +110,7 @@ function t.draw(m,f)
     local offer=ease(f,1340,1369)
     local a,r=t.foot(f)
     local b=vec(-.364+.333*offer,.109*sin(offer*pi*.67),-.018+.069*offer)
-    local pov=f>=1094 and f<1184
+    local pov=f>=1088 and f<1184
     local give=f>=1338 and f<1529
     if pov then b=vec(-.277,0,-.118) end
     m:at(a,r,function() leg(m,false,rise) end)

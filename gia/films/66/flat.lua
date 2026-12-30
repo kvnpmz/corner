@@ -70,14 +70,14 @@ function flat.door(m,f)
 end
 function flat.leaf(m,f)
     m:at({0,0,-.083},function() m:part("apartment",flat.panels) end)
-    local lift=ease(f,1614,1630)
+    local lift=ease(f,1617,1630)
     local pos=vec(-.001,.0,.007)+vec(.065,.062,.091)*lift
     local r=rz(-12*lift)*ry(-28*lift)
     m:at(pos,r,function() v.page(m,false,true) end)
     m:ball({0,.212,.019},.009,"3a2822","metal")
     if f>=1594 then
         local c=pos+r*vec(.229,.175,0)
-        local reach=1-ease(f,1598,1614)
+        local reach=1-ease(f,1601,1617)
         h.at(m,"M","L",c+vec(.23*reach,.03*reach,.09*reach),{-1,.16,-.11},{0,-.34,-1},"hold","pinch",{1,-.45,.3})
     end
 end
