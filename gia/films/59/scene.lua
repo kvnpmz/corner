@@ -91,7 +91,7 @@ local scene = {
         {id="type",at="moment.one-8",visible={"M"},camera="type",set="hall"},
         {id="ago",at="moment.one+41",visible={"G"},camera="seat",set="hall"},
         {id="slide",at="line.ago.end-2",visible={"G"},camera="slide",set="hall"},
-        {id="vault",at="line.imgood.start-15",visible={"M"},camera="vault",set="vault"},
+        {id="vault",at="line.imgood.start-15",visible={"M"},camera="vault",set="vault",subtitles=1040},
         {id="beat",at="line.beat.start-2",visible={"G"},camera="beat",set="hall"},
         {id="next",at="moment.four-4",visible={"M"},camera="type",set="hall"},
         {id="imhim",at="line.imhim.start-2",visible={"M"},camera="imhim",set="hall",subtitles=850},

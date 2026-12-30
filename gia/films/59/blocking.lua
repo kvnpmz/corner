@@ -179,7 +179,7 @@ end
 function b.offered(p,f)
     local m,g = d.body("M",f),d.body("G",f)
     local mid = mix(m.S,g.S,.50)
-    local o = vec(mid[1],1.235,mid[3])
+    local o = vec(mid[1],1.375,mid[3])
     return o,frame(vec(0,-1,0),norm(vec(m.S[1]-g.S[1],0,m.S[3]-g.S[3])))
 end
 
