@@ -18,6 +18,7 @@ local checks = {
         type="His hand is on the buttons and his face is out of the shot.",
         unlock="The key drops off the pin.",
         slide="Only the key and his shoes are in the shot.",
+        open="A clear look into the strongroom as the door finishes opening.",
         bottle="An insert of the untouched bottle on its shelf.",
         leaves="He walks out in profile with his eyes on the ground.",
         fling="Marv looks up the street in profile.",
@@ -121,7 +122,7 @@ end
 --- The reading glasses belong to the man who can think.
 function checks.test_glasses(play)
     local set = require("set")
-    local clear = {morning=true,put=true,wait=true,out=true,type=true,ago=true,knew=true,unlock=true,slide=true,bottle=true,vault=true,again=true,last=true}
+    local clear = {morning=true,put=true,wait=true,out=true,type=true,ago=true,knew=true,unlock=true,slide=true,open=true,bottle=true,vault=true,again=true,last=true}
     local on = 0
     for f=0,play.N-1 do
         local id = play.shot(f).id
@@ -163,7 +164,10 @@ end
 --- The same bottle in the morning, at the invitation, through the refusal and locked inside again.
 function checks.test_bottle(play)
     local start,offer,answer,close = b.at("shot.bottle.start"),b.at("word.take.take"),b.at("line.refuse.start"),b.at("moment.lock")
-    assert(offer-start>=30 and answer-start>=65,"let us expect him to take the bottle")
+    local wide = b.at("shot.open.start")
+    assert(offer-wide>=30 and answer-start>=65,"let us expect him to take the bottle")
+    assert(b.at("shot.vault.start")-start>=30 and start-wide>=18,"show the room, then the label")
+    assert(b.vault(wide)>65 and b.vault(start)>79,"swing open to reveal the shelf")
     assert(b.at("shot.again.start")-close>=6 and close-b.at("line.refuse.end")>=14,"give the latch a beat")
     local small = 1
     for f=start,b.at("shot.again.start")-1 do
@@ -268,7 +272,7 @@ function checks.test_key(play)
     end
     local way = table.concat(seen," ")
     assert(way=="Marv pin fall floor Gus","the key went "..way)
-    assert(b.at("shot.bottle.start")-shoe>=6,"let it settle against the shoe")
+    assert(b.at("shot.open.start")-shoe>=6,"let it settle against the shoe")
     return string.format("PASS the key went %s, fastest move %.0f mm a frame",way,1000*fastest)
 end
 
@@ -289,6 +293,22 @@ function checks.test_key_in_hand(play)
     end
     assert(play.N-b.at("moment.back")-15>=45,"leave the key up for a second and a half")
     return "PASS Gus shows the key for "..count.." frames across both shots"
+end
+
+--- Given a closed door, keep both feet inside. At the car the sleeve clears the sill while the glasses come off.
+function checks.test_doors(play)
+    local shut = b.at("moment.shut")
+    for f=shut-4,b.at("shot.wait.start")-1 do
+        local p = play.pose("M",f)
+        for _,side in ipairs{"L","R"} do
+            assert(p.P["foot."..side][3]<-.24,"back the shoe away from the door at "..f)
+        end
+    end
+    for f=b.at("moment.fling")-7,b.at("moment.fling")+8 do
+        local elbow = play.pose("M",f).P["lowerarm01.L"]
+        assert(elbow[2]>1.00,"lift his sleeve clear of the coupe at "..f)
+    end
+    return "PASS both feet clear of the closet door, elbow above the window sill"
 end
 
 --- The coupe comes back no faster than it left and stops where it started.

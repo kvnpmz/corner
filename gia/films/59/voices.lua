@@ -1,7 +1,7 @@
 return {
     lines={
         hook={
-            at=1, direction="Reports a personal milestone as a fact.",
+            at=2, direction="Reports a personal milestone as a fact.",
             reads={"Gus. I quit gooning this morning.",
                 "Gus, I quit gooning this morning."},
             pick=1, why="The comma keeps Gus distinct and gooning comes through."
@@ -15,8 +15,9 @@ return {
         help={
             gap=4, direction="The second sentence is the real reason he called him over.",
             reads={"Thanks. Help me break into the evidence vault.",
-                "Thanks, help me break into the evidence vault."},
-            pick=0, why="Thanks lands separately and the longer ending leaves time for vault."
+                "Thanks, help me break into the evidence vault.",
+                "Thanks... Help me break into the evidence vault.","Thanks. Help me break into the evidence vault...","“Thanks.” Help me break into the evidence vault."},
+            pick=2, why="A short pause after Thanks separates the favor from the congratulations."
         },
         inside={
             gap=3, direction="Wants to know what he is staying for.",
@@ -49,7 +50,7 @@ return {
             pick=0, why="The slight space before too lets us look at the key."
         },
         put={
-            gap=56, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
+            gap=51, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
             reads={"Put it away, Marv.","Put it away. Marv.","Put it away Marv.",{tag="put-b",delivery="Put it away, Marv."}},
             pick=0, why="Calm. He knew exactly where this would go."
         },
@@ -61,7 +62,7 @@ return {
             pick=2, why="Lower peak than the first and a little more time for the nod."
         },
         thanks={
-            gap=5, direction="Accepts the compliment. It was for him.",
+            gap=4, direction="Accepts the compliment. It was for him.",
             reads={"Thank you.","Thank you...",{tag="thanks-b",delivery="Thank you."},"\"Thank you.\""},
             pick=0, why="He takes the compliment in two low notes and moves on."
         },
@@ -71,11 +72,13 @@ return {
             pick=0, why="Practical. He wants to go home."
         },
         clarity={
-            gap=7, direction="A precise observation. Let the time and clarity register.",
+            gap=6, direction="A precise observation. Let the time and clarity register.",
             reads={"Right after I goon, I get about a minute of perfect clarity.",
                 "Right after I goon. I get about a minute of perfect clarity.",
-                "Right after I goon I get about a minute of perfect clarity."},
-            pick=1, why="The extra space after goon lets the condition register."
+                "Right after I goon I get about a minute of perfect clarity.",
+                "Right after I goon... I get about a minute of perfect clarity.","Right after I goon, I get about a minute of perfect clarity...",
+                {tag="clarity-3",delivery="Right after I goon... I get about a minute of perfect clarity.",shorten={37,69}}},
+            pick=5, why="Both listening orders preferred the break after goon. There is time to catch the rule."
         },
         andthen={
             gap=5, direction="Wants the relevant part.",
@@ -103,7 +106,7 @@ return {
             pick=1, why="A brief stop after Gus, then a low level correction."
         },
         goon={
-            gap=21, direction="Connect the two halves of the problem, then let him finish.",
+            gap=14, direction="Connect the two halves of the problem, then let him finish.",
             reads={"So to get your lotion back, you have to goon.",
                 "So, to get your lotion back, you have to goon.",
                 {tag="goon-0",delivery="So to get your lotion back, you have to goon.",shorten={44,60}}},
@@ -115,7 +118,7 @@ return {
             pick=0, why="Falls on lotion."
         },
         digits={
-            gap=121, direction="Of course. The four digits in order, with no hesitation.",
+            gap=115, direction="Of course. The four digits in order, with no hesitation.",
             reads={"One two three four.",
                 "One, two, three, four.",
                 "One two, three four."},
@@ -155,8 +158,9 @@ return {
         forever={
             gap=7, direction="As easy as the first time.",
             reads={"For good.",
-                "For good."},
-            pick=0, why="Two equally short choices. Keep it brief and final."
+                "For good.",
+                "For good...","For, good.","\"For good.\"","For good"},
+            pick=4, why="Both listening orders heard a flatter, clearer For good."
         },
         rhyme={
             gap=12, direction="A matter of policy. Breathe on door and fall onto anymore.",

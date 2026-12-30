@@ -26,7 +26,7 @@ end
 b.during = during
 
 --- Every shot in order. The cut is in scene.lua.
-b.ORDER = {"probe","pair","help","inside","lotion","who","message","play","morning","contents","aim","coin","put","lower","good","thanks","ask","clarity","andthen","only","try","genius","give","goon","without","shut","wait","out","type","ago","knew","unlock","slide","bottle","vault","again","last","leaves","fling","returns"}
+b.ORDER = {"probe","pair","help","inside","lotion","who","message","play","morning","contents","aim","coin","put","lower","good","thanks","ask","clarity","andthen","only","try","genius","give","goon","without","shut","wait","out","type","ago","knew","unlock","slide","open","bottle","vault","again","last","leaves","fling","returns"}
 
 --- The name of the shot on this frame.
 function b.shot(f)
@@ -74,7 +74,7 @@ b.MARKS = {
     good={M={-.60,1.10,150},G={.42,1.72,191}},
     thanks={M={.10,.76,42},G={.62,1.66,214}},
     give={M={.06,.86,46},G={.62,1.42,226}},
-    shut={M={1.42,.00,345},G={.84,1.02,66}},
+    shut={M={1.42,-.06,345},G={.84,1.02,66}},
     wait={M={1.60,-.62,352},G={1.00,1.00,344,.40}},
     seat={G={1.00,1.00,236,.40}},
     type={M={-.20,.54,140}},
@@ -255,7 +255,7 @@ function b.key(f)
         local q = mix(tile,b.shoe(f),v)+vec(0,.026*sin(pi*clip(u*5,0,1)),.28*sin(pi*v))
         return q,ry(48+282*v)*rx(90),"floor"
     end
-    if on(f,"bottle","vault") then return b.shoe(f),ry(-30)*rx(90),"floor" end
+    if on(f,"open","bottle","vault") then return b.shoe(f),ry(-30)*rx(90),"floor" end
     if on(f,"again","last") then
         local g = d.body("G",f)
         local lift = go(f,"shot.again.start",-5,12)
@@ -315,7 +315,7 @@ end
 
 function hands.M.R.probe(p,f,a)
     local t = f-at("line.hook.start")
-    local w = ease(t,26,38)-ease(t,58,72)
+    local w = ease(t,13,23)-ease(t,31,43)
     local q = hall.PAD+vec(mix(-.10,.02,ease(t,34,52)),-.06,prop.PAD.d+.055)
     return blend(a,{w,d.touching("R",q,p.C*vec(-.7,-1,-.1),vec(.75,.22,-.62),vec(.1,-.9,-.42),"point","index"),p.C*vec(-.04,0,.06)})
 end
@@ -425,7 +425,7 @@ hands.G.R.wait,hands.G.R.out,hands.G.R.ago = lap,lap,lap
 
 --- The closet door, in degrees.
 function b.closet(f)
-    if on(f,"shut") then return 46*(1-go(f,"moment.shut",-24,0)) end
+    if on(f,"shut") then return 43*(1-go(f,"moment.shut",-24,0)) end
     if on(f,"wait","out") then return 74*go(f,"moment.out",0,9) end
     if during(f,"shot.type.start") then return 74 end
     return 0
@@ -434,7 +434,7 @@ end
 --- The bolt releases the key, the door swings, then Marv pushes it closed again.
 function b.vault(f)
     local turn = go(f,"moment.bolt",-6,8)
-    local swing = go(f,"moment.drop",-1,17)
+    local swing = .85*go(f,"moment.drop",-1,17)+.15*go(f,"moment.slide",15,44)
     local close = go(f,"moment.lock",-17,0)
     return 80*(swing-close),-150*(turn-go(f,"moment.lock",0,7)),b.pin(f)
 end
@@ -474,11 +474,14 @@ function b.drive(f)
         local t = f-at("moment.fling")
         local q,Q = front.glasses(p,math.min(f,at("moment.fling")))
         local temple = q+Q*vec(.088,.002,.055)
-        local after = front.out(f,{.94,1.13,.12})
+        local after = front.out(f,{.91,1.16,.10})
         local u = ease(t,0,6)
         local R = car.rot
-        local hold = d.touching("L",mix(temple,after,u),R*vec(.7,-1,-.35),R*norm(mix(vec(-.25,.75,.60),vec(.50,.80,.30),ease(t,-6,0))),R*norm(mix(vec(-.90,-.10,-.40),vec(.80,-.50,.10),ease(t,-6,0))),t<0 and "pinch" or "loose",t<0 and "pinch" or "palm")
-        local reach = blend(d.settled(p,"L"),{arm,hold,R*vec(.06,.02,.08)})
+        local guide = R*vec(.24,-.19+.41*ease(t,-4,5),-1)
+        local hold = d.touching("L",mix(temple,after,u),guide,R*norm(mix(vec(-.25,.75,.60),vec(.50,.80,.30),ease(t,-6,0))),R*norm(mix(vec(-.90,-.10,-.40),vec(.80,-.50,.10),ease(t,-6,0))),t<0 and "pinch" or "loose",t<0 and "pinch" or "palm")
+        local fwd,palm = d.hand_axes(p,"L")
+        local wheel = d.spec(p.P["wrist.L"],R*vec(.2,-1,-.3),fwd,palm,"wheel")
+        local reach = blend(wheel,{arm,hold,R*vec(.01,.045,.02)})
         d.repose(p,{L=reach})
         if share>.98 then p.miss.L = length(p.P["wrist.L"]-vec(reach.wrist)) end
     end
@@ -493,6 +496,7 @@ function b.base(k,f)
             local up = ease(t,30,46)
             return {bx=13*(1-up)+2*up,x=.05*(1-up),z=-.03*(1-up)}
         elseif on(f,"pair") then return {bx=3}
+        elseif on(f,"shut") then return {bx=13*(1-go(f,"moment.shut",-19,-3))}
         elseif on(f,"aim","lower") then return {bx=2}
         elseif on(f,"morning","put") then return {bx=9,z=-.03} end
     else

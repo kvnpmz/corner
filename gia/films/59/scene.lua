@@ -19,7 +19,7 @@ local scene = {
     version=1, title="Inside Job", ["end"]="line.rhyme.end+163",
     moments={
         lit="line.message.end-9", bang="line.put.start-30",land="line.put.start-19",dark="line.put.end+2",
-        give="line.goon.start-10", shut="line.without.end+41", mop="line.without.end+74", out="line.without.end+82",
+        give="line.goon.start-6", shut="line.without.end+35", mop="line.without.end+68", out="line.without.end+76",
         one="line.digits.start+2", bolt="line.knew.end-9", drop="line.knew.end", slide="moment.drop+16", lock="line.refuse.end+17",
         leave="line.rhyme.end+2", brake="line.rhyme.end+42", fling="line.rhyme.end+74", back="line.rhyme.end+92"
     },
@@ -48,6 +48,7 @@ local scene = {
         knew={.60,1.59,1.89,-.09,1.60,.78,42},
         certain={.69,1.64,2.13,-.05,1.60,.78,37},
         slide={from={-.53,.32,1.45,-.718,.16,-.10,44},to={-.45,.19,1.44,.33,.052,.716,37},curve="ease",at="moment.slide-3",over=19},
+        open={-.35,1.43,3.43,-.98,1.29,-.2,47},
         bottle={from={-.94,1.34,.72,-.94,1.245,-.96,17},to={-.94,1.31,.58,-.94,1.245,-.96,16},curve="ease"},
         vault={-.90,1.295,-3.20,-.90,1.355,.40,17},
         again={-.10,1.60,.28,.60,1.50,1.40,42},
@@ -90,7 +91,7 @@ local scene = {
         {id="give",at="moment.give-7",visible={"M","G"},camera="give",set="hall",subtitles=1030},
         {id="goon",at="word.goon.back+9",visible={"G"},camera="goon",set="hall",subtitles=850},
         {id="without",at="line.without.start-4",visible={"M"},camera="without",set="hall",subtitles=850},
-        {id="shut",at="line.without.end+10",visible={"M","G"},camera="closet",set="hall"},
+        {id="shut",at="line.without.end+6",visible={"M","G"},camera="closet",set="hall"},
         {id="wait",at="moment.shut+14",visible={"G","M"},camera="closet",set="hall"},
         {id="out",at="moment.out+13",visible={"M"},camera="out",set="hall"},
         {id="type",at="line.digits.start-5",visible={"M"},camera="type",set="hall",subtitles="high"},
@@ -98,8 +99,9 @@ local scene = {
         {id="knew",at="line.knew.start-2",visible={"M"},camera="knew",set="hall",subtitles="high"},
         {id="unlock",at="moment.bolt-2",visible=array{},camera="proof",set="vault",subtitles=1040},
         {id="slide",at="moment.drop+11",visible={"G"},camera="slide",set="hall"},
-        {id="bottle",at="line.take.start-8",visible=array{},camera="bottle",set="hall",subtitles=1040},
-        {id="vault",at="word.take.take-5",visible={"M"},camera="vault",set="vault",subtitles=1040},
+        {id="open",at="line.take.start-8",visible=array{},camera="open",set="hall",subtitles=1040},
+        {id="bottle",at="line.take.start+11",visible=array{},camera="bottle",set="hall",subtitles=1040},
+        {id="vault",at="word.take.take+8",visible={"M"},camera="vault",set="vault",subtitles=1040},
         {id="again",at="line.again.start-5",visible={"G"},camera="again",set="hall",subtitles=970},
         {id="last",at="line.forever.start-3",visible={"M"},camera="last",set="hall",subtitles=1030},
         {id="leaves",at="line.rhyme.end+8",visible={"G","M"},camera="curb",set="street"},
@@ -109,7 +111,7 @@ local scene = {
     base=b.base,
     actions={
         {"m_keys","M","look",0,{to={.24,1.42,.09},already=true}},
-        {"m_back","M","look","word.hook.morning-3",{to={1.9,1.60,1.05},manner="turn"}},
+        {"m_back","M","look","word.hook.morning-3",{to={.24,1.56,.09},manner="turn"}},
         {"m_pad","M","look","shot.pair.start",{to={.24,1.50,.09},already=true}},
         {"m_gus","M","look","line.congrats.end-14",{to="G",manner="turn"}},
         {"m_face","M","look","shot.help.start",{to="G",already=true}},
@@ -201,7 +203,7 @@ local scene = {
 }
 
 local walks = {
-    shut={{"m_inside","M","walk","moment.shut-5",{to={1.46,-.46},keep=true,over=21}}},
+    shut={{"m_inside","M","walk","moment.shut-8",{to={1.46,-.416},keep=true,over=20}}},
     wait={{"m_out","M","walk","moment.out+7",{to={1.42,.115},via={{1.56,-.10}},over=26,leaving=true}}},
     leaves={{"g_walks","G","walk","shot.leaves.start+2",{to={-.61,.58},face=90,over=26,leaving=true}}}
 }

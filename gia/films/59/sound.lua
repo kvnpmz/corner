@@ -8,8 +8,8 @@ local screen = {spare=true,put=true}
 
 --- The voice of the keypad. Narrow, a little boxy and still easy to follow.
 local function speaker(x)
-    local y = a.filt(x,330,4300)
-    return y+.55*a.filt(y,1300,3200)
+    local y = a.filt(x,270,5200)
+    return y+.42*a.filt(y,1300,3200)
 end
 
 --- The same gentle ceiling for everybody, and a small speaker for this morning's Marv.
@@ -83,7 +83,7 @@ function mix.design(s)
 
     cloth(1,-40,.35,-.1)
     cloth(27,-38,.3,.05)
-    put(metal({{1650,1,60},{2700,.5,80}},.09,.6),47,-39,.15)
+    put(metal({{1650,1,60},{2700,.5,80}},.09,.6),28,-39,.15)
     cloth(at("line.congrats.start",20),-39,.34,.06)
     cloth(at("line.message.start"),-41,.30,-.07)
     jingle(at("shot.contents.start"),-38,.12)
@@ -107,8 +107,8 @@ function mix.design(s)
     end
 
     local lit,dark = at("moment.lit"),at("moment.dark")
-    beep(lit,660,-31,.07)
-    beep(lit+3,988,-31,.10)
+    beep(lit+9,660,-35,.07)
+    beep(lit+12,988,-35,.10)
     do
         local x = a.air(random,(dark-lit)*1600,420,3400)
         s.add("atmosphere",x,{frame=lit,db=-47,pan=.12,fade=.02})
@@ -128,7 +128,7 @@ function mix.design(s)
     local give = at("moment.give")
     cloth(give-4,-37,.35,-.1)
     s.fx("latch",{at=give+20,db=-37,seconds=.12,pan=.05})
-    cloth(give+30,-36,.35,.1)
+    cloth(give+30,-43,.35,.1)
     local shut = at("moment.shut")
     s.fx("latch",{at=shut-25,db=-37,pan=.25,seconds=.12})
     do
@@ -164,22 +164,22 @@ function mix.design(s)
     local notes = {523.25,587.33,659.26,698.46}
     local one = at("moment.one")
     for i,t in ipairs(b.TAPS) do
-        beep(one+t,notes[i],-33,.09)
+        beep(one+t,notes[i],-37,.08)
         s.fx("click",{at=one+t,db=-39,pan=.1})
     end
-    for i,hz in ipairs{784,1046.5,1318.5} do beep(one+b.TAPS[4]+5+(i-1)*2,hz,-32,i==3 and .22 or .10) end
+    for i,hz in ipairs{784,1046.5,1318.5} do beep(one+b.TAPS[4]+14+(i-1)*2,hz,-33,i==3 and .22 or .10) end
 
     local bolt = at("moment.bolt")
-    for i=0,4 do put(metal({{740,1,60},{1220,.6,75}},.09,.6),bolt-6+3*i,-36+.6*i,-.2) end
+    for i=0,4 do put(metal({{740,1,60},{1220,.6,75}},.09,.6),bolt-2+3*i,-41+.6*i,-.2) end
     do
         local t = a.clock(.34)
         local p = T*a.cumsum(a.interp(t,{0,.34},{92,44}))/a.rate
         local thud = a.sin(p)*a.exp(-13*t)+.35*a.air(random,#t,90,900)*a.exp(-30*t)
         local lock = metal({{147,1,13},{236,.8,16},{381,.6,22},{602,.4,30}},.5,.4)
-        put(thud,bolt+6,-32,-.2)
-        put(lock,bolt+6,-34,-.2)
+        put(thud,bolt+10,-30,-.2)
+        put(lock,bolt+10,-32,-.2)
         local swing = a.clock(1.05)
-        put(a.air(random,#swing,55,190)*a.sin(math.pi*swing/1.05)^1.2,bolt+8,-33,-.22,.02)
+        put(a.air(random,#swing,55,190)*a.sin(math.pi*swing/1.05)^1.2,bolt+11,-37,-.22,.02)
         local close = a.clock(.45)
         local shutting = at("moment.lock",-15)
         put(a.air(random,#close,55,210)*(close/.45),shutting,-31,-.2,.02)
