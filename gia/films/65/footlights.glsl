@@ -39,6 +39,6 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
             c*=1.-.34*smoothstep(2.8,5.6,-pos.z);
         }
     }
-    c+=spark*vec3(.58,.34,.133);
+    c+=spark*vec3(.5,.25,.119)*(0.56+2.7*zone(pos.xy,vec2(-.8,2.08),vec2(.257,.28)));
     return mat;
 }

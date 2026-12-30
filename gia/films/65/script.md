@@ -86,4 +86,4 @@ Every head in the room is turned away. Nothing moves. Then, in the front row, 1 
 
 Gus opens his eyes. His mother has put on her other glasses.
 
-The auctioneer has 1 hand over her eyes, with Gus's keys hanging from it. She heard the paddle. Her other hand fires into the ceiling, and by now everybody knows what that means. The shot knocks the speaker back to life and Neon Drive returns at full strength. Plaster comes down on Gus. His mother pats him on the cheek and picks up her handbag. Cut.
+The auctioneer has 1 hand over her eyes, with Gus's keys hanging from it. She heard the paddle. Her other hand fires into the ceiling, and by now everybody knows what that means. The shot knocks the speaker back to life and Neon Drive returns at full strength. Plaster comes down on Gus. His mother gives him two little pats on his dusty cheek, still watching Marv. Cut.

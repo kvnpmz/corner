@@ -6,7 +6,7 @@ function o.maps()
     local function placard(w,h,base,edge,rows)
         local p=d.page(w,h,edge)
         p:rectangle({6,6,w-6,h-6},base)
-        for _,r in ipairs(rows) do p:fit(r[1],{r[2],r[3],r[4],r[5]},r[6]) end
+        for _,r in ipairs(rows) do if r[1]~="•" then p:fit(r[1],{r[2],r[3],r[4],r[5]},r[6]) end end
         return p:grain(4)
     end
     local t={

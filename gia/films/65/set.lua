@@ -6,7 +6,7 @@ local b=require("ballroom")
 local set={sets={stage=b.stage,room=b.room,past=function(m) m:box({0,1,-3},{6,4,.1},'28405d','plaster',1,60) end,street=b.window,memory=function() end,ceiling=b.ceiling},maps=o.maps,paint="footlights.glsl",light={cool={.52,.47,.55},warm={.59,.46,.32},sun={-.56,.7,.52},sky={.054,.104,.223},haze={.04,.07,.22,.28},far={5,17},car={1.04,.88,.99},street=0},dress=g.dress,
  car={room={pos={.23,-.1,-9.8},rot=ry(-18)},street={pos={.23,-.1,-9.8},rot=ry(-18)}}}
 function set.values(f)
-    return {house=d.shot(f).set=="stage" and 1 or 0,spark=(f==1698 and .68 or f==1699 and .25 or f==1211 and .19 or 0),runaway=f>=1470 and f<1481 and (f-1469)/11 or 0}
+    return {house=d.shot(f).set=="stage" and 1 or 0,spark=(f==1698 and .23 or f==1699 and .118 or f==1211 and .19 or 0),runaway=f>=1470 and f<1481 and (f-1469)/11 or 0}
 end
 function set.moving(m,f)
     local cut=d.shot(f)
@@ -15,6 +15,7 @@ function set.moving(m,f)
     if cut.set=="stage" and cut.id~="stake" then b.board(m,f) end
     if cut.id=="armour" or cut.id=="kick" then x.drop(m,f) end
     if cut.id=="stake" then x.keydrop(m,f) end
+    if f>=1211 and f<1290 and cut.set=="stage" then m:at({-.356,1.127,.296},rx(-84),function() o.keys(m,-16) end) end
     if cut.id=="terms" then
         m:at({-.365,.725,1.484},rz(13+2*sin(f*.13)),function() o.paddle(m,4) end)
     end
