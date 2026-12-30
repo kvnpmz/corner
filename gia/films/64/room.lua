@@ -12,7 +12,7 @@ local function radio(m,f)
     for i=0,5 do box(m,0,.002+.009*i,.036,.056,.004,.005,"0e1420","rib",64) end
     m:tube({{-.028,.092,0},{-.028,.12,0},{-.028,.251,0}},{.014,.011,.006},"1b1b22","rib",9,.35,64)
     m:tube({{.024,.092,0},{.024,.115,0}},.014,"261c26","rib",10,.35,64)
-    box(m,.021,.066,.036,.02,.014,.004,f>=758 and f<1076 and "ff3e25" or "762b1e","metal",-1)
+    box(m,.021,.066,.036,.02,.014,.004,f>=696 and f<1077 and "ff3e25" or "762b1e","metal",-1)
     box(m,0,-.019,.035,.046,.017,.006,"ee7c32","grain",64)
     box(m,-.045,.034,0,.008,.04,.033,"d54b27","grain",64)
 end
@@ -113,24 +113,24 @@ local function shower(m,f,gus)
     end
 end
 function room.moving(m,f)
-    if f<1231 or f>=1330 then
+    if f<1161 or f>=1336 then
         local o,r=b.wall(f)
-        paper.sheet(m,f>=1330 and "G" or "H",b.W,o,r)
+        paper.sheet(m,f>=1336 and "G" or "H",b.W,o,r)
     end
     paper.pin(m,paper.nail,b.W)
-    if f>=1231 then
-        if f<1319 then paper.sheet(m,"G",.514,b.gift(f)) end
+    if f>=1161 then
+        if f<1325 then paper.sheet(m,"G",.514,b.gift(f)) end
         paper.sheet(m,"H",.386,b.discard(f))
     end
-    if f<1081 then
+    if f<1097 then
         local o,r=b.tx(f)
         m:at(o,r,function(m) radio(m,f) end)
     else
         m:at(b.radio,ry(-5),function(m) radio(m,f) end)
     end
-    if f>=98 and f<310 or f>=1081 and f<1360 or f>=1492 and f<1538 then shower(m,f,f>500) end
-    if f>=1086 and f<1231 then
-        local a=ease(f,1086,1123)
+    if f>=151 and f<247 or f>=1029 and f<1360 or f>=1492 and f<1538 then shower(m,f,f>500) end
+    if f>=1026 and f<1161 then
+        local a=ease(f,1026,1063)
         paper.sheet(m,"G",.624,vec(1.006-.11*(1-a),1.51+1.20*(1-a),-.529-.57*(1-a)),rz(4+34*(1-a))*ry(-38*(1-a)))
     end
 end

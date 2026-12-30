@@ -20,20 +20,20 @@ function set.values(f)
     local run=0
     local morning=f>=1578
     local gus=vec(-10,0,1)
-    if f<1040 then
-        for _,a in ipairs{37,248,422,574,887} do
+    if f<920 then
+        for _,a in ipairs{61,211,285,517,784} do
             if math.abs(f-a)<52 then
-                x=(a==574 and .83 or a==37 and -.7 or 0)+(f-a)*.069
+                x=(a==517 and .83 or a==61 and -.7 or 0)+(f-a)*.069
                 p=1
             end
         end
     elseif f<1492 then
-        x=.815+(1-ease(f,1045,1075))*2.71
+        x=.815+(1-ease(f,925,955))*2.71
         p=.97
     elseif f<1578 then
         local row=d.row("G",f)
         x,z,p,run=1.02,row.z,1-ease(f,1520,1548),1
-    elseif f<1672 then
+    elseif f<1736 then
         local row=d.row("G",f)
         gus=vec(row.x,row.z,0)
     end

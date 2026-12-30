@@ -1,30 +1,24 @@
 # Most Wanted
 
-Night, Marv's bedroom. It is very small and the bed fills most of it. A wanted poster hangs over the pillow on 1 nail. WANTED. HANK. He is about 60 and bald, in an orange prison uniform, with a big white mustache and very small eyes. Marv sits on the edge of the bed under him and straightens him with 1 finger, the way you'd straighten a wedding picture. A searchlight passes over them both.
+Night, Marv's bedroom. It is very small and the bed fills most of it. A wanted poster hangs over the pillow on 1 nail. WANTED. HANK. He is about 60 and bald, in an orange prison uniform, with a big white mustache and very small eyes. Marv sits on the edge of the bed under him and straightens him with 1 finger, the way you'd straighten a wedding picture. A searchlight passes over them both. Gus has been staring at the same picture for a different reason.
+
+**G / bed** Why's Hank over your bed?
 
 **M / prison** Hank broke out of prison to goon, Gus.
 **M / jury** You couldn't get out of jury duty.
 **G / great** I was great at jury duty.
 
-If Marv heard that, he doesn't show it. He is still looking at Hank.
+Marv is still looking at Hank. Gus looks from the fugitive to the pillow.
 
-**M / ex** I asked his ex if he ever mentions me.
-
-Gus stands by the window in the only clear patch of floor and keeps his elbows in. The light goes by outside and a few sheets of Hank float down past the glass.
-
-**G / six** For 6 hours, Marv.
 **G / hunting** We're hunting him.
-**M / once** Not once.
-**M / protect** He's protecting me.
-
-Gus looks at Hank. Then he looks straight down, at the pillow. Marv answers the look.
-
 **M / turn** I turn him around when I goon.
 **M / respect** Out of respect.
 
 He shows him. Hank faces the wall. Then Hank faces the room again. Gus looks around for another picture.
 
+**G / partner** I'm your partner.
 **G / picture** Where's my picture?
+**M / rule** Only wanted posters go over my bed.
 **M / notwanted** You're not wanted, Gus.
 
 The searchlight comes in through the window, passes right over Gus and moves on.
@@ -39,13 +33,9 @@ Gus turns his back and looks out of the window.
 Nobody asked. For the first time tonight Marv looks at Gus and not at Hank. On the nightstand are a bottle of lotion and a radio. His hand comes in over the lotion, and for once it takes the radio.
 
 **M / units** All units.
-**M / place** He's at my place.
+**M / suspect** I've got a new suspect.
 
-Gus has his pistol out before he has finished turning around. The barrel stays low.
-
-**G / here** Is Hank here?
-
-Marv talks to the radio and never takes his eyes off Gus. Gus turns away to search by the curtain. His white back, his plaid pants as he leans and his eyes as he turns back.
+Gus turns, ready to work. His pistol stays low. Marv talks to the radio and never takes his eyes off Gus. Gus turns away to search by the curtain. His white back, his plaid pants as he leans and his eyes as he turns back.
 
 **M / shirt** White shirt.
 **M / pants** Plaid pants.
@@ -59,21 +49,27 @@ Gus looks at the pistol in his own hand.
 
 **M / duty** Great at jury duty.
 
-The light comes back, and this time it stops on Gus. 1 old siren winds up over the roofs. Paper comes down past the window like snow and 1 sheet lands flat on the glass, facing in. WANTED. GUS. 99 COUNTS OF GOONING. The picture was taken on jury duty. He is wearing a JUROR badge and he has never looked prouder.
+The light comes back, and this time it stops on Gus. Marv keeps his thumb on the radio.
 
-**G / counts** 99 counts of gooning?
-**G / yours** Those are yours.
+**M / list** Put Agent Gus on the wanted list.
+**M / charge** 99 counts of gooning.
+
+1 old siren winds up over the roofs. Paper comes down past the window like snow and 1 sheet lands flat on the glass, facing in. WANTED. GUS. 99 COUNTS OF GOONING. The picture was taken on jury duty. He is wearing a JUROR badge and he has never looked prouder.
+
+**G / crimes** Those are your crimes, Marv?
 
 Marv already has the sheet in his hand.
 
 **M / have** I want you to have them.
 
-With the other hand he takes Hank off the nail and holds him over the wastebasket.
+With the other hand he takes Hank off the nail and holds him over the wastebasket. Gus looks from his own face to the empty nail. It dawns on him.
+
+**G / framed** You framed me just to get me a poster?
 
 **G / hank** What about Hank?
 **M / who** Who?
 
-He lets go. Gus goes up on the nail, and the real Gus reaches over and straightens himself with 1 finger. Marv holds his own pistol out of the open window, pointing straight up, like a man about to start a race.
+He lets go. Gus goes up on the nail, and the real Gus reaches over and straightens himself with 1 finger. The smallest, proudest smile. Marv holds his own pistol out of the open window, pointing straight up, like a man about to start a race.
 
 **M / rhyme** You want to be wanted, so you better run.
 **M / done** First I'm gonna goon. I'll chase you when I'm done.
@@ -82,4 +78,4 @@ He lets go. Gus goes up on the nail, and the real Gus reaches over and straighte
 
 Late morning, an old street in full sun with posters of Gus all over it. Gus sits on the curb and looks at his watch. Next to him sits a bald man in an orange prison uniform with a big white mustache, very small eyes and a bottle of lotion. Beside that man is a wooden post with 1 more Gus on it, on 1 nail.
 
-A long way off, Skyline. The pink coupe comes along in no hurry at all, with Marv behind the wheel. Hank's shoulders drop. He stands up and raises his hands, lotion and all. Gus gets up and runs, like a man who'd like to be caught. The coupe rolls by under Hank's raised hands and goes after Gus. Hank watches them go. The hands come down. He looks at the Gus beside him, and Gus looks at him. He turns him around to face the post. Cut.
+A long way off, Skyline. The pink coupe comes along in no hurry at all, with Marv behind the wheel. Hank's shoulders drop. He stands up and raises his hands, lotion and all. Gus gets up and runs, like a man who'd like to be caught. The coupe rolls by under Hank's raised hands and goes after Gus. Hank watches them go. His hands come down. He looks at the grinning juror on the post and his shoulders sink. He is fine, too.

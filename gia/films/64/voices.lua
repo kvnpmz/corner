@@ -1,7 +1,17 @@
 return {
     lines={
+        bed={
+            at=1, pick=0, why="Lowest question with the name clear and no stop before the bed.",
+            direction="The bed is the part that bothers him.",
+            reads={
+                "Why's Hank over your bed?",
+                "Why is Hank over your bed?",
+                "Why's Hank, over your bed?",
+                "Why's Hank over your bed."
+            }
+        },
         prison={
-            at=1, pick=1, why="Pause after prison keeps the name separate from goon.",
+            gap=3, pick=1, why="Pause after prison keeps the name separate from goon.",
             direction="He says it the way you'd say your brother made captain. Goon is a plain verb.",
             reads={
                 "Hank broke out of prison to goon, Gus.",
@@ -30,26 +40,6 @@ return {
                 "I was great at jury duty..."
             }
         },
-        ex={
-            gap=7, pick=0, why="An unbroken thought after the interruption.",
-            direction="As if nobody had spoken. A man reporting on his day.",
-            reads={
-                "I asked his ex if he ever mentions me.",
-                "I asked his ex, if he ever mentions me.",
-                "I asked his X if he ever mentions me.",
-                "I asked his ex if he ever mentions, me."
-            }
-        },
-        six={
-            gap=3, pick=1, why="Lower delivery on the length of the visit.",
-            direction="Tired and exact.",
-            reads={
-                "For six hours, Marv.",
-                "For six hours Marv.",
-                "For six hours. Marv.",
-                "For six... hours, Marv."
-            }
-        },
         hunting={
             gap=3, pick=0, why="Flat reminder with no pause before him.",
             direction="A plain reminder of the job.",
@@ -60,28 +50,8 @@ return {
                 "We're hunting him..."
             }
         },
-        once={
-            gap=4, pick=3, why="Lowest and briskest reply.",
-            direction="Impressed. That is how loyal Hank is.",
-            reads={
-                "Not once.",
-                "Not, once.",
-                "Not once...",
-                "\"Not once.\""
-            }
-        },
-        protect={
-            gap=3, pick=0, why="Plain contraction for a quick answer.",
-            direction="Quietly moved, and sure of it.",
-            reads={
-                "He's protecting me.",
-                "He is protecting me.",
-                "He's, protecting me.",
-                "He's protecting me..."
-            }
-        },
         turn={
-            gap=19, pick=5, why="A small separation preserves him and the end of goon.",
+            gap=5, pick=5, why="A small separation preserves him and the end of goon.",
             direction="Answering a question nobody asked out loud. Ordinary good manners.",
             reads={
                 "I turn him around when I goon.",
@@ -102,8 +72,17 @@ return {
                 "Out of, respect."
             }
         },
+        partner={
+            gap=12, pick=1, why="An almost level aside leading into the real question.",
+            direction="Reminding him how long he has been here.",
+            reads={
+                "I'm your partner.",
+                "I'm your partner...",
+                "I'm your, partner."
+            }
+        },
         picture={
-            gap=20, pick=0, why="Low register keeps the question ordinary.",
+            gap=2, pick=0, why="Low register keeps the question ordinary.",
             direction="The voice he'd use for a parking ticket.",
             reads={
                 "Where's my picture?",
@@ -112,8 +91,18 @@ return {
                 "Where's my picture."
             }
         },
+        rule={
+            gap=4, pick=1, why="Both longer unbroken endings were intelligible. The comma keeps wanted posters together.",
+            direction="As well established as no shoes on the bed.",
+            reads={
+                "Only wanted posters go over my bed.",
+                "Only wanted posters, go over my bed.",
+                "Only, wanted posters go over my bed.",
+                "Only wanted posters go over my bed..."
+            }
+        },
         notwanted={
-            gap=5, pick=0, why="Clear words on wanted and Gus together.",
+            gap=4, pick=0, why="Clear words on wanted and Gus together.",
             direction="Just a fact. Nobody is looking for him.",
             reads={
                 "You're not wanted, Gus.",
@@ -123,7 +112,7 @@ return {
             }
         },
         chase={
-            gap=24, pick=0, why="Low and even without a pause before me.",
+            gap=11, pick=0, why="Low and even without a pause before me.",
             direction="Flat. He is only mentioning it.",
             reads={
                 "You never chase me.",
@@ -162,28 +151,17 @@ return {
                 "\"All units.\""
             }
         },
-        place={
-            gap=3, pick=0, why="Unbroken and the contraction reads clearly.",
-            direction="The same routine call.",
+        suspect={
+            gap=3, pick=0, why="One short dispatch with no pause to tease the identity.",
+            direction="A routine description follows.",
             reads={
-                "He's at my place.",
-                "He is at my place.",
-                "He's at, my place.",
-                "He's at my place..."
-            }
-        },
-        here={
-            gap=4, pick=0, why="Quick question to break his sulk.",
-            direction="All business. It goes up at the end.",
-            reads={
-                "Is Hank here?",
-                "Is Hank, here?",
-                "Is Hank... here?",
-                "Is, Hank here?"
+                "I've got a new suspect.",
+                "I've got a new, suspect.",
+                "I've got a new suspect..."
             }
         },
         shirt={
-            gap=8, pick=0, why="Clear white and shirt, in the same register as place.",
+            gap=5, pick=0, why="Clear white and shirt, in the same register as units.",
             direction="Reading a description to the radio.",
             reads={
                 "White shirt.",
@@ -193,7 +171,7 @@ return {
             }
         },
         pants={
-            gap=5, pick=5, why="The sole clear plaid without an extra syllable or a pause.",
+            gap=4, pick=5, why="The sole clear plaid without an extra syllable or a pause.",
             direction="The next item on the list.",
             reads={
                 "Plaid pants.",
@@ -206,7 +184,7 @@ return {
             }
         },
         eyes={
-            gap=14, pick=0, why="Same pitch as the shirt and no extra beat.",
+            gap=5, pick=0, why="Same pitch as the shirt and no extra beat.",
             direction="Exactly as flat as the shirt and the pants.",
             reads={
                 "Beautiful eyes.",
@@ -216,7 +194,7 @@ return {
             }
         },
         that={
-            gap=6, pick=0, why="No hesitation in the compliment he disputes.",
+            gap=4, pick=0, why="No hesitation in the compliment he disputes.",
             direction="A fair minded second opinion.",
             reads={
                 "They're not that beautiful.",
@@ -226,7 +204,7 @@ return {
             }
         },
         duty={
-            gap=10, pick=0, why="The shortest clean echo of jury duty.",
+            gap=7, pick=0, why="The shortest clean echo of jury duty.",
             direction="The last item on the list. He heard every word tonight.",
             reads={
                 "Great at jury duty.",
@@ -235,24 +213,34 @@ return {
                 "Great at, jury duty."
             }
         },
-        counts={
-            gap=46, pick=1, why="Nine is distinct without a long gap before gooning.",
-            direction="Reading it off a bill that isn't his.",
+        list={
+            gap=16, pick=1, why="Agent Gus came through more distinctly than in the faster take in both orders.",
+            direction="A clear order to dispatch. Give Gus his full title.",
             reads={
-                "Ninety-nine counts of gooning?",
-                "Ninety nine counts of gooning?",
-                "Ninety-nine counts, of gooning?",
-                "Ninety-nine counts of gooning."
+                "Put Agent Gus on the wanted list.",
+                "Put Agent Gus, on the wanted list.",
+                "Put agent Gus on the wanted list.",
+                "Put Agent Gus on the wanted list..."
             }
         },
-        yours={
-            gap=3, pick=0, why="Direct without isolating yours.",
-            direction="Pointing out a clerical error.",
+        charge={
+            gap=4, pick=3, why="Only this reading kept the final sound of gooning in transcription.",
+            direction="Reading the entire charge into the radio.",
             reads={
-                "Those are yours.",
-                "Those are, yours.",
-                "Those, are yours.",
-                "Those are yours..."
+                "Ninety-nine counts of gooning.",
+                "Ninety nine counts of gooning.",
+                "Ninety-nine counts, of gooning.",
+                "Ninety nine counts of gooning..."
+            }
+        },
+        crimes={
+            gap=24, pick=2, why="A short incredulous question with a smaller pitch swing on the name.",
+            direction="He recognizes the charge as his partner's.",
+            reads={
+                "Those are your crimes, Marv.",
+                "Those are your crimes Marv.",
+                "Those are your crimes, Marv?",
+                "Those are, your crimes, Marv."
             }
         },
         have={
@@ -265,8 +253,18 @@ return {
                 "I want you to have them..."
             }
         },
+        framed={
+            gap=6, pick=0, why="A little lift on poster in both listening orders. No pause after me.",
+            direction="He slowly understands the trouble his friend has gone to.",
+            reads={
+                "You framed me just to get me a poster?",
+                "You framed me, just to get me a poster?",
+                "You framed me just to get me a poster.",
+                "You framed me... just to get me a poster?"
+            }
+        },
         hank={
-            gap=8, pick=0, why="Small inflection, with no hesitation about the name.",
+            gap=11, pick=0, why="Small inflection, with no hesitation about the name.",
             direction="The only thing about any of this that worries him.",
             reads={
                 "What about Hank?",
@@ -276,7 +274,7 @@ return {
             }
         },
         who={
-            gap=5, pick=0, why="Question inflection with an audible Who.",
+            gap=4, pick=0, why="Question inflection with an audible Who.",
             direction="A real question. He has already forgotten.",
             reads={
                 "Who?",
@@ -288,7 +286,7 @@ return {
             }
         },
         rhyme={
-            gap=31, pick=5, why="The present tense keeps the double wanted idea with an audible run.",
+            gap=22, pick=5, why="The present tense keeps the double wanted idea with an audible run.",
             direction="Easy and unhurried. House rules for a race.",
             reads={
                 "You wanted to be wanted, so you'd better run.",

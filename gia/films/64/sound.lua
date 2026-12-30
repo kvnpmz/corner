@@ -19,7 +19,7 @@ function mix.reflection(s,e,x)
 end
 --- An old motor winds up and then falls away with Gus.
 local function siren(s)
-    local start=when("moment.sweep")
+    local start=when("moment.print")-19
     local t=a.clock((1543-start)/30)
     local hz=a.interp(t,{0,.45,1.35,2.9,5.8,9.5,12.4,13.8,14.6,15.6},{145,293,467,497,315,462,336,478,411,271})
     local p=a.cumsum(hz*T/48000)
@@ -33,44 +33,44 @@ function mix.design(s)
         s.add("foley",x,{frame=f,db=db,pan=pan or 0,fade=.002})
     end
     s.fx("room",{at=0,["until"]=1578,db=-51})
-    s.fx("traffic",{at=0,["until"]=654,db=-47,seed=6417})
+    s.fx("traffic",{at=0,["until"]=592,db=-47,seed=6417})
     s.fx("traffic",{at=754,["until"]=1490,db=-49,seed=6418})
     s.fx("traffic",{at=1578,db=-45,seed=6419})
-    for _,f in ipairs{11,32,480,759,1087,1098,1123,1226,1314,1333,1350,1501,1512} do
-        s.fx("paper",{at=f,db=f==1123 and -30 or -40,seconds=f==1123 and .41 or .25,pan=f>720 and f<1230 and .25 or -.18,seed=640+f})
+    for _,f in ipairs{35,56,697,1036,1049,1063,1158,1320,1339,1356,1501,1512} do
+        s.fx("paper",{at=f,db=f==1063 and -30 or -40,seconds=f==1063 and .41 or .25,pan=f>658 and f<1161 and .25 or -.18,seed=640+f})
     end
     local paper=a.effect("paper",.53,rng(288))
     local snap=a.effect("paper",.13,rng(1535))
-    for _,mark in ipairs{"first","second","third"} do
+    for _,mark in ipairs{"first","back","second"} do
         local f=when("moment."..mark)
         put(paper,f,-33,.01)
         put(snap,f+15,-33,.01)
     end
-    for _,f in ipairs{670,734,812,877,925,1203,1371,1622,1641,1726} do
+    for _,f in ipairs{608,672,730,774,811,1121,1377,1622,1641,1743} do
         s.fx("cloth",{at=f,seconds=.34,db=-40,seed=f})
     end
-    for _,f in ipairs{747,817,820,1217,1383} do s.fx("click",{at=f,db=-34,seed=f}) end
-    for _,f in ipairs{755,1074} do
+    for _,f in ipairs{685,735,738,1135,1383} do s.fx("click",{at=f,db=-34,seed=f}) end
+    for _,f in ipairs{693,1076} do
         local t=s.clock(.16)
         put(a.air(random,#t,650,4950)*a.exp(-20*t),f,-37,-.12)
     end
     local t=s.clock(.31)
-    put((a.sin(T*375*t)+.52*a.sin(T*718*t))*a.exp(-22*t),1327,-36,-.12)
+    put((a.sin(T*375*t)+.52*a.sin(T*718*t))*a.exp(-22*t),1333,-36,-.12)
     siren(s)
     local shot=a.slice(a.raw("marv_pistol/sync.wav"),30*1600,48*1600)
     put(shot,when("moment.bang"),-23.4,.12)
     s.add("atmosphere",a.filt(shot,168,2800),{frame=1493,db=-32,fade=.005,pan=-.27})
     for _,step in ipairs(s.contacts({"G"})) do
-        if step.frame<1544 or step.frame>1642 and step.frame<1680 then
+        if step.frame<1544 or step.frame>1642 and step.frame<1736 then
             local db=step.frame<1578 and -28-.38*(step.frame-1493) or -33
             put(s.shoe(random,"G"),math.floor(step.frame+.5),db,step.frame<1578 and .3 or -.27)
         end
     end
     s.radio("music/skyline_car.mp3",{at=1581,start=15.8,heard="distant",db=-33,under=1,fade=.009,
-        ["then"]={{1636,"near",-26,27},{1673,"full",-19.8,12},{1703,"muffled",-27,32},{1739,"distant",-36,24}}})
-    local q=s.clock(4.1)
-    local phase=T*(53*q+1.41*q*q)
-    local car=(a.sin(phase)+.36*a.sin(2*phase)+.18*a.sin(5*phase)+.25*a.air(random,#q,112,1300))*a.exp(-2.2*(q-2.15)^2)
+        ["then"]={{1636,"near",-26,27},{1673,"full",-19.8,12},{1733,"muffled",-27,10},{1752,"distant",-36,24}}})
+    local q=s.clock(4.6)
+    local phase=T*(53*q+2.31*q*q)
+    local car=(a.sin(phase)+.36*a.sin(2*phase)+.18*a.sin(5*phase)+.25*a.air(random,#q,112,1300))*a.exp(-1.17*(q-2.7)^2)
     put(car,1622,-33,.09)
 end
 return mix

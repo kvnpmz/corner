@@ -12,8 +12,8 @@ local checks={
         alone="Hank has tiny dark eyes and turns his profile from the road to the poster."
     },
     silence={{"music",0,1581*1600},{"dialogue","line.done.end+2"}},
-    audible={{"music",1584*1600},{"foley","moment.first","moment.first+16"},{"foley","moment.second","moment.second+16"},{"foley","moment.third","moment.third+16"}},
-    match={31,431,700,953,1094,1128,1488,1556,1687,1780},
+    audible={{"music",1584*1600},{"foley","moment.first","moment.first+16"},{"foley","moment.second","moment.second+16"},{"foley","moment.back","moment.back+16"},{"foley","moment.print","moment.print+8"},{"foley","moment.bang","moment.bang+8"}},
+    match={0,45,304,337,638,842,974,1006,1067,1167,1260,1333,1347,1488,1556,1687,1714,1789},
     blue={"eyes"}
 }
 function checks.floor(k,f,info)
@@ -22,13 +22,14 @@ function checks.floor(k,f,info)
 end
 function checks.test_muzzles(play)
     local low=0
-    for f=812,1226 do
-        if play.shot(f).id~="recall" and play.shot(f).id~="bill" then
+    for f=730,1144 do
+        if b.gun("G",f,play.pose("G",f)) then
             local muzzle,dir=b.muzzle("G",play.pose("G",f),f)
             assert(dir.y<-.999 and muzzle.y>.08,"Keep Gus pointing to the floor at "..f)
             low=low+1
         end
     end
+    assert(low==415,"Gus keeps his pistol low throughout the search")
     local f=when("moment.bang")
     local m,v=b.muzzle("M",play.pose("M",f),f)
     assert(v.y>.999 and m.z<-.5 and m.x>.33 and m.x<1.52,"Marv starts the race straight up outside at "..f)
@@ -61,7 +62,7 @@ function checks.test_hank(play)
             assert(y>-.002 and y<(step and .012 or .002),"Hank's "..s.." sole at "..f)
             local forearm=length(p.P["lowerarm01."..s]-p.P["wrist."..s])
             assert(forearm>.17 and forearm<.39,"Hank's cuff at "..f)
-            if f>=1656 and f<1719 then
+            if f>=1656 and f<1736 then
                 assert(p.P["wrist."..s].y>p.S.y+.12,"Both hands up when the coupe passes at "..f)
             end
         end
@@ -72,10 +73,9 @@ end
 --- Follow the gripping fingers through the narrowest view of each page.
 function checks.test_turns(play)
     local d=require("house.drawing")
-    local curb=require("curb")
     local log={}
     local maxgap=0
-    for _,v in ipairs{{"first","M","R",b.wall},{"second","M","R",b.wall},{"third","H","L",curb.turn}} do
+    for _,v in ipairs{{"first","M","R",b.wall},{"second","M","R",b.wall},{"back","M","R",b.wall}} do
         local worst,at=0,0
         local start=when("moment."..v[1])
         for f=start,start+18 do
@@ -88,5 +88,66 @@ function checks.test_turns(play)
     end
     assert(maxgap<=.012,table.concat(log,", "))
     return "PASS poster pinches, "..table.concat(log,", ")
+end
+function checks.test_framed(play)
+    local order={{"bed","G"},{"partner","G"},{"picture","G"},{"rule","M"},{"notwanted","M"},{"duty","M"},{"list","M"},{"charge","M"},{"crimes","G"},{"have","M"},{"framed","G"},{"hank","G"},{"who","M"},{"rhyme","M"},{"done","M"}}
+    local n=1
+    for _,e in ipairs(play.events) do
+        if order[n] and e.id==order[n][1] then
+            assert(e.speaker==order[n][2],"Wrong speaker for "..e.id)
+            n=n+1
+        end
+    end
+    assert(n>#order,"Keep the rule, accusation and realization in order")
+    local at=when("moment.sweep")
+    assert(play.shot(at).id=="found" and when("line.list.start")-at>=15,"The light lands before the order")
+    for f=when("line.list.start"),when("line.charge.end")-1 do
+        assert(b.tx(f).y>1.21,"Keep the radio raised through the charge on "..f)
+    end
+    assert(play.shot(when("word.list.gus")).id=="accuse","Show Marv naming Gus")
+    local hit=when("moment.print")
+    assert(when("line.list.end")<hit and when("shot.bill.end")-hit>=33,"Show the completed notice after the order")
+    assert(play.shot(when("word.framed.poster")).id=="realize","See the realization")
+    assert(play.row("G",when("word.framed.poster")).smile>.35,"Let Gus enjoy it")
+    return "PASS Marv gives the order with the radio up, the print settles, Gus identifies the crimes and smiles at the frame up"
+end
+function checks.test_straighten(play)
+    local d=require("house.drawing")
+    local worst=0
+    for _,v in ipairs{{"M",36,56},{"G",1340,1355}} do
+        local actor,a,z=table.unpack(v)
+        local _,r=b.wall(a)
+        assert(math.abs((r*vec(1,0,0)).y)>.09,"Start crooked")
+        for f=a,z do
+            local o,r=b.wall(f)
+            local gap=length(d.grip(play.pose(actor,f),"R",{2})-(o+r*vec(.231,-.371,.004)))
+            worst=math.max(worst,gap)
+            assert(gap<.016,actor.." index off corner on "..f.." by "..gap)
+        end
+        local _,r=b.wall(z+4)
+        assert(math.abs((r*vec(1,0,0)).y)<.005,"Finish level")
+    end
+    return string.format("PASS both index fingers straighten their prints, worst gap %.1f mm",worst*1000)
+end
+function checks.test_chase(play)
+    local curb=require("curb")
+    local pass=when("moment.pass")
+    assert(play.shot(pass).id=="pass" and math.abs(curb.car(pass).pos.x-play.row("H",pass).x)<.1,"Cross under Hank")
+    local a,z=when("shot.pursuit.start"),when("shot.pursuit.end")
+    local first,last
+    for f=a,z-1 do
+        local g,h,car=play.row("G",f),play.row("H",f),curb.car(f)
+        assert(g.x<car.pos.x and car.pos.x<h.x and car.pos.z-g.z>1.2,"Keep Marv behind Gus in his own lane at "..f)
+        local gap=car.pos.x-g.x
+        first=first or gap
+        last=gap
+    end
+    assert(z-a>=30 and last<first-.5,"See Marv gaining on Gus")
+    local p=play.pose("H",play.N-1)
+    for _,s in ipairs{"L","R"} do
+        assert(p.P["wrist."..s].y<p.S.y-.2,"Hank gives up")
+    end
+    assert(play.row("H",play.N-1).pitch>15,"End on the hurt look")
+    return string.format("PASS coupe passes Hank and closes from %.2f m to %.2f m on Gus. Hank lowers both hands.",first,last)
 end
 return checks
