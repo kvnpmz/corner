@@ -1,0 +1,312 @@
+{
+  "episode": 60,
+  "approval": {
+    "episode": 60,
+    "approved_sha256": "c638b89f6dba852c834639d3a50775dca689a618878510c348d169a49b067598",
+    "candidate_sha256": "c638b89f6dba852c834639d3a50775dca689a618878510c348d169a49b067598",
+    "candidate_sidecar_sha256": "7f637a693954032035120cfe21c31a424032d23521f5c2913c7be6a93ffb1f8a",
+    "commit": "dea4dc6f98f10a0f0ee1e7a421c891ed22078fae"
+  },
+  "verified": {
+    "master_sha256": "c638b89f6dba852c834639d3a50775dca689a618878510c348d169a49b067598",
+    "checks": 11,
+    "status": "ok",
+    "at": "2026-12-30T18:17:57.6088915Z"
+  },
+  "checks": {
+    "shots": 27,
+    "voices": 24,
+    "cast": {
+      "G": "javert",
+      "M": "marv",
+      "B": "Azgorath"
+    },
+    "onscreen_curves": [
+      "M",
+      "G",
+      "B",
+      "W"
+    ],
+    "camera_frames": 1794,
+    "silent_shots": [
+      "gold",
+      "whisper",
+      "ear",
+      "oneeye",
+      "free",
+      "roof",
+      "away"
+    ],
+    "no_dialogue_ranges": [
+      [
+        0,
+        2
+      ],
+      [
+        124,
+        129
+      ],
+      [
+        171,
+        183
+      ],
+      [
+        222,
+        227
+      ],
+      [
+        314,
+        319
+      ],
+      [
+        352,
+        358
+      ],
+      [
+        382,
+        444
+      ],
+      [
+        480,
+        510
+      ],
+      [
+        561,
+        566
+      ],
+      [
+        603,
+        614
+      ],
+      [
+        658,
+        685
+      ],
+      [
+        717,
+        721
+      ],
+      [
+        738,
+        741
+      ],
+      [
+        789,
+        793
+      ],
+      [
+        822,
+        854
+      ],
+      [
+        899,
+        916
+      ],
+      [
+        978,
+        982
+      ],
+      [
+        1014,
+        1249
+      ],
+      [
+        1283,
+        1335
+      ],
+      [
+        1366,
+        1416
+      ],
+      [
+        1479,
+        1483
+      ],
+      [
+        1516,
+        1560
+      ],
+      [
+        1617,
+        1625
+      ],
+      [
+        1689,
+        1794
+      ]
+    ],
+    "overlaps": [],
+    "offscreen_lines": [
+      "barbara",
+      "month"
+    ],
+    "across_cuts": [
+      "month"
+    ],
+    "min_median_max_gap_seconds": [
+      0.00667,
+      0.26667,
+      7.85333
+    ],
+    "file": "masters/part60.mp4",
+    "sha256": "c638b89f6dba852c834639d3a50775dca689a618878510c348d169a49b067598",
+    "bytes": 14245598,
+    "faststart": true,
+    "frames": 1794,
+    "duration_seconds": 59.8,
+    "track_seconds": {
+      "video": 59.8,
+      "audio": 59.8,
+      "file": 59.8
+    },
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0,
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 262569,
+    "full_decode": "pass",
+    "integrated_LUFS": -15.2,
+    "true_peak_dBTP": -2,
+    "mix_samples_per_channel": 2870400,
+    "decoded_samples_including_padding": 2871296,
+    "sync_windows": [
+      {
+        "start_sample": 817024,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9998270806642197
+      },
+      {
+        "start_sample": 1369941,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9998380838186512
+      },
+      {
+        "start_sample": 2273258,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999562320372857
+      }
+    ],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "noncut_extrema_frame_value": {
+      "mean": [
+        [
+          1053,
+          62.710972222222225
+        ],
+        [
+          1429,
+          123.18785692816351
+        ]
+      ],
+      "contrast": [
+        [
+          204,
+          35.086344390679315
+        ],
+        [
+          672,
+          61.63258632904715
+        ]
+      ],
+      "motion": [
+        [
+          1546,
+          0
+        ],
+        [
+          691,
+          19.316334412240696
+        ]
+      ],
+      "near_black": [
+        [
+          225,
+          0
+        ],
+        [
+          1019,
+          0.023076381059751974
+        ]
+      ],
+      "near_white": [
+        [
+          24,
+          0
+        ],
+        [
+          258,
+          0.001512774540564769
+        ]
+      ]
+    },
+    "min_std_any_frame": 35.086344390679315,
+    "darkest": 1053,
+    "brightest": 1429,
+    "suspect_exposure": [],
+    "large_changes": [],
+    "intentional_holds": [
+      {
+        "start": 1524,
+        "end": 1555,
+        "why": "Leave time to read FREE on the missile before Marv speaks.",
+        "shot": "free"
+      }
+    ],
+    "duplicate_frames": [],
+    "unexpected_duplicates": [],
+    "zero_motion_noncut_frames": 1,
+    "still_ranges": [
+      [
+        461,
+        475
+      ],
+      [
+        781,
+        791
+      ],
+      [
+        1038,
+        1056
+      ],
+      [
+        1462,
+        1475
+      ],
+      [
+        1528,
+        1554
+      ]
+    ],
+    "undeclared_stills": [],
+    "near_freeze_ranges": [],
+    "status": "pass",
+    "failures": [],
+    "verification_seconds": 126.75
+  },
+  "render": {
+    "movie": "c638b89f6dba852c834639d3a50775dca689a618878510c348d169a49b067598",
+    "frames": 1794,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "contract": {
+    "schema": 1,
+    "episode": 60,
+    "contract": "gia-directed-v1",
+    "style": "style-1",
+    "definition_sha256": "649a661be951bea02eab8194cb57fb11074ba551882074076ad7bd0cb08000e3",
+    "templates_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "manifest_sha256": "299bacd283385cfbf9ef3f7015c90d0149d63c2e800b70de4d87cde95f37e5ba"
+}
