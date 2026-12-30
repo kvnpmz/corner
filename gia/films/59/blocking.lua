@@ -445,12 +445,13 @@ end
 
 --- He knocks on the photo in passing.
 function hands.M.R.wife(p,f,a)
-    local q = hall.BOARD+prop.WIFE+vec(.035,.055,.004)
+    local q = hall.BOARD+prop.WIFE+vec(.035,-.030,.004)
     local t = f-at("moment.tap")
     local w = ease(t,-11,-1)-ease(t,5,16)
     local tap = .035*(1-pulse(f,at("moment.tap"),2.2)-pulse(f,at("moment.tap")+4,2.2))
-    return blend(a,{w,d.touching("R",q+vec(0,0,math.max(0,tap)),p.C*vec(-.9,-.8,.1),vec(-.62,.46,-.60),vec(-.25,-.30,-.9),"two","two"),p.C*vec(-.04,.04,.04)})
+    return blend(a,{w,d.touching("R",q+vec(0,0,math.max(0,tap)),p.C*vec(-.5,-1,-.3),vec(-.42,.62,-.66),vec(-.30,-.72,-.55),"two","two"),p.C*vec(-.04,.04,.04)})
 end
+hands.M.R.mom = hands.M.R.wife
 
 function hands.M.R.type(p,f) return finger(p,f) end
 hands.M.R.next = hands.M.R.type
@@ -486,7 +487,7 @@ end
 --- An open hand. The man is a closed book.
 function hands.M.R.talk(p,f,a)
     local w = go(f,"line.talk.start",-3,8)-go(f,"line.talk.start",18,30)
-    return blend(a,{w,d.spec(p.S+p.C*vec(-.265,-.225,.27),p.C*vec(-.55,-1,-.2),p.C*vec(-.42,.24,1),p.C*vec(.12,1,-.12),"rest"),p.C*vec(-.05,0,.04)})
+    return blend(a,{w,d.spec(p.S+p.C*vec(-.215,-.175,.215),p.C*vec(-.50,-1,-.20),p.C*vec(-.28,.45,.85),p.C*vec(.16,.89,-.42),"rest"),p.C*vec(-.05,0,.05)})
 end
 
 --- 1 finger, held up once.
@@ -494,7 +495,7 @@ function hands.M.R.insult(p,f,a)
     local w = go(f,"line.insult.start",-4,6)
     local wag = 9*sin((f-at("line.insult.start")-6)*.55)*ease(f-at("line.insult.start"),6,10)*(1-go(f,"line.insult.end",-10,-3))
     local turn = p.C*rz(wag)
-    return blend(a,{w,d.spec(p.S+p.C*vec(-.205,-.075,.27),p.C*vec(-.70,-1,-.1),turn*vec(.02,1,.10),turn*vec(.20,-.10,1),"point"),p.C*vec(-.04,0,.07)})
+    return blend(a,{w,d.spec(p.S+p.C*vec(-.215,.010,.175),p.C*vec(-.45,-1,-.05),turn*vec(.02,1,.06),turn*vec(.20,-.06,1),"point"),p.C*vec(-.05,0,.07)})
 end
 
 --- Gus's coat has been over his left arm since he said he was going home.
@@ -576,7 +577,7 @@ function b.drive(f)
         local after = front.out(f,{.94,1.13,.12})
         local u = ease(t,0,6)
         local R = car.rot
-        local hold = d.touching("L",mix(temple,after,u),R*vec(.7,-1,-.35),R*norm(mix(vec(-.25,.75,.60),vec(.85,.10,.45),ease(t,-6,0))),R*norm(mix(vec(-.90,-.10,-.40),vec(.10,-.75,.60),ease(t,-6,0))),t<0 and "pinch" or "loose",t<0 and "pinch" or "palm")
+        local hold = d.touching("L",mix(temple,after,u),R*vec(.7,-1,-.35),R*norm(mix(vec(-.25,.75,.60),vec(.50,.80,.30),ease(t,-6,0))),R*norm(mix(vec(-.90,-.10,-.40),vec(.80,-.50,.10),ease(t,-6,0))),t<0 and "pinch" or "loose",t<0 and "pinch" or "palm")
         local reach = blend(d.settled(p,"L"),{arm,hold,R*vec(.06,.02,.08)})
         d.repose(p,{L=reach})
         if share>.98 then p.miss.L = length(p.P["wrist.L"]-vec(reach.wrist)) end

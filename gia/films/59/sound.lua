@@ -171,20 +171,28 @@ function mix.design(s)
     s.fx("latch",{at=shut+2,db=-30,pan=.22,seconds=.14})
 
     -- 3. 2 hours later
-    s.fx("click",{at="shot.wait.start",db=-31,pan=-.2})
+    -- The big clock turns over.
+    do
+        local flap = wood({{172,1,22},{388,.8,34},{790,.45,52},{1560,.2,80}},.26,240,2300)
+        put(flap,at("shot.wait.start"),-27,-.2)
+        put(flap,at("shot.wait.start",3),-32,-.2)
+        hall(flap,at("shot.wait.start"),-31,-.1)
+    end
     local mop = at("moment.mop")
     do
-        local stick = {{236,1,24},{391,.8,30},{702,.5,44},{1180,.3,60}}
-        for i,v in ipairs{{0,-24},{4,-27},{7,-31},{9,-35},{11,-39}} do
-            put(a.filt(wood(stick,.24,240,2600),110,2100),mop+v[1],v[2],.26)
+        -- A wooden handle knocks the shelf, goes over and rattles itself still on the floor.
+        for i,v in ipairs{{0,-23,1.18},{5,-23.5,.84},{8.3,-28,.90},{10.4,-32,.95},{11.8,-35.5,.99},{12.8,-39,1.03}} do
+            local k = v[3]
+            local clack = wood({{305*k,1,46},{735*k,.75,62},{1390*k,.45,85},{2240*k,.25,120}},.16,320,3400)
+            s.add("foley",a.filt(clack,120,2900),{offset=math.floor((mop+v[1])*1600+.5),db=v[2],pan=.26,fade=.0015})
         end
-        put(a.filt(metal({{318,1,11},{530,.7,14},{905,.4,20}},.6,.4),140,1900),mop+2,-30,.28)
+        put(a.filt(metal({{241,1,30},{517,.6,38},{883,.35,48}},.3,.5),120,1800),mop+5,-33,.28)
     end
     s.fx("latch",{at=at("moment.out",-2),db=-29,pan=.24,seconds=.15})
     do
         local t = a.clock(.40)
         local p = T*a.cumsum(a.interp(t,{0,.4},{182,262}))/a.rate
-        put((a.sin(p)+.5*a.sin(2*p+.4)+.3*a.sin(3*p))*(.6+.4*a.sin(T*21*t))*a.sin(math.pi*t/.40)^1.2,at("moment.out"),-39,.24,.01)
+        put((a.sin(p)+.4*a.sin(2*p+.4)+.15*a.sin(3*p))*(.86+.14*a.sin(T*9*t))*a.sin(math.pi*t/.40)^1.2,at("moment.out"),-41,.24,.01)
     end
     local tap = at("moment.tap")
     cloth(tap-9,-37,.25,.05)
@@ -224,13 +232,19 @@ function mix.design(s)
         hall(thud+.6*a.slice(lock,0,#thud),shutting+15,-30,-.1)
         for i=0,2 do put(metal({{700,1,60},{1160,.6,75}},.09,.6),shutting+20+3*i,-38,-.2) end
     end
+    -- The key skates out over the tiles, ticking slower and slower, and stops against his shoe.
     local slide = at("moment.slide")
     do
-        local t = a.clock(.54)
-        put(a.air(random,#t,1700,6800)*(.62+.38*a.sin(T*a.cumsum(a.interp(t,{0,.54},{62,15}))/a.rate))*(1-t/.56)^1.4,slide,-30,0,.004)
+        local t = a.clock(.53)
+        local ring = a.air(random,#t,2450,2800)+.7*a.air(random,#t,3950,4350)+.4*a.air(random,#t,6100,6600)
+        put(ring*(1-a.exp(-90*t))*(1-t/.55)^1.6,slide,-39,-.05,.006)
+        for i,g in ipairs{0,1.2,2.5,3.9,5.5,7.4,9.6,12.2} do
+            local k = 1+.035*((i*3)%5-2)
+            s.add("foley",metal({{2130*k,1,58},{3480*k,.8,70},{5210*k,.45,90}},.09,.12),{offset=math.floor((slide+g)*1600+.5),db=-34-.7*i,pan=-.15+.03*i,fade=.001})
+        end
         jingle(slide,-34,-.1,1.05)
-        jingle(slide+16,-33,.05,1.12)
-        put(wood({{190,1,48},{330,.5,62}},.1,200,1500),slide+16,-31,.06)
+        jingle(slide+16,-31,.05,1.12)
+        put(wood({{190,1,48},{330,.5,62}},.1,200,1500),slide+16,-29,.06)
     end
     jingle(at("shot.beat.start",1),-37,.1,1.02)
 
