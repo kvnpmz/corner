@@ -24,7 +24,7 @@ They are partners, so Gus isn't Marv's boss.
 - Deadpan delivery and absurd situational comedy.
 - Serious government, military, intelligence agency, or workplace conversations that revolve around ridiculous subjects.
 - Gooning, lotion, workplace misconduct, government expenses, classified operations, and Marv's questionable priorities.
-- The words "goon" or "gooning" should appear naturally in the dialogue because they're recognizable internet slang.
+- Say “goon” naturally in the first exchange.
 - Marv should never seem embarrassed. He genuinely believes his own ridiculous explanations.
 - The humor should be suggestive but non-graphic and suitable for short-form social media. No explicit sexual descriptions or simulated sexual activity.
 

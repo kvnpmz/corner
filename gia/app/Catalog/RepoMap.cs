@@ -50,7 +50,7 @@ public static class RepoMap
         return [
             "The engine loads scene, voices, set, sound and checks in each film's Lua state.",
             "Optional film hooks include "+string.Join(" • ",text.DefaultIfEmpty("base, camera, pose and details"))+".",
-            ..messages,"For a definition use gia inspect FILE --symbol NAME. For uses add --callers NAME instead."
+            ..messages,"For a definition use gia inspect FILE --symbol NAME. For uses add --callers NAME instead.",BatchShelf.Route
         ];
     }
 

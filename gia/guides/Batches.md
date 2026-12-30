@@ -2,6 +2,12 @@
 
 From the GIA folder type `./gia` where this page says `gia`. Run `gia batch status` to see where things stand. Run `gia batch learn` to turn saved numbers into advice. These read the files already here. Keep the whole private `realkevbase_analytics/` folder backed up with your films. Git deliberately leaves it out.
 
+## Ten at once
+
+For a supervised run to review use `gia batch ten PARTS --request "owner’s exact words"`. Omit the request if empty. This uses saved numbers, one producer and a primary session per film. It does not wait for a plan decision. The split workflow below remains available on request.
+
+Use `gia batch status NAME`, `gia batch stop NAME` to pause new starts and `gia batch run NAME` to resume. Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number. See [playlists](../PLAYLISTS.md) or run `gia batch open latest`. Only the owner approves each full hash.
+
 ## Your part
 
 Post the films as usual. Films posted on the same day make the best comparisons. Run `gia numbers` on the host PC or let its scheduled job run each day. Firefox works in the background with a temporary copy of your signed-in profile. You can read an existing report with `gia numbers report`.

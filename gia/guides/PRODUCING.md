@@ -13,6 +13,10 @@ You write one file, the plan of your batch. If an episode uses an idea from [IDE
 * Release, upload and delete nothing.
 * Never print the environment settings or open a sign-in file. Keep all numbers and chat logs private.
 
+## Ten films
+
+For ten unused numbers in one request, use [Ten at once](Batches.md#ten-at-once). No refresh requests, manual plan or intermediate approvals. Use MASTER and CONTRACT. The following steps are for the split workflow.
+
 ## The steps
 
 In the GIA folder type `./gia` where this page says `gia`. What the program prints is already spelled out, so you can copy it. A line with TO DO asks for something, NEXT names the next step, and the rest is for your information. Some commands wait for a while, so give them a tool wait of ten minutes.
