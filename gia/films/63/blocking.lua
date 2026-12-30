@@ -195,7 +195,11 @@ function b.pistol(f)
     local o,R
     if u<.5 then
         local v = ease(u,0,.5)
-        o,R = mix(o0,mid-M*b.GRIP,v)+p.C*vec(-.07,0,.05)*sin(pi*v),slerp(R0,M,v)
+        local front = norm(vec(-.51,.10,1))
+        local side = norm(cross(front,vec(0,1,0)))
+        local lift = p.C*columns(front,cross(side,front),side)
+        R = v<.44 and slerp(R0,lift,v/.44) or slerp(lift,M,(v-.44)/.56)
+        o = mix(o0+R0*b.GRIP,mid,v)+p.C*vec(-.055,0,.084)*sin(pi*v)-R*b.GRIP
     else
         local v = ease(u,.5,1)
         o,R = mix(mid-M*b.GRIP,o1,v)+p.C*vec(-.05,.03,0)*sin(pi*v),slerp(M,R1,v)
@@ -238,7 +242,8 @@ end
 --- Fingers on a pen. The tail is the way the pen leans away from the paper.
 local function writing(p,side,point,tail,R)
     local s = side=="L" and 1 or -1
-    if on(p.frame,"writes","walk","after","tonight") then return nib(point,tail,R,p.C*vec(-1,-1,-.15)) end
+    if on(p.frame,"writes") then return nib(point,tail,R,p.C*vec(-1,-1,-.15)) end
+    if on(p.frame,"walk","after","tonight") then return nib(point,tail,R,p.C*vec(-1,.12,.8)) end
     return d.touching(side,point+tail*.040,p.C*vec(s*1.0,-1,-.15),R*vec(.50*s,.55,-.67),R*vec(.62*s,-.62,-.05),"pinch","pinch")
 end
 
