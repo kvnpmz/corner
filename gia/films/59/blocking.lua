@@ -322,7 +322,7 @@ function b.typing(f)
     if on(f,"type") then start,word = "moment.one","1234" elseif on(f,"next") then start,word = "moment.four","4321" else return end
     local t = f-at(start)
     local i = math.floor(t/b.STEP)
-    return word,t,clip(i+1,0,4),i>=0 and i<4 and (t%b.STEP)<5 and word:sub(i+1,i+1) or nil
+    return word,t,clip(i+1,0,4),i>=0 and i<4 and (t%b.STEP)<4 and word:sub(i+1,i+1) or nil
 end
 
 local function finger(p,f)
@@ -331,15 +331,15 @@ local function finger(p,f)
     for i=1,4 do
         local q = prop.button(word:sub(i,i))
         local k = (i-1)*b.STEP
-        rows[#rows+1] = {k-2,q[1],q[2]+.004,.030}
+        rows[#rows+1] = {k-1.4,q[1],q[2]+.003,.022}
         rows[#rows+1] = {k,q[1],q[2],.002}
-        rows[#rows+1] = {k+3,q[1],q[2],.002}
-        rows[#rows+1] = {k+5,q[1]+.004,q[2]+.006,.034}
+        rows[#rows+1] = {k+2,q[1],q[2],.002}
+        rows[#rows+1] = {k+3.2,q[1]+.002,q[2]+.004,.026}
     end
     rows[#rows+1] = {4*b.STEP+8,-.08,-.18,.20}
     local x,y,z = keys(t,rows)
     local q = hall.PAD+vec(x,y,prop.PAD.d+.011+z)
-    return d.touching("R",q,vec(-.35,-1,.35),vec(.42,.30,-.86),vec(.25,-.90,-.36),"point","index")
+    return d.touching("R",q,vec(-.30,-1,.30),vec(.20,.60,-.77),vec(.12,-.78,-.61),"point","index")
 end
 
 function hands.M.R.probe(p,f,a)
@@ -383,7 +383,7 @@ function hands.G.R.become(p,f,a)
     local o,R,who = b.pistol(f)
     local grip = trigger(o,R,p.C)
     if who=="G" then return grip end
-    local open = d.spec(grip.wrist+p.C*vec(-.02,.02,-.05),p.C*vec(-.62,-1,-.1),p.C*vec(.10,-.12,1),p.C*vec(.10,1,-.1),"rest")
+    local open = d.spec(grip.wrist+p.C*vec(-.01,-.075,-.055),p.C*vec(-.62,-1,-.1),p.C*vec(.10,-.02,1),p.C*vec(.10,1,-.05),"rest")
     return blend(a,{go(f,"line.become.start",-8,8),open,p.C*vec(-.06,0,.06)},{go(f,"line.become.start",14,22),grip})
 end
 

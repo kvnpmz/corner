@@ -93,6 +93,15 @@ function set.moving(m,f)
     end
 end
 
+--- The light the little screen throws, as colour and strength.
+local function shine(s)
+    if s.green then return {.25,1,.50,.62} end
+    if s.screen:sub(1,4)=="tiny" then return {1,.80,.45,.95} end
+    if s.screen=="blank" then return {.35,.75,.95,.12} end
+    if s.screen=="shut" then return {.35,.75,.95,.42} end
+    return {.95,.80,.42,.55}
+end
+
 function set.values(f)
     local shot = d.shot(f)
     local day = shot.set=="morning"
@@ -110,18 +119,20 @@ function set.values(f)
             lampInk={{1,.72,.36,.9},{1,.12,.08,.95*stop+.22},{1,.96,.86,.75*reverse},{1,.72,.36,.75},{1,.80,.45,.55}}
         }
     end
-    local s = b.screen(f)
-    local glow = {.35,.75,.95,.42}
-    if s.green then glow = {.25,1,.50,.95}
-    elseif s.screen:sub(1,4)=="tiny" then glow = {1,.80,.45,.95}
-    elseif s.screen=="blank" then glow = {.35,.75,.95,.12}
-    elseif s.screen~="shut" then glow = {.95,.80,.42,.55} end
+    local first = b.at("shot."..shot.id..".start")
+    local glow = vec(0,0,0)
+    local power = 0
+    for i=0,5 do
+        local c = shine(b.screen(math.max(first,f-i)))
+        glow,power = glow+vec(c[1],c[2],c[3])*c[4]/6,power+c[4]/6
+    end
+    glow = glow/power
     local ajar = b.closet(f)/80
     local open = clip(select(1,b.vault(f))/70,0,1)
     return {
         torchAt=torch,torchWay=way,dawn=day and 1 or 0,
         lampAt={{.52,2.60,.40,1.5},{.24,1.56,.34,.85},{1.60,1.95,.10,1.7},{-.28,1.9,8.2,3.4},{-.94,1.72,-.62,1.5}},
-        lampInk={{1,.62,.26,.75},glow,{1,.74,.40,1.0*ajar},{.35,.48,.90,.55},{.86,.93,1,.72*open}}
+        lampInk={{1,.62,.26,.75},{glow[1],glow[2],glow[3],power},{1,.74,.40,1.0*ajar},{.35,.48,.90,.55},{.86,.93,1,.72*open}}
     }
 end
 

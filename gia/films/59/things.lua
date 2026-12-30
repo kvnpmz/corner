@@ -13,7 +13,7 @@ local function digits(words,paper,color,size)
         local x = 60+120*i
         local on = i<#words
         p:rounded_rectangle({x-50,74,x+50,278},16,on and color or nil,color,on and 0 or 5)
-        if on then p:text(words:sub(i+1,i+1),x,177,paper,size or 176) end
+        if on then p:text(words:sub(i+1,i+1),x,177,paper,size or 158) end
     end
     return p
 end
@@ -56,8 +56,8 @@ function prop.maps(maps)
     end
     p = digits("1234","0f7a45","e9ffe0")
     maps.right = p:grain(8,.015)
-    p = d.page(480,352,"12a35a")
-    padlock(p,206,204,1.25,"06351d","12a35a",true)
+    p = d.page(480,352,"0f7a45")
+    padlock(p,206,214,1.30,"e9ffe0","0f7a45",true)
     maps.open = p:grain(9,.02)
     p = d.page(480,352,"10202b")
     padlock(p,112,196,.92,"6fa6bf","10202b",false)
