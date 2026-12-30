@@ -108,6 +108,7 @@ local scene = {
         {"k_latch","K","look","line.long.end+10",{to="latch",manner="turn"}},
         {"k_guess","K","look","line.ten.start-4",{to="M",manner="turn"}},
         {"k_door","K","look","line.ten.end+28",{to="gone",manner="turn"}},
+        {"k_caught","K","look","moment.up-1",{to="M",manner="turn"}},
         {"k_us","K","look","shot.rhyme.start",{to="M",already=true}},
         {"r_us","R","look","shot.blyat.start",{to="M",already=true}}
     }
