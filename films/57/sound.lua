@@ -8,9 +8,17 @@ local mix = {gain=.5}
 local START = 25
 local GAIN,UNDER = 4.6,.66
 local low = {word=true,belgium=true}
+local killer = {goodbye=true,glovebox=true}
 
 function mix.process(e,x)
     local y = a.speech(x)
+    if killer[e.id] then y = .92*y+.62*a.filt(y,1900,6800)-.28*a.filt(y,130,330) end
+    if e.id=="when" or e.id=="promise" or e.id=="rhyme" then
+        -- The word that does it. Lift it a little, since it always comes at the end of a breath.
+        local at = (when("word."..e.id..".goon")-when("line."..e.id..".start"))/30
+        local lift = a.interp(a.time(y),{0,at-.05,at+.03,at+2},{0,0,1,1})
+        y = y+lift*(.24*y+.30*a.filt(y,1500,5200))
+    end
     local limit = 4.7*a.std(y)
     local peak = a.peak(a.abs(y),509)
     return y*a.gaussian(a.minimum(1,limit/a.maximum(peak,.00001)),67)
@@ -115,9 +123,9 @@ function mix.design(s)
     end
     --- The same small sound for every change. Cloth goes tight and 2 heels meet.
     local function stiffen(f,pan)
-        cloth(f,-32,.21,pan)
-        s.fx("knock",{at=f+5,db=-32,pan=pan,seed=5701})
-        s.fx("click",{at=f+5,db=-38,pan=pan,seed=5702})
+        cloth(f+3,-36,.21,pan)
+        s.fx("knock",{at=f+7,db=-32,pan=pan,seed=5701})
+        s.fx("click",{at=f+7,db=-38,pan=pan,seed=5702})
     end
     local function tin(f,db,hz,pan)
         local t = a.clock(.24)
@@ -132,10 +140,9 @@ function mix.design(s)
 
     -- 1. when, goodbye, lotion
     local off = when(b.OFF[1])
-    s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,-.05)
-    pigeon(s,random,off+3,1,2,-30)
-    cloth(off+5,-34,.2,-.1)
+    pigeon(s,random,off+4,1,2,-31)
+    cloth(off+9,-35,.2,-.1)
     s.fx("latch",{at=off+17,db=-29,pan=-.08,seconds=.15})
     local bang = when("moment.bang")
     local shot = a.slice(a.raw("marv_pistol/sync.wav"),30*1600,48*1600)
@@ -160,14 +167,15 @@ function mix.design(s)
     s.fx("cloth",{at=figure+25,db=-36,seconds=.2})
 
     -- 2. promise, lotion
-    cloth("line.word.start",-41,.34,.05)
+    local check = when("shot.whisper.start")
+    put(a.shoe(random,"G"),check+2,-35,.05)
+    put(a.shoe(random,"G"),check+9,-37,.03)
+    cloth(check+3,-37,.4,.05)
     cloth("line.promise.start",-38,.33,-.1)
     off = when(b.OFF[2])
-    s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,-.05)
-    tok(off-7,-32,480,.08)
-    cloth(off+3,-28,.24)
-    whoosh(off+1,-35,.1)
+    tok(off+5,-31,480,.08)
+    cloth(off+6,-28,.24)
     local on = when(b.ON[2])
     cloth(on+2,-34,.2)
     cloth(on+10,-33,.2,-.05)
@@ -178,7 +186,6 @@ function mix.design(s)
 
     -- 3. gooned, lotion, glove box
     off = when(b.OFF[3])
-    s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,-.05)
     pigeon(s,random,off+5,1,4,-29)
     for i,v in ipairs{52,61,70,79,87} do
@@ -190,8 +197,6 @@ function mix.design(s)
     s.fx("latch",{at=window+18,db=-26,seconds=.2})
     s.fx("door",{at=window+31,db=-31,seconds=.2,pan=.02})
     for i,v in ipairs{{32,-33,610},{33,-35,655},{35,-37,585},{37,-41,630}} do tok(window+v[1],v[2],v[3],.12-.06*i) end
-    s.fx("click",{at=b.ON[3],db=-33,pan=.1})
-    tok("shot.count.start",-60,500)
     local phone = when("shot.phone.start")
     for i=0,1 do
         local q = a.clock(.27)
@@ -213,18 +218,15 @@ function mix.design(s)
 
     -- 5. goon
     off = when(b.OFF[4])
-    s.fx("click",{at=off,db=-34,pan=.1})
     pigeon(s,random,off+3,1,2,-29)
     stiffen(off+20,.05)
     whoosh(off+26,-27,.05)
     tok(off+33,-30,520,.02)
     tok(when(b.ON[4])-4,-28,540,-.05)
-    s.fx("click",{at=b.ON[4],db=-34,pan=.1})
     cloth(b.ON[4],-37,.3,-.05)
     off = when(b.OFF[5])
-    s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,.05)
-    whoosh(off,-28,.05)
+    whoosh(off+2,-28,.05)
     pigeon(s,random,off+9,4,4,-29)
 end
 

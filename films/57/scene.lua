@@ -14,7 +14,7 @@ local scene = {
         "G", {stand=b.HOME.G,idle="still"}
     },
     cameras={
-        across={2.0,1.72,1.30,-1.1,1.31,1.17,39},
+        across={from={2.22,1.76,1.30,-1.1,1.31,1.17,39},to={1.90,1.70,1.30,-1.1,1.315,1.165,39},curve="linear"},
         near={.34,1.42,2.02,-.92,1.30,.83,41},
         pack={.36,1.47,1.93,-1.13,1.285,.70,36.5},
         marv=on_marv, gus=on_gus,
@@ -109,9 +109,9 @@ local scene = {
         {"g_low","G","feel","line.word.start-8",{mood="worry",strength=.6,["until"]="line.belgium.end"}},
         {"g_belgium","G","nod","word.belgium.banned+2",{strength=.7}},
         {"g_plain","G","feel","line.jogging.start-6",{mood="neutral"}},
-        {"g_nod1","G","nod","line.twice.end-9",{strength=1.1}},
-        {"g_nod2","G","nod","line.twice.end+10",{strength=1.2}},
-        {"g_stop","G","phrase","word.car.your",{channels="pitch",keys={{-4,0},{3,8},{34,7},{52,0}}}},
+        {"g_nod1","G","nod","line.twice.end-9",{strength=1.9}},
+        {"g_nod2","G","nod","line.twice.end+9",{strength=2.1}},
+        {"g_stop","G","phrase","word.car.your",{channels="pitch",keys={{-4,0},{3,10},{30,9},{46,0}}}},
         {"g_coupe","G","look","word.car.car+7",{to={-.15,1.02,.62},manner="slow"}},
         {"g_doubt","G","feel","word.car.car",{mood="doubt",strength=.8,over=12}},
         {"g_along","G","look","line.gooned.start+12",{to={.1,1.15,-.35},manner="slow"}},
