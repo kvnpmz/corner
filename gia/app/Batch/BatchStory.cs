@@ -33,12 +33,12 @@ public sealed class BatchStory(BatchStore store,int n)
     public static void Script(string script,string brief,JsonObject proof,JsonArray? cues=null)
     {
         string[] lines=script.ReplaceLineEndings("\n").Split('\n');
-        var spoken=lines.Select(x=>Regex.Match(x,@"^\*\*(\w+) / ([\w.]+)\*\*\s+(.+)$")).Where(m=>m.Success).ToArray();
-        Require(spoken.Length>=2 && spoken.Select(m=>m.Groups[2].Value).Distinct().Count()==spoken.Length,"Use unique **M / line_id** dialogue lines.");
-        var text=spoken.Select(m=>Plain(m.Groups[3].Value)).ToArray();
-        int exchange=Array.FindIndex(spoken,m=>m.Groups[1].Value!=spoken[0].Groups[1].Value);
+        var spoken=Voicebank.ScriptLines(script).Values.ToArray();
+        Require(spoken.Length>=2,"Use unique **M / line_id** dialogue lines.");
+        var text=spoken.Select(m=>Plain(m.Text)).ToArray();
+        int exchange=Array.FindIndex(spoken,m=>m.Actor!=spoken[0].Actor);
         Require(exchange>=1 && text.Take(exchange+1).Any(s=>Regex.IsMatch(s,@"(?i)\bgoon\b")),"Say goon in the first exchange.");
-        Require(spoken[^1].Groups[1].Value=="M","Marv must speak last.");
+        Require(spoken[^1].Actor=="M","Marv must speak last.");
         foreach (var line in text)
         {
             Require(!Regex.IsMatch(line,@"[\p{Pd}−]"),"No subtitle dashes: "+line);
@@ -88,19 +88,42 @@ public sealed class BatchStory(BatchStore store,int n)
 
     string Inputs(string stage)
     {
-        string[] files=["script.md","brief.md","out/story.json"];
-        if (stage!="script") files=[..files,Early,Captions,"out/prepared.json","out/clarity.json"];
-        if (stage=="review") files=[..files,Movie,"out/parity.json","card.md","notes.md","out/checks/review-packet.json"];
-        return Files.Digest(string.Join("|",files.Select(Hash)));
+        if (stage=="script") return Files.Digest(string.Join("|",Hash("script.md"),Hash("brief.md"),Hash("out/story.json")));
+        string prior=stage=="workprint" ? "script" : "workprint";
+        string parent=Home(prior+".json");
+        Require(BatchStore.Existing(parent)!=null,$"Missing {prior} evidence.");
+        string snapshot=Files.Sha(parent);
+        Check(prior);
+        string[] files=stage=="workprint" ? [Early,Captions,"out/prepared.json","out/clarity.json"] :
+            [Movie,"out/parity.json","card.md","notes.md","out/checks/review-packet.json"];
+        return Files.Digest(snapshot+"|"+string.Join("|",files.Select(Hash)));
+    }
+
+    string Listening(string sha) => Home("listen-"+sha+".json");
+
+    bool Current(JsonObject? record,string stage,string digest)
+    {
+        if (record==null || record.S("stage")!=stage || record.S("inputs")!=digest) return false;
+        if (stage=="script")
+            return BatchStore.Existing(Film("out/batch-reference.json"))!=null && Hash("out/batch-reference.json")==record.S("reference");
+        string sha=Hash(stage=="workprint" ? Early : Movie);
+        if (record.S("sha256")!=sha || BatchStore.Existing(Listening(sha))==null || Files.Sha(Listening(sha))!=record.S("listen"))
+            return false;
+        return stage=="workprint" || BatchStore.Existing(Film("out/checks/"+Viewing.Name))!=null &&
+            Hash("out/checks/"+Viewing.Name)==record.S("look");
     }
 
     public void Check(string stage)
     {
         var record=store.Load(Home(stage+".json"));
-        Require(record!=null && record.S("inputs")==Inputs(stage),$"Missing or stale {stage} evidence. Run gia batch story {n} {stage}.");
+        Require(Current(record,stage,Inputs(stage)),$"Missing or stale {stage} evidence. Run gia batch story {n} {stage}.");
     }
 
-    public static bool Active(Context ctx,int n) => File.Exists(ctx.PathTo("realkevbase_analytics","learning","hands_off","part"+n,"story-v2.json"));
+    public static bool Active(Context ctx,int n) =>
+        File.Exists(ctx.PathTo("films",n.ToString(),"out","batch-reference.json")) ||
+        File.Exists(ctx.PathTo("realkevbase_analytics","learning","hands_off","part"+n,"story-v2.json")) ||
+        !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SHOWRUNNER_LEARNING")) &&
+            File.Exists(new BatchStory(new BatchStore(ctx),n).Marker);
 
     public static void Before(Context ctx,int n,bool candidate)
     {
@@ -114,21 +137,29 @@ public sealed class BatchStory(BatchStore store,int n)
         Require(stage is "script" or "workprint" or "review","Choose script, workprint or review.");
         using var guard=store.Lock("story"+n);
         var marker=store.Load(Marker) ?? throw new Failure($"No checked batch direction for Part {n}.");
-        if (stage!="script") Check(stage=="review" ? "workprint" : "script");
         string digest=Inputs(stage);
         string page=Home(stage+".json");
-        if (store.Load(page)?.S("inputs")==digest) return $"Part {n} {stage} already checked.";
+        var prior=store.Load(page);
+        if (Current(prior,stage,digest)) return $"Part {n} {stage} already checked.";
         var failures=marker.O(stage);
         Require(failures.Count<2,"Held after one correction. "+failures.LastOrDefault().Value);
         string Read(string path) => File.ReadAllText(Film(path));
         JsonObject Evidence(string path) => BatchStore.Read(Film(path)).Obj();
         var services=new BatchServices(store);
         string sha=stage=="script" ? "" : Hash(stage=="workprint" ? Early : Movie);
-        if (stage!="script" && store.Load(Home("listen-"+sha+".json"))==null)
+        var record=Data.Object(new {stage,inputs=digest,sha256=sha,at=BatchStore.Iso(store.Now)});
+        if (stage!="script")
         {
-            var heard=services.Reply("listen",Film(stage=="workprint" ? Early : Movie),"--local");
-            Require(heard.B("local") && heard.N("seconds")>=49,"Listen to the full soundtrack.");
-            store.Save(Home("listen-"+sha+".json"),heard);
+            string audio=Listening(sha);
+            if (prior?.S("sha256")!=sha || BatchStore.Existing(audio)==null || prior.S("listen")!=Files.Sha(audio))
+            {
+                string source=Film(stage=="workprint" ? Early : Movie);
+                var heard=services.Reply("listen",source,"--local");
+                Require(heard.I("exit")==0 && heard.B("local") && heard.S("source")==source && heard.N("seconds")>=49 &&
+                    Files.Sha(source)==sha,"Listen to the full current soundtrack.");
+                store.Save(audio,heard);
+            }
+            record["listen"]=Files.Sha(audio);
         }
         try
         {
@@ -158,14 +189,17 @@ public sealed class BatchStory(BatchStore store,int n)
             var look=services.Reply("look",n.ToString());
             Require(look.I("exit")==0 && look.O("look").S("by")!="" && look.O("look").S("sha256")==sha,
                 "Resolve fresh visual review for the exact candidate.");
+            record["look"]=Hash("out/checks/"+Viewing.Name);
         }
         Require(Inputs(stage)==digest,"Inputs changed during review.");
         if (stage=="script")
         {
             Files.Save(Film("out/batch-reference.json"),marker.O("reference"));
             Files.Own(Film("out/batch-reference.json"),store.Root);
+            record["reference"]=Hash("out/batch-reference.json");
         }
-        store.Save(page,Data.Object(new {stage,inputs=digest,sha256=sha,at=BatchStore.Iso(store.Now)}));
+        Require(Current(record,stage,digest),"Review evidence changed before it could be saved.");
+        store.Save(page,record);
         return $"Part {n} {stage} evidence saved.";
     }
 }

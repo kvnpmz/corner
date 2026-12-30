@@ -27,6 +27,8 @@ public sealed partial class BatchStoryTests
             Assert.Throws<Failure>(()=>Check(Script.Replace(replacement.Item1,replacement.Item2)));
         Assert.Throws<Failure>(()=>Check(Script,Brief.Replace("bail","rent")));
         Check(Script);
+        Check(Script.Replace(" / close"," / close-1"));
+        Assert.Throws<Failure>(()=>Check(Script.Replace(" / close"," / close.1")));
         var cues=Data.Array(Script.Split('\n').Skip(2).Select((s,i)=>new {end=100+i*100,text=s.Split("**")[2].Trim()}));
         BatchStory.Script(Script,Brief,Proof(),cues);
         cues[0]!["end"]=450;

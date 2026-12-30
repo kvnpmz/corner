@@ -50,7 +50,7 @@ internal sealed partial class BatchWorld
         Set("fixture.toml",string.Join('\n',lines));
         Tool("gateway",Gateway.Replace("case \"$1\" in","""
             case "$1" in
-              listen) echo '{"local":true,"seconds":55}'; exit 0 ;;
+              listen) printf '{"local":true,"seconds":55,"source":"%s"}\n' "$2"; exit 0 ;;
               gate) printf '{"packet":{"candidate":{"sha256":"%s"}}}\n' "$4"; exit 0 ;;
               look) if [ "$3" = --json ]; then printf '{"look":{"by":"fixture","sha256":"%s"}}\n' "$(sha256sum "films/$2/out/candidate.mp4" | cut -d' ' -f1)"; exit 0; fi ;;
             esac
@@ -106,6 +106,7 @@ public sealed partial class BatchStoryTests
         w.Set(folder+"notes.md","Review "+movie);
         w.Set(folder+"card.md","# Fixture "+n);
         w.Set(folder+"out/checks/review-packet.json","{}");
+        w.Set(folder+"out/checks/viewing.jsonl",Data.Object(new {sha256=Files.Digest(movie+"\n"),by="fixture"}).ToJsonString());
     }
 }
 
@@ -190,5 +191,16 @@ public sealed class BatchTenTests
         Assert.Equal(1,batch.O("episodes").Count(k=>k.Value.Obj().O("finished").S("sha256")!=revised.O("episodes").O(k.Key).O("finished").S("sha256")));
         w.TenClient("revise","9102",w.At("note"));
         Assert.Equal(12,w.Rows("sessions").Length);
+        var story=new BatchStory(w.Store,9101);
+        story.Check("review");
+        string audio=w.Store.PathAt("hands_off","part9101","listen-"+Files.Digest("early 9101\n")+".json");
+        File.Delete(audio);
+        Assert.Throws<Failure>(()=>story.Check("review"));
+        story.Record("workprint");
+        Assert.Throws<Failure>(()=>story.Check("review"));
+        story.Record("review");
+        story.Check("review");
+        w.Set("films/9101/out/checks/viewing.jsonl","corrupt");
+        Assert.Throws<Failure>(()=>story.Check("review"));
     }
 }
