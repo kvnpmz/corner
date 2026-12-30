@@ -14,7 +14,7 @@ Use the episode number in the kickoff.
 If the kickoff names a direction page, read that too. It says why this episode was chosen.
 
 * **What the owner asked for** is the owner's own wish. Put it under Fixed in their words.
-* **Keep this through every rewrite** is something this film tries out on purpose. Put it under Fixed as well, followed by "(tried out on purpose, not a wish of the owner)", so that nobody drops it later.
+* **Experiment** and the older **Keep this through every rewrite** describe a test. Put it under Flexible and flag conflicts with higher rules.
 * The rest was for the writer. Leave it out of the brief, and keep your rewrite away from the stories listed as already told. A suggestion in the draft belongs under Flexible. Only attribute a decision to the owner when the owner made it.
 
 ## Develop the script yourself

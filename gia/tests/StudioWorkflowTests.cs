@@ -149,7 +149,8 @@ public sealed class StudioWorkflowTests
         using var project=new PlanningProject(21);
         var original=project.Snapshot();
         string[] groups=["status","learn","film","stories","posts","confirm","reject","link","ask","question","replay",
-            "refresh","describe","prepare","check","run","watch","stop","drop","report","produce","revise"];
+            "refresh","describe","prepare","check","run","watch","stop","drop","report","produce","revise",
+            "ten","story","history","open","reference"];
         var page=Command(project,0,"--help");
         Assert.Equal(groups.Order(),page.A("subcommands").Select(s=>s.Obj().S("name")).Order());
         foreach (string[] args in new string[][] {
