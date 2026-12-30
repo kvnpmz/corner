@@ -84,7 +84,7 @@ local scene = {
         {id="last",at="line.rhyme.end+232",visible={"M","G"},camera="glass",set="street"}
     },
     actions={
-        -- Marv
+
         {"m_first","M","look",0,{to={-6,-3},already=true}},
         {"m_named","M","look","word.joined.marv+7",{to="screen",manner="turn"}},
         {"m_gripe","M","look","word.anonymous.supposed-4",{to="G",manner="turn",cheat=36}},
@@ -117,7 +117,7 @@ local scene = {
         {"m_away","M","hand","shot.last.start",{side="L",to="lap",rise=0}},
         {"m_own","M","look","line.rhyme.end+232",{to="own",manner="turn",already=true}},
 
-        -- Gus
+
         {"g_first","G","look",0,{to="screen",manner="turn",already=true}},
         {"g_marv","G","look","word.joined.marv-3",{to="M",manner="turn",cheat=14}},
         {"g_out","G","look","shot.watch.start",{to="entrance",manner="turn",already=true,cheat=42}},
@@ -152,7 +152,7 @@ local scene = {
         {"g_help","G","look","line.rhyme.end+246",{to="M",manner="turn",cheat=22}},
         {"g_plead","G","feel","line.rhyme.end+236",{mood="worry",strength=1.3,over=8}},
 
-        -- The Director
+
         {"d_open","D","hand",0,{side="both",pose="wide",rise=0}},
         {"d_warm","D","feel",0,{mood="warm",strength=.7}},
         {"d_see","D","look","moment.beams",{to="G",already=true}},

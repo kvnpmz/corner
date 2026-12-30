@@ -27,7 +27,7 @@ vec3 headlights(vec3 p,vec3 n){
     return beams*sum*vec3(.80,.72,.56);
 }
 
-// The houses let a little warm light fall on faces, and eyes catch more of it than anything else.
+
 vec3 onPeople(vec3 p,vec3 n,bool skin,bool eyes){
     if(p.z>3.)return vec3(.19,.23,.38)*mix(.4,1.,beams)+headlights(p,n)*.92;
     vec3 lit=vec3(.50,.53,.70)+vec3(.66,.48,.24)*turned(n,normalize(vec3(-.55,.62,.56)),.35);

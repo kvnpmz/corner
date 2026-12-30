@@ -14,14 +14,14 @@ local checks = {
         reveal="We sit behind both men.",
         crowd="The Director is a small figure among the whole agency and has ordinary brown eyes."
     },
-    -- The song is there from the first frame, goes with the click and never comes back.
+
     silence={{"music","moment.off+1"},{"dialogue","line.rhyme.end+2"}},
     audible={{"music",0,"moment.off-1"},{"foley","moment.beams"}},
     lands={{"foley","moment.bang-1"},{"foley","moment.off"},{"foley","moment.first"}}
 }
 
---- Everything a hand holds, and every hand that goes near the other man. Their sleeves touch on the seat,
---- and their hands brush past each other while the handset goes from one to the other.
+
+--- Everything a hand holds, and every hand that goes near the other man. Their sleeves touch on the seat, and their hands brush past each other while the handset goes from one to the other.
 function checks.crossings(f,people)
     local list = {}
     local M,G = people.M,people.G
@@ -222,6 +222,10 @@ function checks.check_stems(events,s)
     local rhyme,first = b.at("line.rhyme.end"),b.at("moment.first")
     local quiet = math.max(part("foley",rhyme+1,first-1),part("atmosphere",rhyme+2,first-1))
     assert(quiet<-46,string.format("something at %.1f dB between the last word and the first clap",quiet))
+    local at,voice = {},s.stem("dialogue")
+    for _,e in ipairs(events) do at[e.id] = e.startSample end
+    local function word(id) return a.slice(voice,at[id],at[id]+4300) end
+    assert(a.db(word("rhyme")-word("gentleman"))<-70 and a.db(word("rhyme"))>-32,"the rhyme starts with the clear A")
     local clap = part("foley",first,first+3)
     assert(clap-quiet>14,string.format("the first clap is only %.1f dB over the quiet",clap-quiet))
 end

@@ -26,7 +26,7 @@ function b.go(f,name,from,to)
     return ease(f,t+from,t+to)
 end
 
------------------------------------------------------------------- the street
+
 
 --- How long the man has been walking. He is already in the hall when we cut to the door.
 function b.walk(f) return f-b.at("moment.door")+2 end
@@ -75,10 +75,10 @@ function b.car(f)
     return {pos={0,0,0},controls={},omit={"glass_R"},glass=.90}
 end
 
------------------------------------------------------------------- what the hands hold
 
---- The pistol points straight up all the time it is out of the window. The shot pushes it down a little.
---- Then it goes down behind his shoulder, so that it never passes in front of his face.
+
+
+--- The pistol points straight up all the time it is out of the window. The shot pushes it down a little. Then it goes down behind his shoulder, so that it never passes in front of his face.
 function b.gun(f)
     if not b.during(f,"shot.bang.start","shot.night.start") then return end
     local t = f-b.at("moment.bang")
@@ -155,13 +155,13 @@ end
 
 --- How much of the paper is off its back, and where the fingers that pull it are in the sticker's space.
 function b.peeled(f)
-    local free = b.go(f,"line.rhyme.start",-6,30)
+    local free = b.go(f,"line.rhyme.start",-14,28)
     local w,h = prop.STICKER[1],prop.STICKER[2]
     local pull = vec(-w/2+.010,h*.24,-.004)+vec(.98*w*free+.10*free*free,-.05*free,-.105*sin(math.pi*.62*free))
     return free,pull,b.go(f,"line.rhyme.start",31,45)
 end
 
------------------------------------------------------------------- arms
+
 
 local function trigger(o,R,guide)
     return d.spec(o+R*b.GRIP,guide,R*vec(1,0,0),R*vec(0,0,-1),"trigger")
@@ -269,7 +269,7 @@ function b.base(key,f)
     if key=="G" and b.during(f,"shot.hugs.start","shot.radio.start") then return {by=-12*b.go(f,"word.hugs.shake",-9,9)} end
 end
 
------------------------------------------------------------------- drawing
+
 
 --- Stick the name on the wearer's right side, above the print.
 function b.badge(m,p)

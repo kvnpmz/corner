@@ -196,8 +196,8 @@ function prop.sticker(m,depth)
     end
 end
 
---- The paper on the back of the sticker. The free part has come away from the left as we see it and
---- runs from the last stuck point to the fingers that pull it.
+
+--- The paper on the back of the sticker. The free part has come away from the left as we see it and runs from the last stuck point to the fingers that pull it.
 function prop.liner(m,free,hand)
     local w,h = prop.STICKER[1],prop.STICKER[2]
     local n = 12
