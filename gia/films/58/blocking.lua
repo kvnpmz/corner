@@ -58,10 +58,10 @@ local function group(f) return b.GROUP[shot(f)] end
 b.group = group
 
 --- J, h, face, to and the 2 elbow guides for each place. Both wrists share the bend, so neither has to fold.
-local LOW = {J={0,.835,.085},h={.52,-.84,.14},face={-.08,.10,-1},to={-.84,-.52,0},her={-.4,-1,-.4},him={.5,-1,-.4}}
+local LOW = {J={.012,.885,.085},h={.52,-.84,.14},face={-.08,.10,-1},to={-.84,-.52,0},her={-.4,-1,-.4},him={.5,-1,-.4}}
 local HIGH = {J={-.005,1.270,.320},h={.16,1,.10},face={-.56,.0,-.83},to={-.83,.10,.56},her={-.35,-1,.05},him={.75,-1,-.05}}
 b.holds = {
-    chute={J={0,.835,.040},h={.52,-.85,.06},face={-.05,.05,-1},to={-.85,-.52,0},her={-.3,-1,-.5},him={.3,-1,-.5}},
+    chute={J={.012,.895,.050},h={.52,-.85,.06},face={-.05,.05,-1},to={-.85,-.52,0},her={-.3,-1,-.5},him={.3,-1,-.5}},
     seat={J={0,.655,.270},h={.62,-.40,.67},face={.05,-.86,-.50},to={-.78,-.32,.53},her={-.3,-1,-.5},him={.3,-1,-.5}},
     desk=LOW
 }
@@ -102,7 +102,7 @@ end
 
 function b.tugged(f)
     local u,w = b.pulling(f),strain(f)
-    local J = mix(vec(.06,1.02,-.16),vec(.05,1.10-.015*w,-.300-.030*w),u)
+    local J = mix(vec(.06,1.02,-.16),vec(.05,1.115-.015*w,-.375-.026*w),u)
     return {J=J,h={.05,.10,1},face={.62,-.78,.05},to={-.78,-.62,.10},her={-.2,-1,-.1},him={.9,-.8,.3}}
 end
 
@@ -164,7 +164,7 @@ end
 --- Leaning away with her whole weight. She faces him along +Z and falls back along -Z.
 function b.puller(f)
     local u,w = b.pulling(f),strain(f)
-    return d.perform({x=-.06,y=mix(.93,.735-.012*w,u),z=mix(-.42,-.915-.030*w,u),seat=0,hips=8,by=6,bx=mix(4,-27-3*w,u),bz=0,
+    return d.perform({x=-.06,y=mix(.93,.735-.012*w,u),z=mix(-.42,-.815-.026*w,u),seat=0,hips=8,by=6,bx=mix(4,-27-3*w,u),bz=0,
         yaw=mix(20,-30,u),pitch=mix(12,2,u),roll=mix(0,-6,u),gazeX=0,gazeY=0,blink=0,brow=0,smile=0,jaw=0},f)
 end
 
@@ -316,7 +316,7 @@ function b.ridden(f)
     local up = go(f,"word.rhyme.this",-7,5)
     local c = b.car(f)
     local function there(v) return c.rot*vec(v) end
-    return {J=c.pos+there(mix(vec(.0,.80,.28),vec(.0,1.105,.33),up)),h=there(mix(vec(.05,.35,.95),vec(.06,1,.10),up)),
+    return {J=c.pos+there(mix(vec(.0,.80,.24),vec(.0,1.10,.225),up)),h=there(mix(vec(.05,.35,.95),vec(.06,1,.10),up)),
         face=there(mix(vec(0,-.9,.4),vec(.05,.05,-1),up)),to=there{-1,.06,0},her=there{-.4,-1,-.1},him=there{.4,-1,-.1}}
 end
 

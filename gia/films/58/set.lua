@@ -125,9 +125,9 @@ function set.moving(m,f)
         local spy,gus = d.pose("S",f),d.pose("G",f)
         local a,A = b.cuff_on(spy,"L",vec(0,.2,1))
         local c,C = b.cuff_on(gus,"R",vec(0,.2,1))
-        m:at(a,A,function() prop.cuff(m,.0355,0) end)
-        m:at(c,C,function() prop.cuff(m,.0395,0) end)
-        prop.chain(m,a+A*vec(.042,0,0),c+C*vec(.046,0,0),.010)
+        m:at(a,A,function() prop.cuff(m,.0430,0) end)
+        m:at(c,C,function() prop.cuff(m,.0440,0) end)
+        prop.chain(m,a+A*vec(.048,0,0),c+C*vec(.050,0,0),.012,1.9)
         b.crowd(m,f)
     end
     if shot.id=="ride" then b.crowd(m,f) end

@@ -90,10 +90,11 @@ function checks.test_sides(play)
         for _,k in ipairs(shot.visible) do seen[k] = true end
         local her = seen.S and "S" or seen.D and "D"
         if her and seen.M and shot.id~="bag" and shot.id~="lost" then
-            local lens = play.lens(f)
-            local eye,aim = vec(lens[1]),vec(lens[2])
+            local eye,aim = play.lens(f)
+            eye,aim = vec(eye),vec(aim)
             local right = norm(cross(norm(aim-eye),vec(0,1,0)))
-            assert(dot(play.pose("M",f).H-play.pose(her,f).H,right)>.1,"Marv is not on her right on frame "..f)
+            local gap = dot(play.pose("M",f).H-play.pose(her,f).H,right)
+            assert(gap>.1,string.format("Marv is %.2f m to her right on frame %d",gap,f))
             count = count+1
         end
     end

@@ -99,7 +99,7 @@ local scene = {
         {"m_gus3","M","look","shot.weight.start",{to={-34,3},already=true}},
         {"m_low","M","feel","shot.weight.start",{mood="worry",strength=.55,["until"]="shot.goon.start"}},
         {"m_both","M","look","line.weight.end-14",{to="S.temple",manner="turn",cheat=18}},
-        {"m_her","M","look","shot.goon.start-3",{to="S.temple",manner="whole",cheat=22}},
+        {"m_her","M","look","shot.goon.start-3",{to="S.temple",manner="turn",cheat=22}},
         {"m_blink2","M","blink","line.goon.end+22",{rise=4,fall=5}},
         {"m_report","M","look","line.well.start-7",{to={-38,3},manner="turn"}},
         {"m_well","M","expression","word.well.well",{values={brow=.5,smile=.2},hold=10}},

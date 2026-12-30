@@ -120,8 +120,8 @@ function prop.cuff(m,r,open)
 end
 
 --- Links that hang between 2 points.
-function prop.chain(m,a,b,slack)
-    local n = 9
+function prop.chain(m,a,b,slack,thick)
+    local n,k0 = 9,thick or 1
     local prev
     for i=0,n do
         local u = i/n
@@ -134,9 +134,9 @@ function prop.chain(m,a,b,slack)
             local ring = {}
             for k=0,8 do
                 local q = 2*pi*k/8
-                ring[k+1] = c+t*(l*math.cos(q))+s*(.0062*math.sin(q))
+                ring[k+1] = c+t*(l*math.cos(q))+s*(.0062*k0*math.sin(q))
             end
-            m:tube(ring,.0022,"cfd6da","metal",6,.6,prop.STEEL)
+            m:tube(ring,.0022*k0,thick and "8d979d" or "cfd6da","metal",6,.6,prop.STEEL)
         end
         prev = p
     end

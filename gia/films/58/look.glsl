@@ -190,7 +190,6 @@ vec3 plate(vec2 p){
 }
 
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
-    if(id==5 && cabin==2 && artist>2){ id=70; c=vec3(.957,.714,.592); }
     if(id==80){                 // The plate itself. uv covers the picture.
         c=plate(vec2(mix(-.605,.555,uv.x),mix(-.055,2.007,uv.y)));
         return -1;

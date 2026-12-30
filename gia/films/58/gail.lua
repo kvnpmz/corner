@@ -6,7 +6,12 @@ local sides = {{1,"L"},{-1,"R"}}
 local SKIN,HAIR,KNIT,EDGE,STRAW,RIBBON,SHOE,BAG = "f4b697","c2492c","2f9c93","237a75","f1d08a","2b8a86","cf2436","8f1f34"
 local SEAM,GOLD = "d98468","e8b040"
 local VINYL,GLOSS,CLOTH,WOOL,WEAVE,PATENT,METAL = 70,71,72,73,74,75,76
-local PALM = 5            -- the studio measures hands by this number, the paint turns it back into vinyl
+local PALM = 5            -- the studio finds a hand by this number, so each vinyl hand has a slightly smaller core of it inside
+local function core(list)
+    local inner = {}
+    for i,v in ipairs(list) do inner[i] = {v[1],v[2],v[3]*.92,v[4]*.92} end
+    return inner
+end
 gail.SKIN,gail.VINYL,gail.PATENT,gail.METAL,gail.CLOTH,gail.WOOL = SKIN,VINYL,PATENT,METAL,CLOTH,WOOL
 
 ------------------------------------------------------------------ paint
@@ -184,8 +189,10 @@ function gail.hand(m,p,side,s)
     local fwd,palm = d.hand_axes(p,side)
     local across = norm(cross(fwd,palm))
     local wide = length(at("finger2-1")-at("finger5-1"))*.5+.013
-    m:hoops({{w-fwd*.012,columns(across,fwd,palm).T,.024,.022},{w+fwd*.012,columns(across,fwd,palm).T,.030,.022},{mix(w,knuckle,.55),columns(across,fwd,palm).T,wide,.021},
-        {knuckle,columns(across,fwd,palm).T,wide*1.02,.018},{knuckle+fwd*.012,columns(across,fwd,palm).T,wide*.86,.013}},SKIN,"flesh",14,.9,PALM)
+    local shell = {{w-fwd*.012,columns(across,fwd,palm).T,.024,.022},{w+fwd*.012,columns(across,fwd,palm).T,.030,.022},{mix(w,knuckle,.55),columns(across,fwd,palm).T,wide,.021},
+        {knuckle,columns(across,fwd,palm).T,wide*1.02,.018},{knuckle+fwd*.012,columns(across,fwd,palm).T,wide*.86,.013}}
+    m:hoops(shell,SKIN,"flat",14,.9,VINYL)
+    m:hoops(core(shell),SKIN,"flesh",14,.9,PALM)
     for n=1,5 do
         local a,b,c = at("finger"..n.."-1"),at("finger"..n.."-2"),at("finger"..n.."-3")
         local tip = c+(c-b)*.92
@@ -205,7 +212,8 @@ function gail.squeezed(m,p,side)
     for i,v in ipairs{{-.014,.024,.022},{.002,.029,.024},{.018,.036,.027},{.034,.034,.026},{.048,.027,.024},{.070,.025,.0235},{.092,.027,.024},{.104,.037,.027},{.116,.044,.028},{.130,.043,.025},{.139,.033,.018}} do
         list[i] = {w+h*v[1],turn,v[2],v[3]}
     end
-    m:hoops(list,SKIN,"flesh",18,.9,PALM)
+    m:hoops(list,SKIN,"flat",18,.9,VINYL)
+    m:hoops(core(list),SKIN,"flesh",18,.9,PALM)
     for i,v in ipairs{{-.0305,-.34,.052,.0128},{-.0105,-.12,.060,.0140},{.0105,.10,.058,.0138},{.0300,.32,.048,.0125}} do
         local a = w+h*.130+across*v[1]
         local dir = norm(h+across*v[2]+palm*.22)
@@ -463,7 +471,8 @@ function gail.flat(m,actor)
     for _,s in ipairs{-1,1} do
         m:at({s*.074,.0445+(s==1 and .004 or 0),.066},ry(s*62),function()
             m:box({0,0,0},{.046,.006,.104},"237a75",actor.knit,2,WOOL)
-            m:ball({0,.0005,-.068},{.0195,.0042,.024},SKIN,"flesh",14,.8,PALM)
+            m:ball({0,.0005,-.068},{.0195,.0042,.024},SKIN,"flat",14,.8,V)
+            m:ball({0,.0005,-.068},{.0175,.0034,.021},SKIN,"flesh",14,.8,PALM)
             for i=-1,2 do m:tube({{i*.0095-.005,.0005,-.080},{i*.0112-.005,.0005,-.104+.003*math.abs(i-.5)}},{.0056,.0044},SKIN,"flat",8,.8,V) end
         end)
     end
