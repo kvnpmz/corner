@@ -50,9 +50,10 @@ end
 local function card()
     local q=d.page(942,520,"fff0d5")
     q:rectangle({13,14,929,503},nil,"9e8267",4)
-    for _,y in ipairs{238,417} do q:line({50,y,896,y},"96adaf",4) end
-    q:fit("BEER WITH GUS",{54,91,891,220},"605c5a")
-    q:fit("JUNE 3, 2036",{48,254,897,404},"585455")
+    for _,y in ipairs{307,464} do q:line({50,y,896,y},"96adaf",4) end
+    q:fit("THE BAR    6 PM",{46,34,896,144},"605c5a")
+    q:fit("BEER WITH GUS",{49,165,893,291},"605c5a")
+    q:fit("JUNE 3, 2036",{45,319,897,451},"585455")
     return q:grain(11)
 end
 local function clock(time)

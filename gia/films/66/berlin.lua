@@ -52,7 +52,7 @@ function b.van(m)
     m:hang("prison",.821,.108,{2.807,2.004,.176},false,-1)
 end
 function b.angle(f)
-    return 96*(ease(f,1326,1343)-ease(f,1373,1390))
+    return 96*(ease(f,1230,1247)-ease(f,1277,1294))
 end
 function b.door(m,f)
     m:at({3.265,0,.122},ry(b.angle(f)),function()
@@ -68,7 +68,7 @@ function b.door(m,f)
         m:box({-.694,1.087,.098},{.151,.037,.042},"d2ac66","metal")
         m:box({-.50,.58,.05},{.806,.088,.01},"c1975d","metal")
     end)
-    local u=math.max(0,f-1309)/30
+    local u=math.max(0,f-1213)/30
     m:at(b.target+vec(u*.49,-4.91*u*u,.11*u),rz(-287*u)*ry(u*214),shackle)
     if u>0 and u<.39 then
         for j=1,22 do
@@ -89,26 +89,26 @@ local function lotion(m)
     m:hang("label",.099,.046,{0,.031,.04},false,-1)
 end
 function b.bottle(f)
-    local u=ease(f,1370,1387)
-    return vec(2.615+.049*u,1.607-.44*u+.01*pulse(f,1357,6),.016-.09*u),rz(3+6*u)
+    local u=ease(f,1274,1291)
+    return vec(2.615+.049*u,1.607-.44*u+.01*pulse(f,1261,6),.016-.09*u),rz(3+6*u)
 end
 --- Transform the ready hand and its brace together, then free the brace for the wheel.
 function b.pistol(f)
-    local lower=ease(f,1316,1326)
-    local kick=pulse(f,1311,1.33)
-    if f<=1309 then kick=0 end
+    local lower=ease(f,1220,1230)
+    local kick=pulse(f,1215,1.33)
+    if f<=1213 then kick=0 end
     local R=rz(12*kick-67*lower)
     local o=vec(.858-.287*lower-.048*kick,1.0123-.237*lower,-.031)
     return o,R
 end
 function b.press(f)
-    return pulse(f,1399,2.1)+ease(f,1404,1408)
+    return pulse(f,1303,2.1)+ease(f,1308,1312)
 end
 function b.pose(k,f,p)
     if k=="G" then
-        local u=ease(f,1310,1324)
+        local u=ease(f,1214,1228)
         local push=b.press(f)
-        p=d.ride(f,true,{},O,ry(0),{by=20-14*u,bx=-3+5*push,yaw=43+13*u,pitch=-3+3*push,roll=-3+3*push,gazeX=19,gazeY=2,brow=.15+.43*push,blink=pulse(f,1312,2)})
+        p=d.ride(f,true,{},O,ry(0),{by=20-14*u,bx=-3+5*push,yaw=43+13*u,pitch=-3+3*push,roll=-3+3*push,gazeX=19,gazeY=2,brow=.15+.43*push,blink=pulse(f,1216,2)})
         local o,r=b.pistol(f)
         local ready=d.spec(o+r*vec(-.163,.055,-.03),{.43,-1,-.72},r*X,r*Z,"trigger")
         local brace=d.touching("R",o+r*vec(-.046,.041,.023),{-.5,-1,.72},r*vec(.94,.35,-.31),r*vec(-.33,.22,-1),"hold","fingers")
@@ -117,8 +117,8 @@ function b.pose(k,f,p)
     end
     local o,r=b.bottle(f)
     local jar=d.touching("R",o+r*vec(-.004,-.058,.037),{-.66,-1,-.17},r*vec(.95,.07,.12),r*vec(.14,.1,-1),"hold","fingers")
-    local up=ease(f,1336,1349)
-    local take=ease(f,1362,1374)
+    local up=ease(f,1240,1253)
+    local take=ease(f,1266,1278)
     local finger=d.spec(vec(2.973,1.231+.301*up,.046),{1,-1,-.09},{.04,1,0},{.32,0,1},"point")
     local handle=vec(3.265,1.435,.122)+ry(b.angle(f))*vec(-.259,0,-.096)
     local pull=d.touching("L",handle,{1,-1,-.1},{.8,.41,.25},{.05,0,1},"cup","fingers")
@@ -126,13 +126,13 @@ function b.pose(k,f,p)
 end
 function b.moving(m,f)
     if d.shot(f).set=="car" then
-        if f<1328 then
+        if f<1232 then
             local o,r=b.pistol(f)
-            m:at(o,r,function() d.pistol(1309,1.18)(m,f) end)
+            m:at(o,r,function() d.pistol(1213,1.18)(m,f) end)
         end
     else
         b.door(m,f)
-        if f>=1327 and f<1392 then
+        if f>=1231 and f<1296 then
             local o,r=b.bottle(f)
             m:at(o,r,lotion)
         end

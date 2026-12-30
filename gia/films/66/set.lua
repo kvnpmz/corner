@@ -32,8 +32,8 @@ function set.moving(m,f)
 end
 function set.values(f)
     local place=d.shot(f).set
-    local flash=({[1309]=.69,[1310]=.73,[1311]=.49,[1312]=.295,[1313]=.125,[1314]=.037})[f]
-    return {hall=(place=="flat" or place=="ground") and 1 or 0,bang=flash or 0,leaf=place=="calendar" and 1 or 0}
+    local flash=({[1213]=.69,[1214]=.73,[1215]=.49,[1216]=.295,[1217]=.125,[1218]=.037})[f]
+    return {warning=t.warning(f),hall=(place=="flat" or place=="ground") and 1 or 0,bang=flash or 0,leaf=place=="calendar" and 1 or 0}
 end
 function set.extra(f)
     if d.shot(f).set=="ground" then

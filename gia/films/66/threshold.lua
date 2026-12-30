@@ -87,26 +87,31 @@ local function leg(m,g,lift)
 end
 --- At 6 the sole must retreat. The alarm starts on the next crossing only.
 function t.foot(f)
-    local step=1-ease(f,348,361)+ease(f,724,739)-ease(f,742,753)
+    local step=1-ease(f,303,316)+ease(f,710,725)-ease(f,728,739)
     local lift=sin(pi*step)
     return vec(.275-.242*step,.042*lift+.006*step,.12+.027*step),ry(-87+5*step)*rx(7*lift)
 end
+function t.warning(f)
+    if f<717 or f>=735 then return 0 end
+    return .78+.22*pulse(f,721,5)+.17*pulse(f,730,4)
+end
 function t.cuffs(f)
-    return ease(f,779,806),ease(f,1432,1455)-ease(f,1490,1512)
+    return ease(f,784,811),ease(f,1336,1359)-ease(f,1401,1423)
 end
 local function grip(m,k,o,amount,away)
     local s=k=="M" and 1 or -1
     local v=vec(s*(.058+.32*away),.125+.202*amount+.15*away,.067+.08*away)
     h.at(m,k,k=="M" and "R" or "L",o+v,{-s,-.48,-.14},{0,.25,-1},"hold","pinch",{s,.66,.14})
 end
+function t.turn(f) return ease(f,827,850) end
 function t.draw(m,f)
     local rise,bare=t.cuffs(f)
-    local turn=ease(f,987,1010)
-    local offer=ease(f,1436,1465)
+    local turn=t.turn(f)
+    local offer=ease(f,1340,1369)
     local a,r=t.foot(f)
     local b=vec(-.364+.333*offer,.109*sin(offer*pi*.67),-.018+.069*offer)
-    local pov=f>=1120 and f<1287
-    local give=f>=1434 and f<1566
+    local pov=f>=1094 and f<1184
+    local give=f>=1338 and f<1529
     if pov then b=vec(-.277,0,-.118) end
     m:at(a,r,function() leg(m,false,rise) end)
     m:at({.476,0,-.17},ry(-78),function() leg(m,false,0) end)
@@ -116,15 +121,15 @@ function t.draw(m,f)
         local o=a+vec(0,.224,0)
         m:at(o,ry(-180+180*turn-(pov and 26 or give and 21 or 0))*rx(pov and -31 or -3),monitor)
     end
-    if f>763 and f<827 then grip(m,"G",a,rise,1-ease(f,763,779)+ease(f,807,827)) end
-    if f>970 and f<1028 then
-        local leave=1-ease(f,973,987)+ease(f,1006,1027)
+    if f>768 and f<816 then grip(m,"G",a,rise,1-ease(f,768,784)+ease(f,806,818)) end
+    if f>=816 and f<868 then
+        local leave=1-ease(f,813,827)+ease(f,846,867)
         local point=a+vec(-.074-.28*leave,.23+.042*leave,.025+.038*sin(turn*pi)+.1*leave)
         h.at(m,"G","L",point,{1,-.18,.08},{0,-.39,-1},"cup","pinch",{-1,.35,.19})
     end
     if give then
-        if f<1473 then grip(m,"G",b,bare,ease(f,1455,1473)) end
-        if f>1472 then grip(m,"M",b,bare,1-ease(f,1473,1491)+ease(f,1512,1532)) end
+        if f<1377 then grip(m,"G",b,bare,ease(f,1359,1377)) end
+        if f>1376 then grip(m,"M",b,bare,1-ease(f,1377,1402)+ease(f,1423,1443)) end
     end
 end
 return t

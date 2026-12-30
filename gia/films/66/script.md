@@ -1,23 +1,22 @@
 # Pencil Me In
 
-June 3, 2026. The top step. A cold beer apiece. Gus holds up a pencilled appointment for June 3, 2036.
+June 3, 2026. Two cold beers on the landing. Gus holds Marv's pencilled appointment for the bar at 6 PM on June 3, 2036.
 
-**G / years** 10 years for a beer?
+**G / date** 10 years before we can go out for a beer?
 **G / pencil** And I'm in pencil?
 **M / ink** I wrote “goon” in ink.
 
-Every square of the calendar on Marv's door is booked at 6 PM.
+On Marv’s door, every night is booked.
 
 **G / june** I said this June.
 **M / free** You said my first free night.
 
-Marv props the door with his toe. He checks his watch.
+Marv checks his watch and withdraws the toe propping the door open.
 
-**G / trial** You were late to your own trial.
-**G / six** But every night at 6, right on the...
+**G / punctual** Every night at 6, right on the...
 **M / excuse** Excuse me.
 
-The toe disappears. The door shuts at 6.
+The door shuts on the stroke of 6.
 
 **G / dot** Dot.
 
@@ -33,32 +32,38 @@ The door opens. 6:00:03.
 
 Gus holds the bottle out.
 
-**G / bar** Sit out here.
+**G / stoop** Forget the bar. Sit out here.
 **M / cant** Can't.
 **G / step** It's 1 step, Marv.
 
-One step over the brass. One alarm. Gus lifts the jeans. An ankle monitor.
+One black shoe crosses the brass. An alarm. It stops as the shoe comes back.
 
-**G / april** Your house arrest ended in April.
-**M / march** March. Good behavior.
-**G / you** You?
+**M / curfew** I can't go out after 6.
+
+Gus sets the beer beside its mate. He lifts Marv's denim cuff and turns the box. His own face, GUS, 6 PM CURFEW.
+
+**G / mine** That's my ankle monitor.
+**G / arrest** I thought you got me out of house arrest.
+**M / serving** I did. I'm doing your time.
+**G / whole** All 10 years?
 **M / ankle** They only monitor the ankle.
 
-The box turns. SPECIAL AGENT GUS. 6 PM CURFEW.
+Both of Gus's brown shoes outside. His monitor inside, on Marv.
 
-**G / out** You said you got me out of this.
-**M / where** Where are you standing?
+**M / rescue** You got 10 years for breaking me out of that van in Berlin.
 
-Both brown shoes are outside. The monitor is inside.
+Berlin. From his pink coupe, Gus shoots the padlock clear of the prison van. The gun goes down. Marv cracks the door, raises one finger, lotion in hand, and closes it. Two honks.
 
-**G / lock** All I did was shoot a lock off a door.
-**M / behind** I was behind it.
+Back home. Gus offers his bare ankle across the line.
 
-Berlin. Gus shoots the padlock off the prison van from the coupe. Marv, lotion in hand, signals one minute and pulls the door shut. Two honks.
+**G / offer** Give it back. I'll do my time.
 
-Back home. Gus offers his own ankle. Marv smooths the plaid back down.
+Marv gently unrolls the plaid. Gus stays.
 
+**G / here** Then we'll have that beer right here.
 **M / right** You got me out. It's only right.
 **M / night** I was gonna goon here every night.
 
-On the sill. Marv takes Gus's pencil, clicks his pen and puts it into the waiting hand. Thursday the 4th. 6 PM GOON. 6:00:03 BEER.
+Seated together, one on each side. Their bottles meet over the brass. No alarm.
+
+Marv takes down the calendar and swaps a clicked pen for the pencil in Gus's waiting hand. Tomorrow, Thursday the 4th. In ink, 6 PM GOON and 6:00:03 BEER.

@@ -61,7 +61,7 @@ function flat.build(m)
     m:box({-.83,1.014,.036},{.367,.043,.635},"495464","plaster")
 end
 function flat.door(m,f)
-    local close=ease(f,375,387)-ease(f,466,477)
+    local close=ease(f,330,342)-ease(f,421,432)
     m:at({0,0,-.65},ry(-90*close),function()
         m:at({.63,0,0},function()
             m:part("apartment",flat.panels)
@@ -70,19 +70,19 @@ function flat.door(m,f)
 end
 function flat.leaf(m,f)
     m:at({0,0,-.083},function() m:part("apartment",flat.panels) end)
-    local lift=ease(f,1550,1566)
+    local lift=ease(f,1614,1630)
     local pos=vec(-.001,.0,.007)+vec(.065,.062,.091)*lift
     local r=rz(-12*lift)*ry(-28*lift)
     m:at(pos,r,function() v.page(m,false,true) end)
     m:ball({0,.212,.019},.009,"3a2822","metal")
-    if f>=1530 then
+    if f>=1594 then
         local c=pos+r*vec(.229,.175,0)
-        local reach=1-ease(f,1534,1550)
+        local reach=1-ease(f,1598,1614)
         h.at(m,"M","L",c+vec(.23*reach,.03*reach,.09*reach),{-1,.16,-.11},{0,-.34,-1},"hold","pinch",{1,-.45,.3})
     end
 end
 function flat.time(m,f)
-    local r=rz(5-8*ease(f,318,348)+6*ease(f,477,496))*ry(11-16*ease(f,318,348))
+    local r=rz(5-8*ease(f,273,303)+6*ease(f,432,451))*ry(11-16*ease(f,273,303))
     m:at({0,0,0},r,function()
         m:tube({{0,-.47,0},{0,-.09,0},{0,.21,0}},{.065,.043,.035},"ab714e","grain",18)
         m:tube({{0,-.48,0},{0,-.078,0},{0,-.031,0}},{.071,.061,.053},"191824","cloth",12)
