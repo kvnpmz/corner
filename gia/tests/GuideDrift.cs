@@ -4,6 +4,22 @@ namespace Gia.Tests;
 
 public sealed partial class GuideCommands
 {
+    [Fact]
+    public void UnattendedChatsKeepThePartnersVoicesAndSeparateSuggestionsFromWishes()
+    {
+        var writer=Read("guides/WRITE_ALONE.md");
+        var planner=Read("guides/PLAN_ALONE.md");
+        foreach (var page in new[]{writer,planner})
+        {
+            Assert.Contains("Marv and Gus in their usual voices",page);
+            Assert.Contains("What the owner asked for",page);
+            Assert.Contains("Keep this through every rewrite",page);
+        }
+        Assert.Contains("Keep your suggestions separate",writer);
+        Assert.Contains("suggestion in the draft belongs under Flexible",planner);
+        Assert.Contains("setup and punchline together",planner);
+    }
+
     static readonly Regex Retired=new(@"\b(?:corner (?:build|review|verify|prepare|fork|direct|release)|gia reference (?:seed|compare)|gia build \S+ candidate, then)|next/build\.sh|build\.sh (?:voices|prep|candidate)|guide-draft|--guides\b");
 
     [Fact]
