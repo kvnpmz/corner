@@ -315,17 +315,43 @@ end
 --- The frame on which the car has left Gus and the bass comes in.
 function b.CLEAR() return at("line.rhyme.end")+18 end
 
+--- What she types: a key or the space bar every 3 frames, with a breath between words. She stops once.
+local typing
+function b.typed(f)
+    if f>=b.STOP() and f<b.AGAIN() then return nil end
+    if not typing then
+        typing = {}
+        local r,left,rest = rng(5801),5,0
+        for k=0,620 do
+            if rest>0 and (3*k<b.STOP()-40 or 3*k>=b.AGAIN()) then rest = rest-1
+            else
+                left = left-1
+                typing[k] = left>0 and "key" or "space"
+                if left<=0 then left,rest = math.floor(r:uniform(3,8.99)),math.floor(r:uniform(1,3.99)) end
+            end
+        end
+    end
+    return typing[math.floor(f/3)]
+end
+
+--- The left hand lands on even beats and the right hand on odd ones. A hand with nothing to type waits above the keys.
 function b.clerk(f)
     local p = d.body("K",f)
     p.aim,p.miss = {},{}
     local function key(side)
-        local s = side=="L" and 1 or -1
-        local k = math.floor((f+(s==1 and 0 or 3))/6)
-        local r = rng(900+k*2+(s==1 and 1 or 0))
-        local x = .40-s*.075+r:uniform(-.055,.055)
-        local z = .945+r:uniform(-.035,.035)
-        local tap = math.abs(sin(pi*((f+(s==1 and 0 or 3))%6)/6))
-        return d.touching(side,{x,1.066+.022*tap,z},p.C*vec(s*.8,-1,-.3),p.C*vec(-s*.15,-.30,1),{0,-1,-.1},"type","fingers")
+        local s,late = side=="L" and 1 or -1,side=="L" and 0 or 3
+        local k = math.floor((f+late)/6)
+        local function on(n)
+            local home = vec(.40-s*.075,1.066,.945)
+            if not b.typed(math.max(0,6*n-late)) then return home+vec(0,.016,.004),0 end
+            local r = rng(900+n*2+(s==1 and 1 or 0))
+            return home+vec(r:uniform(-.055,.055),0,r:uniform(-.035,.035)),1
+        end
+        local u = ((f+late)%6)/6
+        local from,hit = on(k)
+        local to,next = on(k+1)
+        local J = mix(from,to,ease(u,.12,.92))+vec(0,.021*sin(pi*u)*math.max(hit,next),0)
+        return d.touching(side,J,p.C*vec(s*.8,-1,-.3),p.C*vec(-s*.15,-.30,1),{0,-1,-.1},"type","fingers")
     end
     d.repose(p,{L=key("L"),R=key("R")})
     return p

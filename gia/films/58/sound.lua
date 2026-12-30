@@ -31,15 +31,32 @@ end
 
 ------------------------------------------------------------------ the sounds of plastic, rubber and steel
 
---- Plastic that sticks and slips. The rate climbs as it gives way.
-local function creak(random,seconds,from,to,low,high)
+--- A small knock that rings in whatever was struck. Each mode is its pitch, how fast it dies and how loud it is.
+local function struck(random,seconds,size,modes,snap)
     local t = a.clock(seconds)
-    local rate = a.interp(t,{0,.3*seconds,.62*seconds,seconds},{from,mix.lerp(from,to,.22),mix.lerp(from,to,.70),to})
-    rate = rate*(1+.16*a.sin(T*7.3*t+random:uniform(0,6))+.10*a.sin(T*17.9*t+1))
-    local p = T*a.cumsum(rate)/a.rate
-    local grain = a.maximum(0,a.sin(p))^22
-    local x = grain*(.75*a.air(random,#t,low,high)+.45*a.sin(T*(low*1.35)*t+2*a.sin(p)))
-    return a.filt(x,low*.7,high)*a.sin(math.pi*t/seconds)^.42
+    local x = snap*a.air(random,#t,1100,5200)*a.exp(-780*t)
+    for _,m in ipairs(modes) do
+        x = x+m[3]*random:uniform(.55,1)*a.sin(T*m[1]*size*random:uniform(.97,1.03)*t)*a.exp(-m[2]*t)
+    end
+    return x*a.minimum(1,t*5200)
+end
+
+--- Plastic that sticks, slips and sticks again. No 2 slips are the same size or evenly spaced, and they come faster
+--- as it gives way.
+local SKIN = {{395,88,.8},{720,112,1},{1170,150,.85},{1880,215,.55},{2840,320,.32}}
+local function creak(random,seconds,from,to,size)
+    local tail = a.clock(seconds)*0
+    local made = {}
+    for i=1,6 do made[i] = a.concat(struck(random,.055,size*(.94+.024*i),SKIN,.35),tail) end
+    local x = made[1]*0
+    local at = .002
+    while at<seconds do
+        local u = at/seconds
+        local loud = math.sin(math.pi*math.min(1,.06+.94*u))^.6*random:uniform(.28,1)
+        x = x+a.shift(made[1+math.floor(random:uniform(0,5.99))],math.floor(at*a.rate))*loud
+        at = at+random:uniform(.45,1.6)/mix.lerp(from,to,u)
+    end
+    return x
 end
 
 --- A thumb across a balloon.
@@ -56,13 +73,14 @@ end
 
 function mix.lerp(p,q,u) return p+(q-p)*u end
 
---- One key, down and up.
+--- One key: the finger lands, the key hits the bottom, and it clicks back up.
+local CAP = {{275,58,.9},{610,105,.75},{1130,165,.7},{1980,250,.5},{3150,370,.32},{4500,520,.16}}
 local function key(random,deep)
-    local t = a.clock(.085)
-    local hz = (deep and 165 or 232)*random:uniform(.93,1.08)
-    local x = a.air(random,#t,1500,6100)*a.exp(-190*t)+(deep and 1.1 or .62)*a.sin(T*hz*t)*a.exp(-(deep and 48 or 74)*t)+.35*a.air(random,#t,350,1300)*a.exp(-95*t)
-    local up = a.maximum(0,t-.052)
-    return x+.30*a.air(random,#t,2300,7200)*a.exp(-260*up)*a.clip((t-.052)*4000,0,1)
+    local size = (deep and .68 or 1)*random:uniform(.90,1.12)
+    local down = struck(random,.150,size,CAP,.55)
+    local pad = a.shift(struck(random,.150,size*.8,CAP,.2),0)*.22
+    local up = a.shift(struck(random,.150,size*1.42,CAP,.5),math.floor(random:uniform(2900,4300)))*.34
+    return pad+a.shift(down,math.floor(random:uniform(260,420)))+up
 end
 
 --- Steel on steel.
@@ -95,24 +113,22 @@ function mix.design(s)
     hall(pull,out,-46.5,.05)
     s.fx("room",{at=0,["until"]=out,db=-52,seed=5801})
 
-    -- The clerk's keys. She types in words with a space bar and a short breath between them.
-    -- Where we see her hands each lands every 6 frames, and we hear every one.
+    -- The clerk's keys. Her hands and this loop read the same list, so we hear every key we see and the hall answers it.
     local keys,deep = {},{}
     for i=1,14 do keys[i] = key(random,false) end
     for i=1,3 do deep[i] = key(random,true) end
     local close = {clerk=5.0,clerk2=5.0,look=4.6,goon=2.2,which=1.2}
-    local left,rest = 6,0
     local function type(first,last,level)
-        for f=first,last do
-            local shot = b.shot(f)
-            if f%3==0 and rest>0 and shot~="clerk" and shot~="clerk2" and f<last-40 then rest = rest-1
-            elseif f%3==0 then
-                left = left-1
-                local big = left<=0
-                if big then left,rest = math.floor(random:uniform(3,9.99)),math.floor(random:uniform(1,4.5)) end
-                local db = level+(close[shot] or 0)+random:uniform(-3.4,1.6)+(big and 2 or 0)
+        for f=first+(-first)%3,last,3 do
+            local what = b.typed(f)
+            if what then
+                local shot = b.shot(f)
+                local db = level+(close[shot] or 0)+random:uniform(-3.4,1.6)+(what=="space" and 2 or 0)
                 if b.speaking(s.events,f) then db = db-2.2 end
-                put(big and deep[1+f%2] or keys[1+math.floor(random:uniform(0,13.99))],f,db,b.group(f)=="desk" and .03 or .16,.0006,math.floor(random:uniform(0,420)))
+                local x = what=="space" and deep[1+f%2] or keys[1+math.floor(random:uniform(0,13.99))]
+                local late = math.floor(random:uniform(0,900))
+                put(x,f,db,b.group(f)=="desk" and .03 or .16,.0006,late)
+                s.add("atmosphere",a.filt(x,260,1700),{frame=f,offset=late+1500,db=db-13,pan=-.22,fade=.002})
             end
         end
     end
@@ -147,7 +163,7 @@ function mix.design(s)
     local three = ON("shot.three.start")
     cloth(three-1,-36,.3,.1)
     put(squeak(random,.24,{430,390,520,450}),three+4,-36,-.05,.004)
-    put(creak(random,.30,34,52,520,2600),ON("word.letgo.go"),-35,.04,.004)
+    put(creak(random,.30,26,44,1.0),ON("word.letgo.go"),-35,.04,.004)
 
     -- 3. The counter, the chime and the badge.
     cloth(ON("shot.trio.start"),-38,.25,.1)
@@ -165,7 +181,7 @@ function mix.design(s)
     -- 4. The screen goes round and stops.
     local screen = ON("shot.screen.start")
     cloth(screen-3,-35,.3,-.1)
-    put(creak(random,.44,70,118,420,2100),screen+2,-31,.02,.006)
+    put(creak(random,.44,40,74,.72),screen+2,-31,.02,.006)
     s.fx("knock",{at=screen+16,db=-28.5,seconds=.14,seed=5820})
     motor(ON("shot.plate2.start"),ON("shot.weight.start"),-47,.25,.03)
 
@@ -184,7 +200,7 @@ function mix.design(s)
     -- 6. Nothing. Then the plastic, one slip at a time.
     local head = ON("shot.head.start")
     for _,v in ipairs{{7,.40,15,27,-32.5},{19,.46,21,40,-29.5},{33,.50,30,66,-27}} do
-        put(creak(random,v[2],v[3],v[4],560,3100),head+v[1],v[5],-.05,.004)
+        put(creak(random,v[2],v[3],v[4],1.0),head+v[1],v[5],-.05,.004)
     end
 
     -- 7. She pulls, he doesn't.
@@ -197,7 +213,7 @@ function mix.design(s)
         local f = tug+13+15*i
         if f<ON("shot.cuff.start")-3 then
             local soft = b.speaking(s.events,f+3) and -36.5 or -32
-            put(creak(random,.36,42+3*i,84+5*i,520,2900),f,soft,-.08,.005)
+            put(creak(random,.36,28+2*i,52+3*i,.96+.03*i),f,soft,-.08,.005)
             if i%2==1 then put(squeak(random,.20,{560+20*i,720+15*i,610}),f+5,soft-1.5,-.1,.005) end
         end
     end
@@ -207,10 +223,10 @@ function mix.design(s)
         put(ring(random,.34,i==1 and 2480 or 2210,19),cuff+c,-27.5,-.05+.1*i,.0008)
         s.fx("latch",{at=cuff+c,db=-28.5,seconds=.14,pan=-.05+.1*i})
     end
-    put(creak(random,.30,60,90,520,2900),cuff+8,-35,-.08,.005)
+    put(creak(random,.30,34,56,1.05),cuff+8,-35,-.08,.005)
     local bag = ON("shot.bag.start")
     s.fx("latch",{at=bag+1,db=-27,seconds=.16,pan=-.02})
-    put(creak(random,.22,48,66,300,1500),bag+2,-34,0,.005)
+    put(creak(random,.22,34,48,.60),bag+2,-34,0,.005)
     s.fx("paper",{at=bag+12,db=-31,seconds=.55,pan=-.08})
     local lost = ON("shot.lost.start")
     put(squeak(random,.16,{640,760}),lost-1,-34,.03,.004)
@@ -228,7 +244,7 @@ function mix.design(s)
     for i,v in ipairs{{6,-36},{17,-37},{29,-38}} do
         for k=0,2 do put(ring(random,.10,2900+430*k,46),clear+v[1],v[2]-k,.0,.001,k*1300+i*170) end
     end
-    put(creak(random,.42,38,62,520,2900),clear+13,-34,-.1,.006)
+    put(creak(random,.42,26,46,1.0),clear+13,-34,-.1,.006)
     for i=0,7 do s.fx("knock",{at=clear-7+math.floor(3.2*i+.24*i*i),db=-39-.5*i,pan=-.25+.05*i,seconds=.07,seed=5850+i}) end
 end
 
