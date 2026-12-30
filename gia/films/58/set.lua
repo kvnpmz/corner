@@ -100,7 +100,10 @@ function set.moving(m,f)
             m:at(o,ry(0),function() prop.screen(m,turn) end)
         end
     end
-    if shot.id=="badge" or shot.id=="choose" then m:at(b.badge(f),ry(8),function() prop.badge(m) end) end
+    if shot.id=="badge" or shot.id=="choose" then
+        local o,turn = b.badge(f)
+        m:at(o,turn,function() prop.badge(m) end)
+    end
     if shot.id=="cuff" then
         local spy,gus = d.pose("S",f),d.pose("G",f)
         local time = f-b.at("shot.cuff.start")

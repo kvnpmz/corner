@@ -119,7 +119,7 @@ return {
         },
         bones={
             pick=4, why="The name stands alone and the question stays dry. Shorter pause.",
-            gap=40, direction="He has seen a lot today. This is a new one.",
+            gap=43, direction="He has seen a lot today. This is a new one.",
             reads={
                 "Marv why does Gail have bones?",
                 "Marv, why does Gail have bones?",

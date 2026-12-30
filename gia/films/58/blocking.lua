@@ -17,6 +17,16 @@ local function go(f,name,from,to)
 end
 b.go = go
 
+--- From 0 to 1 at one steady speed, with `up` frames to start and `down` frames to stop.
+local function glide(t,up,down,all)
+    local top = 1/(all-up/2-down/2)
+    if t<=0 then return 0
+    elseif t<up then return top*t*t/(2*up)
+    elseif t<all-down then return top*(t-up/2)
+    elseif t<all then return 1-top*(all-t)^2/(2*down) end
+    return 1
+end
+
 local function during(f,first,last)
     return f>=at(first) and (not last or f<at(last))
 end
@@ -243,24 +253,32 @@ function b.gus(f)
     if shot(f)=="cuff" then return b.cuffing(p,f) end
     local L,R = d.hang(p,1),d.hang(p,-1)
     local shot = shot(f)
-    if shot=="badge" or shot=="look" or shot=="choose" then
+    if shot=="choose" then
+        local o,turn = b.badge(f)
+        R = d.touching("R",o+turn*vec(-.050,0,.040),{-.7,-1,-.1},{.80,.42,.12},turn*vec(.10,.95,-.10),"pinch","pinch")
+    elseif shot=="badge" or shot=="look" then
         local o = b.badge(f)
         R = reach(p,"R",R,1,d.touching("R",o+vec(-.030,.018,-.050),{-.6,-1,-.2},{.25,-.25,.95},{.1,-1,-.1},"flat","fingers"),{0,.05,.05})
     elseif shot=="screen" then
         local o,turn = b.screen(f)
-        local edge = o+vec(0,.53,0)+ry(turn)*vec(-.232,0,.010)
-        local hold = d.touching("L",edge,{.4,-1,-.4},{.10,.20,1},{.92,0,-.2},"hold","palm")
-        local away = go(f,"shot.screen.start",12,19)
-        L = d.blend(hold,{away,d.spec({-.66,1.05,.30},{.4,-1,-.4},{.2,-.4,1},{.6,-.6,0},"loose"),{-.12,0,-.10}})
+        -- He pushes the near edge away and lets go. The screen swings the rest of the way by itself.
+        local flat = o+vec(0,.52,0)+ry(turn)*vec(-.172,0,-.013)
+        local push = d.touching("L",flat,{.4,-1,-.4},{.42,.86,.30},ry(turn)*vec(0,0,1),"flat","palm")
+        L = d.blend(push,{go(f,"shot.screen.start",5,12),d.spec({-.70,1.02,.36},{.4,-1,-.4},{.2,-.4,1},{.6,-.6,0},"loose"),{-.10,.02,-.04}})
     end
     d.repose(p,{L=L,R=R})
     return p
 end
 
+--- It lies on the counter while he lies. By the time she asks, it is on its way back to his pocket, and it stops there.
 b.BADGE = vec(-.600,1.048,.600)
 function b.badge(f)
+    if f>=at("shot.choose.start") then
+        local up = go(f,"shot.choose.start",-3,4)
+        return vec(-.610,mix(1.135,1.205,up),mix(.52,.46,up)),ry(12)*rx(mix(40,62,up))
+    end
     local put = go(f,"shot.badge.start",0,11)
-    return b.BADGE+vec(-.05,.16,-.16)*(1-put)
+    return b.BADGE+vec(-.05,.16,-.16)*(1-put),ry(8)
 end
 
 --- The screen stands on the counter. Its picture faces the clerk until Gus turns it.
@@ -268,7 +286,7 @@ b.SCREEN = vec(-.080,1.043,.720)
 b.DESK = vec(.090,1.043,.760)
 function b.screen(f)
     if shot(f)~="screen" then return b.DESK,17 end
-    return b.SCREEN,mix(14,-180,go(f,"shot.screen.start",2,15))
+    return b.SCREEN,mix(14,180,glide(f-at("shot.screen.start")-1,4,15,21))
 end
 
 --- Her fingers never stop until they do. They start again while the doll pulls.
@@ -413,7 +431,7 @@ function b.apart(k,f)
     local s = k=="G" and 1 or -1
     local sway = .6*sin(f*.075+(s==1 and 0 or 1.7))
     local p = d.perform({x=b.PAIR[k]+s*.165,y=1.045,z=b.PAIR.z,seat=0,hips=-s*4,by=-s*7,bx=-1,bz=-s*(18+sway),
-        yaw=k=="G" and 10 or -7,pitch=k=="G" and 4 or 0,roll=s*(k=="G" and 11 or 9),gazeX=k=="G" and 8 or 0,gazeY=0,blink=k=="G" and b.lid(f) or 0,brow=k=="G" and -.30 or 0,smile=k=="G" and -.55 or 0,jaw=0},f)
+        yaw=k=="G" and 8 or -7,pitch=k=="G" and 0 or 0,roll=s*(k=="G" and 11 or 9),gazeX=k=="G" and 8 or 0,gazeY=0,blink=k=="G" and b.lid(f) or 0,brow=k=="G" and -.06 or 0,smile=k=="G" and -.55 or 0,jaw=0},f)
     p.aim,p.miss = {},{}
     local feet = {}
     for _,q in ipairs{1,-1} do feet[q==1 and "L" or "R"] = {vec(b.PAIR[k]-s*.03+q*.105,.212,b.PAIR.z+.02),ry(q*9),ry(q*4)} end
@@ -433,7 +451,7 @@ function b.apart(k,f)
 end
 
 --- Travellers with suitcases. Their own clocks run down as they pass, so they slow without sliding.
-b.WALK = {{i=3,x=-3.05,z=-3.05,way=1,ink="d2543f",turn=-46},{i=6,x=3.05,z=-3.75,way=-1,ink="2f7f86",turn=40},{i=9,x=4.35,z=-2.95,way=-1,ink="e0a63c",turn=44}}
+b.WALK = {{i=3,x=-2.90,z=-3.75,way=1,ink="d2543f",turn=-66},{i=6,x=3.45,z=-3.75,way=-1,ink="2f7f86",turn=40},{i=9,x=4.35,z=-2.95,way=-1,ink="e0a63c",turn=44}}
 local PERIOD = 30
 function b.passer(w,f)
     local t = f-at("shot.kerb.start")
@@ -498,16 +516,7 @@ end
 
 --- How far the machine has moved up the picture. The bodies stay where they are and everything else goes by.
 function b.edge(f)
-    local t = f-at("shot.belt.start")
-    local up,down,all = 4,16,56
-    local top = 1/(all-up/2-down/2)
-    local u
-    if t<=0 then u = 0
-    elseif t<up then u = top*t*t/(2*up)
-    elseif t<all-down then u = top*(t-up/2)
-    elseif t<all then u = 1-top*(all-t)^2/(2*down)
-    else u = 1 end
-    return -.06+2.10*u
+    return -.06+2.10*glide(f-at("shot.belt.start"),4,16,56)
 end
 
 --- How far the skeleton's jaw hangs open while he talks, from the way his real one moves.

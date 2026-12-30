@@ -293,9 +293,9 @@ function t.kerb(m)
     box(m,-.135,2.86,-1.62,1.80,.355,.10,DEEP,"metal") panel(m,-.135,2.86,-1.565,1.76,.294,"departures")
     for _,s in ipairs(sides) do m:tube({{-.135+s*.74,3.03,-1.62},{-.135+s*.74,3.78,-1.62}},.020,"5b676d","metal",8,.6) end
     -- A gantry over the road says the same to the drivers.
-    for _,z in ipairs{-3.0,3.3} do m:tube({{10.6,0,z},{10.6,5.2,z}},.075,"77838a","metal",10,.6) end
-    m:tube({{10.6,5.1,-3.0},{10.6,5.1,3.3}},.060,"77838a","metal",10,.6)
-    m:at({10.45,4.15,.86},ry(-90),function() box(m,0,0,-.05,3.36,.68,.10,DEEP,"metal") panel(m,0,0,.004,3.28,.56,"departures") end)
+    for _,z in ipairs{-3.0,3.3} do m:tube({{10.6,0,z},{10.6,4.9,z}},.075,"77838a","metal",10,.6) end
+    m:tube({{10.6,4.8,-3.0},{10.6,4.8,3.3}},.060,"77838a","metal",10,.6)
+    m:at({10.45,3.85,.60},ry(-90),function() box(m,0,0,-.05,3.10,.63,.10,DEEP,"metal") panel(m,0,0,.004,3.02,.516,"departures") end)
     m:at({-2.05,.12,-3.7},ry(0),function() m:part("plant",plant) end)
     -- The upper floor and the sky.
     box(m,0,5.6,-5.2,60,3.1,1.0,PEACH)

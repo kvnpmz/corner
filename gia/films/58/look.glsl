@@ -230,8 +230,9 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     int mat=stagePaint(id,c,n,v,loc);
     if(cabin==2 && artist==2 && glow>0.){
         vec3 l=vec3(.10,1.56,.84)-pos; float r=length(l),w=max(0.,dot(n,l/r));
-        c+=vec3(.03,.20,.31)*glow*w*smoothstep(1.3,.35,r);
-        c+=vec3(.04,.26,.38)*glow*pow(1.-max(0.,dot(n,v)),2.)*smoothstep(.0,.5,w);
+        // Her own colours get brighter. Only the edges turn blue.
+        c+=(c*vec3(.86,1.02,1.26)+vec3(0.,.016,.040))*glow*w*smoothstep(1.3,.35,r);
+        c+=vec3(.03,.19,.30)*glow*pow(1.-max(0.,dot(n,v)),2.6)*smoothstep(.0,.5,w);
     }
     return mat;
 }
