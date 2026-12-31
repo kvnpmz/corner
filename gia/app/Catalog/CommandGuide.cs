@@ -39,6 +39,8 @@ public static class CommandGuide
         new("reference","Verify the released cast, voice takes and look"),
         new("story N script|workprint|review","Check current story evidence and listen locally"),
         new("check BATCH","Check the plan and write a separate page for each film"),
+        new("recover BATCH ATTEMPT --sha SHA256 [--line FIRST-LAST]","Check the latest producer file locally without starting production",
+            "For a legacy transcript only, select exact inclusive lines. Include their original line endings in the digest."),
         new("run BATCH","Start or resume the film chats in the background",
             "This starts outside chats. The brief and plan stay fixed after work starts."),
         new("watch BATCH [--minutes MINUTES]","Wait for a change, normally for up to nine minutes"),

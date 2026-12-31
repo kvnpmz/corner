@@ -63,3 +63,9 @@ Feature: Learn from finished films and make a batch for the owner to review
     When the producer assigns each idea to a different writer
     Then each writer sees only the selected inspiration
     And the next plan leaves both ideas out without changing the owner's notes
+
+  @BATCH10 @tested
+  Scenario: Recover a delivered plan after all creative retries were charged
+    Given a stopped ten-film batch with a complete plan inside its last producer log
+    When the owner recovers those exact lines with their SHA-256
+    Then the supervisor can continue the checked plan without another producer call

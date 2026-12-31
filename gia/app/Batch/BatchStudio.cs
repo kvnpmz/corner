@@ -43,6 +43,14 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
         {
             case "status": return Show(name);
             case "check": return Check(name);
+            case "recover":
+                string sha=args.Get("sha") ?? "";
+                if (!int.TryParse(args[2],out int attempt) || attempt<1 || sha.Length!=64 || !sha.All(char.IsAsciiHexDigitLower))
+                    throw Failure.Usage("Give the attempt number and --sha with the full lowercase SHA-256.");
+                var recovered=new BatchTen(store).Recover(name,attempt,sha,args.Get("line"));
+                lines.Add($"Accepted {recovered.O("producer").S("submission")} SHA-256 {recovered.S("plan_sha")} for {name}.");
+                lines.Add($"NEXT: gia batch run {name}");
+                return 0;
             case "run":
                 bool already;
                 using (store.Lock("prepare")) already=runner.Start(name);

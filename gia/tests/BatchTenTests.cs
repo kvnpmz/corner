@@ -62,8 +62,17 @@ internal sealed partial class BatchWorld
               Plan*)
                 echo plan >> sessions
                 printf '%s\n' "${10}" > producer.prompt
-                if [ -f invalid-plan ]; then mv invalid-plan detected; echo '[part9101]'; exit 0; fi
-                cat fixture.toml; exit 0 ;;
+                target=$GIA_PRODUCER_SUBMISSION
+                echo "Reading tools and checking the brief"
+                echo '[part9101]'
+                if [ -f invalid-plan ]; then
+                  mv invalid-plan detected
+                  sed '/^\[part9101\]/a idea = "unknown"' fixture.toml > "$target.tmp"
+                else
+                  cp fixture.toml "$target.tmp"
+                fi
+                mv "$target.tmp" "$target"
+                echo "Saved the plan"; exit 0 ;;
             esac
             n=$(printf '%s' "$7" | cut -d- -f2)
             if [ -e serial ]; then
@@ -203,6 +212,11 @@ public sealed class BatchTenTests
         Assert.All(all.O("episodes"),row=>Assert.NotNull(row.Value!["finished"]));
         Assert.Equal(2,w.Rows("sessions").Count(s=>s=="plan"));
         Assert.Equal(1,all.I("plan_errors"));
+        var invalid=Assert.Single(all.A("previous_plans")).Obj();
+        Assert.Equal("validation",invalid.S("issue_kind"));
+        Assert.Contains("unknown or reserved idea",invalid.S("issue"));
+        Assert.Equal("producer-1.toml",invalid.S("submission"));
+        Assert.Equal("producer-2.toml",all.O("producer").S("submission"));
         Assert.Equal("primary-9110-undelivered",Assert.Single(all.O("episodes").O("9110").A("sessions")).Obj().S("id"));
         Assert.Equal(w.Rows("sessions").Length,all.I("calls"));
         Assert.Equal(w.Rows("sessions").Length,w.Rows("profiles").Length);
@@ -235,6 +249,7 @@ public sealed class BatchTenTests
         w.History(days:8);
         w.Capture(BatchStore.Local(DateTimeOffset.UtcNow).AddHours(-1),sites:["youtube","instagram"]);
         w.Inspiration();
+        w.Set(".gitignore",BatchWorld.Overlays);
         string id=Files.Digest("instagram:signal");
         w.Set("fixture.toml",w.Text("fixture.toml").Replace("[part9101]",$"[part9101]\nidea = \"{id}\""));
         w.TenClient("ten",BatchWorld.Ten);
@@ -243,6 +258,15 @@ public sealed class BatchTenTests
         var lesson=batch.A("lessons").Select(Data.Obj).Single(k=>k.S("key")=="early-goon");
         Assert.Equal(["youtube"],lesson.A("platforms").Strings());
         string prompt=w.Text("producer.prompt");
+        string file=w.InBatch("producer-1.toml",BatchWorld.Ten);
+        Assert.Contains(file,prompt);
+        Assert.Contains("Reading tools",File.ReadAllText(w.InBatch("producer-1.txt",BatchWorld.Ten)));
+        Assert.Equal(w.Text("fixture.toml"),File.ReadAllText(file));
+        Assert.Equal(Files.Sha(file),batch.O("producer").S("submission_sha"));
+        Assert.Equal(batch.O("producer").S("id"),batch.S("plan_producer"));
+        Assert.Equal(Files.Sha(file),batch.S("plan_sha"));
+        Assert.Equal(Files.Sha(file),Files.Sha(w.InBatch(BatchPlans.Plan,BatchWorld.Ten)));
+        if (OperatingSystem.IsLinux()) Assert.Equal(UnixFileMode.UserRead|UnixFileMode.UserWrite,File.GetUnixFileMode(file));
         Assert.Contains(lesson.S("change"),prompt);
         Assert.Contains(BatchWorld.Device,prompt);
         Assert.Contains(id,prompt);

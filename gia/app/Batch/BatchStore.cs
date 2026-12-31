@@ -144,12 +144,12 @@ public sealed class BatchStore
         finally { File.Delete(temp); }
     }
 
-    public string Write(string path,string text)
+    public string Write(string path,string text,bool replace=true)
     {
         path=PathAt(path);
         _=Existing(path);
         Folder(Path.GetDirectoryName(path)!);
-        Replace(path,text,true);
+        Replace(path,text,replace);
         return path;
     }
 

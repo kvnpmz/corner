@@ -20,6 +20,7 @@ public static class BatchCommand
             "posts"=>ctx.Parse("all"),
             "reference" or "story" or "open" or "history"=>ctx.Parse(),
             "ten"=>ctx.Parse("dry-run","request"),
+            "recover"=>ctx.Parse("","sha line"),
             "prepare"=>ctx.Parse("","lanes"),
             "refresh"=>ctx.Parse("collect","wait"),
             "describe"=>ctx.Parse("missing"),
@@ -27,7 +28,7 @@ public static class BatchCommand
             "stop"=>ctx.Parse("now"),
             "learn" or "stories" or "film" or "reject" or "status" or "check" or "report" or "run" or "work" or "drop" or
                 "produce" or "revise"=>ctx.Parse(),
-            _=>throw Failure.Usage("Choose status, prepare, check, run, watch, stop, drop, report, learn, refresh, describe, film, stories, posts, confirm, reject, link, ask, question, replay, produce or revise")
+            _=>throw Failure.Usage("Choose status, prepare, check, recover, run, watch, stop, drop, report, learn, refresh, describe, film, stories, posts, confirm, reject, link, ask, question, replay, produce or revise")
         };
         switch (command)
         {
@@ -41,7 +42,7 @@ public static class BatchCommand
             case "prepare": args.Require(2,int.MaxValue); break;
             case "ask": args.Require(1,3); break;
             case "produce": args.Require(2,4); break;
-            case "story": case "revise": args.Require(3); break;
+            case "story": case "revise": case "recover": args.Require(3); break;
             default: args.Require(2); break;
         }
         string Required(string name) => args.Get(name) ?? throw Failure.Usage($"--{name} is required");

@@ -8,6 +8,10 @@ For a supervised run to review use `gia batch ten PARTS --request "owner’s exa
 
 Use `gia batch status NAME`, `gia batch stop NAME` to pause new starts and `gia batch run NAME` to resume. Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number. See [playlists](../PLAYLISTS.md) or run `gia batch open latest`. Only the owner approves each full hash.
 
+Each producer saves a private `producer-N.toml`. Its `.txt` and `.err` logs stay separate. Only a complete plan that fails the planning rules uses a creative retry. Each chat still uses a call.
+
+For a stopped batch still in planning, `gia batch recover NAME N --sha SHA256` checks the latest producer file and stops before production. Use the attempt number and full lowercase digest. For a legacy submission in `producer-N.txt`, add `--line FIRST-LAST` and hash exactly those lines, counting from 1 and including their original line endings. Recovery keeps the call counts, retries and deadline. Resume an accepted plan with `gia batch run NAME`.
+
 ## Production models
 
 GIA starts with Astra. If a production chat reports a quota limit, Opus can continue the unfinished work. Chats already running keep their assignments. Once Astra’s reset time passes it gets the next available job. A failed check, a timeout or an ordinary error does not trigger the switch.

@@ -189,24 +189,34 @@ public sealed partial class BatchPlans
         return string.Join('\n',lines)+"\n";
     }
 
-    public JsonObject Check(string name,string? submitted=null)
+    public JsonObject Check(string name) => Check(name,null);
+
+    internal JsonObject Check(string name,string? producerId,string? expected=null,string? lines=null)
     {
         var batch=Load(name) ?? throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first.");
         if (batch.S("state") is not ("planning" or "planned")) throw new Failure($"Batch {name} has started, so its plan is fixed.");
+        bool ten=batch.S("contract")==BatchTen.Contract;
+        if (ten!=(producerId!=null) || ten && batch.S("state")!="planning")
+            throw Failure.Refuse("Only a current producer submission can enter the checked plan.");
         BatchReference.Current(batch,this,store.Context.Home);
-        if (batch.S("contract")==BatchTen.Contract && (submitted==null || submitted!=Files.Sha(Home(name,Plan))))
-            throw new Failure("Only a current producer submission can enter the checked plan.");
-        var plan=ReadPlan(name);
+        var submitted=producerId==null ? null : ReadSubmission(batch,producerId,expected,lines);
+        var plan=submitted?.Plan ?? ReadPlan(name);
         var found=store.Load(Home(name,BatchLearn.Findings)).Obj();
         using var guard=store.Lock("learn");
         var saved=records.Everything();
         var wrong=Problems(batch,plan,saved);
-        if (wrong.Length>0) throw new Failure("The plan is not ready:\n- "+string.Join("\n- ",wrong));
+        if (wrong.Length>0)
+        {
+            string message="The plan is not ready:\n- "+string.Join("\n- ",wrong);
+            if (ten) throw new SubmissionFailure(message,creative:true);
+            throw new Failure(message);
+        }
         var asked=new BatchLearn(store).Questions();
         var numbers=batch.O("episodes").Keys().Select(int.Parse).ToArray();
         foreach (int n in numbers)
             if (BatchFilm.Master(store.Context,n)!=null || saved.GetValueOrDefault(n)?.O("film").S("state")=="released")
                 throw new Failure($"Part {n} is not free. It has already been released.");
+        if (submitted!=null) PublishSubmission(batch,submitted);
         foreach (int n in numbers)
         {
             var entry=plan.O($"part{n}");
@@ -232,11 +242,7 @@ public sealed partial class BatchPlans
             }
             records.Plan(n,intended);
         }
-        if (batch.S("contract")==BatchTen.Contract)
-        {
-            if (submitted!=Files.Sha(Home(name,Plan))) throw new Failure("The producer submission changed during checks.");
-            batch["plan_sha"]=submitted;
-        }
+        if (submitted!=null) VerifySubmission(name,submitted);
         batch["state"]="planned";
         batch["planned"]=BatchStore.Iso(store.Now);
         Save(batch);
