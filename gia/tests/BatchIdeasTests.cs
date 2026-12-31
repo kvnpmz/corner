@@ -6,7 +6,7 @@ internal sealed partial class BatchWorld
 {
     public const string Device="Trying to hide an embarrassing purchase forces someone to prove it happened.";
     public const string Personal="Gus brings a pelican to the laundromat.";
-    public const string Overlays="private/instagram/overlays.csv";
+    public const string Overlays="library/instagram/overlays.csv";
     public string Concepts => Files.Inside(workspace,"instagram_ideas","videos","_corner_index","concepts.json");
 
     public void Inspiration()

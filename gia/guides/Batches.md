@@ -59,7 +59,7 @@ The daily brief uses each platform’s last successful reading within the config
 
 ## Where ideas come from
 
-Learning and planning match `private/instagram/overlays.csv` to `../instagram_ideas/videos/_corner_index/concepts.json` by post ID. GIA keeps the index in private `learning/inspiration.json` and reuses unchanged entries. Update the source files as new captions and concepts arrive. No video scan is needed.
+Learning and planning match `library/instagram/overlays.csv` to `../instagram_ideas/videos/_corner_index/concepts.json` by post ID. GIA keeps the index in private `learning/inspiration.json` and reuses unchanged entries. Update the source files as new captions and concepts arrive. No video scan is needed.
 
 Plans offer up to four ideas. Unused personal ideas from [IDEAS.md](IDEAS.md) come first, in the owner’s words. The other suggestions describe how a joke works. GIA checks earlier stories and skips marked, duplicate and already assigned ideas. The selected turn goes to the writer for a new plot and original lines.
 

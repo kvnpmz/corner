@@ -38,7 +38,7 @@ internal sealed class BatchIdeas(BatchStore store,string? guides=null,string? fo
     public JsonObject Index()
     {
         string guide=Files.Inside(guides ?? store.Context.PathTo("guides"),"IDEAS.md");
-        string csv=store.Context.PathTo("private","instagram","overlays.csv");
+        string csv=store.Context.PathTo("library","instagram","overlays.csv");
         string collection=folder ?? Files.Inside(Path.GetDirectoryName(store.Root)!,"instagram_ideas");
         string json=Files.Inside(collection,"videos","_corner_index","concepts.json");
         static string Hash(string file) => BatchStore.Existing(file)==null ? "" : Files.Sha(file);
