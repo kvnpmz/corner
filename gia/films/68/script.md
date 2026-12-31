@@ -46,3 +46,9 @@ Gus comes up on the other side of the pink raft. His bucket sails on by.
 **M / rhyme** I goon for me. You float for free.
 
 Gus silently takes a second handle.
+
+Marv keeps one hand on the raft. With the other he raises an orange flare pistol and fires into open sky, away from them both. A small pop. The flare blooms into three bright lines of skywriting.
+
+SEND
+MORE
+LOTION

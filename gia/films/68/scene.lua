@@ -1,4 +1,5 @@
 local crew=require("crew")
+local flare=require("flare")
 local shots={}
 local function lens(id,time,cast,view,sub)
     local people=cast=="MG" and {"G","M"} or cast and {cast} or array{}
@@ -28,7 +29,9 @@ local cameras={
  rescue={.083,1.34,1.421,-.361,1.18,.126,40},
  hero={-.26,1.369,1.305,.357,1.19,.092,34},
  thanks={.322,1.33,1.104,-.349,1.23,.046,30},
- ender={-.26,1.33,1.19,-.418,1.125,.132,43}
+ ender={-.26,1.33,1.19,-.418,1.125,.132,43},
+ signal={.83,1.236,1.86,.57,1.312,.075,41},
+ sky=flare.sky
 }
 lens("scoop",0,"G","scoop")
 lens("dinghy",39,"MG","pair")
@@ -64,8 +67,10 @@ lens("friends",1386,"MG","drift")
 lens("forhim",1446,"G","thanks")
 lens("free",1509,"M","hero")
 lens("again",1572,"G","ender")
+lens("signal",1620,"M","signal")
+lens("request",flare.cut,nil,"sky")
 return {
- version=1,title="Some Assembly Required",["end"]="line.rhyme.end+49",shots=shots,cameras=cameras,base=crew.base,
+ version=1,title="Some Assembly Required",["end"]=1776,moments={bang=flare.fire},shots=shots,cameras=cameras,base=crew.base,
  actors=ordered{"M",{sit={.425,-.146,-22},idle="calm"},"G",{sit={-.425,-.146,22},idle="still"}},
  subtitles={sinking={"We're sinking, Marv.","Let the goon lotion go."},bail={"We're 3 miles from shore.","Grab a bucket and help me bail."},rhyme={"I goon for me.","You float for free."}},
  actions={{"beat","G","blink",595},{"wait","M","blink",672},{"settles","G","blink",1574}}

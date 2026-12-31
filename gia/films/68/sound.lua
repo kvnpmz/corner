@@ -108,5 +108,16 @@ function mix.design(s)
     wash(1581,-35,.51,-.2,1.41,7)
     thud(1607,247,-28,-.2)
     pop(1612,367,-35,-.1)
+    local air=s.clock((s.samples-1617*s.spf)/s.rate)
+    for _,pan in ipairs{-.55,.55} do
+        local wind=s.air(r,#air,84,415)*(.78+.18*s.sin(air*1.08+pan))
+        local lap=s.air(r,#air,375,2950)*(.61+.16*s.sin(air*4.22+4*pan))
+        s.add("atmosphere",wind+.43*lap,{frame=1617,db=-45.1,pan=pan,fade=.103})
+    end
+    wash(1622,-41,.56,.27,1.7,4)
+    local shot=s.raw("marv_pistol/sync.wav")
+    local report=s.slice(shot,31*s.spf-240,40*s.spf)
+    s.add("foley",report*s.exp(-8*s.time(report)),{frame="moment.bang",offset=-240,db=-22.5,pan=.18,fade=.003})
+    wash(1717,-46,1.53,-.19,1.1,4)
 end
 return mix

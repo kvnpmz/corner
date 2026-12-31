@@ -1,9 +1,11 @@
 local checks={cast=ordered{"M","shirt","G","shirt"},hidden={drifter="The isolated pink jug is in focus in front of the hand on the bucket.",lift="Marv lifts the jug into the foreground.",closed="Close on cap, wrist and handle.",tie="Marv draws the line tight.",tide="Water laps at the rim.",catchhold="Gus grips the handle at the waterline."}}
 local d=require("house.drawing")
 local gear=require("gear")
+local flare=require("flare")
 checks.silence={{"dialogue","line.morning.end+2","line.hold.start-1"},{"dialogue","line.rhyme.end+2"}}
 checks.audible={{"foley","shot.under.start","shot.takeit.start"},{"foley",1607*1600,1619*1600}}
-checks.match={17,357,400,522,1084,1227,1316,1537,1616}
+checks.match={17,357,400,522,1084,1227,1316,1537,1616,flare.fire,1716}
+checks.lands={{"foley","moment.bang"}}
 
 --- Given four rows of six, when the hull goes under, then the caps stay separate above the water.
 function checks.test_raft(play)
@@ -60,6 +62,36 @@ function checks.test_wrists(play)
     local report=string.format("Gus bends his wrist at most %.1f degrees at frame %d",worst,frame)
     assert(worst<39,report)
     return "PASS "..report
+end
+
+--- Given Gus on the left, when Marv raises the launcher on the right, then the barrel points up and away and the raft stays in his other hand.
+function checks.test_signal(play)
+    local err,bend,at=0,0,0
+    local contact=0
+    for f=1620,flare.cut-1 do
+        local p=play.pose("M",f)
+        local wrist,r=flare.pose(f)
+        local muzzle,aim=flare.muzzle(f)
+        local elbow=p.P["lowerarm01.L"]
+        local hand=p.P["wrist.L"]
+        local joint=deg(acos(clip(dot(norm(hand-elbow),norm(p.P["finger3-1.L"]-hand)),-1,1)))
+        if joint>bend then bend,at=joint,f end
+        err=math.max(err,length(wrist-hand))
+        local grip=r.T*(d.grip(p,"L",{3,4,5})-wrist)
+        local dist=length(grip-vec(.065,-.016,.036))
+        contact=math.max(contact,dist)
+        local a=gear.grid(f,5,1)
+        assert(length(d.grip(p,"R",{2,3,4})-a)<.016,"Lost raft at "..f)
+        assert(aim.x>0 and aim.y>.5 and muzzle.x>p.P.head.x+.28,"Aim at "..f)
+        if f==flare.fire then
+            assert(muzzle.y>p.P.head.y+.2 and aim.y>.92,"Keep the shot clear of Marv")
+            assert(play.shot(f).id=="signal" and play.N<1800,"Keep Marv on screen and cut under a minute")
+        end
+    end
+    assert(err<.002,"Lost launcher by "..err)
+    assert(bend<36,"Bent left wrist at "..at)
+    assert(contact<.022,"Fingertips away from stock by "..contact)
+    return string.format("PASS skyward at %d, wrist at most %.1f degrees at %d, finger centre within %.1f mm of stock face",flare.fire,bend,at,1000*contact)
 end
 
 function checks.constraints(play,c)

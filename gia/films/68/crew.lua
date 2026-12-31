@@ -1,5 +1,6 @@
 local d=require("house.drawing")
 local gear=require("gear")
+local flare=require("flare")
 local crew={}
 local performance={
 G={
@@ -43,8 +44,14 @@ M={
     {1382,-21,1,-23,1,.06,1,1},{1460,-21,3,-21,1,.05,-2,2},{1511,-22,1,-23,2,.08,-2,1},
     {1539,-22,0,-21,2,.01,0,1},{1568,-21,1,-22,1,-.06,0,2},{1617,-14,8,-15,-12,0,0,3}
 }}
+local signal={
+    {1572,-21,1,-22,1,-.06,0,2},{1617,12,11,19,-11,0,0,4},
+    {1623,14,10,20,-7,-.06,1,4},{1630,17,5,19,4,-.09,1,2},
+    {1642,24,-5,18,6,-.04,0,0},{1655,25,-6,18,6,-.06,0,0},
+    {1660,25,-7,16,7,-.1,-1,-1},{1669,24,-11,15,8,-.06,0,0}
+}
 function crew.base(k,f)
-    local y,p,gx,gy,brow,roll,lean=keys(f,performance[k])
+    local y,p,gx,gy,brow,roll,lean=keys(f,k=="M" and f>=1572 and signal or performance[k])
     local beat=k=="G" and 0 or 17
     local reach=k=="M" and (ease(f,343,370)-ease(f,382,405)) or 0
     local sweep=k=="G" and (ease(f,326,344)-ease(f,365,392)) or 0
@@ -56,9 +63,10 @@ function crew.base(k,f)
     p=p-reach*6-down*3-shift*5
     gy=gy+down*8
     local bob=ease(f,1229,1265)*sin(f*.105+beat*.032)*1.5
-    return {yaw=y,by=reach*15-sweep*17, pitch=p+bob,gazeX=gx,gazeY=gy,brow=brow,roll=roll,bx=lean,bz=1.6*sin(.074*f+beat*.03)+.53*sin(.154*f),
+    local turn=k=="M" and 18*ease(f,1586,1640) or 0
+    return {yaw=y,by=reach*15-sweep*17+turn, pitch=p+bob,gazeX=gx,gazeY=gy,brow=brow,roll=roll,bx=lean,bz=1.6*sin(.074*f+beat*.03)+.53*sin(.154*f),
        smile=k=="G" and .17*(ease(f,1406,1470)-ease(f,1519,1537)) or .01,
-       blink=k=="G" and .97*pulse(f,1322,5) or .78*pulse(f,1247,4)}
+       blink=k=="G" and .97*pulse(f,1322,5) or .78*pulse(f,1247,4)+.71*pulse(f,flare.fire+2,2)}
 end
 
 local function around(side,p,r,direction)
@@ -101,6 +109,7 @@ function crew.pose(k,f)
                 local dir=s=="R" and -1 or 1
                 arm[s]=d.blend(d.thigh(p,dir,"rest",.19,.123,.29,.22),{ease(f,1219,1260),around(s,x,w)})
             end
+            if f>=1620 then arm.L=flare.hold(f) end
         end
     end
     return d.repose(p,arm)
