@@ -57,6 +57,7 @@ internal sealed partial class BatchWorld
             case "$1" in
             """));
         Tool("goose",$$"""
+            printf '%s %s %s\n' "$3" "$5" "$GIA_BATCH_REVIEW_ONLY" >> profiles
             case "$7" in
               Plan*)
                 echo plan >> sessions
@@ -135,6 +136,8 @@ public sealed class BatchTenTests
         if (!Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"))) return;
         using var w=new BatchWorld(false);
         w.StandIns();
+        string config=w.Text("gia.toml");
+        w.Set("gia.toml",config+"production_provider = \"provider-a\"\nproduction_model = \"model-a\"");
         w.Set("invalid-plan");
         w.Set("delay9101");
         w.Set("quota9102");
@@ -146,6 +149,17 @@ public sealed class BatchTenTests
         Files.Write(direction,"corrupt");
         w.Until(()=>w.Plans.Load(name)!.N("pause")>0,20,name);
         w.Interrupt(name);
+        w.Set("gia.toml",config+"production_provider = \"provider-b\"\nproduction_model = \"model-b\"");
+        var next=new BatchTen(w.Place()).Budget();
+        Assert.Equal("provider-b",next.S("provider"));
+        Assert.Equal("model-b",next.S("model"));
+        var stopped=w.Plans.Load(name)!;
+        var broken=stopped.DeepClone().Obj();
+        broken.O("budget").Remove("provider");
+        w.Plans.Save(broken);
+        var problem=Assert.Throws<Failure>(()=>new BatchTen(w.Place()).Begin(name,null,[],()=>{}));
+        Assert.Contains("Incomplete saved production provider",problem.Message);
+        w.Plans.Save(stopped);
         w.TenClient("run",name);
         var partial=w.Finish(name,80);
         Assert.Equal(9,partial.O("episodes").Count(k=>k.Value!["finished"]!=null));
@@ -168,6 +182,8 @@ public sealed class BatchTenTests
         Assert.Equal(1,all.I("plan_errors"));
         Assert.Equal("primary-9110-undelivered",Assert.Single(all.O("episodes").O("9110").A("sessions")).Obj().S("id"));
         Assert.Equal(w.Rows("sessions").Length,all.I("calls"));
+        Assert.Equal(w.Rows("sessions").Length,w.Rows("profiles").Length);
+        Assert.All(w.Rows("profiles"),row=>Assert.Equal("provider-a model-a 1",row));
         Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9101"));
         Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9110"));
         var path=w.InBatch(BatchPlans.State,name);
@@ -196,6 +212,7 @@ public sealed class BatchTenTests
         w.TenClient("ten",BatchWorld.Ten);
         var batch=w.Finish(BatchWorld.Ten,80);
         Assert.Equal(11,w.Rows("sessions").Length);
+        Assert.All(w.Rows("profiles"),row=>Assert.Equal("codex-acp gpt-6.3-astra 1",row));
         var audit=Files.Load(w.InBatch("production.json",BatchWorld.Ten)).Obj();
         Assert.Equal(10,audit.A("sessions").Count);
         Assert.True(audit.O("operations").N("elapsed_seconds")>=0);
@@ -214,12 +231,18 @@ public sealed class BatchTenTests
         Assert.Contains("Review 10",w.TenClient("open","latest"));
         Assert.Contains("9102",w.TenClient("open","9102"));
         Assert.Contains("Review 10",w.TenClient("open",BatchWorld.Ten));
+        // Simulate a legacy budget. A later local preference must not change its repair worker.
+        batch.O("budget").Remove("provider");
+        batch.O("budget").Remove("model");
+        w.Plans.Save(batch);
+        w.Set("gia.toml",w.Text("gia.toml")+"production_provider = \"provider-b\"\nproduction_model = \"model-b\"");
         w.Set("note","Change the sound of the door.");
         w.TenClient("revise","9102",w.At("note"));
         var revised=w.Finish(BatchWorld.Ten,60);
         Assert.Equal(1,batch.O("episodes").Count(k=>k.Value.Obj().O("finished").S("sha256")!=revised.O("episodes").O(k.Key).O("finished").S("sha256")));
         w.TenClient("revise","9102",w.At("note"));
         Assert.Equal(12,w.Rows("sessions").Length);
+        Assert.Equal("codex-acp gpt-6.3-astra 1",w.Rows("profiles").Last());
         var story=new BatchStory(w.Store,9101);
         story.Check("review");
         string audio=w.Store.PathAt("hands_off","part9101","listen-"+Files.Digest("early 9101\n")+".json");

@@ -8,7 +8,7 @@ namespace Gia;
 /// Start GIA in the same project, keeping live clients and detached batch workers separate.
 internal sealed class BatchServices(BatchStore store)
 {
-    Context Context => store.Context;
+    internal Context Context => store.Context;
     string Gateway => Context.Settings.Text("batch.gateway");
     public IBatchChat Chat
     {

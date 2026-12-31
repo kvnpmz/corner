@@ -8,6 +8,8 @@ For a supervised run to review use `gia batch ten PARTS --request "owner’s exa
 
 Use `gia batch status NAME`, `gia batch stop NAME` to pause new starts and `gia batch run NAME` to resume. Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number. See [playlists](../PLAYLISTS.md) or run `gia batch open latest`. Only the owner approves each full hash.
 
+Each ten-film batch saves its production provider and model. Resumes and revisions use that saved pair. To change the defaults for future runs, set `production_provider` and `production_model` under `[batch]` in `gia.toml`. Older runs without either field use `codex-acp` and `gpt-6.3-astra`. Description, hearing and viewing settings are separate.
+
 ## Your part
 
 Post the films as usual. Films posted on the same day make the best comparisons. Run `gia numbers` on the host PC or let its scheduled job run each day. Firefox works in the background with a temporary copy of your signed-in profile. You can read an existing report with `gia numbers report`.

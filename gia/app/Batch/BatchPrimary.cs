@@ -22,6 +22,7 @@ public sealed partial class BatchHands
         if (batch.S("contract")!=BatchTen.Contract || !mine.B("primary") || batch.S("state")!="started")
             throw new Failure("No scheduled primary session.");
         BatchReference.Current(batch,plans,store.Context.Home);
+        var profile=ProductionChat.Saved(batch.O("budget"));
         var session=mine.A("sessions").Last().Obj();
         string id=session.S("id");
         if (id!=fields[1] || session["ended"]!=null || mine["finished"]!=null || !new BatchRunner(store).Running(name))
@@ -53,7 +54,7 @@ public sealed partial class BatchHands
         int code;
         try
         {
-            var info=services.Chat.Start(store.Context,BatchTen.Provider,BatchTen.Model,id,text);
+            var info=profile.Start(services,id,text);
             code=services.Logged(info,remaining,output,errors);
         }
         finally { HandBack(); }

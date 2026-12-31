@@ -7,7 +7,6 @@ namespace Gia;
 public sealed partial class BatchHands(BatchStore store,int part)
 {
     public const int Busy=75;
-    const string ChatProvider="codex-acp",ChatModel="gpt-6.3-astra";
     readonly BatchServices services=new(store);
     readonly BatchPlans plans=new(store);
     readonly string number=part>0 ? part.ToString() : throw Failure.Usage("Give a positive film number.");
@@ -33,7 +32,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
         throw new Failure(reason);
     }
 
-    void Chat(string label,string file,double seconds,string provider,string model,string title,string text)
+    void Chat(string label,string file,double seconds,string title,string text)
     {
         if (Written(At(file+".txt")))
         {
@@ -44,7 +43,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
                     File.Move(original,At($"{file}.try{trial}"+extension));
         }
         Note($"{label} chat starts: {text.Split('\n',2)[0]}");
-        var info=services.Chat.Start(store.Context,provider,model,title,text);
+        var info=ProductionChat.Current(store.Context).Start(services,title,text);
         int code=services.Logged(info,seconds,At(file+".txt"),At(file+".err"));
         Note($"{label} chat ended with code {code}");
     }
@@ -52,7 +51,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
     void WriteScript(string direction)
     {
         if (Written(plans.Script(part))) { Note("keeping the script that is there"); return; }
-        Chat("writing","1_writing",Timeout("WRITE",1500),ChatProvider,ChatModel,"Write "+Title,
+        Chat("writing","1_writing",Timeout("WRITE",1500),"Write "+Title,
             $"Write {Title} on your own, following {Guide("WRITE_ALONE")}.{direction}");
         if (!Written(plans.Script(part))) Stop($"no script at films/{part}/script.md");
     }
@@ -60,7 +59,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
     void WriteBrief(string direction)
     {
         if (Written(plans.Brief(part))) { Note("keeping the brief that is there"); return; }
-        Chat("planning","2_planning",Timeout("PLAN",1800),ChatProvider,ChatModel,"Plan "+Title,
+        Chat("planning","2_planning",Timeout("PLAN",1800),"Plan "+Title,
             $"Plan {Title} using {plans.Script(part)}, following {Guide("PLAN_ALONE")}.{direction}");
         if (!Written(plans.Brief(part))) Stop($"no brief at films/{part}/brief.md");
     }
@@ -81,7 +80,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
         if (HasMovie()) { Note("keeping the review movie that is there"); return; }
         string kickoff=Answer(services.Run("prompt","produce",number));
         if (!kickoff.StartsWith("Make ",StringComparison.Ordinal)) Stop("gia prompt produce gave no kickoff line");
-        Chat("build","3_build",Timeout("BUILD",7200),ChatProvider,ChatModel,"Make "+Title,kickoff);
+        Chat("build","3_build",Timeout("BUILD",7200),"Make "+Title,kickoff);
         if (!HasMovie()) Stop("the build chat ended without a finished review movie");
     }
 
@@ -111,7 +110,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
             string message=Repair(notes);
             if (!message.StartsWith("Continue ",StringComparison.Ordinal)) { Note("it cannot go back for a repair now"); return; }
             string name="Continue "+Title+(count==1 ? "" : $" repair {count}");
-            Chat("repair","4_repair",Timeout("BUILD",7200),ChatProvider,ChatModel,name,message);
+            Chat("repair","4_repair",Timeout("BUILD",7200),name,message);
             if (!HasMovie()) Stop("the repair chat ended without a finished review movie");
         }
         Note("something is still broken after two repairs");
@@ -187,7 +186,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
         string kick=store.Write(At($"revision_{round}_kickoff.txt"),Repair(path,error));
         if (!Written(kick)) Stop($"gia prompt iterate gave no kickoff, see revision_{round}.err");
         Note("revision chat starts: "+name);
-        var info=services.Chat.Start(store.Context,ChatProvider,ChatModel,name,File.ReadAllText(kick));
+        var info=ProductionChat.Current(store.Context).Start(services,name,File.ReadAllText(kick));
         int code=services.Logged(info,7200,At($"revision_{round}.txt"),error,File.ReadAllText(error));
         Note($"revision chat ended with code {code}");
         _=HasMovie();
