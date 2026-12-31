@@ -129,7 +129,7 @@ public sealed class VoiceSteps : IDisposable
     {
         string root = film.Folder;
         string tools = Path.Combine(root,"tools/pocket-tts");
-        string engine = Path.Combine(root,"corner/engine");
+        string engine = Path.Combine(root,"archive/python-corner/corner/engine");
         Directory.CreateDirectory(tools);
         Directory.CreateDirectory(engine);
         string source = Path.GetDirectoryName(film.Context.Settings.Text("paths.pocket_tts"))!;
