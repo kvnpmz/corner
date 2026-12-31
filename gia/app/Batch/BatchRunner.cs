@@ -42,17 +42,17 @@ public sealed partial class BatchRunner(BatchStore store)
     internal static JsonObject? Ready(BatchStore store,int n,JsonObject says)
     {
         string stage=says.S("stage");
-        if (says.I("exit")!=0 || stage is not ("candidate-ready" or "releasing" or "released")) return null;
+        if (says.I("exit")!=0 || !says.B("ok",true) || stage is not ("candidate-ready" or "releasing" or "released")) return null;
         bool master=stage=="released";
         var movie=says.O(master ? "master" : "candidate");
-        if (movie[master ? "verified" : "sidecar_ok"] is JsonNode ok && !ok.Bool()) return null;
+        if (movie[master ? "verified" : "sidecar_ok"]?.GetValueKind()!=System.Text.Json.JsonValueKind.True) return null;
         var media=says["media"] as JsonObject ?? [];
         string path=movie.S("path");
-        if (path=="") path=media.S("path");
         if (path=="") return null;
         string real=store.Context.PathTo(Path.GetFullPath(path,store.Root));
         string expected=master ? ReleaseFiles.Master(store.Context,n) : ReleaseFiles.Candidate(store.Context,n);
         if (real!=expected || Existing(real)==null) return null;
+        if (media.S("path") is {Length:>0} source && Path.GetFullPath(source,store.Root)!=expected) return null;
         string sha=movie.S("sha256");
         if (sha!=Files.Sha(real)) return null;
         return Data.Object(new { movie=path,sha256=sha,seconds=Rounded(media["duration"]?.Num() ?? 0,2) });
@@ -270,7 +270,7 @@ public sealed partial class BatchRunner(BatchStore store)
                 if (latest!=shown)
                 {
                     plans.Save(batch);
-                    if (ten) new BatchShelf(store).Refresh(batch);
+                    if (ten && !finished) new BatchShelf(store).Refresh(batch);
                     shown=latest;
                 }
                 if (jobs.Count==0 && (stop!="" || finished))

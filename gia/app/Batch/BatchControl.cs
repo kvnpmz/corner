@@ -133,24 +133,47 @@ public sealed partial class BatchRunner
         return unfinished;
     }
 
-    public IEnumerable<string> Rows(JsonObject batch)
+    internal (JsonObject? Review,string Text) Current(int n,JsonObject mine)
+    {
+        const string unavailable="previously completed, review movie unavailable or unverified";
+        try
+        {
+            var status=services.Reply("status",n.ToString());
+            if (status.I("exit")==0 && status.S("stage")=="releasing")
+                return (null,$"release in progress, check gia release {n} --status");
+            var movie=Ready(store,n,status);
+            if (movie==null) return (null,unavailable);
+            if (status.S("stage")=="released") return (null,"released, verified master");
+            if (movie.S("sha256")!=mine.O("finished").S("sha256"))
+                return (null,$"It was changed after this batch finished it. Current SHA-256 `{movie.S("sha256")}` is not for approval.");
+            if (mine.B("primary")) new BatchStory(store,n).Check("review");
+            return (movie,$"review movie ready, {movie.N("seconds"):F1} s");
+        }
+        catch (Exception e) when (ReviewFiles.Missing(e)) { return (null,unavailable); }
+    }
+
+    public IEnumerable<string> Rows(JsonObject batch) => ReportRows(batch).Select(row=>row.Text);
+
+    internal IEnumerable<(int Part,string Text,JsonObject? Review)> ReportRows(JsonObject batch)
     {
         bool alive=Running(batch.S("name"));
         foreach (var (n,item) in batch.O("episodes"))
         {
+            int part=int.Parse(n);
             var mine=item.Obj();
+            JsonObject? review=null;
             string text;
             if (alive && batch.O("now")[n] is JsonObject job)
                 text=$"{Stages[job.S("step")]}, {(Now-job.N("since"))/60:F0} min so far";
             else if (mine.S("stopped")!="") text="stopped: "+mine.S("stopped");
-            else if (mine["finished"] is JsonObject finished) text=$"review movie ready, {finished.N("seconds"):F1} s";
+            else if (mine["finished"] is JsonObject) (review,text)=Current(part,mine);
             else if (mine.N("wait_until")>Now) text=$"waits {(mine.N("wait_until")-Now)/60:F0} min before the next try";
-            else text=Stage(int.Parse(n),mine) switch
+            else text=Stage(part,mine) switch
             {
                 "primary"=>"waiting for a film slot","write"=>"not started","plan"=>"script ready, the brief comes next","build"=>"brief ready, waits for its turn",
                 _=>"waiting for the description"
             };
-            yield return $"Part {n}: {text}";
+            yield return (part,$"Part {n}: {text}",review);
         }
     }
 

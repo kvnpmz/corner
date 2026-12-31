@@ -34,18 +34,19 @@ public sealed class BatchShelf(BatchStore store)
         var batch=plans.Load(name);
         if (batch==null && int.TryParse(name,out int n))
             batch=plans.Everything().LastOrDefault(b=>b.O("episodes").ContainsKey(n.ToString()));
-        return Publish(key=="latest" ? key : name,name,batch);
+        return Publish(key=="latest" ? key : name,name,batch,null);
     }
 
-    public void Refresh(JsonObject batch)
+    public void Refresh(JsonObject batch,IReadOnlyDictionary<int,JsonObject>? reviews=null)
     {
         using var guard=store.Lock("shelf");
         string name=batch.S("name");
-        Publish(name,name,batch);
-        if (plans.Everything().LastOrDefault()?.S("name")==name) Publish("latest",name,batch);
+        reviews??=new BatchRunner(store).ReportRows(batch).Where(row=>row.Review!=null).ToDictionary(row=>row.Part,row=>row.Review!);
+        Publish(name,name,batch,reviews);
+        if (plans.Everything().LastOrDefault()?.S("name")==name) Publish("latest",name,batch,reviews);
     }
 
-    string Publish(string key,string name,JsonObject? batch)
+    string Publish(string key,string name,JsonObject? batch,IReadOnlyDictionary<int,JsonObject>? reviews)
     {
         var ctx=store.Context;
         string folder=store.PathAt("shelf",key);
@@ -59,7 +60,6 @@ public sealed class BatchShelf(BatchStore store)
             string film=ctx.PathTo("films",n.ToString()),stem=ctx.PathTo("masters","part"+n);
             string At(string path) => Files.Inside(film,path);
             var mine=batch?.O("episodes").O(n.ToString()) ?? [];
-            var cut=mine.O("finished");
             string path=stem+".mp4";
             bool master=Files.Regular(path);
             if (!master) path=At("out/candidate.mp4");
@@ -72,10 +72,12 @@ public sealed class BatchShelf(BatchStore store)
                 if (source.Title!="") title+=" • "+source.Title;
                 if (Files.Regular(path))
                 {
+                    JsonObject? cut=null;
+                    if (!master && state!="held" && mine["finished"]!=null)
+                        cut=reviews==null ? new BatchRunner(store).Current(n,mine).Review : reviews.GetValueOrDefault(n);
                     sha=Files.Sha(path);
-                    valid=master ? BatchLedger.Released(ctx.Root,n,sha) : state!="held" && cut.S("sha256")==sha;
-                    if (valid && !master && mine.B("primary")) new BatchStory(store,n).Check("review");
-                    double seconds=master ? source.Seconds() ?? 0 : cut.N("seconds");
+                    valid=master ? BatchLedger.Released(ctx.Root,n,sha) : cut?.S("sha256")==sha;
+                    double seconds=master ? source.Seconds() ?? 0 : cut?.N("seconds") ?? 0;
                     if (seconds>0) duration=seconds.ToString("0.###",CultureInfo.InvariantCulture);
                     state=valid ? master ? "released • approved" : "review • awaiting owner" : "held or superseded";
                     if (valid)
@@ -91,7 +93,7 @@ public sealed class BatchShelf(BatchStore store)
                 valid=false;
                 state="held • check evidence";
             }
-            index.AddRange([$"## {title}",$"{state} · {duration} s · {mine.S("lane")}",$"SHA-256 `{sha}`",
+            index.AddRange([$"## {title}",$"{state} · {duration} s · {mine.S("lane")}",valid ? $"SHA-256 `{sha}`" : "No verified checksum",
                 (valid ? Link("Movie",path) : "No current movie")+" · "+Link("Script",At("script.md"))+" · "+Link("Brief",At("brief.md"))+
                 " · "+Link("Notes",At("notes.md"))+" · "+Link("Card",master ? stem+".md" : At("card.md"))+" · "+
                 Link("Checks",master ? stem+".checks.json" : At("out/checks/review-packet.md"))+" · "+Link("Comparison",At("out/parity.json")),""]);

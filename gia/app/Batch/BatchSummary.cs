@@ -12,12 +12,11 @@ public sealed class BatchSummary(BatchStore store)
     readonly BatchPlans plans=new(store);
     readonly BatchRunner runner=new(store);
 
-    IEnumerable<string> Film(int n,JsonObject mine)
+    IEnumerable<string> Film(int n,JsonObject now)
     {
         var record=records.Load(n) ?? [];
         var told=record["described"] as JsonObject ?? [];
         var meant=record["intended"] as JsonObject ?? [];
-        var now=runner.Ready(n) ?? mine.O("finished");
         bool fits=told.S("film_sha256")==now.S("sha256");
         yield return $"### Part {n} • {(record.S("title") is {Length:>0} title ? title : "untitled")}";
         yield return "";
@@ -41,7 +40,6 @@ public sealed class BatchSummary(BatchStore store)
         }
         if (fits && meant.S("family")!="" && told.S("family")!=meant.S("family"))
             yield return $"* It became a different kind of story than planned: {told.S("family")} instead of {meant.S("family")}.";
-        if (now.S("sha256")!=mine.O("finished").S("sha256")) yield return "* It was changed after this batch finished it.";
         foreach (string line in services.Reply("look",n.ToString(),"--tell").A("summary").Strings()) yield return "* "+line;
         yield return "";
     }
@@ -57,38 +55,38 @@ public sealed class BatchSummary(BatchStore store)
     {
         using var guard=store.Lock("prepare");
         var (batch,word)=runner.Standing(name,ending);
-        new BatchLedger(store).Update(batch);
-        var parts=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
-        var done=parts.Where(k=>k.Value["finished"]!=null).ToDictionary();
+        var rows=runner.ReportRows(batch).ToArray();
+        var ready=rows.Where(row=>row.Review!=null).ToDictionary(row=>row.Part,row=>row.Review!);
+        if (ending) new BatchLedger(store).Update(batch,ready);
+        else if (batch.S("contract")==BatchTen.Contract) new BatchShelf(store).Refresh(batch,ready);
         string read=string.Join(", ",batch.O("numbers").O("platforms").Select(k=>
             FormattableString.Invariant($"{BatchPosts.Label(k.Key)} {BatchStore.When(k.Value.Obj().S("observed")):MMM d HH:mm}")));
-        List<string> lines=[$"# Batch {name}","",$"{done.Count} of {parts.Count} review movies are ready. The batch is {word}. "+
+        List<string> lines=[$"# Batch {name}","",$"{ready.Count} of {rows.Length} review movies are ready. The batch is {word}. "+
             $"It was planned from numbers read at these times: {(read!="" ? read : "none")}.",""];
         if (batch.S("contract")==BatchTen.Contract && new BatchLedger(store).Report(name) is JsonObject audit)
             lines.AddRange(BatchOperations.Summary(audit));
         var numbers=batch.O("numbers");
         if (numbers.A("stale").Count>0 || numbers.A("missing").Count>0)
             lines.AddRange(["Not everything was current when it was planned. "+numbers.S("text"),""]);
-        foreach (var (n,mine) in done) lines.AddRange(Film(n,mine));
-        if (done.Count<parts.Count)
+        foreach (var (n,movie) in ready) lines.AddRange(Film(n,movie));
+        if (ready.Count<rows.Length)
         {
-            lines.AddRange(["## Not finished",""]);
-            foreach (var (n,row) in parts.Keys.Zip(runner.Rows(batch)))
-                if (!done.ContainsKey(n)) lines.Add("* "+row);
+            lines.AddRange(["## Other films",""]);
+            foreach (var row in rows.Where(row=>row.Review==null)) lines.Add("* "+row.Text);
             lines.Add("");
         }
         List<string> trouble=[];
-        foreach (var (n,mine) in parts)
-            foreach (var trial in mine.A("earlier").Concat(mine.A("tries")).Select(Data.Obj))
+        foreach (var (n,item) in batch.O("episodes"))
+            foreach (var trial in item.Obj().A("earlier").Concat(item.Obj().A("tries")).Select(Data.Obj))
                 if (!trial.B("ok")) trouble.Add($"* Part {n}: {BatchRunner.Stages[trial.S("step")]} took more than one try");
         var after=batch["guides_after"] as JsonObject ?? plans.Guides();
         foreach (var (file,hash) in batch.O("guides"))
             if (after.S(file)!=hash.Str()) trouble.Add($"* {file} was changed while the batch was running, so later episodes may follow newer rules.");
         if (trouble.Count!=0) lines.AddRange(["## On the way","",..trouble.Distinct(),""]);
-        if (done.Count!=0)
+        if (ready.Count!=0)
             lines.AddRange(["## What you can do","","* To ask for changes, write what you want in plain words and name the part.",
-                "* To release one, send: \"I approve Part N for release, SHA-256\" and the full code from above.",
-                "* Post them on the same day if you can, because films are compared with others from that day."+string.Concat(Together(done.Keys)
+                "* To release one, send: \"I approve Part N for release, SHA-256\" and the full code for that ready review movie.",
+                "* Post them on the same day if you can, because films are compared with others from that day."+string.Concat(Together(ready.Keys)
                     .Select(group=>$" {BatchFresh.Parts(group)} try out both sides of one question, so they belong together.")),
                 "* After posting, run `gia numbers` on your desktop or let its scheduled job run. The next batch learns from these films by itself.",""]);
         var against=ForTheOwner(store.Load(plans.Home(name,BatchLearn.Findings)) ?? []);

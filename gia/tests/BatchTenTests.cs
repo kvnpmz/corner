@@ -98,6 +98,7 @@ public sealed partial class BatchStoryTests
         w.Set(folder+"out/prepared.json","{}");
         w.Set(folder+"out/work/early/night/workprint.mp4","early "+n);
         w.Set(folder+"out/candidate.mp4",movie);
+        w.Set(folder+"out/candidate.sha256",Files.Digest(movie+"\n")+$"  films/{n}/out/candidate.mp4");
         w.Set(folder+"out/candidate.srt",Subtitles.Write(Data.Array(new[]{first,proof.S("rule"),proof.S("turn"),proof.S("rhyme")}
             .Select((text,i)=>new {start=30*i,end=30*(i+1),text}))).Trim());
         w.Set(folder+"out/clarity.json",Data.Object(new {sha256=Files.Digest($"early {n}\n"),
@@ -248,6 +249,13 @@ public sealed class BatchTenTests
         string audio=w.Store.PathAt("hands_off","part9101","listen-"+Files.Digest("early 9101\n")+".json");
         File.Delete(audio);
         Assert.Throws<Failure>(()=>story.Check("review"));
+        var history=File.ReadAllText(w.InBatch("production.json",BatchWorld.Ten));
+        var report=new BatchSummary(w.Store).Build(BatchWorld.Ten);
+        Assert.Contains("9 of 10 review movies are ready",report);
+        Assert.DoesNotContain(batch.O("episodes").O("9101").O("finished").S("sha256"),report);
+        Assert.Equal(history,File.ReadAllText(w.InBatch("production.json",BatchWorld.Ten)));
+        Assert.DoesNotContain("films/9101/",File.ReadAllText(Path.Combine(folder,"review.m3u")));
+        Assert.Contains("Review 9",w.TenClient("open","latest"));
         story.Record("workprint");
         Assert.Throws<Failure>(()=>story.Check("review"));
         story.Record("review");

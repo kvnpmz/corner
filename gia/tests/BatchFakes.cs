@@ -48,7 +48,11 @@ internal sealed partial class BatchWorld
             if [ "$3" = --brief ]; then printf 'Part %s • %s\n' "$n" "$stage"
             elif [ -e "$movie" ]; then
               sha=$(sha256sum "$movie" | cut -d' ' -f1)
-              printf '{"stage":"%s","media":{"path":"%s","duration":55.0},"%s":{"path":"%s","sha256":"%s"}}\n' "$stage" "$movie" "$kind" "$movie" "$sha"
+              check=sidecar_ok
+              valid=false
+              if [ "$kind" = master ]; then check=verified; valid=true
+              elif printf '%s  films/%s/out/candidate.mp4\n' "$sha" "$n" | cmp -s - "$dir/out/candidate.sha256"; then valid=true; fi
+              printf '{"stage":"%s","media":{"path":"%s","duration":55.0},"%s":{"path":"%s","sha256":"%s","%s":%s}}\n' "$stage" "$movie" "$kind" "$movie" "$sha" "$check" "$valid"
             else printf '{"stage":"%s"}\n' "$stage"
             fi
             ;;
@@ -137,7 +141,7 @@ internal sealed partial class BatchWorld
             echo '{"frames":1650,"shots":[{"start":0,"end":800,"set":"office"},{"start":800,"end":1650,"set":"street"}]}' > "$dir/out/shots.json"
             printf '# Studio Sample • Part %s • Film %s\n' "$n" "$n" > "$dir/card.md"
             echo "fake cut $key $start" > "$dir/out/candidate.mp4"
-            (cd "$dir/out"; sha256sum candidate.mp4 > candidate.sha256)
+            sha256sum "films/$n/out/candidate.mp4" > "$dir/out/candidate.sha256"
             ;;
           Describe)
             place="$SHOWRUNNER_LEARNING/describe/part$n"

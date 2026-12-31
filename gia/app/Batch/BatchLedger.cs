@@ -101,7 +101,7 @@ public sealed class BatchLedger(BatchStore store)
             File.ReadAllText(stem+".md").Contains(sha) && Fingerprint(stem+".mp4")==sha;
     }
 
-    public void Update(JsonObject batch)
+    public void Update(JsonObject batch,IReadOnlyDictionary<int,JsonObject>? reviews=null)
     {
         if (batch.S("contract")!=BatchTen.Contract) return;
         string name=batch.S("name");
@@ -128,7 +128,7 @@ public sealed class BatchLedger(BatchStore store)
             record["operational_advice"]=Data.Array(BatchOperations.Advice(measurements,previous?["operations"] as JsonObject,record.I("retries")));
         }
         if (!JsonNode.DeepEquals(store.Load(path),record)) store.Save(path,record);
-        new BatchShelf(store).Refresh(batch);
+        new BatchShelf(store).Refresh(batch,reviews);
         string tables=plans.Home(name,"comparison.md");
         if (released.Length!=parts.Length || File.Exists(tables) || store.Root!=store.Context.Home) return;
         try

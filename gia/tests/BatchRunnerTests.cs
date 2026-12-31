@@ -18,6 +18,8 @@ public class BatchRunnerTests
         w.Set(path,"cut");
         string sha=Files.Sha(w.At(path));
         var movie=Data.Object(new {path,sha256=sha});
+        string check=released ? "verified" : "sidecar_ok";
+        movie[check]=true;
         var answer=Data.Object(new {stage});
         answer[released ? "master" : "candidate"]=movie;
         void Report()=>w.Set("fake-status-53","A new human heading\n"+answer.ToJsonString());
@@ -28,6 +30,13 @@ public class BatchRunnerTests
             w.Ok("produce","53","build");
             Assert.Empty(w.Calls("Make "));
         }
+        movie.Remove(check);
+        Report();
+        Assert.Null(w.Runner.Ready(53));
+        movie[check]=false;
+        Report();
+        Assert.Null(w.Runner.Ready(53));
+        movie[check]=true;
         movie["path"]="";
         Report();
         Assert.Null(w.Runner.Ready(53));
@@ -36,6 +45,87 @@ public class BatchRunnerTests
         Report();
         Assert.Null(w.Runner.Ready(53));
         if (stage=="candidate-ready") Assert.NotEqual(0,w.Run("produce","53","build").Code);
+    }
+
+    [Theory]
+    [InlineData("deleted")]
+    [InlineData("replaced")]
+    [InlineData("new checksum")]
+    [InlineData("no checksum")]
+    [InlineData("invalid checksum")]
+    [InlineData("wrong path")]
+    [InlineData("unverified")]
+    [InlineData("releasing")]
+    [InlineData("released")]
+    public void ReportsUseCurrentMoviesWithoutChangingHistory(string change)
+    {
+        using var w=new BatchWorld();
+        var batch=w.Ready();
+        batch["state"]="finished";
+        string Complete(int n)
+        {
+            string path=$"films/{n}/out/candidate.mp4";
+            w.Set(path,"cut "+n);
+            string sha=Files.Sha(w.At(path));
+            w.Set(Path.ChangeExtension(path,"sha256"),sha+"  "+path);
+            batch.O("episodes").O(n.ToString())["finished"]=w.Runner.Ready(n);
+            Assert.NotNull(batch.O("episodes").O(n.ToString())["finished"]);
+            return sha;
+        }
+        string first=Complete(54),other=Complete(55);
+        w.Plans.Save(batch);
+        string history=File.ReadAllText(w.InBatch(BatchPlans.State));
+        int setupRequests=w.Rows("requests").Length;
+        var summary=new BatchSummary(w.Store);
+        Assert.Contains("2 of 2 review movies are ready",summary.Build(Name));
+        const string movie="films/54/out/candidate.mp4",checksum="films/54/out/candidate.sha256";
+        string expected="unavailable or unverified";
+        switch (change)
+        {
+            case "deleted": w.Clear(movie); break;
+            case "replaced": w.Set(movie,"different"); break;
+            case "new checksum":
+                w.Set(movie,"different");
+                w.Set(checksum,Files.Sha(w.At(movie))+"  "+movie);
+                expected="changed after this batch finished";
+                break;
+            case "no checksum": w.Clear(checksum); break;
+            case "invalid checksum": w.Set(checksum,first+"  films/55/out/candidate.mp4"); break;
+            case "released":
+                w.Set("masters/part54.mp4","cut 54");
+                w.Set("masters/part54.md",first);
+                w.Set("masters/part54.checks.json",Data.Object(new {episode=54,approval=new {approved_sha256=first},
+                    verified=new {master_sha256=first}}).ToJsonString());
+                expected="released, verified master";
+                break;
+            default:
+                string stage=change=="releasing" ? "releasing" : "candidate-ready";
+                if (stage=="releasing") expected="release in progress";
+                string path=change=="wrong path" ? "films/55/out/candidate.mp4" : movie;
+                w.Set("fake-status-54",Data.Object(new {stage,candidate=new {path,sha256=first,sidecar_ok=change!="unverified"}}).ToJsonString());
+                break;
+        }
+        int requests=w.Rows("requests").Length;
+        string report=summary.Build(Name);
+        Assert.Equal(2,w.Rows("requests").Skip(requests).Count(r=>r.StartsWith("status ")));
+        Assert.Contains("1 of 2 review movies are ready",report);
+        Assert.Contains(other,report);
+        Assert.Contains("I approve Part N",report);
+        Assert.DoesNotContain(first,report);
+        Assert.DoesNotContain("### Part 54",report);
+        var rows=w.Runner.Rows(batch).ToArray();
+        Assert.Contains(expected,rows[0]);
+        Assert.Contains(rows[0],report);
+        Assert.Contains("Part 55: review movie ready",rows[1]);
+        Assert.DoesNotContain("review movie ready",rows[0]);
+        w.Clear("films/55/out/candidate.mp4");
+        report=summary.Build(Name);
+        Assert.Contains("0 of 2 review movies are ready",report);
+        Assert.DoesNotContain("I approve",report);
+        Assert.DoesNotContain(other,report);
+        Assert.Equal(history,File.ReadAllText(w.InBatch(BatchPlans.State)));
+        Assert.Empty(w.Calls());
+        Assert.All(w.Rows("requests").Skip(setupRequests),r=>Assert.True(r.StartsWith("status ") || r.StartsWith("look ") && r.Contains("--tell")));
     }
 
     [Fact]
