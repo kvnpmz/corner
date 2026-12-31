@@ -38,7 +38,7 @@ cut("phone",1181,"M","phone")
 cut("join",1221,"TGM","front")
 cut("wrestle",1240,"TM","pin")
 cut("won",1304,"G","gus")
-cut("reclaim",1358,"M","phone", "high")
+cut("reclaim",1358,"M","phone",248)
 cut("never",1395,"G","close")
 cut("clock",1465,"M","marv")
 cut("next",1531,"M","read")
@@ -60,7 +60,7 @@ return {version=1,title="The Other Arm",["end"]=1623,
         read={-.865,1.632,.335,.307,1.456,.02,48},
         reply={-.62,1.676,.054,.32,1.577,-.087,36},
         champ={.806,1.654,.102,-.384,1.53,.087,39},
-        phone={-.213,1.545,.896,.253,1.305,.276,42},
+        phone={-.034,1.578,.948,.223,1.337,.276,42},
         pin={.028,1.896,-1.117,0,1.372,-.078,50}
     },
     subtitles={

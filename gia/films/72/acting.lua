@@ -119,7 +119,8 @@ function a.lock(f,s)
 end
 local function phoneHand(f)
     local o,b=a.phone(f)
-    local grip=d.touching("L",o+b*vec(-.018,-.012,.013),{.96,-.57,.77},b*vec(-1,.043,.21),b*vec(.08,.1,-1),"hold","fingers")
+    local t=ease(f,1184,1209)-ease(f,1361,1390)
+    local grip=d.touching("L",o+b*vec(-.018,-.012+.008*t,.013),vec(.96-.15*t,-.57-.47*t,.77+.14*t),b*vec(-1,.043-.34*t,.21+.14*t),b*vec(.08,.1,-1),"hold","fingers")
     local slip=ease(f,1211,1218)-ease(f,1340,1360)
     grip.wrist=grip.wrist+vec(.058,.052,.026)*slip
     return grip

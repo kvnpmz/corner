@@ -73,7 +73,11 @@ function s.details(k,m,p)
         local l=norm(p.P["finger3-1."..side]-w)
         m:ball(w,.034,k=="G" and "844d2a" or "b3744b","grain",12,.58,8)
         m:tube({w-.03*n,w-.009*n,w+.01*l,w+.029*l},{.033,.034,.029,.024},k=="G" and "844d2a" or "b3744b","grain",14,.7,8)
-        m:tube({w-.046*n,w-.022*n,w-.006*n},{.041,.044,.039},k=="M" and "1e1b29" or k=="G" and "eee5d5" or "99282c","rib",16,.5,8)
+        if k=="M" and side=="L" then
+            m:tube({w-.051*n,w-.027*n,w-.005*n,w+.011*n,w+.016*n,w+.018*n},{.041,.044,.045,.044,.042,.036},"1e1b29","rib",22,.5,8)
+        else
+            m:tube({w-.046*n,w-.022*n,w-.006*n},{.041,.044,.039},k=="M" and "1e1b29" or k=="G" and "eee5d5" or "99282c","rib",16,.5,8)
+        end
     end
     if k~="T" then return end
     m:at(p.H,p.R.head,sweatband)
