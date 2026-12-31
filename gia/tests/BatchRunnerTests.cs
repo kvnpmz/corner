@@ -178,7 +178,7 @@ public class BatchRunnerTests
         w.Plans.Prepare([54,55,56],"0/1/0");
         var plan=w.Plans.ReadPlan("54-56");
         foreach (var key in new[]{"part54","part55"}) Assert.Equal("owner",plan.O(key).S("lane"));
-        Files.Write(w.InBatch(BatchPlans.Plan,"54-56"),"[part54]\nlane = \"owner\"\nrecurring = \"coupe\"\n[part55]\nlane = \"owner\"\nrecurring = \"music\"\n"+
+        Files.Write(w.InBatch(BatchPlans.Plan,"54-56"),"[part54]\nlane = \"owner\"\nrecurring = \"coupe gunshot\"\n[part55]\nlane = \"owner\"\nrecurring = \"music\"\n"+
             Plan[Plan.IndexOf("[part55]",StringComparison.Ordinal)..].Replace("[part55]","[part56]"));
         w.Plans.Check("54-56");
         w.Ok("run","54-56");
