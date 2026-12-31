@@ -68,7 +68,9 @@ function panel.move(m,f)
                 m:ball({0,0,.048},{.015,.015,.012},c,"grain",12)
             end)
             local origin=where+r*vec(0,0,.048)
-            m:tube({origin,origin+r*vec(0,0,.023),origin+r*vec(.001,-.006,.038),origin+r*vec(.003,-.02,.047),origin+vec(.002,-.046,.055),{x+s*.046,-.32-v*.18,.141}},.007,c,"rib",9)
+            -- Right-angle strain relief keeps the flex below the palm on the pull.
+            m:tube({origin,origin+vec(0,-.012,.004),origin+vec(.001,-.036,.006),origin+vec(.002,-.068,.012),
+                origin+vec(.003,-.095,.026),{x+s*.046,-.32-v*.18,.141}},.007,c,"rib",9)
             if f>=at-26 then
                 local retreat=1-ease(f,at-26,at-8)
                 local target=where+r*vec(0,0,.024)+retreat*vec(.184,-.03,.029)

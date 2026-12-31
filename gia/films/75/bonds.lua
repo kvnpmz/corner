@@ -96,7 +96,7 @@ function cuffs.move(m,f,macro)
     if f>=1280 and f<1369 then
         local q=1-ease(f,1280,1304)+ease(f,1356,1369)
         local where=a+r*vec(.022,.004,0)+q*vec(.21,.101,.008)
-        h.contact(m,"M","L",where,{-1,-.5,.1},{.18,-.16,1},"pinch","pinch",{.96,.2,-.42})
+        h.contact(m,"M","L",where,{-1,-.5,.1},{.18,-.16,1},"pinch","pinch",{1,.52,-.12})
     end
 end
 function cuffs.back(m)

@@ -11,7 +11,7 @@ function insert.contact(m,k,side,at,fingers,palm,shape,point,forearm)
     local n=norm(vec(forearm))
     local c=k=="M" and "191923" or k=="G" and "eae7db" or "448b80"
     m:tube({w-n*.013,w+n*.038,w+n*.11,w+n*.48},{.031,.04,.054,.061},c,"cloth",16)
-    m:tube({w-.001*n,w+.044*n},{.044,.045},c,"rib",14,.64)
+    m:tube({w-.009*n,w+.044*n},{.038,.043},c,"rib",16,.64)
     return w
 end
 function insert.arc(m,p,r,a,b,t,c)

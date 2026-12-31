@@ -10,6 +10,20 @@ c.lands={{"foley","moment.ding"},{"foley","moment.stop"},{"foley","moment.second
 c.silence={{"music",0,"shot.vacant.start"},{"music","moment.off+1"},{"dialogue","line.quit.end+1","line.what.start-1"},{"dialogue","line.me.end+1"}}
 c.audible={{"music","shot.vacant.start+12","shot.vacant.end-2"},{"foley","moment.again","moment.again+20"}}
 c.match={2,104,186,327,458,567,675,756,930,1074,1118,1277,1335,1368,1398,1541,1601}
+--- Given a closing door, when Marv raises his palm, then the hand follows the sleeve through the catch.
+function c.test_wrist(play)
+    local bend,peak=0,653
+    for f=653,695 do
+        local p=play.pose("M",f).P
+        local forearm=norm(p["wrist.R"]-p["lowerarm01.R"])
+        local hand=norm(p["finger3-1.R"]-p["wrist.R"])
+        local angle=deg(acos(clip(dot(forearm,hand),-1,1)))
+        if angle>bend then bend,peak=angle,f end
+    end
+    local result=string.format("Maximum wrist bend at the door %.1f degrees on frame %d",bend,peak)
+    assert(bend<30,result)
+    return "PASS "..result
+end
 --- Given an empty lift, when Marv holds the doors, then another enters before rush hour fills the car.
 function c.test_capacity(play)
     local steps={{459,0},{585,1},{749,2},{1070,7}}

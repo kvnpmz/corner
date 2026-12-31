@@ -12,7 +12,9 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         return 2;
     }
     if(id==61) {
-        c=mix(vec3(.108,.104,.134),vec3(.88,.83,.75),smoothstep(.14,.85,texture(tex,clamp(uv,.002,.998)).r));
+        float ink=texture(tex,clamp(uv,.002,.998)).r;
+        if(ink<.37) discard;
+        c=vec3(.75,.70,.64)*(.55+.45*smoothstep(.37,.84,ink));
         return 2;
     }
     int mat=stagePaint(id,c,n,v,loc);

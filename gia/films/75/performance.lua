@@ -87,12 +87,13 @@ function a.pose(k,f)
         if k~="M" then return p end
         arms.R=d.hang(p,-1)
         arms.L=d.hang(p,1)
-        if f>=640 and f<777 then
-            local x=ease(f,641,674)
-            local b=ease(f,675,694)
-            local spec=d.touching("R",{-math.min(.705,liftset.width(f))+.005,1.572+.018*b,.41},{-.86,-.68,-.6},{-.04,.986,.125},{-1,0,.04},"flat","index")
-            arms.R=d.blend(arms.R,{x,spec})
-            arms.R.wrist=arms.R.wrist+vec(0,0,.13*pulse(f,661,8))
+        if f>=653 and f<696 then
+            -- The elbow stays low. Sweep the forearm and open hand up as a unit.
+            local u=ease(f,651,674)
+            local b=ease(f,679,696)
+            local tip=mix(vec(-.48,1.387,.498),vec(-liftset.width(f)-.003,1.572+.018*b,.414),u)
+            local aim=mix(vec(-.04,.5,.86),vec(-.12-.25*b,.832,.55),u)
+            arms.R=d.touching("R",tip,{-.044,-1,.32},aim,{-1,.01,.06},"flat","index")
         end
     elseif k=="M" or k=="G" then
         local s=k=="G" and -1 or 1
