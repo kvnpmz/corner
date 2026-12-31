@@ -11,8 +11,13 @@ public static partial class Repository
         if (!ok) throw Failure.Refuse(reason,next);
     }
 
-    static string Top(Context ctx) => ctx.Root==ctx.Home && ctx.Root=="/workspace/gia" &&
-        !Path.Exists(ctx.PathTo(".git")) ? "/workspace" : ctx.Root;
+    static string Top(Context ctx)
+    {
+        if (ctx.Root!=ctx.Home || Path.Exists(ctx.PathTo(".git"))) return ctx.Root;
+        for (var dir=Directory.GetParent(ctx.Root); dir!=null; dir=dir.Parent)
+            if (Directory.Exists(Path.Combine(dir.FullName,".git"))) return dir.FullName;
+        return ctx.Root;
+    }
 
     public static bool Present(Context ctx) => Directory.Exists(Path.Combine(Top(ctx),".git"));
 
