@@ -44,9 +44,7 @@ public sealed class ReviewMovie
         if (Path == candidate && !Busy)
         {
             string sidecar = Inside(ctx.Out,"candidate.sha256");
-            var fields = File.ReadAllText(sidecar).Trim().Split((char[]?)null,2,StringSplitOptions.RemoveEmptyEntries);
-            if (fields.Length == 0 || !string.Equals(fields[0],Sha,StringComparison.OrdinalIgnoreCase) ||
-                fields.Length > 1 && fields[1] != "candidate.mp4" && fields[1] != Rel(Path))
+            if (CandidateSidecar.ReviewDigest(Episode,sidecar)!=Sha)
                 throw Failure.Refuse("candidate sidecar does not match movie");
         }
         Board = Inside(ctx.Root,args.Get("board") ?? FS.Inside(ctx.Out,"shots.json"));

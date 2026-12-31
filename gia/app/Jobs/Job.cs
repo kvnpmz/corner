@@ -215,8 +215,7 @@ public static partial class Jobs
         try
         {
             string sidecar=Files.Inside(ctx.Out,"candidate.sha256");
-            if (Files.Singular(sidecar) && File.ReadLines(sidecar).FirstOrDefault()?.Split(' ')[0] is { Length:64 } sha &&
-                sha.All(char.IsAsciiHexDigit)) line["sha"]=sha;
+            if (Files.Singular(sidecar) && CandidateSidecar.Read(n,sidecar) is string sha) line["sha"]=sha;
             Telemetry.Append(Events(ctx,n),line);
         }
         catch (Exception e) when (e is Failure or IOException or UnauthorizedAccessException)

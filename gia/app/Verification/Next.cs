@@ -56,7 +56,7 @@ public static partial class Verification
             if (report.S("direction")!=prepared.S("direction") || report.S("audio")!=prepared.S("mix"))
                 return (null,$"gia prepare {n} --candidate • the movie is older than the prepared film");
             sha=report.S("movie");
-            if (!Have("out/candidate.sha256") || File.ReadAllText(FileAt("out/candidate.sha256")).Trim()!=$"{sha}  {here}/out/candidate.mp4" ||
+            if (!Have("out/candidate.sha256") || CandidateSidecar.Read(n,FileAt("out/candidate.sha256"))!=sha ||
                 sha!=Files.Sha(FileAt("out/candidate.mp4")))
                 return (null,$"gia prepare {n} --candidate • the movie has not passed every check, fix what failed first");
             if (verified==false || (verified==null ? Proof(ctx) : Jobs.Read(FileAt("out/checks/evidence-index.json")))?.S("sha256")!=sha)

@@ -114,16 +114,14 @@ public static class Preflight
                 Add("sidecar-missing","missing "+Relative(ctx,sum));
                 return;
             }
-            string text = File.ReadAllText(sum).TrimEnd('\r','\n');
-            var words = text.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
-            if (words.Length > 0 && Recovery.Sha(words[0])) sidecar = words[0];
+            sidecar = CandidateSidecar.Read(n,sum);
             facts["sidecar_sha256"] = sidecar;
-            if (sidecar == null || !sidecar.All(char.IsAsciiHexDigitLower) || text != sidecar+"  "+expected)
+            if (sidecar == null)
             {
                 Add("sidecar-format",$"candidate.sha256 must read \"<64 hex>  {expected}\"");
-                if (movie == null || sidecar != movie) return;
+                return;
             }
-            if (movie != null && sidecar != null && movie != sidecar)
+            if (movie != null && movie != sidecar)
             {
                 Add("sidecar-stale",$"candidate hashes to {movie[..12]}, sidecar says {sidecar[..12]}");
                 return;
@@ -156,10 +154,7 @@ public static class Preflight
         var wanted = (probes ?? Probes).Except(skip ?? []).ToList();
         if (!wanted.Contains("config") && wanted.Any(s => s is "checker" or "reviews")) wanted.Insert(0,"config");
         if (!wanted.Contains("candidate") && Files.Regular(Sidecar(ctx,n)))
-        {
-            string? candidate = File.ReadAllText(Sidecar(ctx,n)).Split(' ').FirstOrDefault();
-            if (Recovery.Sha(candidate)) sidecar = candidate;
-        }
+            sidecar = CandidateSidecar.Read(n,Sidecar(ctx,n));
         foreach (string probe in wanted.Where(s => s != "state"))
         {
             try

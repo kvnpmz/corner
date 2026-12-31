@@ -47,8 +47,8 @@ public sealed class ReleaseSteps(Context ctx,int n,string sha,Func<Context,JsonO
     void Match()
     {
         string name = Relative(ctx,Candidate(ctx,n));
-        string text = File.ReadAllText(Ratchet.Local(Sidecar(ctx,n))).TrimEnd('\r','\n');
-        Insist(text == sha+"  "+name,"candidate.sha256 must name the approved SHA and "+name);
+        Insist(CandidateSidecar.Read(n,Ratchet.Local(Sidecar(ctx,n))) == sha,
+            "candidate.sha256 must name the approved SHA and "+name);
         Insist(Files.Sha(Ratchet.Local(Candidate(ctx,n))) == sha,"the candidate is not the approved one");
     }
 

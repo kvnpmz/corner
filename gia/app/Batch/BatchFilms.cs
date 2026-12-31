@@ -30,6 +30,7 @@ public sealed partial class BatchFilm
     readonly string? mix;
     readonly string[]? sources;
     readonly bool original;
+    readonly int number;
     readonly string probe;
     readonly JsonObject? checks;
     readonly JsonObject? shots;
@@ -79,6 +80,7 @@ public sealed partial class BatchFilm
 
     public BatchFilm(Context ctx,int n)
     {
+        number=n;
         string name=$"part{n}";
         string? master=Master(ctx,n);
         bool old=master!=null && master!=ctx.PathTo("masters",name+".mp4");
@@ -115,7 +117,10 @@ public sealed partial class BatchFilm
         if (Movie==null) return null;
         if (State=="released" && checks?.O("approval")["approved_sha256"] is JsonNode sha) return sha.Str();
         if (State=="review" && BatchStore.Existing(Path.ChangeExtension(Movie,"sha256")) is string path)
-            return Words(File.ReadAllText(path)).First();
+        {
+            string? digest=CandidateSidecar.ReviewDigest(number,path);
+            return digest!=null && Files.Sha(Movie)==digest ? digest : null;
+        }
         if (card!=null && Regex.Match(card,@"\b[0-9a-f]{64}\b") is {Success:true} match) return match.Value;
         return Files.Sha(Movie);
     }

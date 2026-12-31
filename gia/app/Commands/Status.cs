@@ -19,7 +19,7 @@ public static partial class Status
         var now=Recovery.Situation(ctx,n);
         string? sha=now["candidate"]?.Str() ?? Verification.Movie(ctx);
         string path=ReleaseFiles.Sidecar(ctx,n);
-        bool matches=sha!=null && Files.Singular(path) && File.ReadAllText(path).Trim()==$"{sha}  films/{n}/out/candidate.mp4";
+        bool matches=sha!=null && Files.Singular(path) && CandidateSidecar.Read(n,path)==sha;
         var job=now["job"] as JsonObject;
         JsonObject? agent=null;
         if (agents) FindAgent(ctx,n,ref agent);

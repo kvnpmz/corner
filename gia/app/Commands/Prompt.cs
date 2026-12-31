@@ -103,9 +103,12 @@ public static class Prompt
             throw Failure.Refuse("--sha must be exactly 64 hex characters",$"gia prompt release {n} --sha <sha>");
         var path = Contracts.PathFor(ctx,n,"out","candidate.sha256");
         if (!Files.Singular(path)) throw Failure.Refuse($"Candidate sidecar is missing at films/{n}/out/candidate.sha256",$"gia prepare {n} --candidate");
-        var recorded = Contracts.Text(path).Split('\n')[0].Trim().Split(' ')[0].ToLowerInvariant();
+        var recorded = CandidateSidecar.Read(n,path) ??
+            throw Failure.Refuse($"Candidate sidecar is malformed at films/{n}/out/candidate.sha256",$"gia prepare {n} --candidate");
         if (sha != recorded)
             throw Failure.Refuse($"--sha {sha[..12]}… does not match films/{n}/out/candidate.sha256 ({recorded[..Math.Min(recorded.Length,12)]}…)");
+        if (Files.Sha(Ratchet.Local(ReleaseFiles.Candidate(ctx,n)))!=sha)
+            throw Failure.Refuse("Candidate sidecar does not match movie",$"gia status {n}");
         _ = Verification.Proof(ctx);
         _ = Packet.Insist(ctx,n,sha);
         return sha;

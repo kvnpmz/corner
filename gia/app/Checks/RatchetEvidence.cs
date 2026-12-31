@@ -27,8 +27,7 @@ public static partial class Ratchet
         string path = Local(Files.Inside(ctx.Out,"candidate.mp4"));
         string sha = Files.Sha(path), name = Path.GetRelativePath(ctx.Root,path);
         Need(checks.S("sha256") == sha && Size(checks,path),"checks do not describe the current candidate");
-        string sidecar = File.ReadAllText(Local(Files.Inside(ctx.Out,"candidate.sha256")));
-        Need(sidecar.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).SequenceEqual([sha,name]) &&
+        Need(CandidateSidecar.Read(n,Local(ReleaseFiles.Sidecar(ctx,n))) == sha &&
              checks.S("file") == name,"candidate path or sidecar mismatch");
         return (checks,render);
     });

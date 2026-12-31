@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 
 namespace Gia;
 
@@ -23,12 +22,10 @@ public static class Gate
         }
         if (!Recovery.Sha(sha)) throw Refuse("--sha must be exactly 64 hex characters");
         if (!Files.Singular(sidecar)) throw Refuse("Candidate sidecar is missing at "+Path.GetRelativePath(ctx.Root,sidecar));
-        string line=File.ReadAllText(sidecar);
-        var token=Regex.Match(line,@"\A([0-9a-f]{64})  ([^\r\n]+)\n?\z");
-        if (!token.Success) throw Refuse("Candidate sidecar is malformed at "+Path.GetRelativePath(ctx.Root,sidecar));
-        if (token.Groups[2].Value!=relative) throw Refuse("Sidecar must name "+relative);
+        byte[] line=File.ReadAllBytes(sidecar);
+        string recorded=CandidateSidecar.Parse(n,line) ??
+            throw Refuse("Candidate sidecar is malformed at "+Path.GetRelativePath(ctx.Root,sidecar)+". Sidecar must name "+relative);
         if (!Files.Regular(movie)) throw Refuse("Candidate file is missing at "+relative);
-        string recorded=token.Groups[1].Value;
         if (recorded!=sha) throw Refuse($"Named SHA {sha[..12]}… does not match sidecar {recorded[..12]}…");
         string actual=Files.Sha(movie);
         if (sha!=actual) throw Refuse($"Candidate bytes hash to {actual[..12]}… and the named SHA begins {sha[..12]}…");
@@ -45,7 +42,8 @@ public static class Gate
         if (BatchStory.Active(ctx,n)) new BatchStory(new BatchStore(ctx),n).Check("review");
         var facts=packet(ctx,n,sha);
         var heavy=Durable.Bulky(ctx,n,sha);
-        if (facts.O("candidate").S("sha256")!=sha || Files.Sha(movie)!=sha || File.ReadAllText(sidecar)!=line)
+        if (facts.O("candidate").S("sha256")!=sha || Files.Sha(movie)!=sha ||
+            !Files.Singular(sidecar) || !File.ReadAllBytes(sidecar).AsSpan().SequenceEqual(line))
             throw Refuse("The candidate or its record changed during the gate");
         var result=new Result {Episode=n}.Note("PASS "+sha)
             .Note($"{relative} {new FileInfo(movie).Length} bytes match the sidecar and the named SHA")

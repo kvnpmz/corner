@@ -48,6 +48,7 @@ public sealed class BatchRecords(BatchStore store)
             var old=Load(n) ?? new JsonObject();
             if (!source.Accepts(old)) { report.Missing.Add(n); continue; }
             string? sha=source.Fingerprint();
+            if (sha==null) { report.Missing.Add(n); continue; }
             bool same=old.O("film").S("sha256")==sha;
             if (!(same && old.O("measured").I("version")==BatchFilm.Version &&
                   old.O("film").S("state")==source.State && old.S("title")==source.Title))

@@ -147,6 +147,9 @@ public sealed class RatchetTests : IDisposable
         Files.Write(sidecar,"wrong");
         Assert.Throws<Failure>(() => Ratchet.CandidateRecord(ctx,16));
         Files.Write(sidecar,original + " ");
+        Assert.Throws<Failure>(() => Ratchet.CandidateRecord(ctx,16));
+        // Both endings parse, but the owner approved the exact bytes with a final newline.
+        Files.Write(sidecar,original.TrimEnd('\n'));
         Ratchet.CandidateRecord(ctx,16);
         Assert.Throws<Failure>(() => Ratchet.ReleaseRecord(ctx,16,verified));
         Files.Write(sidecar,original);
