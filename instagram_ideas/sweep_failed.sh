@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Retry reels that the main run failed on, using Firefox cookies for auth.
-# Safe to re-run. Refuses to run while the main downloader is active.
 set -u
 BASE="$HOME/src/reel/instagram_ideas"
 cd "$BASE/videos" || exit 1
@@ -22,7 +20,7 @@ if os.path.exists(ap):
         if len(p) >= 2: arch.add(p[1])
 out = []
 for u in links:
-    if '/p/' in u:          # photo posts handled by gallery-dl -> images/
+    if '/p/' in u:
         continue
     m = re.search(r'/(?:reel|p)/([A-Za-z0-9_-]{5,})', u)
     if m and m.group(1) not in arch:

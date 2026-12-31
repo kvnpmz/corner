@@ -53,8 +53,6 @@ def render(rows, count, stage):
         marv.result().record(raw, output, text)
 
     def worker(first):
-        # Keep a model resident, assign one initial job to each worker, then
-        # let whichever finishes first take the next line regardless of role.
         edits = []
         with tempfile.TemporaryFile(dir=stage) as log, subprocess.Popen(
                 COMMAND, cwd=raw_dir, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log) as proc:

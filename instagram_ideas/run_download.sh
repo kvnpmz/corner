@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Downloads all saved Instagram reels, ~96s per video (45s sleep per format).
-# Uses Firefox cookies for authenticated, non-rate-limited access.
 set -u
 BASE="$HOME/src/reel/instagram_ideas"
 cd "$BASE/videos" || exit 1

@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# update.sh -- drop Instagram "Saved posts" HTML exports into inbox/, then run this.
-# Adds only links never seen before, then downloads new reels (yt-dlp) and photos (gallery-dl).
 set -uo pipefail
 BASE="$HOME/src/reel/instagram_ideas"
 cd "$BASE" || exit 1
@@ -31,8 +29,6 @@ URL_RE = re.compile(r'https://www\.instagram\.com/(?:reel|p)/[A-Za-z0-9_-]+')
 def norm(u):
     return u.rstrip('/') + '/'
 
-# Read the master list by extracting URLs, not by line. This self-heals any
-# line that was mangled by a missing trailing newline in an earlier version.
 known = []
 if os.path.exists(master):
     raw_master = open(master, encoding='utf-8', errors='replace').read()

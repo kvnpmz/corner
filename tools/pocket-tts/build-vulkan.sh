@@ -1,5 +1,4 @@
 #!/bin/sh
-# Build with the same Pocket and ggml revisions as the validated English pack.
 set -eu
 if [ "$#" -lt 2 ]; then echo "usage: build-vulkan.sh POCKET_SOURCE BUILD_DIR [CMAKE_FLAGS...]" >&2; exit 2; fi
 here=$(cd "$(dirname "$0")" && pwd)
