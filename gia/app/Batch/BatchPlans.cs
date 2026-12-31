@@ -85,6 +85,14 @@ public sealed partial class BatchPlans(BatchStore store)
     public string Brief(int n) => store.Context.PathTo("films",n.ToString(),"brief.md");
     public static bool Written(string path) => BatchStore.Existing(path)!=null && new FileInfo(path).Length>0;
 
+    public JsonObject Drafts(int n)
+    {
+        var drafts=new JsonObject();
+        foreach (string path in new[]{Script(n),Brief(n)}.Where(Written))
+            drafts[Path.GetFileName(path)]=Files.Sha(path);
+        return drafts;
+    }
+
     /// Choose lanes by how far short each is in the rolling window of twenty planned films.
     public static string[] Lanes(Dictionary<int,JsonObject> saved,int count,JsonObject mix)
     {

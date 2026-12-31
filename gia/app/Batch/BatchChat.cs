@@ -3,30 +3,35 @@ using System.Text.Json.Nodes;
 
 namespace Gia;
 
-/// A ten-film run owns its model choice, including retries and owner revisions.
+/// One production client and the model passed to it for a single attempt.
 internal sealed record ProductionChat(string Provider,string Model)
 {
-    // Keep the original choice for batches saved before the budget carried a profile.
-    static readonly ProductionChat Legacy=new("codex-acp","gpt-6.3-astra");
+    internal static readonly ProductionChat Astra=new("codex-acp","gpt-6.3-astra");
 
     public static ProductionChat Current(Context ctx) => Checked(
-        ctx.Settings.Text("batch.production_provider",Legacy.Provider),
-        ctx.Settings.Text("batch.production_model",Legacy.Model));
+        ctx.Settings.Text("batch.production_provider",Astra.Provider),
+        ctx.Settings.Text("batch.production_model",Astra.Model));
 
-    public static ProductionChat Saved(JsonObject budget)
+    public static ProductionChat? Read(JsonObject record)
     {
-        if (!budget.ContainsKey("provider") && !budget.ContainsKey("model")) return Legacy;
-        if (!budget["provider"].IsString() || !budget["model"].IsString())
+        if (!record.ContainsKey("provider") && !record.ContainsKey("model")) return null;
+        if (!record["provider"].IsString() || !record["model"].IsString())
             throw Failure.Refuse("Incomplete saved production provider and model. Restore the batch budget.");
-        return Checked(budget.S("provider"),budget.S("model"));
+        return Checked(record.S("provider"),record.S("model"));
     }
 
-    static ProductionChat Checked(string provider,string model)
+    public static ProductionChat Checked(string provider,string model)
     {
         static bool Valid(string text)=>text.Length>0 && !text.StartsWith('-') &&
             !text.Any(c=>char.IsWhiteSpace(c) || char.IsControl(c));
         if (!Valid(provider) || !Valid(model)) throw Failure.Refuse("Invalid production provider or model.");
         return new(provider,model);
+    }
+
+    public void Stamp(JsonObject attempt)
+    {
+        attempt["provider"]=Provider;
+        attempt["model"]=Model;
     }
 
     public ProcessStartInfo Start(BatchServices services,string title,string text) =>

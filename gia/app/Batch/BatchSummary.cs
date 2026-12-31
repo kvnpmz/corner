@@ -51,6 +51,27 @@ public sealed class BatchSummary(BatchStore store)
             if (group.Select(k=>k.test!.S("side")).Distinct().Count()==2) yield return group.Select(k=>k.n).Order().ToArray();
     }
 
+    static IEnumerable<string> Production(JsonObject batch)
+    {
+        static string Label(JsonObject job)
+        {
+            string who=job.S("model")=="" ? "unrecorded" : job.S("provider")+" "+job.S("model");
+            return who+(job.S("failure")=="" ? "" : $" ({job.S("failure")})");
+        }
+        yield return "## Production attempts";
+        yield return "";
+        yield return $"* {batch.I("calls")} of {batch.O("budget").I("batch_calls")} calls reserved.";
+        if (batch["producer"] is JsonObject producer)
+            yield return "* Plan • "+string.Join(" → ",batch.A("previous_plans").Select(Data.Obj).Append(producer).Select(Label));
+        foreach (var (part,entry) in batch.O("episodes"))
+        {
+            var sessions=entry.Obj().A("sessions");
+            if (sessions.Count>0) yield return $"* Part {part} • "+string.Join(" → ",sessions.Select(Data.Obj).Select(Label));
+        }
+        if (batch.S("producer_hold")!="") yield return "* "+batch.S("producer_hold");
+        yield return "";
+    }
+
     public string Build(string name,bool ending=false)
     {
         using var guard=store.Lock("prepare");
@@ -63,8 +84,11 @@ public sealed class BatchSummary(BatchStore store)
             FormattableString.Invariant($"{BatchPosts.Label(k.Key)} {BatchStore.When(k.Value.Obj().S("observed")):MMM d HH:mm}")));
         List<string> lines=[$"# Batch {name}","",$"{ready.Count} of {rows.Length} review movies are ready. The batch is {word}. "+
             $"It was planned from numbers read at these times: {(read!="" ? read : "none")}.",""];
-        if (batch.S("contract")==BatchTen.Contract && new BatchLedger(store).Report(name) is JsonObject audit)
-            lines.AddRange(BatchOperations.Summary(audit));
+        if (batch.S("contract")==BatchTen.Contract)
+        {
+            lines.AddRange(Production(batch));
+            if (new BatchLedger(store).Report(name) is JsonObject audit) lines.AddRange(BatchOperations.Summary(audit));
+        }
         var numbers=batch.O("numbers");
         if (numbers.A("stale").Count>0 || numbers.A("missing").Count>0)
             lines.AddRange(["Not everything was current when it was planned. "+numbers.S("text"),""]);

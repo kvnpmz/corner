@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 using static Gia.BatchPlans;
 
 namespace Gia;
@@ -23,12 +22,14 @@ public sealed class BatchTen(BatchStore store)
     public JsonObject Budget()
     {
         var settings=store.Knobs.O("batch");
-        var profile=ProductionChat.Current(store.Context);
+        var models=ProductionModels.Current(store.Context,ten:true);
         int parallel=Capacity();
         int tries=Math.Min(2,settings.I("tries"));
         double hours=Math.Min(3,settings.N("film_hours"));
-        return Data.Object(new {parallel,tries,hours,elapsed_hours=12,film_calls=4,batch_calls=41,planner_seconds=1200,
-            credits="unknown",usage="session cap, token and spend meters unavailable",provider=profile.Provider,model=profile.Model});
+        var budget=Data.Object(new {parallel,tries,hours,elapsed_hours=12,film_calls=4,batch_calls=41,planner_seconds=1200,
+            credits="unknown",usage="session cap, token and spend meters unavailable"});
+        models.Freeze(budget);
+        return budget;
     }
 
     public void Begin(string name,string? request,List<string> lines,Action flush,bool dry=false)
@@ -77,16 +78,13 @@ public sealed class BatchTen(BatchStore store)
                 {
                     var mine=fresh.O("episodes").O(n.ToString());
                     mine["primary"]=true;
-                    var locked=new JsonObject();
-                    foreach (string path in new[]{plans.Script(n),plans.Brief(n)}.Where(Written))
-                        locked[Path.GetFileName(path)]=Files.Sha(path);
-                    mine["locked"]=locked;
+                    mine["locked"]=plans.Drafts(n);
                 }
             }).Batch;
         }
         if (batch.S("contract")!=Contract || request!=null && request!=batch.S("request"))
             throw new Failure("A different request already holds this batch. Read its status.");
-        _=ProductionChat.Saved(batch.O("budget"));
+        _=ProductionModels.Saved(batch.O("budget"));
         BatchReference.Current(batch,plans,store.Context.Home);
         lines.Add(BatchReference.Describe(batch.O("reference")));
         lines.Add(batch.O("budget").ToJsonString());
@@ -99,15 +97,20 @@ public sealed class BatchTen(BatchStore store)
     {
         string name=batch.S("name"),path=plans.Home(name,Plan);
         var budget=batch.O("budget");
-        var profile=ProductionChat.Saved(budget);
+        var models=ProductionModels.Saved(budget);
         var history=(batch["previous_plans"]??=new JsonArray()).Arr();
         double Left() => batch.N("deadline")-store.Now.ToUnixTimeSeconds();
+        JsonObject? Hold(string reason)
+        {
+            batch["producer_hold"]=reason;
+            plans.Save(batch);
+            return null;
+        }
         while (!stopping())
         {
-            if (Left()<=0) throw new Failure("Planning deadline reached.");
-            if (store.Held("producer-"+name) || batch.N("pause")>store.Now.ToUnixTimeSeconds())
+            if (Left()<=0) return Hold("Planning deadline reached.");
+            if (store.Held("producer-"+name))
             {
-                if (batch.N("pause")>=batch.N("deadline")) throw new Failure("Producer reset outside the deadline.");
                 Thread.Sleep(500);
                 continue;
             }
@@ -115,45 +118,66 @@ public sealed class BatchTen(BatchStore store)
             if (batch["producer"] is JsonObject prior && prior["issue"]==null)
             {
                 string saved=plans.Home(name,prior.S("output","producer.txt"));
-                if (prior.B("quota")) prior["issue"]="Service limit. Resume the same task.";
-                else if (prior.I("code",0)!=0 || !Written(saved))
-                    prior["issue"]="The session ended without a usable plan. Return only complete TOML.";
-                else
+                if (prior["ended"]==null)
                 {
-                    string text=File.ReadAllText(saved).Trim();
+                    // A surviving producer may have finished writing after the supervisor died.
+                    var recovered=BatchHands.Result(prior.S("id"),-1,saved,Path.ChangeExtension(saved,"err"),store.Now,models.Assigned(prior));
+                    prior=prior.Merge(recovered);
+                    batch["producer"]=prior;
+                    models.Cooldown(batch,prior,store.Knobs.O("batch").N("pause_minutes"));
+                    plans.Save(batch);
+                }
+                bool limited=prior.B("quota") || prior.S("failure")=="unavailable";
+                string text=Written(saved) ? File.ReadAllText(saved).Trim() : "";
+                if (text!="" && (limited || prior.I("code") is 0 or -1))
+                {
                     if (text.StartsWith("```toml") && text.EndsWith("```")) text=text[7..^3].Trim();
-                    store.Write(path,text+"\n");
-                    string submitted=Files.Sha(path);
                     try
                     {
-                        var plan=plans.ReadPlan(name);
+                        var plan=new SessionRegistry(text,Plan).Parse(false);
                         var wrong=plans.Problems(batch,plan,new BatchRecords(store).Everything());
                         if (wrong.Length!=0) throw new Failure(string.Join("\n",wrong.Take(10)));
                     }
                     catch (Failure e)
                     {
                         prior["issue"]=e.Message[..Math.Min(1200,e.Message.Length)];
-                        batch["plan_errors"]=batch.I("plan_errors")+1;
+                        if (!limited) batch["plan_errors"]=batch.I("plan_errors")+1;
                     }
                     if (prior["issue"]==null)
                     {
                         using var guard=store.Lock("prepare");
                         Repository.RequireSharedBaseline(store.Context);
-                        return plans.Check(name,submitted);
+                        store.Write(path,text+"\n");
+                        return plans.Check(name,Files.Digest(text+"\n"));
                     }
                 }
+                if (limited) prior["issue"]="Service limit. Resume the same task. "+prior.S("findings");
+                else prior["issue"]??="The session ended without a usable plan. Return only complete TOML.";
+                if (text.Contains("[part",StringComparison.Ordinal))
+                    prior["issue"]=prior.S("issue")+$" Keep valid directions from the unfinished submission in {saved}.";
                 plans.Save(batch);
             }
             if (history.Count>=2 || batch.I("plan_errors")>=2 || batch.I("calls")>=budget.I("batch_calls"))
-                throw new Failure("Producer held. "+batch.O("producer").S("issue"));
+                return Hold("Producer budget reached. "+batch.O("producer").S("issue"));
+            var profile=models.Next(batch,store.Now.ToUnixTimeSeconds());
+            if (profile==null)
+            {
+                if (batch.N("pause")>=batch.N("deadline")) return Hold("Producer quota reset outside the deadline.");
+                Thread.Sleep(500);
+                continue;
+            }
             using var claim=store.TryLock("producer-"+name,inherit:true);
             if (claim==null) continue;
             Repository.RequireSharedBaseline(store.Context);
+            if (stopping()) return null;
+            if (Left()<=0) return Hold("Planning deadline reached.");
             string issue=batch.O("producer").S("issue");
             if (batch["producer"] is JsonObject old) history.Add(old.DeepClone());
             string id="Plan "+name+" "+Guid.NewGuid().ToString("N");
             string output=$"producer-{history.Count+1}.txt";
-            batch["producer"]=Data.Object(new {id,at=BatchStore.Iso(store.Now),output});
+            var producer=Data.Object(new {id,at=BatchStore.Iso(store.Now),output,findings=issue});
+            profile.Stamp(producer);
+            batch["producer"]=producer;
             batch["calls"]=batch.I("calls",history.Count)+1;
             plans.Save(batch);
             string prompt=$"""
@@ -176,24 +200,12 @@ public sealed class BatchTen(BatchStore store)
             var info=profile.Start(services,id,prompt);
             string log=plans.Home(name,output),errors=Path.ChangeExtension(log,"err");
             int code=services.Logged(info,Math.Max(1,Math.Min(Left(),budget.I("planner_seconds"))),log,errors);
-            var result=BatchHands.Result(id,code,log,errors,store.Now);
-            foreach (var (key,value) in result) batch.O("producer")[key]=value?.DeepClone();
-            if (result.B("quota")) Pause(batch,result);
+            producer=producer.Merge(BatchHands.Result(id,code,log,errors,store.Now,profile));
+            batch["producer"]=producer;
+            models.Cooldown(batch,producer,store.Knobs.O("batch").N("pause_minutes"));
             plans.Save(batch);
         }
         return null;
-    }
-
-    internal void Pause(JsonObject batch,JsonObject result)
-    {
-        double clock=store.Now.ToUnixTimeSeconds();
-        double resume=clock+Math.Max(60,store.Knobs.O("batch").N("pause_minutes")*60);
-        if (result.S("reset")!="")
-        {
-            try { resume=Math.Max(clock+1,BatchStore.When(result.S("reset")).ToUnixTimeSeconds()); }
-            catch (Failure) { result["reset_unknown"]=true; }
-        }
-        batch["pause"]=Math.Max(batch.N("pause"),resume);
     }
 
     public void Revise(int[] parts,string notes)

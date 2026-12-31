@@ -31,9 +31,9 @@ public sealed partial class BatchHands(BatchStore store,int part)
         throw new Failure(reason);
     }
 
-    void Chat(string label,string file,double seconds,string title,string text)
+    void Rotate(string file)
     {
-        if (Written(At(file+".txt")))
+        if (BatchStore.Existing(At(file+".txt"))!=null)
         {
             int trial=1;
             while (BatchStore.Existing(At($"{file}.try{trial}.txt"))!=null) trial++;
@@ -41,10 +41,6 @@ public sealed partial class BatchHands(BatchStore store,int part)
                 if (BatchStore.Existing(At(file+extension)) is string original)
                     File.Move(original,At($"{file}.try{trial}"+extension));
         }
-        Note($"{label} chat starts: {text.Split('\n',2)[0]}");
-        var info=ProductionChat.Current(store.Context).Start(services,title,text);
-        int code=services.Logged(info,seconds,At(file+".txt"),At(file+".err"));
-        Note($"{label} chat ended with code {code}");
     }
 
     void WriteScript(string direction)
@@ -187,10 +183,7 @@ public sealed partial class BatchHands(BatchStore store,int part)
         string error=At($"revision_{round}.err");
         string kick=store.Write(At($"revision_{round}_kickoff.txt"),Repair(path,error));
         if (!Written(kick)) Stop($"gia prompt iterate gave no kickoff, see revision_{round}.err");
-        Note("revision chat starts: "+name);
-        var info=ProductionChat.Current(store.Context).Start(services,name,File.ReadAllText(kick));
-        int code=services.Logged(info,7200,At($"revision_{round}.txt"),error,File.ReadAllText(error));
-        Note($"revision chat ended with code {code}");
+        Chat("revision",$"revision_{round}",7200,name,File.ReadAllText(kick),File.ReadAllText(error));
         _=HasMovie();
         Note("finished");
         store.Write(Marker,"finished\n");

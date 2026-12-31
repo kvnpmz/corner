@@ -61,14 +61,21 @@ public sealed partial class BatchRunner
             throw new Failure("Another supervisor has the film slots.");
         if (ten)
         {
-            _=ProductionChat.Saved(batch.O("budget"));
+            _=ProductionModels.Saved(batch.O("budget"));
             Repository.RequireSharedBaseline(store.Context);
             if (!preparing && Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
             if (!preparing) Reconcile(batch);
             if (state=="finished" && episodes.Values.All(m=>m["finished"]!=null)) { plans.Save(batch); return false; }
             batch["supervisors"]=batch.I("supervisors")+1;
+            batch.Remove("producer_hold");
         }
         if (!ten && state=="finished" && !episodes.Values.Any(m=>m.S("stopped")!="")) return false;
+        if (!ten && batch["production"]==null)
+        {
+            var profiles=new JsonObject();
+            ProductionModels.Current(store.Context).Freeze(profiles);
+            batch["production"]=profiles;
+        }
         if (preparing || state=="planned")
         {
             plans.Claim(episodes.Keys.ToArray(),name);
@@ -101,7 +108,9 @@ public sealed partial class BatchRunner
         using var process=services.Detached(["work",name],log);
         for (int i=0;i<100;++i)
         {
-            if (Running(name) || plans.Load(name)?.S("state")=="finished") return false;
+            if (Running(name)) return false;
+            var saved=plans.Load(name);
+            if (saved?.S("state")=="finished" || preparing && saved?["producer_hold"]!=null) return false;
             if (process.HasExited) break;
             Thread.Sleep(100);
         }
@@ -153,7 +162,12 @@ public sealed partial class BatchRunner
         catch (Exception e) when (ReviewFiles.Missing(e)) { return (null,unavailable); }
     }
 
-    public IEnumerable<string> Rows(JsonObject batch) => ReportRows(batch).Select(row=>row.Text);
+    public IEnumerable<string> Rows(JsonObject batch)
+    {
+        if (batch.S("contract")==BatchTen.Contract && batch.S("state")!="finished")
+            yield return ProductionModels.Saved(batch.O("budget")).Status(batch,Clock);
+        foreach (var row in ReportRows(batch)) yield return row.Text;
+    }
 
     internal IEnumerable<(int Part,string Text,JsonObject? Review)> ReportRows(JsonObject batch)
     {
@@ -165,7 +179,11 @@ public sealed partial class BatchRunner
             JsonObject? review=null;
             string text;
             if (alive && batch.O("now")[n] is JsonObject job)
+            {
                 text=$"{Stages[job.S("step")]}, {(Now-job.N("since"))/60:F0} min so far";
+                if (mine.A("sessions").LastOrDefault() is JsonObject session && session.ContainsKey("model"))
+                    text+=$" with {session.S("provider")} {session.S("model")}";
+            }
             else if (mine.S("stopped")!="") text="stopped: "+mine.S("stopped");
             else if (mine["finished"] is JsonObject) (review,text)=Current(part,mine);
             else if (mine.N("wait_until")>Now) text=$"waits {(mine.N("wait_until")-Now)/60:F0} min before the next try";
@@ -194,7 +212,7 @@ public sealed partial class BatchRunner
         (string Word,string Stages) Steps()
         {
             var (batch,word)=Standing(name);
-            return (word,string.Join('/',batch.O("episodes").Select(k=>
+            return (word,$"{batch.I("calls")}:{batch.N("pause")}:"+string.Join('/',batch.O("episodes").Select(k=>
                 $"{k.Key}:{k.Value.Obj()["finished"]!=null}:{k.Value.Obj().S("stopped")!=""}:{batch.O("now").O(k.Key).S("step")}")));
         }
         var first=Steps();

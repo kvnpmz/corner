@@ -88,7 +88,7 @@ public sealed partial class BatchRunner(BatchStore store)
             if (PageChanged(name,n,mine)) throw new Failure($"The direction of Part {n} changed after the plan was checked.");
             args=[..args,page];
         }
-        return new(step,Now,services.Detached(args,seconds:(int)(limits.N("film_hours")*3600)));
+        return new(step,Now,services.Detached(args,seconds:(int)(limits.N("film_hours")*3600),splitBatch:name));
     }
 
     bool PageChanged(string name,int n,JsonObject mine)
@@ -248,6 +248,12 @@ public sealed partial class BatchRunner(BatchStore store)
                         }
                         if (step!="describe" && store.Held($"produce{n}")) { Busy(name,n,mine); continue; }
                         if (step=="build" && Over(n) is JsonObject movie) { Finish(mine,movie); continue; }
+                        if (step!="describe" && batch["production"] is JsonObject profiles &&
+                            store.Load(plans.Home(name,BatchHands.Attempts)) is JsonObject attempts && attempts.N("pause")>Clock)
+                        {
+                            mine["stopped"]=ProductionModels.Saved(profiles).Status(attempts,Clock);
+                            continue;
+                        }
                         jobs[n]=Begin(name,n,step!,mine);
                         Note(name,$"Part {n}: {Stages[step!]} starts");
                     }

@@ -102,7 +102,7 @@ internal sealed class BatchServices(BatchStore store)
         return Execute(info,0);
     }
 
-    public Process Detached(string[] args,string? log=null,int? seconds=null)
+    public Process Detached(string[] args,string? log=null,int? seconds=null,string? splitBatch=null)
     {
         if (log!=null)
         {
@@ -115,6 +115,8 @@ internal sealed class BatchServices(BatchStore store)
         info.Environment["GIA_ROOT"]=Context.Home;
         info.Environment["SHOWRUNNER_ROOT"]=Context.Root;
         info.Environment["SHOWRUNNER_LEARNING"]=store.Learning;
+        if (splitBatch!=null) info.Environment["GIA_SPLIT_BATCH"]=splitBatch;
+        else info.Environment.Remove("GIA_SPLIT_BATCH");
         if (seconds!=null) info.Environment["HANDS_OFF_BUILD_SECONDS"]=seconds.Value.ToString();
         return Process.Start(info) ?? throw new Failure("Could not start a background batch.");
     }

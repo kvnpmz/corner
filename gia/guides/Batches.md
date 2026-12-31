@@ -8,7 +8,25 @@ For a supervised run to review use `gia batch ten PARTS --request "owner’s exa
 
 Use `gia batch status NAME`, `gia batch stop NAME` to pause new starts and `gia batch run NAME` to resume. Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number. See [playlists](../PLAYLISTS.md) or run `gia batch open latest`. Only the owner approves each full hash.
 
-Each ten-film batch saves its production provider and model. Resumes and revisions use that saved pair. To change the defaults for future runs, set `production_provider` and `production_model` under `[batch]` in `gia.toml`. Older runs without either field use `codex-acp` and `gpt-6.3-astra`. Description, hearing and viewing settings are separate.
+## Production models
+
+GIA starts with Astra. If a production chat reports a quota limit, Opus can continue the unfinished work. Chats already running keep their assignments. Once Astra’s reset time passes it gets the next available job. A failed check, a timeout or an ordinary error does not trigger the switch.
+
+Change these settings under `[batch]` in `gia.toml` for future work. Set `production_failover = false` to stay with the primary. Use a different provider for the fallback. Description, hearing and viewing keep their own settings.
+
+```toml
+production_provider = "codex-acp"
+production_model = "gpt-6.3-astra"
+production_failover = true
+production_fallback_provider = "claude-acp"
+production_fallback_model = "opus"
+```
+
+Ten-film batches save both choices before planning. Resumes and owner revisions keep those choices. Older budgets without a fallback keep their single model. Budgets without a primary use Astra. The plan, episode directions, existing scripts, checked work and original deadlines stay in place. Each new chat uses a call even if it hits quota. A quota interruption uses no creative retry. GIA checks the current cut and its evidence before sending more work.
+
+If neither provider is available, the supervisor waits until the earliest reset. An unknown reset uses `pause_minutes` from the batch settings, at least one minute. If the wait would miss a deadline or the calls run out, GIA holds the work. Check `gia batch status NAME` before resuming with `gia batch run NAME`. The report lists attempts in order. The private `batch.json` and `production.json` keep provider, model and quota details.
+
+Split and individual production commands use the configured fallback within the same job lock and timeout. If both providers are unavailable, these commands leave the work for a later run. They record `model-attempts.json` in the private batch or individual film log folder. In a project with no fallback settings, only new ten-film batches using the default Astra profile enable automatic failover.
 
 ## Your part
 

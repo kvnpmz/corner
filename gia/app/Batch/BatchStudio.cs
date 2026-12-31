@@ -46,8 +46,10 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
             case "run":
                 bool already;
                 using (store.Lock("prepare")) already=runner.Start(name);
-                lines.Add(runner.Standing(name).Word=="running" ? already ? $"Batch {name} was already running." :
-                    $"Batch {name} works in the background. It goes on if this chat ends." : $"Batch {name} has nothing left to do.");
+                var standing=runner.Standing(name);
+                lines.Add(standing.Word=="running" ? already ? $"Batch {name} was already running." :
+                    $"Batch {name} works in the background. It goes on if this chat ends." :
+                    standing.Batch.S("producer_hold")!="" ? $"Batch {name} is on hold." : $"Batch {name} has nothing left to do.");
                 Show(name);
                 return 0;
             case "work":
@@ -184,6 +186,7 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
         lines.AddRange(runner.Rows(batch).Select(row=>"  "+row));
         string hint=word switch
         {
+            "planning" when batch.S("contract")==BatchTen.Contract=>$"gia batch run {name} resumes the producer within the saved budget",
             "planning"=>$"fill in {plans.Home(name,Plan)}, then gia batch check {name}",
             "planned"=>$"gia batch run {name}. To plan anew with newer numbers: gia batch drop {name}, then prepare again",
             "running"=>$"gia batch watch {name}",
