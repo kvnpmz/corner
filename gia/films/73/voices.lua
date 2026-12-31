@@ -16,7 +16,7 @@ return {voices={R="Delia"},lines={
  same={gap=10,pick=1,why="The firmer same carries the cuts between rooms.",direction="Present the common denominator",reads={"How come they all have the same duck?","How come they all have the same duck?"}},
  yours={gap=35,pick=0,why="Stress on brought and a full stop of a final k.",direction="Catch up to her and look back at his partner",reads={"You brought that duck?","You brought that duck."}},
  partner={gap=15,pick=0,why="Wingman as one clipped word, with no prideful pitch lift.",direction="Pay a colleague his due",reads={"He's my wingman.","He's my wing man."}},
- supper={gap=23,pick=0,why="Dinner gets a sentence to itself before her condition.",direction="Set the appointment then a small condition",reads={"Dinner tomorrow. Leave your wingman at home.","Dinner tomorrow, leave your wingman at home."}},
+ supper={gap=191,pick=0,why="Dinner gets a sentence to itself before her condition.",direction="Set the appointment then a small condition",reads={"Dinner tomorrow. Leave your wingman at home.","Dinner tomorrow, leave your wingman at home."}},
  house={gap=14,pick=0,why="Natural turn up at the end and no drag on safe.",direction="One loose end"},
  sold={gap=7,pick=0,why="Just enough air to hear the t of take before it.",direction="Offhand decision"},
  worked={gap=70,pick=1,why="Low incredulity all the way through worked.",direction="Reassess a colleague",reads={"That actually worked?","That actually worked."}},

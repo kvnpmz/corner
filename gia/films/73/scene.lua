@@ -1,4 +1,9 @@
+local fair=require("fair")
 local cameras={
+    midway={from={-2.97,1.691,2.9,-.002,1.384,2.9,47},to={-2.76,1.614,2.9,0,1.376,2.9,46}},
+    marksman={-.63,1.495,1.62,.012,1.429,.462,46},
+    sweep={from={-2.56,1.579,2.9,0,1.34,2.90,46},to={-1.51,1.429,2.9,0,1.295,2.90,42},at=1245,over=23},
+    victor={-.10,1.53,1.68,0,1.395,.22,44},
     cross={.93,1.373,1.842,-.416,1.398,.06,30.5},
     marv={-.438,1.635,1.136,.423,1.557,.052,32},
     agent={.025,1.658,1.28,.414,1.546,.075,33},
@@ -50,6 +55,10 @@ cut("second",1018,nil,"bird","lodge")
 cut("third",1035,nil,"bird","suite")
 cut("realize",1053,"G","thin")
 cut("credit",1104,"M","marv")
+cut("fairground",fair.start,nil,"midway","range")
+cut("cork",fair.aim,"M","marksman","stall")
+cut("duck",fair.flight,nil,"sweep","range")
+cut("trophy",fair.prize,"M","victor","stall")
 cut("terms",1145,"R","date")
 cut("business",1248,"both","pair")
 cut("accept",1297,"M","marv")
@@ -58,7 +67,12 @@ cut("wonder",1375,"G","gus")
 cut("custom",1433,"M","marv")
 cut("team",1510,"M","together")
 cut("wink",1570,nil,"blink","parlor",nil,"Wait for the wooden eyelid to come back up.")
-local scene={version=1,title="The Wingman",["end"]="line.price.end+39",
+for _,shot in ipairs(shots) do
+    if shot.set=="parlor" or shot.set=="drawer" then
+        if shot.at>=fair.start then shot.at=fair.after(shot.at) end
+    end
+end
+local scene={moments={bang=fair.fire,firstHit=fair.left,secondHit=fair.right},version=1,title="The Wingman",["end"]="line.price.end+39",
  actors=ordered{
  "M",{stand={.52,0,-34},idle="calm"},
  "G",{stand={-.52,-.1,35},idle="still"},
@@ -114,6 +128,9 @@ local scene={version=1,title="The Wingman",["end"]="line.price.end+39",
  {"paid","G","feel",1071,{mood="doubt",strength=.63}},
  {"honor","M","look",1082,{to="G",cheat=14,share=.6}},
  {"salute","M","nod",1128,{strength=.38}},
+ {"rangeLook","M","look","shot.fairground.start+12",{to={0,1.376,2.9}}},
+ {"straight","M","look","shot.duck.start+47",{to={0,0}}},
+ {"admire","M","look","shot.trophy.start+8",{to={-15,-33}}},
  {"understand","R","feel",1142,{mood="amused",strength=.82,over=24}},
  {"lady","M","look",1168,{to="R"}},
  {"condition","R","look",1206,{to="bill",manner="snap",cheat=9}},
@@ -132,4 +149,11 @@ local scene={version=1,title="The Wingman",["end"]="line.price.end+39",
  {"bargain","M","look",1509,{to="bill"}},
  {"toGus","M","look",1540,{to="G",cheat=14,share=.60}},
  }}
+for _,cue in ipairs(scene.actions) do
+    if type(cue[4])=="number" and cue[4]>=1142 then
+        cue[4]=fair.after(cue[4])
+        local a=cue[5]
+        if a and a["until"] then a["until"]=fair.after(a["until"]) end
+    end
+end
 return scene

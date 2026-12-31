@@ -37,6 +37,9 @@ Different rooms. Identical chip in the bill.
 
 **G / yours** You brought that duck?
 **M / partner** He's my wingman.
+
+At the carnival, the same chipped bill between 2 painted bullseyes. Marv fires a gallery pistol. One target folds, the wooden duck ducks under the dart and the other target folds. Up pops the duck. Marv holds his prize. Back at the house, the realtor has a condition.
+
 **R / supper** Dinner tomorrow. Leave your wingman at home.
 **G / house** And the safe house?
 **M / sold** We'll take it.

@@ -1,3 +1,5 @@
+uniform float flare;
+uniform float booth;
 uniform float room;
 uniform float glass;
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
@@ -17,6 +19,17 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
 void giltMain();
 void main(){
     giltMain();
+    if(booth>.5){
+        vec3 tint=vec3(1.,.62,.24);
+        if(cabin==2){
+            float edge=pow(1.-abs(dot(normalize(eye-pos),normalize(nor))),3.);
+            result+=vec3(1.,.65,.32)*(.15*edge+.017);
+        }
+        if(flare>0.){
+            float nearBarrel=length(pos-vec3(0.,1.376,.736));
+            result+=tint*flare*(.025+.55*exp(-3.2*nearBarrel));
+        }
+    }
     if(room>.5 && cabin==2){
         vec3 n=normalize(nor);
         float rim=pow(1.-abs(dot(normalize(eye-pos),n)),3.);
