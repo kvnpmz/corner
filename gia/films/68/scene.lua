@@ -5,6 +5,7 @@ local function lens(id,time,cast,view,sub)
     shots[#shots+1]={id=id,at=time,camera=view,visible=people,subtitles=sub or 1036,set="lake"}
 end
 local cameras={
+ drift={0,1.969,3.314,0,.932,.39,52},
  scoop={-.11,1.355,1.489,-.337,1.062,.097,46},
  pair={0,1.54,2.955,0,.885,.043,54},
  pink={-.407,.686,1.669,-.176,.505,.815,38},
@@ -59,7 +60,7 @@ lens("under",1214,"MG","sink")
 lens("takeit",1261,"M","hero")
 lens("catchhold",1297,"G","grab","high")
 lens("alive",1346,"G","rescue")
-lens("friends",1386,"MG","pair")
+lens("friends",1386,"MG","drift")
 lens("forhim",1446,"G","thanks")
 lens("free",1509,"M","hero")
 lens("again",1572,"G","ender")

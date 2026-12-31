@@ -66,7 +66,7 @@ function spray.moving(m,f)
     local h=gear.level(f)
     if f<13 or f>177 and f<246 then
         local a,r=gear.pail(f)
-        m:at(a,r,function() m:lathe(O,{{-.159,.131},{-.148,.135},{-.146,0}},"4b9cb8","grain",14,.4,68) end)
+        m:at(a,r,function() m:lathe(O,{{-.156,.131},{-.12,.137},{-.115,0}},"4b9cb8","grain",14,.4,68) end)
     end
     pour(m,f,8,27)
     pour(m,f,238,256)
