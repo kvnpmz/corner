@@ -70,7 +70,7 @@ lens("again",1572,"G","ender")
 lens("signal",1620,"M","signal")
 lens("request",flare.cut,nil,"sky")
 return {
- version=1,title="Some Assembly Required",["end"]=1776,moments={bang=flare.fire},shots=shots,cameras=cameras,base=crew.base,
+ version=1,title="Some Assembly Required",["end"]="line.rhyme.end+205",moments={bang=flare.fire},shots=shots,cameras=cameras,base=crew.base,
  actors=ordered{"M",{sit={.425,-.146,-22},idle="calm"},"G",{sit={-.425,-.146,22},idle="still"}},
  subtitles={sinking={"We're sinking, Marv.","Let the goon lotion go."},bail={"We're 3 miles from shore.","Grab a bucket and help me bail."},rhyme={"I goon for me.","You float for free."}},
  actions={{"beat","G","blink",595},{"wait","M","blink",672},{"settles","G","blink",1574}}
