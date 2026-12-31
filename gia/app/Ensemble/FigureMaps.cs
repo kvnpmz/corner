@@ -68,7 +68,7 @@ public static partial class Ensemble
         string[] files =
         [
             "base.png", "brushed_concrete.png", "cotton_jersey.png", "oil.png", "twill.png",
-            "weathered_plank_siding.png", "white_stucco.png", "DejaVuSerif-Bold.ttf", "renzo.npz"
+            "weathered_plank_siding.png", "white_stucco.png", "DejaVuSerif-Bold.ttf", FigureDesign.MarvHead
         ];
         return Files.Digest(string.Concat(files.Select(name => Files.Sha(Files.Inside(Program.Home, "library", "cast", name)))));
     }

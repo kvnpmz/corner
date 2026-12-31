@@ -23,15 +23,26 @@ public sealed class Cast
     public Dictionary<int, LegacyPart> Geo { get; } = [];
     public Dictionary<int, RawMap> Images { get; } = [];
 
+    static string LegacyMarv()
+    {
+        string archive = Path.Combine(Program.Home, "..", "archive");
+        string rig = Files.Inside(archive, "gia", "cast_sh2", "marv_legacy.glb");
+        if (File.Exists(rig)) return rig;
+        var settings = new Settings(Files.Inside(Program.Home, "gia.toml"));
+        return Files.Inside(settings.Text("paths.corner"), "library", "cast_sh2", "marv.glb");
+    }
+
     public Cast(string key)
     {
         Key = key;
         string file = key switch
         {
-            "M" => "marv.glb", "G" => "gus.glb", "D" => "destiny.glb",
+            "M" => LegacyMarv(),
+            "G" => Files.Inside(Program.Home, "library", "cast_sh2", "gus.glb"),
+            "D" => Files.Inside(Program.Home, "library", "cast_sh2", "destiny.glb"),
             _ => throw new Failure($"Unknown early cast member {key}. Choose M, G or D.")
         };
-        glb = Glb.Read(Files.Inside(Program.Home, "library", "cast_sh2", file));
+        glb = Glb.Read(file);
         var j = glb.Document;
         var nodes = j.A("nodes");
         foreach (var node in nodes.Select(Data.Obj))

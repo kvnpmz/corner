@@ -87,7 +87,7 @@ public static class Gus
 
     public static Vec[] Chart(int n)
     {
-        var head = new Npz(Path.Combine(Bones.Cast, "renzo.npz"));
+        var head = new Npz(Path.Combine(Bones.Cast, FigureDesign.MarvHead));
         var rest = Array.ConvertAll(head["base"].Vectors(), point => point * 1000);
         var faces = head["faces"].Faces();
         var uv = head["uv"].UVs();

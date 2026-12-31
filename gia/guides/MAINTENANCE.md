@@ -67,9 +67,15 @@ The original reference shots were staged in a past production. `./gia reference 
 ## Models, voices and textures
 
 * The finished pink coupe lives in `library/vehicles/pink_coupe/v1`. Earlier baking also used the archives of Parts 16 and 18 and a car study. Never import those into a live film.
-* The current characters and earlier wardrobe are in `library/cast` and `library/cast_sh2`. Older assets stay where they were. Shared props include Marv’s pistol in `library/props`.
+* See [cast assets](#cast-assets) for the current characters and earlier wardrobe. Shared props include Marv’s pistol in `library/props`.
 * Keep every recording. The same words can produce different takes. GIA reads earlier recordings in place and saves new ones under `library/vo/cache` here. Its checks identify the chosen bytes.
 * Keep separate local backups of the library, film media, masters, evidence, original archive and private metrics and numbers. Much of this material is outside Git.
+
+### Cast assets
+
+Use `Figure.Create("M", 66)` for Part 66 Marv. The ensemble fits `library/cast/marv.npz` to the pose and adds the eyes, hair and wardrobe. Judge the face with `shaders/light.glsl`, the portrait maps and the series eye paint enabled. Compare with frames 325 and 1255 of `masters/part66.mp4`. Gus and the women use Marv’s rest coordinates for their paint.
+
+The obsolete Marv rig is archived at `/workspace/archive/gia/cast_sh2/marv_legacy.glb`. Only the early cast loader reads it. If that archive is absent, the loader reads the Python Corner original in place. Bootstrap keeps both out of the active library. The other early models remain in `library/cast_sh2`. The portrait and GLB options of `gia geometry` require the legacy path and show that earlier cast. Leave the Python Corner originals and old workprint snapshots in place.
 
 For a GIA film with a prepared cut, `out/direction.json` lists the inputs. For each recording named there, look up its full fingerprint under `inputs`. A file kept in the film’s `input-store` lives at `out/checks/direction-inputs/FINGERPRINT`. This includes the uncut source of a chosen reading with a shortened pause or a repair. Several edits can share one source. The list of final choices in `out/approved.json` alone won’t tell you which originals you need.
 

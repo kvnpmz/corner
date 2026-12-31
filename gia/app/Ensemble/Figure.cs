@@ -28,13 +28,14 @@ public static partial class Ensemble
 
 public sealed record FigureDesign
 {
+    public const string MarvHead = "marv.npz";
     public int? Seed { get; init; }
     public Vec? LocksTint { get; init; }
     public string? Cloth { get; init; }
     public double[]? Print { get; init; }
     public string Words { get; init; } = Shirts.Words;
     public bool CustomDress { get; init; }
-    public string Head { get; init; } = "renzo.npz";
+    public string Head { get; init; } = MarvHead;
     public string? Rest { get; init; }
     public int Face { get; init; } = 1;
     public int Coat { get; init; } = 7;
@@ -112,7 +113,7 @@ public sealed record FigureDesign
         bool regalia = adapter is "marv" or "gus";
         return new()
         {
-            Head = gus ? "gus.npz" : "renzo.npz", Rest = gus ? "renzo.npz" : null,
+            Head = gus ? "gus.npz" : MarvHead, Rest = gus ? MarvHead : null,
             Face = gus ? 11 : 1, Coat = 17, Ring = false, Hair = women ? "women" : gus ? "gus" : "study",
             Fit = women ? key == "C" ? "shape" : "bob" : "study", FitBack = true,
             HeadMap = gus ? key + "head" : "head", HairMap = gus ? key + "locks" : "locks",

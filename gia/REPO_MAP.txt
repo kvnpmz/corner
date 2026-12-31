@@ -1,5 +1,5 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-269 files and 1829 entries.
+269 files and 1830 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
@@ -57,7 +57,7 @@ app/Ensemble/
   Coat Blend Coat
   Crown Clear Crown Draw
   Dye
-  Figure Ensemble Operations Register FigureDesign Seed LocksTint Cloth Print Words CustomDress Head Rest Face Coat Ring HeadMap HairMap SkinMap BandMap CoatMap LegsMap ShoesMap EyeMap Hand Band Tones Seat Legs SeatTile LegsTile Shoes Hair Fit FitBack Cuffs Tie Crown Shirt Dress Lean CrownCentre CrownTilt Key Adapter Design Bind Eye FaceOverride DressOverride FinishExpression Details Rig Base Create Figure Draw Build
+  Figure Ensemble Operations Register FigureDesign MarvHead Seed LocksTint Cloth Print Words CustomDress Head Rest Face Coat Ring HeadMap HairMap SkinMap BandMap CoatMap LegsMap ShoesMap EyeMap Hand Band Tones Seat Legs SeatTile LegsTile Shoes Hair Fit FitBack Cuffs Tie Crown Shirt Dress Lean CrownCentre CrownTilt Key Adapter Design Bind Eye FaceOverride DressOverride FinishExpression Details Rig Base Create Figure Draw Build
   FigureClothes Figure Dress Jacket Seated Lower Shoe
   FigureHair Draw
   FigureHead Figure Expression Throat Mouth Eyes DrawHands

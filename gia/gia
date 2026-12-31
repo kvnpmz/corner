@@ -40,15 +40,11 @@ if [ "${1:-}" = publish-numbers ]; then
 fi
 build_gia() (
     cd "$GIA_ROOT"
-    if [ ! -e library/cast ] && [ -d /workspace/archive/python-corner/corner/library/cast ]; then
-        mkdir -p library
-        cp -R /workspace/archive/python-corner/corner/library/cast library/cast
-    fi
+    sh scripts/restore-cast.sh /workspace/archive/python-corner/corner/library
     if [ -d /workspace/archive/python-corner/corner/library/vehicles/pink_coupe ]; then
         mkdir -p library/tex
         cp --update=none /workspace/archive/python-corner/corner/library/tex/corrugated.png library/tex/
-        mkdir -p library/vehicles library/props library/cast_sh2
-        cp --update=none /workspace/archive/python-corner/corner/library/cast_sh2/*.glb library/cast_sh2/
+        mkdir -p library/vehicles library/props
         cp -R --update=none /workspace/archive/python-corner/corner/library/vehicles/pink_coupe library/vehicles/
         cp --update=none /workspace/archive/python-corner/corner/car/decimation_tests/no_spoiler/white_mesh_no_spoiler_2500_vertices.glb library/vehicles/pink_coupe/
         cp -R --update=none /workspace/archive/python-corner/corner/library/props/marv_pistol library/props/

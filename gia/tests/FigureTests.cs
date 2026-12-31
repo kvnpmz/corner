@@ -5,6 +5,56 @@ namespace Gia.Tests;
 
 public class FigureTests
 {
+    [Fact]
+    public void Part66UsesMarvForTheHeadAndSharedRestCoordinates()
+    {
+        var cast = Ensemble.Register(["M", "G", "C", "F"], 66);
+        Assert.Equal("marv.npz", cast["M"].Design.Head);
+        Assert.Equal("marv.npz", new FigureDesign().Head);
+        var head = new Npz(Path.Combine(Bones.Cast, "marv.npz"));
+        Assert.Equal(head["base"].Vectors(), Figure.Create("M", 66).Base);
+        Assert.Equal(new Npz(Path.Combine(Bones.Cast, "gus.npz"))["base"].Vectors(), cast["G"].Base);
+        foreach (var key in new[] { "G", "C", "F" })
+        {
+            Assert.Equal("gus.npz", cast[key].Design.Head);
+            Assert.Equal("marv.npz", cast[key].Design.Rest);
+            Assert.Equal(cast["M"].Base, cast[key].Rest);
+        }
+        var files = RenderCut.Hashes(new Context(Program.Home, []));
+        Assert.Equal("296c7d25f266cb2b962fc7cd8259d7f3caf8d38f4c88dfcccc19527a772df98d", files.S("library/cast/marv.npz"));
+        Assert.DoesNotContain(files, entry => entry.Value?.ToString() == "241998f4d23fdec6f4403ab84ee983bcf61c24a0f0a8c261053332239e66a303");
+        Assert.False(files.ContainsKey("library/cast/renzo.npz"));
+        Assert.False(files.ContainsKey("library/cast_sh2/marv.glb"));
+    }
+
+    [Fact]
+    public void MaterialCacheTracksTheCurrentMarvFile()
+    {
+        var original = Environment.GetEnvironmentVariable("GIA_ROOT");
+        var home = Directory.CreateTempSubdirectory("gia-materials-");
+        try
+        {
+            string cast = home.CreateSubdirectory("library/cast").FullName;
+            foreach (string file in Directory.GetFiles(Bones.Cast))
+                File.Copy(file, Path.Combine(cast, Path.GetFileName(file)));
+            Environment.SetEnvironmentVariable("GIA_ROOT", home.FullName);
+            var actors = Ensemble.Register(["M", "G"], 66).Values.ToArray();
+            Assert.False(Ensemble.Materials(actors).Reused);
+            Assert.True(Ensemble.Materials(actors).Reused);
+            string path = Path.Combine(cast, "marv.npz");
+            using (var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Update))
+                zip.Comment = "Same geometry, different asset fingerprint";
+            Assert.Equal(actors.Single(a => a.Key == "M").Base, Figure.Create("M", 66).Base);
+            Assert.False(Ensemble.Materials(actors).Reused);
+            Assert.True(Ensemble.Materials(actors).Reused);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("GIA_ROOT", original);
+            home.Delete(true);
+        }
+    }
+
     static Pose Sample() => Perform.Pose(Perform.Row(
         ("x", .1), ("y", .554), ("z", .3), ("bx", 3.1), ("by", 12), ("bz", 4), ("pitch", -12),
         ("yaw", 31), ("roll", -7), ("seat", 1), ("hips", 25), ("lx", .22), ("ly", .69), ("lz", .53),
