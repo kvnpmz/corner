@@ -29,13 +29,17 @@ Keep it safe for YouTube and TikTok. Suggest things and let the audience finish 
 
 ### Things that come back
 
-The owner likes these to turn up often. Use them where they help the story. No film has to have them, and a fresh idea comes first.
+Follow [Rule 13](MASTER.md). Include at least one of these in every film and aim for all three. Keep the planned comic shots so that every three consecutive episodes include one. Check the finished cut with picture and sound. Record where each element appears in your review.
 
 * **The pink coupe.**
-* **Comic gunfire**, where it makes the situation or the punchline funnier.
+* **Comic gunfire** the viewer can see and hear. Keep people out of the line of fire. Show an absurd, non-graphic consequence that makes the joke work. A gun held or mentioned alone does not count.
 * **The owner's music**, `library/music/neon_drive.wav` or `library/music/skyline_car.mp3`, on a radio or quietly under the scene, with every line still clear.
 
 The coupe and Marv's pistol are [ready-made](DIRECTING.md#ready-made-pieces).
+
+For a batch with Rule 13 assignments, put a line in `notes.md` under the current candidate hash for each element you verified. Use `Rule 13 • coupe • 240 • The pink coupe pulls up behind Gus.` Replace `coupe` with `music` or `gunshot` as appropriate. Use the actual frame number counting from zero. Describe the beat in at least six words.
+
+Only mark `gunshot` after seeing the discharge and hearing it in sync. Explain the joke and how the shot stays non-graphic and clear of people. Check the frame at full size. Use the studio pistol sound and verify the owner's song by ear if present. GIA checks the recorded audio sources and the note for this cut. You judge what is visible, audible and funny.
 
 ## Find the film before you build it
 

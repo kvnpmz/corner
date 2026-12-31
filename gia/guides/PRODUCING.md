@@ -35,6 +35,7 @@ The plan has one block for each episode.
 
 | Field | What goes in |
 |---|---|
+| `recurring` | Rule 13 choices for this film, for example `recurring = "coupe music gunshot"`. Use one or more of those words, separated by spaces. Fill this in for owner material too |
 | `lane` | proven, variation or experiment. The program has worked out how many of each this batch gets. You may swap them between episodes |
 | `builds_on` | The numbers of one or two films from the brief whose strength this one should have. An experiment can leave it empty |
 | `family`, `place` | The kind of story and where it mostly plays, in the words prepare lists |
@@ -54,7 +55,9 @@ The plan has one block for each episode.
 
 **The series comes first.** The brief shows tendencies from few films. [WRITING.md](WRITING.md) says what GIA is, and no number changes that. Evidence against one of the owner's rules is left out of the brief on purpose. The report shows it to the owner, and nobody else acts on it.
 
-An episode marked `owner` already has a script or brief. It needs no direction and is made as it is.
+**Check Rule 13 in order.** Aim for all three choices. Put a visible, audible comic shot into at least one story in every overlapping run of three consecutive numbers. Include the two neighboring films at each end when they exist. A silent pistol or a sound off screen cannot carry the joke. Keep people out of the line of fire. Check the film notes against each assigned shot before reporting the batch.
+
+An episode marked `owner` already has a script or brief. It needs no direction and is made as it is. Match the choices to that material and flag any conflict.
 
 ## If something gets in the way
 

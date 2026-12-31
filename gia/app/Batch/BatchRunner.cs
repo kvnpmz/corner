@@ -97,10 +97,22 @@ public sealed partial class BatchRunner(BatchStore store)
         return page!=plans.Home(name,$"part{n}.md") || Existing(page)==null || Files.Sha(page)!=mine.S("page_sha");
     }
 
-    void Finish(JsonObject mine,JsonObject movie)
+    void Finish(int n,JsonObject mine,JsonObject movie)
     {
+        if (!mine.B("primary") && mine.S("recurring")!="" && BatchFilm.Master(store.Context,n)==null)
+        {
+            try { CheckRecurring(n,mine,movie); }
+            catch (Exception e) when (ReviewFiles.Missing(e)) { mine["stopped"]=e.Message; return; }
+        }
         movie["at"]=Iso(store.Now);
         mine["finished"]=movie;
+    }
+
+    void CheckRecurring(int n,JsonObject mine,JsonObject movie)
+    {
+        if (mine.S("recurring")=="") return;
+        var seen=BatchRecurring.Review(store.Context,n,movie.S("sha256"),mine.S("recurring"));
+        movie["recurring"]=Data.Array(seen);
     }
 
     void Busy(string name,int n,JsonObject mine)
@@ -133,7 +145,7 @@ public sealed partial class BatchRunner(BatchStore store)
         if (ok)
         {
             mine.Remove("wait_until");
-            if (movie!=null) Finish(mine,movie);
+            if (movie!=null) Finish(n,mine,movie);
             if (step=="describe") mine["described"]=true;
             Note(name,$"Part {n}: {label} took {took/60:F0} min");
         }
@@ -188,7 +200,7 @@ public sealed partial class BatchRunner(BatchStore store)
                 if (Files.Sha(plans.Home(name,Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
             }
             else foreach (var (n,mine) in episodes)
-                if (mine["finished"]==null && Over(n) is JsonObject movie) Finish(mine,movie);
+                if (mine["finished"]==null && Over(n) is JsonObject movie) Finish(n,mine,movie);
             int slots=ten ? Math.Min(batch.O("budget").I("parallel"),new BatchTen(store).Capacity()) : limits.I("films_at_once");
             Note(name,"working on "+BatchFresh.Parts(episodes.Keys));
             string? shown=null;
@@ -247,7 +259,7 @@ public sealed partial class BatchRunner(BatchStore store)
                             continue;
                         }
                         if (step!="describe" && store.Held($"produce{n}")) { Busy(name,n,mine); continue; }
-                        if (step=="build" && Over(n) is JsonObject movie) { Finish(mine,movie); continue; }
+                        if (step=="build" && Over(n) is JsonObject movie) { Finish(n,mine,movie); continue; }
                         if (step!="describe" && batch["production"] is JsonObject profiles &&
                             store.Load(plans.Home(name,BatchHands.Attempts)) is JsonObject attempts && attempts.N("pause")>Clock)
                         {

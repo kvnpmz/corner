@@ -68,6 +68,9 @@ public class BatchRunnerTests
             w.Set(path,"cut "+n);
             string sha=Files.Sha(w.At(path));
             w.Set(Path.ChangeExtension(path,"sha256"),sha+"  "+path);
+            w.Set($"films/{n}/out/checks/review-packet.json",Data.Object(new {candidate=new {sha256=sha,frames=1650}}).ToJsonString());
+            w.Set($"films/{n}/out/audio/sources.json","""["library/props/marv_pistol/sync.wav"]""");
+            w.Set($"films/{n}/notes.md",$"## Candidate {sha}\nRule 13 • gunshot • 310 • The pop sends only the rubber duck flying.");
             batch.O("episodes").O(n.ToString())["finished"]=w.Runner.Ready(n);
             Assert.NotNull(batch.O("episodes").O(n.ToString())["finished"]);
             return sha;
@@ -175,7 +178,7 @@ public class BatchRunnerTests
         w.Plans.Prepare([54,55,56],"0/1/0");
         var plan=w.Plans.ReadPlan("54-56");
         foreach (var key in new[]{"part54","part55"}) Assert.Equal("owner",plan.O(key).S("lane"));
-        Files.Write(w.InBatch(BatchPlans.Plan,"54-56"),"[part54]\nlane = \"owner\"\n[part55]\nlane = \"owner\"\n"+
+        Files.Write(w.InBatch(BatchPlans.Plan,"54-56"),"[part54]\nlane = \"owner\"\nrecurring = \"coupe\"\n[part55]\nlane = \"owner\"\nrecurring = \"music\"\n"+
             Plan[Plan.IndexOf("[part55]",StringComparison.Ordinal)..].Replace("[part55]","[part56]"));
         w.Plans.Check("54-56");
         w.Ok("run","54-56");
@@ -235,6 +238,7 @@ public class BatchRunnerTests
         string plan=string.Join('\n',Enumerable.Range(0,4).Select(i=>$"""
             [part{53+i}]
             lane = "variation"
+            recurring = "gunshot"
             builds_on = [{5+i%2}]
             family = "{kinds[i]}"
             place = "{places[i]}"

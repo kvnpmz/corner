@@ -220,6 +220,9 @@ public sealed class BatchTen(BatchStore store)
                 For each idea you draw on, set idea = "ID" once and show how it drives the plot in direction.
                 Omit idea for unrelated plots. Never open private collections or reuse outside material.
                 Follow the field definitions in guides/PRODUCING.md. Do not edit other files, start chats or make films.
+                Fill recurring in every block, including owner material. Use space-separated coupe, music, gunshot.
+                Plan at least one per film, preferably all three. Every overlapping run of three consecutive parts
+                needs an on-screen comic gunshot with sound, never aimed at a person. Work the joke into the action.
                 Keep the assigned lanes. Leave owner scripts and briefs alone. For each new film give direction in 12–90 words,
                 naming situation, who wants what and the comic trouble. Include separate opening and payoff ideas in their fields.
                 Make them different from earlier stories and each other. Give a specific private why. Test at most one question across the batch.
@@ -255,12 +258,15 @@ public sealed class BatchTen(BatchStore store)
             var history=(mine["revisions"]??=new JsonObject()).Obj();
             if (history.ContainsKey(id)) continue;
             if (mine["finished"]==null || BatchFilm.Master(store.Context,n)!=null) throw new Failure($"Part {n} needs an unreleased checked cut.");
+            if (Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline")))<=store.Now.ToUnixTimeSeconds())
+                throw Failure.Refuse($"Part {n}: the production window has ended. No review cuts were replaced.");
             history[id]=Data.Object(new {text,at=BatchStore.Iso(store.Now),before=mine["finished"]});
             mine["revision"]=id;
             mine.Remove("finished");
             changed=true;
         }
         if (!changed) return;
+        BatchReference.Current(batch,plans,store.Context.Home);
         batch["state"]="started";
         plans.Save(batch);
         runner.Start(name);

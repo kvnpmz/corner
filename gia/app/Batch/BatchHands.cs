@@ -78,6 +78,9 @@ public sealed partial class BatchHands(BatchStore store,int part)
         if (HasMovie()) { Note("keeping the review movie that is there"); return; }
         string kickoff=Answer(services.Run("prompt","produce",number));
         if (!kickoff.StartsWith("Make ",StringComparison.Ordinal)) Stop("gia prompt produce gave no kickoff line");
+        if (Environment.GetEnvironmentVariable("GIA_SPLIT_BATCH") is string name &&
+            plans.Load(name)?.O("episodes").O(number).S("recurring") is {Length:>0} chosen)
+            kickoff+="\n"+BatchRecurring.Direction(chosen);
         Chat("build","3_build",Timeout("BUILD",7200),"Make "+Title,kickoff);
         if (!HasMovie()) Stop("the build chat ended without a finished review movie");
     }

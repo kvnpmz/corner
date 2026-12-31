@@ -142,6 +142,13 @@ internal sealed partial class BatchWorld
             printf '# Studio Sample • Part %s • Film %s\n' "$n" "$n" > "$dir/card.md"
             echo "fake cut $key $start" > "$dir/out/candidate.mp4"
             sha256sum "films/$n/out/candidate.mp4" > "$dir/out/candidate.sha256"
+            if [ -n "${GIA_SPLIT_BATCH:-}" ]; then
+              sha=$(cut -d' ' -f1 "$dir/out/candidate.sha256")
+              mkdir -p "$dir/out/audio" "$dir/out/checks"
+              printf '{"candidate":{"sha256":"%s","frames":1650}}\n' "$sha" > "$dir/out/checks/review-packet.json"
+              printf '["library/props/marv_pistol/sync.wav"]\n' > "$dir/out/audio/sources.json"
+              printf '## Candidate %s\nRule 13 • gunshot • 150 • The starter pistol pops above the empty track.\n' "$sha" > "$dir/notes.md"
+            fi
             ;;
           Describe)
             place="$SHOWRUNNER_LEARNING/describe/part$n"

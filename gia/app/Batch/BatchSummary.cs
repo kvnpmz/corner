@@ -23,6 +23,8 @@ public sealed class BatchSummary(BatchStore store)
         yield return $"* Movie: `{now.S("movie")}`, {now.N("seconds"):F1} seconds";
         yield return $"* SHA-256: `{now.S("sha256")}`";
         if (fits) yield return "* Story: "+told.S("premise");
+        if (now.A("recurring").Count>0)
+            yield return "* Rule 13 • "+string.Join(", ",now.A("recurring").Strings());
         if (meant.S("lane") is {Length:>0} lane)
         {
             string based=string.Join(", ",meant.A("builds_on").Select(m=>"Part "+m));

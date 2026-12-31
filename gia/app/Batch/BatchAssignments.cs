@@ -110,6 +110,7 @@ public sealed partial class BatchPlans
             wrong.Add("The lanes of this batch are "+string.Join(", ",lanes)+". You may swap them between episodes.");
         if (batch.S("contract")==BatchTen.Contract && taken.Values.Select(x=>x.S("test")).Where(x=>x!="").Distinct().Count()>1)
             wrong.Add("Use one testable question at a time.");
+        if (batch.B("rule13")) wrong.AddRange(BatchRecurring.Problems(parts,plan,saved));
         wrong.AddRange(Diversity(taken,saved,parts));
         return wrong.ToArray();
     }
@@ -161,6 +162,7 @@ public sealed partial class BatchPlans
             "## Where to look for the idea","",entry.S("direction").Trim(),"",
             $"* Kind of story: {family}. {store.Words.O("family").O("values").S(family)}",
             $"* Mostly set: {place}. {store.Words.O("place").O("values").S(place)}","",about,""];
+        if (entry.S("recurring")!="") lines.AddRange([BatchRecurring.Direction(entry.S("recurring")),""]);
         if (entry.S("opening")!="") lines.AddRange(["Possible opening: "+entry.S("opening"),"Possible payoff: "+entry.S("payoff"),""]);
         if (batch.O("ideas")[entry.S("idea")] is JsonObject idea)
         {
@@ -225,6 +227,11 @@ public sealed partial class BatchPlans
             mine["lane"]=lane;
             mine.Remove("idea");
             var intended=Data.Object(new {batch=name,lane,planned=BatchStore.Iso(store.Now),brief=batch.S("brief"),why=entry.S("why")});
+            if (batch.B("rule13"))
+            {
+                mine["recurring"]=entry.S("recurring");
+                intended["recurring"]=entry.S("recurring");
+            }
             if (lane!=Owner)
             {
                 if (entry.S("idea")!="") mine["idea"]=entry.S("idea");

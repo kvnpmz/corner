@@ -57,12 +57,14 @@ public sealed partial class BatchHands
         var marker=store.Load(story.Marker) ?? Data.Object(new {batch=name,reference=batch["reference"]});
         if (marker.S("batch")!=name || marker.S("attempt")==id) throw new Failure("Duplicate or conflicting attempt.");
         marker["attempt"]=id;
+        if (mine.S("recurring")!="") marker["recurring"]=mine.S("recurring");
         store.Save(story.Marker,marker);
         string text=$"""
             Make {Title} through checked review. {BatchReference.Rules}
             {BatchReference.Cast}
             Follow guides/MASTER.md, guides/CONTRACT.md and guides/Story.md in this order. Work only on films/{part}/.
             Read your direction page if supplied: {mine.S("page","use the existing owner files")}
+            {BatchRecurring.Direction(mine.S("recurring"))}
             {Continue(mine,story)}
             Use the craft sections of WRITING and FILMMAKING. Do not wait for choices or delegate.
             Use the normal DSL. Run gia batch story {part} script before voices.
@@ -146,6 +148,7 @@ public sealed partial class BatchRunner
         if (gate.I("exit")!=0 || gate.O("packet").O("candidate").S("sha256")!=sha)
             throw new Failure($"Run gia gate {n} --sha {sha} and resolve its findings.");
         story.Check("review");
+        CheckRecurring(n,mine,movie);
         return movie;
     }
 
@@ -264,7 +267,7 @@ public sealed partial class BatchRunner
         {
             var movie=Verified(n,mine);
             session["sha256"]=movie.S("sha256");
-            Finish(mine,movie);
+            Finish(n,mine,movie);
             mine.Remove("issue");
             mine.Remove("revision");
         }

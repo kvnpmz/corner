@@ -11,7 +11,7 @@ public sealed partial class BatchPlans(BatchStore store)
 {
     public const string Plan="plan.toml",State="batch.json",Owner="owner";
     public static readonly string[] LaneNames=["proven","variation","experiment"];
-    public static readonly string[] Fields=["lane","builds_on","family","place","direction","wish","test","side","why","idea"];
+    public static readonly string[] Fields=["lane","builds_on","family","place","direction","wish","test","side","why","idea","recurring"];
     static readonly string[] Shared=["MASTER","Story","WRITING","PLAN_NEXT","Brief","Prompts","FILMMAKING","CONTRACT","DIRECTING","WRITE_ALONE","PLAN_ALONE"];
     readonly BatchServices services=new(store);
     readonly BatchRecords records=new(store);
@@ -155,7 +155,7 @@ public sealed partial class BatchPlans(BatchStore store)
         foreach (int n in parts)
         {
             string mine=starts[n]!="free" ? Owner : lanes[next++];
-            lines.AddRange([$"[part{n}]",$"lane = \"{mine}\""]);
+            lines.AddRange([$"[part{n}]",$"lane = \"{mine}\"","recurring = \"\""]);
             if (mine!=Owner)
                 lines.AddRange(["builds_on = []","family = \"\"","place = \"\"","direction = \"\"","idea = \"\"","wish = \"\"","test = \"\"","side = \"\""]);
             if (ten && mine!=Owner) lines.AddRange(["opening = \"\"","payoff = \"\""]);
@@ -188,7 +188,7 @@ public sealed partial class BatchPlans(BatchStore store)
         store.Save(Home(name,BatchLearn.Findings),found);
         var batch=Data.Object(new
         {
-            name,state="planning",prepared=BatchStore.Iso(store.Now),brief=Files.Digest(text),numbers=now,lanes=chosen,
+            name,state="planning",rule13=true,prepared=BatchStore.Iso(store.Now),brief=Files.Digest(text),numbers=now,lanes=chosen,
             empty_plan=Files.Digest(empty),episodes=parts.ToDictionary(n=>n,n=>new {start=start[n]})
         });
         freeze?.Invoke(batch);

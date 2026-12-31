@@ -84,7 +84,7 @@ These include the ones from Parts 29 to 31, which are favorites of mine. Write n
 
 ## Things that come back
 
-These have turned up often. Treat them as inspiration and use one only where it makes the episode funnier. None is required, and a fresh idea comes first.
+Follow [Rule 13](MASTER.md). Build at least one of these into each story. Aim for all three. Check every overlapping run of three part numbers, including the last two before this batch. Each run needs a comic shot the audience can see and hear. Keep the shot absurd, non-graphic and away from people. Make it earn a laugh.
 
 - The pink coupe.
 - Marv's pistol and a bit of comic gunfire.

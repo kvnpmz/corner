@@ -157,6 +157,7 @@ public sealed partial class BatchRunner
             if (movie.S("sha256")!=mine.O("finished").S("sha256"))
                 return (null,$"It was changed after this batch finished it. Current SHA-256 `{movie.S("sha256")}` is not for approval.");
             if (mine.B("primary")) new BatchStory(store,n).Check("review");
+            CheckRecurring(n,mine,movie);
             return (movie,$"review movie ready, {movie.N("seconds"):F1} s");
         }
         catch (Exception e) when (ReviewFiles.Missing(e)) { return (null,unavailable); }

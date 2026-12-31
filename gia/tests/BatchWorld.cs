@@ -10,6 +10,7 @@ internal sealed partial class BatchWorld : IDisposable
     public const string Plan="""
         [part54]
         lane = "proven"
+        recurring = "coupe"
         builds_on = [5]
         family = "contest"
         place = "occasion"
@@ -21,6 +22,7 @@ internal sealed partial class BatchWorld : IDisposable
 
         [part55]
         lane = "variation"
+        recurring = "gunshot"
         builds_on = [6]
         family = "code or cover"
         place = "public place"

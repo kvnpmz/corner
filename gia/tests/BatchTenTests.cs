@@ -40,6 +40,7 @@ internal sealed partial class BatchWorld
             int n=9101+i;
             string lane=i<7 ? "proven" : i==9 ? "experiment" : "variation";
             lines.AddRange([$"[part{n}]",$"lane = \"{lane}\"",$"builds_on = [{17+i%3}]",
+                i%3==1 ? "recurring = \"gunshot\"" : "recurring = \"music\"",
                 $"family = \"{families[i%families.Length]}\"",$"place = \"{places[i%places.Length]}\"",
                 $"direction = \"{ideas[i]}\"",$"opening = \"{string.Join(' ',ideas[i].Split(' ').Take(7))}\"",
                 $"payoff = \"{string.Join(' ',ideas[i].Split(' ').TakeLast(6))}\"",
@@ -122,9 +123,14 @@ public sealed partial class BatchStoryTests
             heard="The van door clicks under the last line.",limits="This is only a synthetic film example."});
         foreach (string d in BatchStory.Dimensions) sheet[d]=Data.Object(new {part=66,at="0:05",result="parity",why="Test evidence for the opening shot of "+d});
         w.Set(folder+"out/parity.json",sheet.ToJsonString());
-        w.Set(folder+"notes.md","Review "+movie);
+        string sha=Files.Digest(movie+"\n");
+        bool fired=(n-9101)%3==1;
+        w.Set(folder+"out/audio/sources.json",fired ? """["library/props/marv_pistol/sync.wav"]""" : """["library/music/neon_drive.wav"]""");
+        w.Set(folder+"notes.md",Packet.Heading+sha+"\nReview "+movie+"\n"+(fired ?
+            "Rule 13 • gunshot • 777 • The visible starting pistol pops and the empty cart rolls." :
+            "Rule 13 • music • 360 • Neon Drive fades out as the van stops."));
         w.Set(folder+"card.md","# Fixture "+n);
-        w.Set(folder+"out/checks/review-packet.json","{}");
+        w.Set(folder+"out/checks/review-packet.json",Data.Object(new {candidate=new {sha256=sha,frames=1650}}).ToJsonString());
         w.Set(folder+"out/checks/viewing.jsonl",Data.Object(new {sha256=Files.Digest(movie+"\n"),by="fixture"}).ToJsonString());
     }
 }

@@ -69,3 +69,10 @@ Feature: Learn from finished films and make a batch for the owner to review
     Given a stopped ten-film batch with a complete plan inside its last producer log
     When the owner recovers those exact lines with their SHA-256
     Then the supervisor can continue the checked plan without another producer call
+
+  @BATCH11 @tested
+  Scenario: Check every overlapping run of three episodes
+    Given ten films with music and a comic shot only in the last film
+    When the producer checks Rule 13 across the plan
+    Then every missing run of three is identified
+    And adding comic shots to the second, fourth and seventh films covers all ten

@@ -10,6 +10,6 @@ Use the episode number in the kickoff. It is already yours, so skip the number c
 4. Keep Marv and Gus in their usual voices, even when they are bluffing or in disguise. Let what they do sell the act. Give each man a reason for the way he answers.
 5. Save `films/N/script.md` in the shape WRITING.md describes. Preserve “What the owner asked for” verbatim. Keep your suggestions separate. Label experiments, including older “Keep this through every rewrite” directions. Explain any word or silence essential to a joke.
 
-Props and music are optional. Keep experiments separate from the owner’s words.
+Keep the Rule 13 choices in the direction page. A pistol on its own cannot fill a gunfire assignment. Write the visible action, sound and comic consequence. Keep experiments separate from the owner’s words.
 
 Then stop. Don't plan or make the episode.

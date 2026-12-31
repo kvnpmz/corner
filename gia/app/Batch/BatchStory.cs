@@ -176,6 +176,8 @@ public sealed class BatchStory(BatchStore store,int n)
                 var sheet=Evidence("out/parity.json");
                 Require(sheet.S("sha256")==sha,"Compare this exact candidate.");
                 Compare(sheet);
+                if (marker.S("recurring")!="")
+                    record["recurring"]=Data.Array(BatchRecurring.Review(store.Context,n,sha,marker.S("recurring")));
             }
         }
         catch (Failure error) when (stage!="review")
