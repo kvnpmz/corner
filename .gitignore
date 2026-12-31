@@ -140,6 +140,9 @@ kphone.txt
 # reference dump, not source (779 MB)
 /silent_hill_2_reference
 
+# local research thread export, not source
+/reddit_r_aigamedev_1yw1yz4_astra_image_generation_to_blender.txt
+
 # Part 6 implementation prompt (local only)
 /prompt.txt
 
