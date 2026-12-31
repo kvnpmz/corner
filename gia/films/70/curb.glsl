@@ -23,7 +23,7 @@ void main(){
         }
         else result+=spill*.017;
     }
-    if(memory>.5){
+    if(memory>.5 && cabin!=2){
         result*=vec3(.79,.87,1.07);
         result+=vec3(.046,.068,.109)*smoothstep(.13,.165,pos.z);
     }

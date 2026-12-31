@@ -21,11 +21,11 @@ local scene={version=1,title="Shotgun",["end"]=1712,
         gus={-.54,1.542,.097,-1.403,1.52,-.565,48},
         sharp={-.591,1.491,-.008,-1.376,1.585,-.547,46},
         out={-.74,1.446,-.078,-1.373,1.545,-.565,59},
-        seat={-1.144,1.04,.149,-.353,.59,-.121,53},
-        rearview={.345,1.13,.43,.345,1.111,.09,48},
+        seat={from={-1.196,1.11,.173,-.349,.64,-.14,54},to={-1.117,1.02,.139,-.35,.532,-.109,52}},
+        rearview={.345,1.13,.43,.345,1.077,.09,48},
         dare={-.54,1.485,.176,-1.388,1.558,-.574,44},
         arrive={.037,1.199,.58,-.444,.832,-.088,68},
-        pet={-.34,1.046,.63,-.383,.931,-.029,59},
+        pet={-.39,1.027,.644,-.40,.921,-.029,64},
         spot={-.15,1.15,.579,-.377,.95,-.011,60},
         contest={-.768,1.389,-.134,-1.373,1.59,-.51,58},
         tally={from={-.225,1.078,.391,.328,1.042,-.242,53},to={-.16,1.081,.312,.312,1.08,-.24,46}},
@@ -39,7 +39,7 @@ local scene={version=1,title="Shotgun",["end"]=1712,
     }
 }
 local function take(id,at,actors,lens,place)
-    table.insert(scene.shots,{id=id,at=at,visible=actors,subtitles=id=="mirror" and "high" or nil,camera=lens or id,set=place or "lane"})
+    table.insert(scene.shots,{id=id,at=at,visible=actors,subtitles=id=="mirror" and 1040 or nil,camera=lens or id,set=place or "lane"})
 end
 take("leave",0,g)
 take("pair",47,both)
