@@ -94,7 +94,7 @@ function scene.camera(f,sh)
         return {.053,.67+a*.49,u*.044+2.604},{0,1.185+a*.077,u*.044},40
     end
     local a=(f-753)/13
-    return {a*.36+.526,1.253-a*.166,2.571},{a*.36,.53-a*.166,0},35
+    return {a*.36+.526,1.096-a*.166,2.571},{a*.36,.368-a*.166,0},35
 end
 local function thought(f,row)
     local head,chin,x,y,brow,tilt,lean=keys(f,row)
