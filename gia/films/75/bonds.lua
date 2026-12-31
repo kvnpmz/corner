@@ -80,10 +80,14 @@ function cuffs.move(m,f,macro)
             local w=p.P["wrist."..side]-cuffs.position
             local lift=ease(f,1365+(s+1)*2,1381+(s+1)*2)
             local pull=vec(s*.059*lift,.175*lift,-.068*lift)
+            local elbow=p.P["lowerarm01."..side]-cuffs.position-pull*.47
+            local shoulder=p.P["upperarm01."..side]-cuffs.position-pull
             m:at(pull-cuffs.position,function() m:hands(k,p,side) end)
             local cloth=s<0 and "f7f2e7" or "1a1922"
             m:at(pull,function()
-                m:tube({w+vec(.05*s,-.2,-.7),w+vec(.011*s,-.013,-.151),w+vec(0,0,-.045),w+vec(0,0,.003)},{.079,.052,.045,.035},cloth,"cloth",16)
+                m:tube({shoulder,mix(shoulder,elbow,.77),elbow,mix(elbow,w,.23),mix(elbow,w,.52),
+                    w+vec(0,0,-.075),w+vec(0,0,-.045),w+vec(0,0,.003)},
+                    {.082,.068,.063,.061,.054,.048,.045,.035},cloth,"cloth",20)
                 m:tube({w+vec(0,0,-.021),w+vec(0,0,.011)},.042,cloth,"rib",16)
             end)
         end

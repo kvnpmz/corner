@@ -13,8 +13,9 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     }
     if(id==61) {
         float ink=texture(tex,clamp(uv,.002,.998)).r;
-        if(ink<.37) discard;
-        c=vec3(.75,.70,.64)*(.55+.45*smoothstep(.37,.84,ink));
+        float weave=(.965+.045*cos(235.*pos.y))*(1.-.21*pow(2.*abs(uv.x-.5),2.));
+        vec3 base=vec3(.055,.051,.062)*weave;
+        c=mix(base,vec3(.78,.72,.64),smoothstep(.26,.875,ink));
         return 2;
     }
     int mat=stagePaint(id,c,n,v,loc);

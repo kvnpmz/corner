@@ -16,6 +16,10 @@ function set.maps()
 end
 function set.details(k,m,p)
     if k~="M" and k~="G" and k~="D" then lift.copy(m,p)
+    elseif k=="M" and d.shot(p.frame).id=="reach" then
+        local w=p.P["wrist.R"]
+        local axis=norm(p.P["finger3-1.R"]-p.P["lowerarm01.R"])
+        m:tube({w-.012*axis,w+.017*axis,w+.031*axis},{.047,.043,.038},"1b1b24","rib",24)
     elseif d.shot(p.frame).set~="cab" then kit.details(k,m,p) end
 end
 function set.values(f)
