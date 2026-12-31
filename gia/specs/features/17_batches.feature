@@ -71,11 +71,11 @@ Feature: Learn from finished films and make a batch for the owner to review
     Then the supervisor can continue the checked plan without another producer call
 
   @BATCH11 @tested
-  Scenario: Check every overlapping run of three episodes
+  Scenario: Check every consecutive pair for comic gunfire
     Given ten films with music and a comic shot only in the last film
     When the producer checks Rule 13 across the plan
-    Then every missing run of three is identified
-    And adding comic shots to the second, fourth and seventh films covers all ten
+    Then every consecutive pair without a comic shot is identified
+    And the previous three-film rule leaves two gaps that Parts 72 and 74 fill
 
   @BATCH12 @tested
   Scenario: Revise selected checked films under a new owner rule

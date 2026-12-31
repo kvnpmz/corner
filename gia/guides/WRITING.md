@@ -84,7 +84,7 @@ These include the ones from Parts 29 to 31, which are favorites of mine. Write n
 
 ## Things that come back
 
-Follow [Rule 13](MASTER.md). Build at least one of these into each story. Aim for all three. Check every overlapping run of three part numbers, including the last two before this batch. Each run needs a comic shot the audience can see and hear. Keep the shot absurd, non-graphic and away from people. Make it earn a laugh.
+Follow [Rule 13](MASTER.md). Build at least one of these into each story. Aim for all three. Check each pair of consecutive parts, including across batch boundaries. Each pair needs a comic shot the audience can see and hear. Keep the shot absurd, non-graphic and away from people. Make it earn a laugh.
 
 - The pink coupe.
 - Marv's pistol and a bit of comic gunfire.

@@ -29,17 +29,20 @@ public sealed class BatchRecurringTests : IDisposable
     [When("the producer checks Rule 13 across the plan")]
     internal void Check() => issues=w.Plans.Problems(batch,plan,saved);
 
-    [Then("every missing run of three is identified")]
+    [Then("every consecutive pair without a comic shot is identified")]
     internal void Gaps()
     {
-        Assert.Equal(7,issues.Length);
-        foreach (int n in Enumerable.Range(67,7)) Assert.Contains(issues,s=>s.Contains($"{n}–{n+2}"));
+        Assert.Equal(8,issues.Length);
+        foreach (int n in Enumerable.Range(67,8)) Assert.Contains(issues,s=>s.Contains($"{n}–{n+1}"));
     }
 
-    [Then("adding comic shots to the second, fourth and seventh films covers all ten")]
-    internal void ThreeEdits()
+    [Then("the previous three-film rule leaves two gaps that Parts 72 and 74 fill")]
+    internal void EveryOther()
     {
         foreach (int n in new[]{68,70,73}) plan.O("part"+n)["recurring"]="coupe music gunshot";
+        Check();
+        Assert.Collection(issues,s=>Assert.Contains("71–72",s),s=>Assert.Contains("74–75",s));
+        foreach (int n in new[]{72,74}) plan.O("part"+n)["recurring"]="coupe music gunshot";
         Check();
         Assert.Empty(issues);
     }
@@ -47,13 +50,35 @@ public sealed class BatchRecurringTests : IDisposable
     [Fact]
     public void CheckAdjacentBatchesButDoNotBridgeUnmadeParts()
     {
-        Set(71,72,75);
+        Set(71,73,75);
         Check();
         Assert.Empty(issues);
         saved[70]=Data.Object(new {film=new {sha256=Files.Digest("checked")},measured=new {gunshot=false}});
         Check();
-        Assert.Contains("70–72",Assert.Single(issues));
+        Assert.Contains("70–71",Assert.Single(issues));
         saved[70].O("measured")["gunshot"]=true;
+        saved[76]=Data.Object(new {film=new {sha256=Files.Digest("later")},measured=new {gunshot=false}});
+        Check();
+        Assert.Contains("75–76",Assert.Single(issues));
+        saved[76].O("measured")["gunshot"]=true;
+        Check();
+        Assert.Empty(issues);
+    }
+
+    [Fact]
+    public void IncludeCurrentUnreleasedNeighborBeforeItHasMeasurements()
+    {
+        Set(77);
+        const string file="films/76/out/candidate.mp4";
+        w.Set(file,"review");
+        var cut=Data.Object(new {sha256=Files.Sha(w.At(file)),recurring=new[]{"music"}});
+        var neighbor=Data.Object(new {name="76",state="finished"});
+        neighbor["episodes"]=new JsonObject { ["76"]=new JsonObject { ["finished"]=cut } };
+        w.Plans.Save(neighbor);
+        Check();
+        Assert.Contains("76–77",Assert.Single(issues));
+        cut["recurring"]=Data.Array(new[]{"music","gunshot"});
+        w.Plans.Save(neighbor);
         Check();
         Assert.Empty(issues);
     }

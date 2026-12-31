@@ -16,7 +16,7 @@ This is what I, the owner, want above all else. If another guide disagrees with 
 10. Every episode is 50 to 60 seconds and stands on its own.
 11. Everything has the same hand-painted look.
 12. No dashes in subtitles. Numbers are figures, like 38.
-13. Every episode must feature at least one of the pink coupe, my music or comedic gunfire. Preferably all three. Every three consecutive episodes must include at least one episode with visible and audible comedic gunfire. A gun appearing without firing doesn't count. Keep the gunfire absurd, non-graphic, never directed at a person, and part of the joke.
+13. Every episode must feature at least one of the pink coupe, my music or comedic gunfire. Preferably all three. At least one episode in every pair of consecutive episodes must feature visible and audible comedic gunfire. A gun appearing without firing doesn't count. Keep the gunfire absurd, non-graphic, never directed at a person, and part of the joke.
 
 ## Important (how to work)
 

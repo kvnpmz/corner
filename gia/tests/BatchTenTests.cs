@@ -40,7 +40,7 @@ internal sealed partial class BatchWorld
             int n=9101+i;
             string lane=i<7 ? "proven" : i==9 ? "experiment" : "variation";
             lines.AddRange([$"[part{n}]",$"lane = \"{lane}\"",$"builds_on = [{17+i%3}]",
-                i%3==1 ? "recurring = \"gunshot\"" : "recurring = \"music\"",
+                i%2==1 ? "recurring = \"gunshot\"" : "recurring = \"music\"",
                 $"family = \"{families[i%families.Length]}\"",$"place = \"{places[i%places.Length]}\"",
                 $"direction = \"{ideas[i]}\"",$"opening = \"{string.Join(' ',ideas[i].Split(' ').Take(7))}\"",
                 $"payoff = \"{string.Join(' ',ideas[i].Split(' ').TakeLast(6))}\"",
@@ -124,7 +124,7 @@ public sealed partial class BatchStoryTests
         foreach (string d in BatchStory.Dimensions) sheet[d]=Data.Object(new {part=66,at="0:05",result="parity",why="Test evidence for the opening shot of "+d});
         w.Set(folder+"out/parity.json",sheet.ToJsonString());
         string sha=Files.Digest(movie+"\n");
-        bool fired=(n-9101)%3==1;
+        bool fired=revision || n%2==0;
         w.Set(folder+"out/audio/sources.json",fired ? """["library/props/marv_pistol/sync.wav"]""" : """["library/music/neon_drive.wav"]""");
         w.Set(folder+"notes.md",Packet.Heading+sha+"\nReview "+movie+"\n"+(fired ?
             "Rule 13 • gunshot • 777 • The visible starting pistol pops and the empty cart rolls." :

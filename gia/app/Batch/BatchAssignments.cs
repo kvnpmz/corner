@@ -23,7 +23,8 @@ public sealed partial class BatchPlans
     {
         var asked=new BatchLearn(store).Questions();
         int[] parts=batch.O("episodes").Keys().Select(int.Parse).ToArray();
-        var reserved=BatchIdeas.Used(Everything().Where(b=>b.S("name")!=batch.S("name")),
+        var others=Everything().Where(b=>b.S("name")!=batch.S("name")).ToArray();
+        var reserved=BatchIdeas.Used(others,
             saved.Where(k=>!parts.Contains(k.Key)).ToDictionary());
         List<string> wrong=[];
         var extra=plan.Keys().Except(parts.Select(n=>$"part{n}")).Order(StringComparer.Ordinal).ToArray();
@@ -110,7 +111,7 @@ public sealed partial class BatchPlans
             wrong.Add("The lanes of this batch are "+string.Join(", ",lanes)+". You may swap them between episodes.");
         if (batch.S("contract")==BatchTen.Contract && taken.Values.Select(x=>x.S("test")).Where(x=>x!="").Distinct().Count()>1)
             wrong.Add("Use one testable question at a time.");
-        if (batch.B("rule13")) wrong.AddRange(BatchRecurring.Problems(parts,plan,saved));
+        if (batch.B("rule13")) wrong.AddRange(BatchRecurring.Problems(parts,plan,saved,store.Context,others));
         wrong.AddRange(Diversity(taken,saved,parts));
         return wrong.ToArray();
     }

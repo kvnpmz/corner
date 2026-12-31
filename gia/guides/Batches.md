@@ -12,7 +12,7 @@ For new owner notes on a finished ten-film batch after a film window closed or t
 
 Each producer saves a private `producer-N.toml`. Its `.txt` and `.err` logs stay separate. Only a complete plan that fails the planning rules uses a creative retry. Each chat still uses a call.
 
-New batches follow [Rule 13](MASTER.md). The [plan](PRODUCING.md#the-plan) names at least one recurring element per film and covers every three consecutive part numbers with a comic gunshot. Each assigned shot must reach the review cut. The [filmmaker's notes](FILMMAKING.md#things-that-come-back) identify the frame under the movie's SHA-256. Review checks the notes and recorded sound sources. Older checked cuts keep their original review evidence.
+New batches follow [Rule 13](MASTER.md). The [plan](PRODUCING.md#the-plan) names at least one recurring element per film and covers every pair of consecutive part numbers with a visible, audible comic gunshot. Pairs overlap and continue across batch boundaries. Each assigned shot must reach the review cut. The [filmmaker's notes](FILMMAKING.md#things-that-come-back) identify the frame under the movie's SHA-256. Review checks the notes and recorded sound sources. Older checked cuts keep their original review evidence.
 
 For a stopped batch still in planning, `gia batch recover NAME N --sha SHA256` checks the latest producer file and stops before production. Use the attempt number and full lowercase digest. For a legacy submission in `producer-N.txt`, add `--line FIRST-LAST` and hash exactly those lines, counting from 1 and including their original line endings. Recovery keeps the call counts, retries and deadline. Resume an accepted plan with `gia batch run NAME`.
 

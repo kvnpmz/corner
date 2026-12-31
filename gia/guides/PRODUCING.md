@@ -55,7 +55,7 @@ The plan has one block for each episode.
 
 **The series comes first.** The brief shows tendencies from few films. [WRITING.md](WRITING.md) says what GIA is, and no number changes that. Evidence against one of the owner's rules is left out of the brief on purpose. The report shows it to the owner, and nobody else acts on it.
 
-**Check Rule 13 in order.** Aim for all three choices. Put a visible, audible comic shot into at least one story in every overlapping run of three consecutive numbers. Include the two neighboring films at each end when they exist. A silent pistol or a sound off screen cannot carry the joke. Keep people out of the line of fire. Check the film notes against each assigned shot before reporting the batch.
+**Check Rule 13 in order.** Aim for all three choices. Put a visible, audible comic shot into at least one story in each consecutive pair. Check every overlap, including the film just before and just after the batch when they exist. A silent pistol or a sound off screen cannot carry the joke. Keep people out of the line of fire. Check the film notes against each assigned shot before reporting the batch.
 
 An episode marked `owner` already has a script or brief. It needs no direction and is made as it is. Match the choices to that material and flag any conflict.
 

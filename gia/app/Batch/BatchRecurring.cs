@@ -17,7 +17,8 @@ internal static class BatchRecurring
     internal static bool Valid(string[] chosen) => chosen.Length>0 &&
         chosen.All(Evidence.ContainsKey) && chosen.Distinct().Count()==chosen.Length;
 
-    internal static IEnumerable<string> Problems(int[] parts,JsonObject plan,Dictionary<int,JsonObject> saved)
+    internal static IEnumerable<string> Problems(int[] parts,JsonObject plan,Dictionary<int,JsonObject> saved,
+        Context context,JsonObject[] others)
     {
         var shots=new Dictionary<int,bool>();
         foreach (int n in parts)
@@ -28,16 +29,22 @@ internal static class BatchRecurring
                 yield return $"Part {n}: Rule 13 needs recurring with one or more space-separated choices from coupe, music, gunshot.";
             shots[n]=chosen.Contains("gunshot");
         }
-        foreach (int start in parts.SelectMany(n=>new[]{n-2,n-1,n}).Where(s=>s>0).Distinct().Order())
+        bool Missing(int n)
         {
-            bool Missing(int n)
+            if (shots.TryGetValue(n,out bool fired)) return !fired;
+            var part=n.ToString();
+            var other=others.LastOrDefault(b=>b.O("episodes").ContainsKey(part));
+            if (other?.O("episodes").O(part)["finished"] is JsonObject cut && cut.S("sha256")!="")
             {
-                if (shots.TryGetValue(n,out bool fired)) return !fired;
-                return saved.TryGetValue(n,out var row) && row.O("film").S("sha256")!="" && !row.O("measured").B("gunshot");
+                var film=new BatchFilm(context,n);
+                if (film.Movie!=null && Files.Sha(film.Movie)==cut.S("sha256"))
+                    return cut["recurring"] is JsonArray seen ? !seen.Strings().Contains("gunshot") : !film.Shot;
             }
-            if (Missing(start) && Missing(start+1) && Missing(start+2))
-                yield return $"Rule 13: Parts {start}–{start+2} need a visible, audible comic gunshot in at least one episode.";
+            return saved.TryGetValue(n,out var row) && row.O("film").S("sha256")!="" && !row.O("measured").B("gunshot");
         }
+        foreach (int start in parts.SelectMany(n=>new[]{n-1,n}).Where(s=>s>0).Distinct().Order())
+            if (Missing(start) && Missing(start+1))
+                yield return $"Rule 13: Parts {start}–{start+1} need a visible, audible comic gunshot in at least one episode.";
     }
 
     internal static string Direction(string chosen) => chosen=="" ? "" :

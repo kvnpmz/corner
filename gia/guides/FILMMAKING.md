@@ -29,7 +29,7 @@ Keep it safe for YouTube and TikTok. Suggest things and let the audience finish 
 
 ### Things that come back
 
-Follow [Rule 13](MASTER.md). Include at least one of these in every film and aim for all three. Keep the planned comic shots so that every three consecutive episodes include one. Check the finished cut with picture and sound. Record where each element appears in your review.
+Follow [Rule 13](MASTER.md). Include at least one of these in every film and aim for all three. Keep the planned comic shots so that every pair of consecutive episodes includes at least one. Check the finished cut with picture and sound. Record where each element appears in your review.
 
 * **The pink coupe.**
 * **Comic gunfire** the viewer can see and hear. Keep people out of the line of fire. Show an absurd, non-graphic consequence that makes the joke work. A gun held or mentioned alone does not count.
