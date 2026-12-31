@@ -26,7 +26,7 @@ public static class Program
             if (context.Command == "cli") throw Failure.Usage("A command is required. Run gia help");
             if (!Parts.Commands.TryGetValue(context.Command, out var command))
                 throw Failure.Usage($"Unknown command {context.Command}. Run gia help");
-            if (context.Arguments.Any(s => s is "--help" or "-h"))
+            if (context.HelpRequested)
                 result = Help.Describe(context.Command,context.Arguments is [var action,..] && !action.StartsWith('-') ? action : null);
             else
             {

@@ -7,6 +7,7 @@ public sealed class Context
     public string Command { get; }
     public bool Json { get; }
     public bool Quiet { get; }
+    public bool HelpRequested { get; }
     public int? Episode { get; set; }
     internal string? ReleaseStep { get; set; }
     public Settings Settings { get; }
@@ -24,12 +25,14 @@ public sealed class Context
         for (var i = 0; i < args.Length; i++)
         {
             var arg = args[i];
+            if (arg == "--") { local.AddRange(args[i..]); break; }
             if (arg == "--json") Json = true;
             else if (arg == "--quiet") Quiet = true;
             else if (arg == "--project") project = ++i < args.Length ? args[i] : throw Failure.Usage("--project needs a directory");
             else if (arg.StartsWith("--project=")) project = arg[10..];
             else
             {
+                if (local.Count != 0 && arg is "--help" or "-h") HelpRequested = true;
                 local.Add(arg);
                 if (Values.Contains(arg) && i + 1 < args.Length) local.Add(args[++i]);
             }

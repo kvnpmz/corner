@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
 namespace Gia.Tests;
@@ -51,6 +52,53 @@ public sealed partial class GuideCommands
         Assert.Equal("--json",inline.Parse("","request").Get("request"));
     }
 
+    static JsonObject Dispatch(params string[] args)
+    {
+        using var output=new StringWriter();
+        Assert.True(Program.Dispatch(Root,args,output)==0,output.ToString());
+        return JsonNode.Parse(output.ToString()).Obj();
+    }
+
+    [Theory]
+    [InlineData("--help")]
+    [InlineData("-h")]
+    [InlineData("--json")]
+    [InlineData("--quiet")]
+    public void LiteralOptionsReachBatchPreflight(string value)
+    {
+        using var w=new BatchWorld(false);
+        w.StandIns();
+        foreach (string[] request in new[]{new[]{"--request",value},new[]{"--request="+value}})
+        {
+            string[] args=["--project",w.Root,"batch","ten",BatchWorld.Ten,"--dry-run",..request];
+            var context=new Context(Root,args);
+            Assert.Equal(value,context.Parse("dry-run","request").Get("request"));
+            Assert.False(context.Json);
+            Assert.False(context.Quiet);
+            var result=Dispatch([..args,"--json"]);
+            Assert.Contains("Read-only preflight passed. Nothing reserved.",result.S("text"));
+            Assert.Null(result["help"]);
+        }
+        Assert.Empty(w.Plans.Everything());
+        Assert.Empty(w.Rows("sessions"));
+    }
+
+    [Theory]
+    [InlineData("--help")]
+    [InlineData("-h")]
+    public void HelpOnlyAppliesBeforeTheEndOfOptions(string flag)
+    {
+        var help=Dispatch("batch","ten","--request","--help",flag,"--json");
+        Assert.Contains("usage: gia batch ten",help.S("usage"));
+        var result=Dispatch("explain","--json","--",flag,"--quiet");
+        Assert.NotNull(result["fixes"]);
+        Assert.Null(result["help"]);
+        var context=new Context(Root,["explain","--",flag,"--quiet","--json"]);
+        Assert.False(context.Json);
+        Assert.False(context.Quiet);
+        Assert.Equal(new[]{flag,"--quiet","--json"},context.Parse().Words);
+    }
+
     static string[] Split(string line) => Regex.Matches(line,"\"([^\"]*)\"|'([^']*)'|\\S+")
         .Select(m=>m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Success ? m.Groups[2].Value : m.Value).ToArray();
 
@@ -65,7 +113,7 @@ public sealed partial class GuideCommands
         }
         if (!Parts.Commands.TryGetValue(words[1],out var entry)) throw Failure.Usage("Unknown command in "+text);
         var ctx=new Context(Root,words[1..]);
-        if (ctx.Arguments.Contains("--help") || ctx.Arguments.Contains("-h")) return;
+        if (ctx.HelpRequested) return;
         if (ctx.Command=="prompt") { Prompt.Parse(ctx); return; }
         foreach (var (flags,values) in Parsers(ctx.Command,entry))
         {
