@@ -51,14 +51,14 @@ function mix.design(s)
     s.add("foley",s.sin(tau*(816*brake+678*brake^2)+1.3*s.sin(112*brake))*s.exp(-10*brake),{frame=765,db=-33,pan=-.09,fade=.014})
     s.fx("click",{at=784,db=-31,pan=-.32})
     s.fx("cloth",{at=937,db=-39,pan=.22})
-    metal(s,1051,-.18,-34)
+    metal(s,1048,-.18,-34)
     road(s)
     s.fx("cloth",{at=1182,db=-43,pan=.08})
-    s.fx("latch",{at=1522,db=-32})
-    metal(s,1527,.22,-34)
+    s.fx("latch",{at=1555,db=-32})
+    metal(s,1560,.22,-34)
     for _,step in ipairs(s.contacts({"G"})) do
         s.add("foley",s.shoe(stream,"G"),{offset=math.floor(step.frame*s.spf+.5),db=-32,pan=.03})
     end
-    s.fx("door",{at=1566,db=-28,pan=-.08,seconds=.335,fade=.005})
+    s.fx("door",{at=1599,db=-28,pan=-.08,seconds=.335,fade=.005})
 end
 return mix

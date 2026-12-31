@@ -26,7 +26,7 @@ function list.check(i)
 end
 function list.row(i) return height*.5-y(i)/4000 end
 function list.push(f)
-    return ease(f,when("line.list.start+8"),when("line.list.end+4"))
+    return ease(f,when("line.list.start+8"),when("line.list.end-10"))
 end
 local function point(i,pos)
     return vec(-width*.5+111/4000,list.row(i),.001)+pos

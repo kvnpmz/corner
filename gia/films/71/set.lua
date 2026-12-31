@@ -31,9 +31,9 @@ function set.details(key,m,p)
     if key=="M" and f<232 then
         m:at(d.grip(p,"R")+vec(-.031,.032,-.077),ry(26),prop.lotion)
     elseif key=="M" and f>=1014 and f<1116 then
-        fob(m,p,"R",21*sin((f-1040)*.204)*exp(-.026*(f-1040)))
-    elseif key=="G" and f>=1522 then
-        fob(m,p,"L",19*sin((f-1524)*.21))
+        fob(m,p,"R",21*sin((f-1038)*.204)*exp(-.026*(f-1038)))
+    elseif key=="G" and f>=1555 then
+        fob(m,p,"L",19*sin((f-1557)*.21))
     end
 end
 function set.moving(m,f)
@@ -50,7 +50,7 @@ set.paint="siren.glsl"
 function set.values(f)
     local outside=d.shot(f).set=="street"
     local gain=.58*ease(f,1082,1094)*(1-.69*ease(f,1218,1242))*(1-ease(f,1430,1470))
-    if f>1521 then gain=0 end
+    if f>1554 then gain=0 end
     return {spill=outside and 0 or gain,phase=cordon.blue(f),yard=outside and 1 or 0}
 end
 return set

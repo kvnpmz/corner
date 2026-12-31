@@ -65,7 +65,7 @@ function hall.reverse(f)
     return -.34+.29*ease(t,-14,5)-1.65*ease(t,6,34)
 end
 function hall.move(m,f,last)
-    m:at({-.57,0,-.027},ry(last and 103*(1-ease(f,1544,1568)) or 0),door)
+    m:at({-.57,0,-.027},ry(last and 103*(1-ease(f,1577,1601)) or 0),door)
     if not last then m:at({hall.reverse(f),0,.65},ry(-6),cart) end
 end
 return hall

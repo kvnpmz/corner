@@ -3,8 +3,8 @@ local scene={version=1,title="Proof of Life",["end"]="line.trade.end+58",
  actors=ordered{"M",{sit={-.44,0,21},idle="calm",strength=.78},"G",{sit={.44,.04,-25},idle="still"}},
  subtitles={refused={"The hotel won't give me","another hour to goon."},desk={"Front desk?","Special Agent Marv","on federal business."},
   maid={"If that maid walks in,","she's gonna need therapy."},fine={"I'm fine.","I can leave whenever I want."},
-  keys={"He can't leave.","I've got his car keys."},trade={"You walk out alive.","I goon till 5."}},
- moments={ring=347,setdown=232,flash=1086,jingle=1056,unlatch=1521},
+  keys={"He can't leave.","I've got his car keys."},trade={"You walk out alive.","I goon","till 5."}},
+ moments={ring=347,setdown=232,flash=1086,jingle=1056,unlatch=1554},
  cameras={
     room={0,1.51,3.25,0,1.145,0,40},
     marv={.15,1.28,1.32,-.397,1.17,.095,38},
@@ -17,8 +17,8 @@ local scene={version=1,title="Proof of Life",["end"]="line.trade.end+58",
     bidding={from={.128,1.26,1.356,-.364,1.178,.12,33},to={.116,1.26,1.17,-.364,1.214,.12,32}},
     value={-.30,1.32,1.12,.374,1.2,.129,28},
     pair={0,1.38,3,0,1.155,0,43},
-    tiny={.166,1.23,1.087,-.358,1.186,.135,32},
-    tray={from={.156,1.38,.292,.088,.76,.571,36},to={.033,1.365,.31,.01,.76,.577,35}},
+    tiny={from={.186,1.237,1.217,-.359,1.187,.135,34},to={.155,1.244,1.061,-.362,1.208,.135,31.5},at=1475,over=58},
+    tray={from={.156,1.47,.292,.088,.76,.52,36},to={.033,1.47,.31,.01,.76,.495,36}},
     passage={0,1.24,3.25,0,1.038,.26,42},
     lookup={-.18,1.32,1.30,.38,1.155,.122,34},
     outside={from={1.83,8.35,8.62,0,1.08,-.8,51},to={.97,7.6,7.44,0,1.04,-.55,50}},
@@ -65,7 +65,7 @@ local scene={version=1,title="Proof of Life",["end"]="line.trade.end+58",
     {"freehand","G","hand",968,{side="R",pose="open",wrist={-.004,-.023,.34},rise=19}},
     {"withdraw","G","hand",1044,{side="R",to="lap",rise=27}},
     {"dont","M","look",1006,{to={1,-4}}},
-    {"evidence","M","hand",1055,{side="R",pose="show",wrist={.04,.048,.262},rise=26,shape="pinch"}},
+    {"evidence","M","hand",1050,{side="R",pose="show",wrist={.07,.05,.248},rise=24,shape="pinch"}},
     {"his","G","look",1052,{to={-28,-13}}},
     {"lights","G","look",1087,{to={35,-21},head=14}},
     {"siren","G","feel",1098,{mood="worry",strength=.41}},
@@ -78,14 +78,15 @@ local scene={version=1,title="Proof of Life",["end"]="line.trade.end+58",
     {"hope","G","feel",1371,{mood="warm",strength=.32,over=26}},
     {"count","G","look",1395,{to={-8,-19}}},
     {"respect","G","look",1417,{to={-34,2}}},
+    {"priceblink","M","blink",1492,{width=5}},
     {"hisprice","M","look",1447,{to={29,1}}},
     {"certain","M","feel",1479,{mood="proud",strength=.23}},
-    {"standoutside","G","place",1519,{stand={0,-.54,0}}},
-    {"outlook","G","look",1519,{to={2,0},already=true}},
-    {"frozen","G","feel",1512,{mood="neutral",over=5}},
-    {"palms","G","hand",1522,{side="both",pose="stop",wrist={-.016,.127,.171},elbow={.34,-1,-.28},rise=2}},
-    {"leave","G","walk",1575,{to={0,.89},over=53,keep=true,gait="stroll"}},
-    {"oneglance","G","look",1560,{to={-13,-2},manner="sidelong"}}
+    {"standoutside","G","place",1552,{stand={0,-.54,0}}},
+    {"outlook","G","look",1552,{to={2,0},already=true}},
+    {"frozen","G","feel",1545,{mood="neutral",over=5}},
+    {"palms","G","hand",1555,{side="both",pose="stop",wrist={.014,.136,.164},elbow={.34,-1,-.28},rise=2}},
+    {"leave","G","walk",1608,{to={0,.89},over=53,keep=true,gait="stroll"}},
+    {"oneglance","G","look",1593,{to={-13,-2},manner="sidelong"}}
  }}
 local function cut(id,at,cam,who,set)
     table.insert(scene.shots,{id=id,at=at,camera=cam,set=set or "suite",
@@ -95,6 +96,9 @@ local function tick(i)
     local id="box"..i
     local at=.55+list.row(i)
     scene.cameras[id]={from={-.007,1.29,at-.185,.005,.766,at-.033,35},to={-.009,1.27,at-.17,.008,.766,at-.025,35}}
+    if i<=2 then
+        scene.cameras[id]={from={-.007,1.491,.368,.005,.766,.487,36},to={-.009,1.468,.382,.008,.766,.486,36}}
+    end
     cut(id,"line."..list.ticks[i]..".end-9",id)
 end
 cut("opening",0,"marv","M")
@@ -125,5 +129,5 @@ cut("price",1329,"bidding","M")
 tick(5)
 cut("partner",1406,"value","G")
 cut("deal",1450,"tiny","M")
-cut("released",1522,"out","G","hall")
+cut("released",1555,"out","G","hall")
 return scene

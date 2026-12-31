@@ -2,7 +2,7 @@ local list=require("list")
 local hall=require("hall")
 local checks={
     cast=ordered{"M",{module="pencil"},"G","shirt"},
-    match={10,62,161,292,398,449,607,754,767,784,900,1056,1124,1393,1495,1540,1576},
+    match={10,62,161,292,398,449,607,754,767,784,900,1056,1124,1393,1495,1573,1609},
     silence={{"music","line.proof.start"},{"dialogue","line.trade.end+1"}},
     audible={{"music",0,"line.maid.end"},{"atmosphere","shot.evacuate.start","shot.evacuate.end"}},
     lands={{"foley","moment.ring"},{"foley","moment.unlatch"}}
@@ -37,7 +37,7 @@ function checks.test_exit(play)
             assert(p.P["wrist."..side].y>1.46,"Low palm at "..f)
         end
         if f==first then assert(p.H.z<0) end
-        if f>=1550 then assert(p.H.z>.15) end
+        if f>=1583 then assert(p.H.z>.15) end
     end
     return "PASS Marv finishes alone on alive and 5. Gus crosses the sill with both hands up."
 end

@@ -43,6 +43,7 @@ function cordon.move(m,f)
         m:at({s*3.1,0,1.405},ry(-74*s),function(m)
             for _,j in ipairs{-1,1} do
                 local v=cordon.blue(f+4*s)
+                m:box({.56*j,1.038,1.647},{.26,.09,.119},j==1 and mix(col("9b2923"),col("ff7254"),v) or mix(col("51cdff"),col("164db6"),v),"grain",1,-1)
                 m:box({.34*j,1.628,-.14},{.646,.189,.344},j==1 and mix(col("462630"),col("ff4235"),v) or mix(col("3abaff"),col("192854"),v),"grain",1,-1)
             end
         end)
@@ -58,7 +59,7 @@ function cordon.move(m,f)
         local at=base+vec(size*stride*dt*s/30,0,.209)
         if j%3==1 then
         m:at(at+vec(-.458*s,0,.018),rz(-s*24),function(m)
-            m:box({0,.297,0},{.276,.519,.34},({"cb5036","368486","8e523b"})[1+j%3],"rib")
+            m:box({0,.297,0},{.276,.519,.34},({"cb5036","368486","8e523b"})[1+(j//3)%3],"rib")
             m:box({0,.712,0},{.023,.354,.036},"dabb80")
             m:ball({0,.049,0},.057,"221d29")
         end)
