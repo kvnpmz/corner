@@ -111,8 +111,10 @@ public sealed partial class LuaSet
     public JsonNode? Call(string module, string hook, params JsonNode?[] args) =>
         Work(null, () => lua.Call(module, hook, args));
 
-    public Pose Pose(string key, int frame) => !HasPose ? crew.Pose(key, frame) :
-        Work(null, () => Accept(lua.Call(Drawing, "prepare", key, frame).Obj()));
+    Pose FitPose(string key, Pose pose) => crew.RoleFit?.Key == key ? crew.RoleFit.Fit(pose) : pose;
+
+    public Pose Pose(string key, int frame) => FitPose(key, !HasPose ? crew.Pose(key, frame) :
+        Work(null, () => Accept(lua.Call(Drawing, "prepare", key, frame).Obj())));
 
     public static JsonObject Fields(Pose p) => p.Items;
 

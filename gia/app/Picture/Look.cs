@@ -53,7 +53,7 @@ public sealed unsafe partial class Look : IDisposable
     }
 
     public Look(int width,int samples=0,string? episode=null,string[]? samplers=null,int? deliver=null,bool once=false,
-                bool tiled=false,bool portable=false,HeadlessGL? display=null)
+                bool tiled=false,bool portable=false,HeadlessGL? display=null,string? portrait=null)
     {
         if (width < 1 || width > 4096 || deliver is < 1 or > 4096) throw new Failure("Choose a valid picture size");
         if (once && samples != 4) throw new Failure("V6 lighting requires four MSAA samples");
@@ -93,6 +93,15 @@ public sealed unsafe partial class Look : IDisposable
             if (episode != null)
             {
                 if (!source.Contains("// EPISODE\n",StringComparison.Ordinal)) throw new Failure("Restore the light shader");
+                if (portrait != null)
+                {
+                    const string face = "vec3 face(vec3 base,vec3 rest)";
+                    const string sample = "vec3 art=mapAt(portrait,coord);";
+                    if (!source.Contains(face) || !source.Contains(sample)) throw new Failure("Restore the series portrait shader");
+                    source = source.Replace(face, "vec3 fitPortrait(vec3,vec2,float,float);\n" + face)
+                        .Replace(sample, sample + "\n    art=fitPortrait(art,coord,u,v);");
+                    episode += "\n" + portrait;
+                }
                 source = source.Replace("// EPISODE\n","#define EPISODE\n"+episode+"\n");
             }
             light = ProgramFor("light",vertex,source);

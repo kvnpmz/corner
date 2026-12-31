@@ -20,6 +20,7 @@ public sealed partial class LuaSet
             if (photos.Count >= 32) throw new Failure("Use fewer portraits on the set");
             var actor = Resolve?.Invoke(a[1].Str()) ?? throw new Failure("Choose an actor in the cast for this portrait");
             var pose = a[2] is JsonObject values ? Accept(values) : Lookup(a[2]);
+            pose = FitPose(actor.Key, pose);
             Reserve(60_000);
             mesh = new Mesh();
             sitting = (actor,pose);

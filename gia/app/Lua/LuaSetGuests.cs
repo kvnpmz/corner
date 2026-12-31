@@ -12,13 +12,20 @@ public sealed partial class LuaSet
     /// A guest's base pose also moves the camera targets, held objects and hand cues.
     internal static Crew CameraCrew(Context ctx,FilmLua lua,ScenePlan plan,Animation animation,FilmHooks hooks)
     {
-        var names = Guest.Modules(ctx,lua,plan.Setup.Actors,Guest.Checks(lua).O("cast"));
-        if (names.Count == 0) return Performance.Playback(plan,animation,hooks);
-        return WithCrew(lua,new Performance(plan,animation,[],[],new()),hooks,names,true).Crew;
+        var cast = Guest.Checks(lua).O("cast");
+        var names = Guest.Modules(ctx,lua,plan.Setup.Actors,cast);
+        var crew = names.Count == 0 ? Performance.Playback(plan,animation,hooks)
+            : WithCrew(lua,new Performance(plan,animation,[],[],new()),hooks,names,true).Crew;
+        crew.RoleFit = Marv67.Select(ctx,plan,cast);
+        return crew;
     }
 
-    internal static LuaSet ForPlay(Context ctx,FilmLua lua,Performance show,FilmHooks hooks,JsonObject cast) =>
-        WithCrew(lua,show,hooks,Guest.Modules(ctx,lua,show.Plan.Setup.Actors,cast),false);
+    internal static LuaSet ForPlay(Context ctx,FilmLua lua,Performance show,FilmHooks hooks,JsonObject cast)
+    {
+        var stage = WithCrew(lua,show,hooks,Guest.Modules(ctx,lua,show.Plan.Setup.Actors,cast),false);
+        stage.Crew.RoleFit = Marv67.Select(ctx,show.Plan,cast);
+        return stage;
+    }
 
     static LuaSet WithCrew(FilmLua lua,Performance show,FilmHooks hooks,Dictionary<string,string> names,bool poseOnly)
     {
@@ -66,8 +73,7 @@ public sealed partial class LuaSet
     internal Dictionary<string,Figure> Cast(int part,JsonObject cast)
     {
         var actors = show.Plan.Setup.Actors.Keys();
-        if (guests.Count == 0) return Ensemble.Register(actors,part,cast);
-        var fitted = cast.DeepClone().AsObject();
+        var fitted = guests.Count == 0 ? cast : cast.DeepClone().AsObject();
         var roles = new Dictionary<string,Guest>(StringComparer.Ordinal);
         foreach (var (key,module) in guests)
         {
@@ -75,6 +81,7 @@ public sealed partial class LuaSet
             fitted[key] = role.Adapter["fit"]!.DeepClone();
         }
         var figures = Ensemble.Register(actors,part,fitted);
+        if (crew.RoleFit is { } fit) figures[fit.Key] = fit.Cast(figures[fit.Key]);
         foreach (var (key,role) in roles)
         {
             var actor = figures[key];

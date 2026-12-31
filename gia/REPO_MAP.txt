@@ -1,5 +1,5 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-273 files and 1843 entries.
+275 files and 1849 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
@@ -220,6 +220,8 @@ app/Scene/
   Ground GroundMove Begin Over Feet Footprint Walk Go Rising Sitting X Z Heading Pace Effort End Count Lead Prints Stop Foot FirstLift When Under FootAt SeatChange Seat Stand Progress Rows GroundSpan Spans Ground Span Reach
   Inputs Sources Fingerprint Manifest CaptureLarge Verify
   Life Life Finish Stresses
+  Marv67 Key Select Cast HeadOffset Fit Portrait
+  Marv67Shape
   SceneSetup Scene House Actors Marks Own Here Props Known Stage ReadHouse ScenePlan Frames IFilmHooks
   Tooling Inputs Telling Tool Tooling Built
 app/Sound/

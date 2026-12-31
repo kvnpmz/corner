@@ -8,6 +8,8 @@ namespace Gia;
 /// Resolve the props and reaching hands of one performance in any frame order.
 public sealed partial class Crew
 {
+    internal IRoleFit? RoleFit { get; set; }
+
     private sealed class Recent<TKey, TValue>(int capacity) where TKey : notnull
     {
         private readonly LinkedList<(TKey Key, TValue Value)> order = new();
@@ -225,7 +227,7 @@ public sealed partial class Crew
         Vec mirror = new(Sides[own == "" ? side : own], 1, 1);
         var (origin, rotation) = row[0].Str() switch
         {
-            "head" => (p.H, p.R["head"]),
+            "head" => (p.H + (RoleFit?.Key == head ? RoleFit.HeadOffset(p, point) : Vec.Zero), p.R["head"]),
             "chest" => (p.S, p.C),
             "hips" => (p.P["root"], p.R["root"]),
             _ => throw new Failure($"Unknown body anchor for {point}")

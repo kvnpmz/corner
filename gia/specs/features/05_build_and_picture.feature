@@ -231,3 +231,10 @@ Feature: Produce and inspect a cut without losing previous work
     Then copying the checked video and encoding the new sound produces the bytes of a full encode
     And the new movie must pass review
     But a changed renderer, subtitle, movie or missing proof requires a fresh picture
+
+  @Marv67 @tested
+  Scenario: Fit Marv for Part 67 only
+    Given Marv and Gus in the same staged shot for Parts 66, 67 and 68
+    When the camera follows Marv and the renderer dresses both agents
+    Then Part 67 uses the approved face and upper back with matching head marks
+    And both neighbouring casts and Gus keep their series geometry
