@@ -54,7 +54,7 @@ local function bank(m)
   m:hang("window0",1.77,2.3,{s*.96,1.34,.103})
   m:tube({{s*.225,1,.19},{s*.225,1.53,.19}},.029,"ce944c","metal")
  end
- plaque(m,"housebank",3.38,1.0,1.608,3.4,.39,"895836")
+ plaque(m,"housebank",3.49,.986,1.576,4.404,.39,"895836")
 end
 local function bakery(m,r)
  st.building(m,3,r,false)
@@ -80,6 +80,7 @@ local function bakery(m,r)
  end
 end
 local function crossing(m,r)
+ m:at({23.46,0,53.18},ry(-90),function() st.building(m,1,r,true) end)
  m:at({19.22,0,48.71},ry(-90),function() st.building(m,4,r,false) end)
  m:at({19.22,0,56.71},ry(-90),function() st.building(m,1,r,true) end)
  m:at({7.22,0,52.6},ry(180),function() bakery(m,r) end)
@@ -92,8 +93,8 @@ end
 local function avenue(m,r)
  for i=0,6 do
   local z=56.6+8*i
-  m:at({10,0,z+3.98},ry(90),function() st.building(m,({4,7,0,3,5,8,1})[i+1],r,i%2==0) end)
-  m:at({17.34,0,z},ry(-90),function() st.building(m,({0,5,3,7,1,6,4})[i+1],r,i%2==1) end)
+  m:at({10,0,z+3.98},ry(90),function() st.building(m,({4,7,0,2,5,8,1})[i+1],r,i%2==0) end)
+  m:at({17.34,0,z},ry(-90),function() st.building(m,({0,5,2,7,1,6,4})[i+1],r,i%2==1) end)
   for _,s in ipairs{1,-1} do
    local x=13.61+s*2.181
    m:at({x,0,z+s*2},function() m:part("ironlamp",lamp) end)

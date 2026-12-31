@@ -2,7 +2,7 @@ local call=require("call")
 local runner=require("runner")
 local d=require("house.drawing")
 local road=require("road")
-local set={light={cool={.68,.646,.70},warm={.52,.405,.28},sun={-.25,.64,.71},sky={.6,.76,.82},far={5,36},haze={.88,.69,.51,.70},car={1,.96,.98},street=0},car=road.car}
+local set={light={cool={.718,.68,.717},warm={.52,.405,.28},sun={-.25,.64,.71},sky={.6,.76,.82},far={5,36},haze={.88,.69,.51,.70},car={1,.96,.98},street=0},car=road.car}
 local city=require("city")
 set.street=true
 set.sets={strip=city.strip,cross=city.cross,alley=city.alley}

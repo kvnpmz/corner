@@ -15,7 +15,7 @@ function mix.process(e,x)
  return y
 end
 function mix.levels(e)
- return {db=e.id=="denial" and -16.7 or -17.1,pan=e.speaker=="G" and -.056 or .062,fade=.002}
+ return {db=e.id=="denial" and -16.7 or e.id=="more" and -16.6 or -17.1,pan=e.speaker=="G" and -.056 or .062,fade=.002}
 end
 function mix.reflection(s,e,x)
  if e.speaker=="M" and e.startSample<1240*1600 then return end
@@ -39,7 +39,7 @@ function mix.design(s)
  s.fx("room",{db=-53})
  fx("traffic",0,-42,22.6,-.21)
  fx("traffic",513,-45,28,.22)
- fx("traffic",1374,-44,8.2,-.19)
+ fx("traffic",1374,-47,8.2,-.19)
  for _,foot in ipairs(s.contacts({"G","T"})) do
   local f=math.floor(foot.frame+.5)
   local m=foot.actor=="G"
