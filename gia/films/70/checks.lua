@@ -27,4 +27,24 @@ function checks.test_daisy(play)
     assert(lines.back["end"]<when("shot.middle.start"))
     return "PASS The command precedes both paws. Daisy settles before Gus names the new partner. The back seat follows Marv's last word."
 end
+--- Given the strand in his right hand, when Gus sits, then his pinch and wrist clear the seat backs.
+function checks.test_strand(play)
+    local high,frame=0,0
+    for f=0,1711 do
+        if f>=1661 or (f%6==0 and f<1524) then
+            local p=play.pose("G",f).P
+            local w=p["wrist.R"]
+            local k=p["finger3-1.R"]
+            if f>=1661 then
+                assert(abs(w.x)<.085 and abs(k.x)<.062 and w.z<-.62,
+                    "Keep Gus's hand in the gap between the seats at frame "..f)
+            end
+            local a=deg(acos(clip(dot(norm(w-p["lowerarm01.R"]),norm(k-w)),-1,1)))
+            if a>high then high,frame=a,f end
+        end
+    end
+    local report=string.format("Gus's wrist reaches %.1f degrees at frame %d",high,frame)
+    assert(high<55,report)
+    return "PASS "..report..". His hand clears the seats."
+end
 return checks

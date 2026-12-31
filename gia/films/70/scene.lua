@@ -33,7 +33,7 @@ local scene={version=1,title="Shotgun",["end"]=1712,
     },
     shots={},
     actions={
-        {"cramped","G","place",1661,{sit={0,-.853,0},seat=.204}},
+        {"cramped","G","place",1661,{sit={0,-.922,0},seat=.204}},
         {"icily","G","blink",83},{"noanswer","G","blink",400},{"coldblink","M","blink",852},
         {"decision","G","blink",1396},{"ruling","M","blink",1610},{"squeeze","G","blink",1681}
     }

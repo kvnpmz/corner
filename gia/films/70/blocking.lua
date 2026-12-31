@@ -14,12 +14,16 @@ function b.pose(k,f)
     end
     local turn=p.C
     local h=keys(f,{{0,.036},{17,.077},{25,.062},{56,.083},{132,.036},{155,.095},{198,.099},{222,.067},{277,.052},{308,.096},{361,.08},{397,-.025},{441,-.154},{530,-.189},{695,-.205},{808,-.265},{913,-.13},{1003,-.163},{1165,-.167},{1224,-.18},{1301,-.254},{1424,-.221},{1525,-.114},{1642,-.127},{1661,.054},{1687,.102},{1711,.093}})
-    local at=p.S+turn*vec(f>=1661 and -.093 or -.155,h,.289+.014*sin(f*.05))
-    local arm=d.touching("R",at,turn*vec(-.57,-1,-.24),turn*vec(.31,.72,.41),turn*vec(.63,-.58,.4),"pinch","pinch")
     if f>=1661 then
+        local at=p.S+turn*vec(.026,h-.107,.265+.011*sin(f*.05))
+        local arm=d.touching("R",at,turn*vec(-1.08,-1,-.78),turn*vec(.49,.73,.22),turn*vec(.63,-.58,.4),"pinch","pinch")
         local feet={L={{.147,.295,-.185},ry(3),rx(-90)},R={{-.147,.295,-.185},ry(-3),rx(-90)}}
         return d.repose(p,{R=arm,L=d.thigh(p,1,"rest",.155,.12,.216,.15)},feet)
     end
+    local low=1-ease(h,-.21,.012)
+    local at=p.S+turn*vec(-.155,h,.289+.014*sin(f*.05))
+    local forward=mix(vec(.275,.80,.312),vec(.22,.305,.84),low)
+    local arm=d.touching("R",at,turn*vec(-.57,-1,-.24),turn*forward,turn*vec(.63,-.58,.4),"pinch","pinch")
     return d.repose(p,{R=arm})
 end
 function b.details(k,m,p)
