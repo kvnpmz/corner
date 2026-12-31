@@ -1,6 +1,6 @@
 local a=require("house.audio")
 local tau=math.pi*2
-local mix={gain=.39}
+local mix={gain=.333}
 function mix.levels(e)
     return {db=-17.1,pan=e.speaker=="M" and .048 or -.04,fade=.0015}
 end
