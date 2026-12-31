@@ -38,10 +38,10 @@ cut("phone",1181,"M","phone")
 cut("join",1221,"TGM","front")
 cut("wrestle",1240,"TM","pin")
 cut("won",1304,"G","gus")
-cut("reclaim",1335,"M","phone", "high")
+cut("reclaim",1358,"M","phone", "high")
 cut("never",1395,"G","close")
 cut("clock",1465,"M","marv")
-cut("next",1534,"M","read")
+cut("next",1531,"M","read")
 return {version=1,title="The Other Arm",["end"]=1623,
     actors=ordered{"M",{stand={.407,-.15,-68},idle="calm"},"G",{stand={-.055,-.639,4},idle="still"},"T",{stand={-.47,.077,83},idle="still"}},
     base=a.base,shots=shots,
@@ -49,7 +49,7 @@ return {version=1,title="The Other Arm",["end"]=1623,
     cameras={
         front={0,1.78,2.19,0,1.357,0,60},
         start={.18,1.58,.736,-.064,1.518,-.525,39},
-        tray={-.115,1.61,-.17,-.212,1.194,-.316,45},
+        tray={-.169,1.649,-.132,-.219,1.193,-.298,43},
         car={from={1.25,.887,7.42,-.27,.66,.27,55},to={1.25,.77,7.14,-.27,.69,.27,55},at=56,over=28},
         gus={.132,1.685,.64,-.054,1.588,-.526,37},
         close={.147,1.694,.566,-.03,1.637,-.536,32},
@@ -57,10 +57,10 @@ return {version=1,title="The Other Arm",["end"]=1623,
         bid={-.131,1.633,.714,-.056,1.544,-.533,39},
         jar={.018,.12,.572,0,-.009,0,44},
         marv={-.814,1.64,-.205,.33,1.536,-.105,37},
-        read={-.803,1.632,.335,.308,1.451,.024,47},
+        read={-.865,1.632,.335,.307,1.456,.02,48},
         reply={-.62,1.676,.054,.32,1.577,-.087,36},
         champ={.806,1.654,.102,-.384,1.53,.087,39},
-        phone={-.28,1.552,.899,.24,1.311,.249,42},
+        phone={-.213,1.545,.896,.253,1.305,.276,42},
         pin={.028,1.896,-1.117,0,1.372,-.078,50}
     },
     subtitles={
@@ -68,11 +68,12 @@ return {version=1,title="The Other Arm",["end"]=1623,
         charity={"Gus, this is a charity","arm wrestling match."},
         lose={"I know.","You lose,","the champ gets our car."},
         bottle={"I saw you crush","a bottle of lotion","with your right hand."},
-        rule={"Defending champ gets to pick","which arm we use."},
+        rule={"Defending champ","gets to pick which arm we use."},
         offer={"Champ,","can I buy back the car","for 500 bucks?"},
-        walk={"Could you at least drop us off","at the agency?"},
+        walk={"Could you at least","drop us off at the agency?"},
         scroll={"Marv,","would you put your damn phone down?"},
         pin={"You just pinned the champ","with your left hand."},
+        done={"My right clocks out when","the video's done."},
         next={"My left holds the phone","while I find the next one."}
     }
 }

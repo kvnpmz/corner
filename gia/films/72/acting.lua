@@ -42,7 +42,7 @@ local function marv(f)
         {1266,-4,3,-15,-14,0,-.1,9},{1278,-18,13,-15,-15,-3,-.08,10},{1290,-18,14,-15,-14,-2,0,10},
         {1339,34,19,3,-17,0,0,4},{1386,26,15,5,-19,1,0,3},{1444,25,15,4,-19,1,-.11,3},
         {1451,24,15,-24,7,1,.05,2},{1471,-45,0,-19,0,-1,.09,2},{1508,-48,0,-18,0,-1,-.05,1},
-        {1521,-47,1,20,-21,-1,-.08,1},{1542,24,12,4,-17,1,.02,2},{1584,25,14,2,-17,1,-.08,2},{1605,27,15,4,-17,0,0,3},{1622,25,13,2,-18,1,.05,3}})
+        {1523,-47,1,9,-13,-1,-.08,1},{1542,24,12,4,-17,1,.02,2},{1584,25,14,2,-17,1,-.08,2},{1605,27,15,4,-17,0,0,3},{1622,25,13,2,-18,1,.05,3}})
 end
 local function champ(f)
     local c=facing(f,{
@@ -93,7 +93,10 @@ local function bidder(f,p)
     if f<85 then
         local o,r=a.key(math.min(f,30))
         local grip=d.touching("R",o+r*vec(0,.016,0),{-.6,-1,0},{.37,-.1,1},{1,.22,-.3},"pinch","pinch")
-        arms.R=d.blend(grip,{ease(f,30,54),d.hang(p,-1)})
+        local rise=ease(f,30,41)
+        local open=d.spec(grip.wrist+vec(.035,.048,-.107),{-.6,-1,0},{.37,-.13,1},{1,.22,-.3},"loose")
+        local released=d.blend(grip,{rise,open})
+        arms.R=d.blend(released,{ease(f,52,76),d.hang(p,-1)})
     elseif f>=618 and f<907 then
         for _,s in ipairs{-1,1} do
             local o,r,t=a.cash(f,s)
@@ -116,9 +119,9 @@ function a.lock(f,s)
 end
 local function phoneHand(f)
     local o,b=a.phone(f)
-    local grip=d.touching("L",o+b*vec(.001,-.035,.012),{.24,-1,.62},b*vec(-1,.37,.13),b*vec(0,0,-1),"hold","fingers")
-    local slip=ease(f,1211,1218)-ease(f,1350,1360)
-    grip.wrist=grip.wrist+vec(.05,.029,.037)*slip
+    local grip=d.touching("L",o+b*vec(-.018,-.012,.013),{.96,-.57,.77},b*vec(-1,.043,.21),b*vec(.08,.1,-1),"hold","fingers")
+    local slip=ease(f,1211,1218)-ease(f,1340,1360)
+    grip.wrist=grip.wrist+vec(.058,.052,.026)*slip
     return grip
 end
 local function contender(f)
@@ -137,7 +140,7 @@ function a.pose(k,f)
     wrestle.thumb=vec(14,37,24)
     wrestle.oppose=39
     local free=k=="M" and phoneHand(f) or contender(f)
-    local clasp=k=="M" and ease(f,1217,1244)-ease(f,1303,1352) or ease(f,1224,1244)
+    local clasp=k=="M" and ease(f,1217,1244)-ease(f,1303,1341) or ease(f,1224,1244)
     local l=d.blend(free,{clasp,wrestle})
     l.wrist=l.wrist+vec(.013,.111,0)*sin(clasp*math.pi)
     local right=s==1 and brace(s) or d.hang(p,-1)
