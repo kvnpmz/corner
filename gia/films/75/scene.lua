@@ -4,17 +4,19 @@ local cameras={
     pair={0,1.41,2.58,0,1.054,.07,56},
     left={.19,1.33,1.32,-.39,1.249,.04,37},
     straight={-.348,1.34,1.03,-.39,1.344,.04,37},
-    blank={from={-.32,1.33,1.06,-.39,1.21,.05,35},to={-.337,1.347,.68,-.39,1.363,.05,35}},
+    blank={from={-.298,1.342,1.135,-.345,1.29,.05,37},to={-.337,1.347,.68,-.39,1.363,.05,35}},
     right={-.16,1.36,1.34,.39,1.201,.048,36},
     sure={.215,1.305,1.1,.387,1.246,.035,35},
     doc={.11,1.42,1.17,0,1.61,.01,44},
     docup={-.217,1.707,.956,0,1.683,.05,44},
-    panic={from={.128,1.66,.93,0,1.673,.023,39},to={.084,1.66,.79,0,1.673,.023,39}},
+    panic={from={.128,1.66,.93,0,1.639,.023,39},to={.084,1.66,.79,0,1.639,.023,39}},
     lift={0,1.37,3.31,0,1.22,.01,53},
     enter={from={-.028,1.443,1.885,-.237,1.546,.033,39},to={-.063,1.563,1.423,-.261,1.568,.05,38},at=548,over=39},
     catch={-.699,1.49,1.442,-.419,1.492,.143,42},
     two={0,1.596,2.287,0,1.409,0,49},
     full={from={0,1.655,3.02,0,1.26,0,52},to={0,2.69,2.52,0,1.405,-.115,50},at=1028,over=50},
+    lock={from={0,.561,.413,0,.014,.024,55},to={0,.468,.337,0,.009,.014,55},at=120,over=31},
+    deal={from={0,.641,.515,0,.03,.094,56},to={0,.714,.543,0,0,.18,54},at=1192,over=31},
     bar={0,.614,.442,0,.003,.035,55},
     tray={0,.714,.543,0,0,.18,54},
     prize={0,.286,.603,0,-.034,.39,45},
@@ -31,13 +33,13 @@ local function take(id,at,view,cast,place,sub,hold)
 end
 take("orders",0,"order","G")
 take("wires",82,"pair","GM")
-take("captive",120,"bar","","bridge",1040)
-take("reader",153,"doc","D","doctor")
+take("captive",120,"lock","","bridge",1040)
+take("reader",153,"doc","D","doctor",822)
 take("channels",208,"patch","","socket",1040)
 take("control",242,"left","G")
 take("seed",303,"right","M")
 take("concentrate",356,"blank","G")
-take("vacant",399,"lift","","cab",1040)
+take("vacant",399,"lift","","cab",1040,"Leave the doors open long enough to verify Nobody in it before the first interruption.")
 take("confirm",478,"docup","D","doctor")
 take("arrival",504,"lift","","cab")
 take("first",545,"enter","M","cab")
@@ -46,20 +48,20 @@ take("reach",653,"catch","M","cab")
 take("someone",696,"docup","D","doctor")
 take("twin",729,"two","MB","cab",1040)
 take("polite",777,"sure","M")
-take("distress",825,"doc","D","doctor")
+take("distress",825,"doc","D","doctor",1040)
 take("glance",853,"sure","M")
 take("target",871,"prize","","bridge",1040)
 take("isolation",893,"patch","","socket",1040)
 take("commute",948,"look","M")
 take("caught",997,"straight","G")
 take("capacity",1016,"full","MBCFHJK","cab",1040)
-take("origin",1087,"panic","D","doctor")
+take("origin",1087,"panic","D","doctor",1040)
 take("guilty",1135,"order","G")
 take("price",1155,"right","M")
-take("terms",1191,"tray","","bridge",1040)
-take("concession",1228,"docup","D","doctor")
-take("slide",1251,"tray","","bridge",1040)
-take("beg",1291,"panic","D","doctor")
+take("terms",1191,"deal","","bridge",240)
+take("concession",1228,"docup","D","doctor",240)
+take("slide",1251,"tray","","bridge",240)
+take("beg",1291,"panic","D","doctor",1040)
 take("keyway",1320,"detail","","bridge")
 take("release",1355,"bar","","bridge")
 take("relief",1380,"patch","","socket")

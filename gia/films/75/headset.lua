@@ -81,8 +81,8 @@ function kit.details(k,m,p)
     m:tube({q,q+r*vec(0,.051,0),{x,doc and 2.12 or 1.839,.03},{x,2.4,.03},{x,3.24,.03}},.0088,c,"rib",10)
     if doc then
         m:at(p.S,p.C,function()
-            m:box({.082,-.121,.153},{.109,.05,.009},"e6d1a2","metal")
-            m:hang("doctor",.104,.044,{.082,-.121,.16},false,-1)
+            m:box({.082,-.074,.153},{.109,.05,.009},"e6d1a2","metal")
+            m:hang("doctor",.104,.044,{.082,-.074,.16},false,-1)
         end)
     end
 end
