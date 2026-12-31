@@ -61,9 +61,9 @@ function crew.base(k,f)
        blink=k=="G" and .97*pulse(f,1322,5) or .78*pulse(f,1247,4)}
 end
 
-local function around(side,p,r,shape)
+local function around(side,p,r,direction)
     local sign=side=="L" and 1 or -1
-    return d.touching(side,p+r*vec(0,.002,.001),{sign*.85,-1,-.38},r*vec(-.08*sign,-.15,1),r*vec(0,-1,-.18),shape or "hold","fingers")
+    return d.touching(side,p+r*vec(0,.002,.001),{sign*.85,-1,-.38},r*(direction or vec(-.08*sign,-.15,1)),r*vec(0,-1,-.18),"hold","fingers")
 end
 
 function crew.pose(k,f)
@@ -72,16 +72,18 @@ function crew.pose(k,f)
     if k=="G" then
         local a,r=gear.pail(f)
         local lower=d.thigh(p,1,"rest",.19,.123,.29,.22)
-        arm.L=d.blend(around("L",a,ry(1)*rx(14*sin(.086*f))),{ease(f,1233,1251),lower})
+        local angle=clip((a.y-.85)*1.64,-.1,.39)
+        arm.L=d.blend(around("L",a,ry(1),vec(-.25,angle,1)),{ease(f,1233,1251),lower})
         if f>1251 then
             local x,w=gear.grid(f,2,1)
             local lift=ease(f,1279,1300)-ease(f,1300,1316)
-            arm.L=d.blend(lower,{ease(f,1279,1316),around("L",x,w)},{lift,d.spec(x+{-.045,.036,-.081},{.65,-1,-.1},{-.08,.25,1},{0,-1,0},"loose")})
+            local up=.37+.32*(1-ease(f,1317,1342))
+            arm.L=d.blend(lower,{ease(f,1279,1316),around("L",x,w,vec(-.58,up,1))},{lift,d.spec(x+{.104,.059,-.133},{.65,-1,-.1},{-.63,.67,1},{0,-1,0},"loose")})
         end
         if f>1565 then
             local x,w=gear.grid(f,1,1)
             local lift=ease(f,1578,1593)-ease(f,1593,1608)
-            arm.R=d.blend(d.thigh(p,-1,"rest",.19,.123,.29,.22),{ease(f,1578,1608),around("R",x,w)},{lift,d.spec(x+{-.022,.043,-.083},{-.65,-1,-.1},{.1,.12,1},{0,-1,0},"loose")})
+            arm.R=d.blend(d.thigh(p,-1,"rest",.19,.123,.29,.22),{ease(f,1578,1608),around("R",x,w,vec(.52,.53,1))},{lift,d.spec(x+{-.048,.028,-.092},{-.65,-1,-.1},{.58,.5,1},{0,-1,0},"loose")})
         end
     else
         if f<813 then

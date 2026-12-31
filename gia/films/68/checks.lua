@@ -45,6 +45,23 @@ function checks.test_rescue(play)
     local pail=measure("G","L",0,104,gear.pail,.019)
     return string.format("PASS jug, first hand, second hand and bucket at most %.1f mm from grips",1000*math.max(close,rescue,final,pail))
 end
+--- Given the reach and both grips, when the swell lifts a handle, then Gus keeps his wrist in line with his forearm.
+function checks.test_wrists(play)
+    local worst,frame=0,0
+    local function bend(f,side)
+        local p=play.pose("G",f).P
+        local arm=norm(p["wrist."..side]-p["lowerarm01."..side])
+        local hand=norm(p["finger3-1."..side]-p["wrist."..side])
+        local a=deg(acos(clip(dot(arm,hand),-1,1)))
+        if a>worst then worst,frame=a,f end
+    end
+    for f=1297,1619 do bend(f,"L") end
+    for f=1593,1619 do bend(f,"R") end
+    local report=string.format("Gus bends his wrist at most %.1f degrees at frame %d",worst,frame)
+    assert(worst<39,report)
+    return "PASS "..report
+end
+
 function checks.constraints(play,c)
     c.dialogue("reply",nil,{duration_frames={-2,3},lines={"rhyme"}})
 end
