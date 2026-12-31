@@ -5,20 +5,33 @@ namespace Gia;
 
 public static partial class Inputs
 {
-    /// Reports, optional fresh observations and the settings of a batch never change a performance or certify its checks.
-    public static bool Telling(string name) => name.StartsWith("app/Review/Viewing",StringComparison.Ordinal) ||
-        name.StartsWith("app/Workshop/",StringComparison.Ordinal) || name=="app/Commands/Workshop.cs" ||
-        name.StartsWith("app/Index/",StringComparison.Ordinal) || name=="app/Commands/IndexCommand.cs" ||
-        name.StartsWith("app/Batch/",StringComparison.Ordinal) || name=="app/Commands/BatchCommand.cs" ||
-        name is "house/batch-settings.lua" or "house/batch-questions.lua" or "house/batch-vocabulary.lua" ||
-        name.StartsWith("app/Numbers/",StringComparison.Ordinal) || name=="app/Commands/NumbersCommand.cs" ||
-        name is "scripts/publish-numbers.sh" or "scripts/calendar.js" or "scripts/instagram.js" or "scripts/panels.js" or "scripts/tiktok.js" ||
-        name.StartsWith("app/Audit/",StringComparison.Ordinal) || name.StartsWith("app/Inspection/",StringComparison.Ordinal) ||
-        name.StartsWith("app/Catalog/",StringComparison.Ordinal) && !name.EndsWith("RepairAdvice.cs") && !name.EndsWith("Repairs.cs") ||
-        name is "app/Commands/LibraryCommand.cs" or "app/Commands/StorageCommand.cs" or "app/Commands/Cleanup.cs" or "app/Commands/Changes.cs" ||
-        name is "app/Commands/Metrics.cs" or "app/Commands/Inspect.cs" or "app/Commands/Status.cs" or "app/Commands/Stop.cs" or
-            "app/Commands/Doctor.cs" or "app/Commands/Help.cs" or "app/Commands/LookCommand.cs" or "app/Jobs/Progress.cs" or
-            "app/Planning/Catalog.cs" or "guides/viewer.md";
+    // Read the same relative paths and globs MSBuild used to create engine.inputs.
+    static string[] Policy(string name) => typeof(Inputs).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+        .Single(a=>a.Key==name).Value!.Split(';',StringSplitOptions.RemoveEmptyEntries);
+    static readonly string[] Reports=Policy("Gia.ReportSources");
+    static readonly HashSet<string> Exceptions=new(Policy("Gia.ProductionExceptions"),StringComparer.Ordinal);
+
+    static bool ReportSource(string path)
+    {
+        if (Exceptions.Contains(path)) return false;
+        foreach (string rule in Reports)
+        {
+            if (rule.EndsWith("/**",StringComparison.Ordinal))
+            {
+                if (path.AsSpan().StartsWith(rule.AsSpan(0,rule.Length-2),StringComparison.Ordinal)) return true;
+            }
+            else if (rule==path || rule.Contains('*') && rule.LastIndexOf('/')==path.LastIndexOf('/') &&
+                System.IO.Enumeration.FileSystemName.MatchesSimpleExpression(rule,path,ignoreCase:false)) return true;
+        }
+        return false;
+    }
+
+    /// Reports, optional fresh observations and the settings of a batch never certify a performance.
+    public static bool Telling(string name) =>
+        name.StartsWith("app/",StringComparison.Ordinal) && name.EndsWith(".cs",StringComparison.Ordinal) && ReportSource(name[4..]) ||
+        name is "house/batch-settings.lua" or "house/batch-questions.lua" or "house/batch-vocabulary.lua" or
+            "scripts/publish-numbers.sh" or "scripts/calendar.js" or "scripts/instagram.js" or "scripts/panels.js" or
+            "scripts/tiktok.js" or "guides/viewer.md";
 
     public static bool Tool(string name) => !Telling(name) && (name.StartsWith("app/",StringComparison.Ordinal) ||
         name.StartsWith("compiled/",StringComparison.Ordinal) || name.StartsWith("scripts/",StringComparison.Ordinal));
@@ -58,7 +71,6 @@ public static partial class Inputs
             int last=line.LastIndexOf(' ');
             if (last<=0) throw Failure.Missing("Invalid engine manifest. Run gia bootstrap.");
             string name="app/"+line[..last].Replace('\\','/');
-            if (Telling(name)) continue;
             if (!live.Remove(name,out string? path) || !string.Equals(Files.Sha(path),line[(last+1)..],StringComparison.OrdinalIgnoreCase))
                 throw Failure.Refuse($"The running engine differs from {name}. Run gia bootstrap.");
         }

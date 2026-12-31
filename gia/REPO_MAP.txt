@@ -1,9 +1,11 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-271 files and 1834 entries.
+273 files and 1843 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
 app/Checks/
+  AudioEvidence LevelsPass SyncPass Invalid Read
+  CandidateSidecar Name Format Parse Read ReviewDigest
   Clearance Unexplained Survey Contacts Run
   Constraints Contact Clearance Foley Ownership Eyeline Continuity Dialogue
   CutChecks Fingerprint Changed Plan Remember Jumps Run
@@ -293,4 +295,4 @@ house/guest.lua requires house.drawing.
 house/probes.lua requires checks, house.drawing.
 house/street.lua requires house.drawing.
 For a definition use gia inspect FILE --symbol NAME. For uses add --callers NAME instead.
-Batch: app/Commands/BatchCommand.cs → app/Batch/BatchStudio.cs → BatchTen.cs → BatchRunner.cs + BatchPrimary.cs. Strategy: app/Parts.cs → IBatchChat in app/Batch/BatchChat.cs. Tests: tests/BatchTenTests.cs and specs/features/StoryCauses.feature.
+Batch: app/Commands/BatchCommand.cs → app/Batch/BatchStudio.cs → BatchTen.cs → BatchRunner.cs + BatchPrimary.cs. Strategy: app/Parts.Reporting.cs → IBatchChat in app/Batch/BatchChat.cs. Tests: tests/BatchTenTests.cs and specs/features/StoryCauses.feature.

@@ -34,7 +34,7 @@ An old film can fail a new rule. For instance the original Part 25 left its push
 
 ## The shared engine
 
-Read the [shared map](../REPO_MAP.txt). The C# program is in `app`, including the model reader and writer in `app/Model`. Shared tables and film functions live in `house`. The drawing programs live in `shaders` and the Zig routines in `native`. The command and its strategies are registered in `app/Parts.cs`. Keep one job to a part and one command entry point to a file. The project’s [scenarios](../specs/features/) cover behavior.
+Read the [shared map](../REPO_MAP.txt). The C# program is in `app`, including the model reader and writer in `app/Model`. Shared tables and film functions live in `house`. The drawing programs live in `shaders` and the Zig routines in `native`. Command handlers are registered in `app/Parts.cs`. Keep their help and the reporting strategies in `app/Parts.Reporting.cs`. `app/Gia.csproj` defines which C# files the build and runtime count as production inputs. Keep one job to a part and one command entry point to a file. The project’s [scenarios](../specs/features/) cover behavior.
 
 Move a piece out of a film when a second film needs it. Keep the first film’s behavior and add a test. Take plain values and avoid doing work on import. For an explanation, use only one doc line directly above a declaration, `///` in C# or Zig and `---` in Lua. This is the text the help command reads.
 

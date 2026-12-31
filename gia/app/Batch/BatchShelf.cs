@@ -7,7 +7,7 @@ namespace Gia;
 public sealed class BatchShelf(BatchStore store)
 {
     readonly BatchPlans plans=new(store);
-    public const string Route="Batch: app/Commands/BatchCommand.cs → app/Batch/BatchStudio.cs → BatchTen.cs → BatchRunner.cs + BatchPrimary.cs. Strategy: app/Parts.cs → IBatchChat in app/Batch/BatchChat.cs. Tests: tests/BatchTenTests.cs and specs/features/StoryCauses.feature.";
+    public const string Route="Batch: app/Commands/BatchCommand.cs → app/Batch/BatchStudio.cs → BatchTen.cs → BatchRunner.cs + BatchPrimary.cs. Strategy: app/Parts.Reporting.cs → IBatchChat in app/Batch/BatchChat.cs. Tests: tests/BatchTenTests.cs and specs/features/StoryCauses.feature.";
 
     public IEnumerable<string> History(string key)
     {

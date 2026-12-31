@@ -18,16 +18,21 @@
     <None Include="$(RootDir).build/native/lib/libgia_native.so" CopyToOutputDirectory="PreserveNewest" Link="libgia_native.so" Condition="Exists('$(RootDir).build/native/lib/libgia_native.so')" />
   </ItemGroup>
   <PropertyGroup>
+    <!-- Shared with Inputs.Telling. A new source is part of production unless listed here. -->
+    <ReportSources>Review/Viewing*.cs;Audit/**;Workshop/**;Commands/Workshop.cs;Index/**;Commands/IndexCommand.cs;Batch/**;Commands/BatchCommand.cs;Numbers/**;Commands/NumbersCommand.cs;Inspection/**;Catalog/**;Commands/LibraryCommand.cs;Commands/StorageCommand.cs;Commands/Cleanup.cs;Commands/Changes.cs;Commands/Metrics.cs;Commands/Inspect.cs;Commands/Status.cs;Commands/Stop.cs;Commands/Doctor.cs;Commands/Help.cs;Commands/LookCommand.cs;Jobs/Progress.cs;Planning/Catalog.cs;Parts.Reporting.cs</ReportSources>
+    <ProductionExceptions>Catalog/Repairs.cs;Catalog/RepairAdvice.cs</ProductionExceptions>
     <InputStamp>$(BaseIntermediateOutputPath)$(Configuration)/engine.inputs</InputStamp>
   </PropertyGroup>
   <ItemGroup>
+    <AssemblyMetadata Include="Gia.ReportSources" Value="$(ReportSources)" />
+    <AssemblyMetadata Include="Gia.ProductionExceptions" Value="$(ProductionExceptions)" />
     <EmbeddedResource Include="$(InputStamp)" LogicalName="Gia.Engine.inputs" />
     <Content Include="$(InputStamp)" Link="engine.inputs" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="ProductionInputs" BeforeTargets="PrepareForBuild">
     <ItemGroup>
-      <EngineCode Include="**/*.cs" Exclude="obj/**;bin/**;Review/Viewing*.cs;Audit/**;Workshop/**;Commands/Workshop.cs;Index/**;Commands/IndexCommand.cs;Batch/**;Commands/BatchCommand.cs;Numbers/**;Commands/NumbersCommand.cs;Inspection/**;Catalog/**;Commands/LibraryCommand.cs;Commands/StorageCommand.cs;Commands/Cleanup.cs;Commands/Changes.cs;Commands/Metrics.cs;Commands/Inspect.cs;Commands/Status.cs;Commands/Stop.cs;Commands/Doctor.cs;Commands/Help.cs;Commands/LookCommand.cs;Jobs/Progress.cs;Planning/Catalog.cs" />
-      <EngineCode Include="Catalog/Repairs.cs;Catalog/RepairAdvice.cs" />
+      <EngineCode Include="**/*.cs" Exclude="obj/**;bin/**;$(ReportSources)" />
+      <EngineCode Include="$(ProductionExceptions)" />
     </ItemGroup>
     <GetFileHash Files="@(EngineCode)" Algorithm="SHA256">
       <Output TaskParameter="Items" ItemName="EngineDigest" />
