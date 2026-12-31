@@ -40,6 +40,7 @@ internal sealed partial class BatchWorld
             esac
             ;;
           status)
+            if [ -e "fake-status-$n" ]; then cat "fake-status-$n"; exit 0; fi
             kind=candidate
             stage=not-started
             if [ -e "$movie" ]; then stage=candidate-ready; fi

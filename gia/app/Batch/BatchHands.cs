@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using static Gia.BatchPlans;
 
 namespace Gia;
@@ -66,10 +65,13 @@ public sealed partial class BatchHands(BatchStore store,int part)
 
     bool HasMovie()
     {
-        var status=services.Run("status",number,"--brief");
-        string text=status.Stdout+status.Stderr;
-        store.Write(At("status.txt"),text);
-        return Regex.IsMatch(text.Split('\n',2)[0],"candidate-ready|releas");
+        var status=services.Reply("status",number);
+        store.Write(At("status.txt"),status.ToJsonString()+"\n");
+        if (status.I("exit")!=0) throw new Failure("Could not check the current movie for Part "+part);
+        if (BatchRunner.Ready(store,part,status)!=null) return true;
+        if (status.S("stage") is "candidate-ready" or "releasing" or "released")
+            throw new Failure("Check the movie path and SHA for Part "+part+" before resuming.");
+        return false;
     }
 
     static string Answer(ToolOutput reply) =>

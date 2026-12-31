@@ -5,6 +5,39 @@ namespace Gia.Tests;
 
 public class BatchRunnerTests
 {
+    [Theory]
+    [InlineData("candidate-ready",true)]
+    [InlineData("in-production",false)]
+    [InlineData("releasing",true)]
+    [InlineData("released",true)]
+    public void BothReadersCheckTheStructuredMovieIdentity(string stage,bool ready)
+    {
+        using var w=new BatchWorld(false);
+        bool released=stage=="released";
+        string path=released ? "masters/part53.mp4" : "films/53/out/candidate.mp4";
+        w.Set(path,"cut");
+        string sha=Files.Sha(w.At(path));
+        var movie=Data.Object(new {path,sha256=sha});
+        var answer=Data.Object(new {stage});
+        answer[released ? "master" : "candidate"]=movie;
+        void Report()=>w.Set("fake-status-53","A new human heading\n"+answer.ToJsonString());
+        Report();
+        Assert.Equal(ready,w.Runner.Ready(53)!=null);
+        if (stage=="candidate-ready")
+        {
+            w.Ok("produce","53","build");
+            Assert.Empty(w.Calls("Make "));
+        }
+        movie["path"]="";
+        Report();
+        Assert.Null(w.Runner.Ready(53));
+        movie["path"]=path;
+        movie["sha256"]=new string('c',64);
+        Report();
+        Assert.Null(w.Runner.Ready(53));
+        if (stage=="candidate-ready") Assert.NotEqual(0,w.Run("produce","53","build").Code);
+    }
+
     [Fact]
     public void CompleteFilmsRunSideBySide()
     {

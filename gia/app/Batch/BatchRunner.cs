@@ -34,22 +34,27 @@ public sealed partial class BatchRunner(BatchStore store)
 
     public JsonObject? Ready(int n)
     {
-        string master=store.Context.PathTo("masters",$"part{n}.mp4");
-        string candidate=store.Context.PathTo("films",n.ToString(),"out","candidate.mp4");
-        if (Existing(master)==null && Existing(candidate)==null) return null;
-        var says=services.Reply("status",n.ToString());
-        if (says.S("stage") is not ("candidate-ready" or "releasing" or "released")) return null;
-        var movie=says["candidate"] as JsonObject ?? says["master"] as JsonObject ?? [];
+        if (Existing(ReleaseFiles.Master(store.Context,n))==null && Existing(ReleaseFiles.Candidate(store.Context,n))==null)
+            return null;
+        return Ready(store,n,services.Reply("status",n.ToString()));
+    }
+
+    internal static JsonObject? Ready(BatchStore store,int n,JsonObject says)
+    {
+        string stage=says.S("stage");
+        if (says.I("exit")!=0 || stage is not ("candidate-ready" or "releasing" or "released")) return null;
+        bool master=stage=="released";
+        var movie=says.O(master ? "master" : "candidate");
+        if (movie[master ? "verified" : "sidecar_ok"] is JsonNode ok && !ok.Bool()) return null;
         var media=says["media"] as JsonObject ?? [];
         string path=movie.S("path");
         if (path=="") path=media.S("path");
         if (path=="") return null;
         string real=store.Context.PathTo(Path.GetFullPath(path,store.Root));
-        if (real!=master && real!=candidate || Existing(real)==null) return null;
+        string expected=master ? ReleaseFiles.Master(store.Context,n) : ReleaseFiles.Candidate(store.Context,n);
+        if (real!=expected || Existing(real)==null) return null;
         string sha=movie.S("sha256");
-        string actual=Files.Sha(real);
-        if (sha!="" && sha!=actual) return null;
-        sha=actual;
+        if (sha!=Files.Sha(real)) return null;
         return Data.Object(new { movie=path,sha256=sha,seconds=Rounded(media["duration"]?.Num() ?? 0,2) });
     }
 
