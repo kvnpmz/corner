@@ -19,3 +19,23 @@ I changed the way Gus turns his hand as he lowers the strand, moved him deeper i
 The sound matches the previous cut sample for sample. I hear “goon” at 0:03 and 0:33. The short stop after “quit” and the distinct “Gus” at 0:09 both play cleanly. Blond and blonde sound alike. The listener had given inconsistent words for Cadillac and You on the earlier identical mix. I checked the selected voices, dialogue alone and the final mix. I hear the quick “You found a hair” and the rhyme with Cadillac in context, and the new full local pass gets both. The radio comes up after Marv finishes. No effect obscures the words.
 
 I used scaled frame sequences, full size detail and mono listening. I could not judge stereo separation, real time phone playback or whether a new audience will see the dog coming. The first candidate and all workprints are kept locally. This is the first cut for owner review.
+
+## Candidate be4ce65d8ed106621276523a8963945f1703a19f3ab1d3875463a9ddbaa53a91
+
+Rule 13 • coupe • 58 • Gus stands by the open door of the pink coupe with his gear on the hood and Marv at the wheel.
+
+Rule 13 • music • 1771 • Neon Drive comes up on the radio as Gus glances sideways from the back seat.
+
+Rule 13 • gunshot • 1566 • The starter fires a blank upward into empty sky with a flash and a sharp pop. Daisy beats Gus to the buckle before he takes a step.
+
+I watched all 1,796 decoded frames with the matching sound in seven consecutive sections. I checked both sides of the 38 cuts and replayed the last eleven seconds together. The new race adds 84 frames to the previous cut. All 27 spoken lines and locked takes are intact. Removing the added pause from the dialogue track gives the same samples as the previous cut. Both earlier movies, their notes and the workprints are kept here.
+
+At 0:00 Gus has the hair in hand when he quits. His name on the carton makes the breakup look final. I hear the pause after “quit,” the emphasis on “my seat” and Marv's quiet correction after the two inches. I hear both goons. Blond and blonde sound alike. At 0:25 Gus looks down before we see the plaid. At 0:35.63 Marv's eyes turn above BANK. The caption leaves both clear. At 0:41.6 Daisy's paws hit that same plaid. Her ears settle and the tag rings twice before Gus calls her a drug dog.
+
+I kept the pause after “Fine.” On “shotgun” we cut to shoes and paws level at START, frame 1524. I checked the discharge at full size. The red starter is mounted over the race lights in its own shot. The muzzle points up throughout. Only painted sky is behind it, clear of the men, the dog and the coupe. All three lamps turn green with the flash at 0:52.20. I heard the single pop in sync and checked that the peak from marv_pistol/sync.wav lands in that same frame. The only consequence is a puff of dust in Daisy's lane and a race that's already over.
+
+The dashboard hid the buckle in an early angle. I brought the belt and red catch forward and kept the starting line behind Daisy. At frame 1580 she is already strapped in on the blanket, both of Gus's shoes still on their marks. The click at 1581 and the little tag ring punctuate the win. He holds the hair and doesn't move until 1612. I gave his eyes their own shot as he looks down. Marv waits until 0:54.50 to start the verdict.
+
+Extending the radio straight through the extra time exposed a crackle at the end. I paused Neon Drive for the race and resumed at the same point under Gus's reaction. I checked the opening and the last radio phrase by ear against the library recording. The two light ticks, pop, rush and buckle are distinct. I hear Cadillac, the quick “You found a hair” and the last word “back” before the door shuts. The final 51 frames give Gus a second buckle click and a wordless look both ways. At 1795 the hair still crosses his belt between the seats.
+
+The fresh viewer found nothing broken in 78 pictures. All three minor comments concerned Gus's cuff. I inspected frames 434, 459, 884, 910, 936 and 1620 at native size. The broad white rim shows as the hand turns toward us. The wrist stays inside it and the fingers keep the strand, including in the reaction to Daisy's win. I kept the gesture. I reviewed reduced frame sequences, full size details and mono sound. I couldn't judge uninterrupted playback on a physical phone, stereo placement or a first audience's laugh.
