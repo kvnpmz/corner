@@ -35,6 +35,8 @@ public sealed class Context
             }
         }
         Root = project == null ? Home : Files.Inside(Home, Path.GetFullPath(project));
+        if (Root!=Home && Path.GetRelativePath(Home,Root).Split('/')[0] is "masters" or "films" or "library" or "private")
+            throw Failure.Refuse("Choose a separate project outside protected film, library and archive folders.");
         if (!Directory.Exists(Root)) throw Failure.Usage($"No project at {Root}");
         Command = local.FirstOrDefault() switch { null => "cli", "-h" or "--help" => "help", var name => name };
         Arguments = local.Skip(1).ToArray();

@@ -26,6 +26,8 @@ public static class BatchReference
         ["films/66/out/approved.json"]="7b5a4ab0aefae365a0994f1cbf4b57294296b762c8fd77d5905bb6bfa0a8977e"
     };
 
+    internal static string Marv => Fixed["library/cast/marv.npz"];
+
     public static JsonObject Pin(string home)
     {
         JsonObject pins=new();
@@ -37,6 +39,10 @@ public static class BatchReference
             pins[relative]=expected;
         }
         foreach (var (file,sha) in Fixed) Check(file,sha);
+        Check(ProductionLibrary.Source,ProductionLibrary.Digest);
+        var edition=ProductionLibrary.EditionFiles(home);
+        ProductionLibrary.Check(home,edition);
+        foreach (var (name,sha) in edition.Where(e=>e.Key.StartsWith("app/Ensemble/"))) pins[name]=sha;
         if (Voicebank.MarvRevision!="atlanta-clear-v1" || Voicebank.Leads["M"]!="marv" || Voicebank.Leads["G"]!="javert")
             throw new Failure("Voicebank differs from Part 66. Restore released voices.");
         var takes=Files.Load(Files.Inside(home,"films/66/out/approved.json")).Obj();

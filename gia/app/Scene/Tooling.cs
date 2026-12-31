@@ -15,6 +15,7 @@ public static partial class Inputs
         name is "scripts/publish-numbers.sh" or "scripts/calendar.js" or "scripts/instagram.js" or "scripts/panels.js" or "scripts/tiktok.js" ||
         name.StartsWith("app/Audit/",StringComparison.Ordinal) || name.StartsWith("app/Inspection/",StringComparison.Ordinal) ||
         name.StartsWith("app/Catalog/",StringComparison.Ordinal) && !name.EndsWith("RepairAdvice.cs") && !name.EndsWith("Repairs.cs") ||
+        name is "app/Commands/LibraryCommand.cs" or "app/Commands/StorageCommand.cs" or "app/Commands/Cleanup.cs" or "app/Commands/Changes.cs" ||
         name is "app/Commands/Metrics.cs" or "app/Commands/Inspect.cs" or "app/Commands/Status.cs" or "app/Commands/Stop.cs" or
             "app/Commands/Doctor.cs" or "app/Commands/Help.cs" or "app/Commands/LookCommand.cs" or "app/Jobs/Progress.cs" or
             "app/Planning/Catalog.cs" or "guides/viewer.md";

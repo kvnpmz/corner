@@ -21,11 +21,16 @@ public static partial class Locks
         return Files.Inside(ctx.Home,path);
     }
 
+    internal static Context PoolOwner(Context ctx) => ctx.Home==ctx.Root ? ctx : new Context(ctx.Home,["status"]);
+
+    static bool Slot(string key) => key.Split('-') is ["render" or "voice" or "transcribe",var index] &&
+        index.Length>0 && index.All(char.IsAsciiDigit);
+
     static string FileAt(Context ctx,string key)
     {
         if (key.Length == 0 || key.Length > 112 || key.Any(c=>!char.IsAsciiLetterOrDigit(c) && c is not ('-' or '_' or '.')))
             throw Failure.Usage("Invalid lock name");
-        return Files.Inside(Folder(ctx),key+".lock");
+        return Files.Inside(Folder(Slot(key) ? PoolOwner(ctx) : ctx),key+".lock");
     }
 
     sealed class Borrowed(Action finish) : IDisposable
@@ -80,7 +85,7 @@ public static partial class Locks
         {
             RandomAccess.SetLength(fd,0);
             RandomAccess.Write(fd,Encoding.UTF8.GetBytes(subject),0);
-            Files.Own(path,ctx.Root);
+            Files.Own(path,Slot(key) ? ctx.Home : ctx.Root);
             return fd;
         }
         catch { fd.Dispose(); throw; }

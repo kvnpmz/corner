@@ -31,18 +31,27 @@ public static class Resources
         _ => null
     };
 
+    static int Slots(Context ctx,string pool,int requested)
+    {
+        if (requested is <0 or >64) throw Failure.Usage("Choose between zero and 64 slots");
+        int limit=Locks.PoolOwner(ctx).Settings.Number($"limits.{pool}_slots");
+        if (limit is <0 or >64) throw Failure.Usage($"Check the studio {pool} slot limit");
+        return limit==0 ? requested : requested==0 ? limit : Math.Min(requested,limit);
+    }
+
     public static JsonObject Request(Context ctx,string kind,string mode)
     {
         _=Locks.Folder(ctx);
         string? pool=Pool(kind,mode);
         if (ctx.Episode is int n && BatchStory.Active(ctx,n) &&
             mode.Split(' ')[0] is "preview" or "beat" or "turn" or "fit" or "clip" or "rehearse" or "trial") pool="render";
-        return Telemetry.Request(ctx,pool,pool==null ? 0 : ctx.Settings.Number($"limits.{pool}_slots"));
+        return Telemetry.Request(ctx,pool,pool==null ? 0 : Slots(ctx,pool,ctx.Settings.Number($"limits.{pool}_slots")));
     }
 
     public static IDisposable Reserve(Context ctx,string? pool,int slots,double timeout,Func<bool> stopped,Action<string?> notify)
     {
         if (Listening.Value) throw new Failure("Recognition must be the last reservation");
+        if (pool!=null) slots=Slots(ctx,pool,slots);
         if (pool==null || slots==0) return new End(()=>{});
         if (pool is not ("voice" or "render" or "transcribe") || slots is < 1 or > 64)
             throw Failure.Usage("Choose a known job type and between one and 64 slots");
@@ -97,7 +106,7 @@ public static class Resources
         var active=Active.Value;
         if (active==null || misses==0 || Listening.Value) return run();
         var ctx=active.Context;
-        int slots=ctx.Settings.Number("limits.transcribe_slots");
+        int slots=Slots(ctx,"transcribe",ctx.Settings.Number("limits.transcribe_slots"));
         double start=Telemetry.Seconds, requested=Telemetry.Now;
         double? queued=null, admitted=null;
         double timeout=Math.Min(ctx.Settings.Number("limits.queue_timeout_seconds",1800),active.Deadline-start);

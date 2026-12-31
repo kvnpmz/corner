@@ -96,6 +96,7 @@ public static class Parts
 
     public static readonly Dictionary<string, Command> Commands = new(StringComparer.Ordinal)
     {
+        ["library"] = new(LibraryCommand.Run,"Find approved assets and recorded versions","gia library","gia library 66 --json"),
         ["storage"] = new(StorageCommand.Run,"Measure films and estimate ten-film capacity","gia storage","gia storage 57-66 --json"),
         ["cleanup"] = new(Cleanup.Run,"Review verified delivery leftovers","gia cleanup --preview","gia cleanup restore N ID"),
         ["batch"] = new(BatchCommand.Run,"Make batches and learn","gia batch status","gia batch ask --traits","gia batch film 37","gia batch prepare PARTS","gia batch run BATCH"),

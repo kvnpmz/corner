@@ -130,6 +130,7 @@ public sealed class BatchStory(BatchStore store,int n)
         if (!Active(ctx,n)) return;
         var story=new BatchStory(new BatchStore(ctx),n);
         story.Check(candidate ? "workprint" : "script");
+        ProductionLibrary.Frozen(ctx,n);
     }
 
     public string Record(string stage)
