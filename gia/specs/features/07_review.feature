@@ -327,6 +327,14 @@ Feature: Inspect a film and make the limits of review visible
     When the page or the program of the viewer changes
     Then the review movie stays valid and nothing is rendered again
 
+  # benchmarks/AUDIT-57-66.md, six review movies rendered again on 30 December 2026 after one settings line
+  @R31 @tested
+  Scenario: Change the settings of a batch while a film waits for its owner
+    Given a review movie that waits for the owner
+    When the settings, the questions or the vocabulary of the batch change
+    Then the review movie stays valid and nothing is rendered again
+    But a change to a function that films share asks for a new movie
+
   # test/picture_check/README.md, looks by real viewers on 28 December 2026
   @R26 @observed @ignore
   Scenario Outline: Tell a broken arm from a repaired one

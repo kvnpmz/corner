@@ -5,11 +5,12 @@ namespace Gia;
 
 public static partial class Inputs
 {
-    /// Reports and optional fresh observations never change a performance or certify its checks.
+    /// Reports, optional fresh observations and the settings of a batch never change a performance or certify its checks.
     public static bool Telling(string name) => name.StartsWith("app/Review/Viewing",StringComparison.Ordinal) ||
         name.StartsWith("app/Workshop/",StringComparison.Ordinal) || name=="app/Commands/Workshop.cs" ||
         name.StartsWith("app/Index/",StringComparison.Ordinal) || name=="app/Commands/IndexCommand.cs" ||
         name.StartsWith("app/Batch/",StringComparison.Ordinal) || name=="app/Commands/BatchCommand.cs" ||
+        name is "house/batch-settings.lua" or "house/batch-questions.lua" or "house/batch-vocabulary.lua" ||
         name.StartsWith("app/Numbers/",StringComparison.Ordinal) || name=="app/Commands/NumbersCommand.cs" ||
         name is "scripts/publish-numbers.sh" or "scripts/calendar.js" or "scripts/instagram.js" or "scripts/panels.js" or "scripts/tiktok.js" ||
         name.StartsWith("app/Audit/",StringComparison.Ordinal) || name.StartsWith("app/Inspection/",StringComparison.Ordinal) ||
