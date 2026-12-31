@@ -174,6 +174,8 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
     {
         var (batch,word)=runner.Standing(name);
         lines.Add($"Batch {name}: {word}");
+        if (batch.S("storage_hold")!="") lines.Add(batch.S("storage_hold"));
+        if (word=="finished") lines.Add($"gia batch open {name} • gia batch report {name}");
         lines.AddRange(runner.Rows(batch).Select(row=>"  "+row));
         string hint=word switch
         {

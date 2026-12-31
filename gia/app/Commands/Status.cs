@@ -244,6 +244,21 @@ public static partial class Status
         var args=ctx.Parse("resume brief","watch");
         args.Require(0,1);
         var live=args.Count==0 ? Contracts.Live(ctx) : [];
+        if (live.Length>1 && args.Count==0 && !args.Has("watch") && !args.Has("resume") && !args.Has("brief"))
+        {
+            var overview=new Result().Note($"{live.Length} films in progress • gia status N --resume for the next step");
+            var states=new Dictionary<int,string>();
+            foreach (int part in live)
+            {
+                ctx.Episode=part;
+                string state=Detect(ctx,part,false).Stage;
+                states[part]=state;
+                if (states.Count<=10) overview.Note($"Part {part} • {state}");
+            }
+            ctx.Episode=null;
+            overview.Data["films"]=states;
+            return overview.Note("gia batch status • gia batch open latest • gia storage • gia library");
+        }
         if (live.Length>1) throw Failure.Usage("Several films in progress, use gia status N for "+string.Join(", ",live));
         int n=args.Count>0 ? ctx.Select(args[0]) : live.Length==1 ? live[0] : Contracts.Delivered(ctx).DefaultIfEmpty(1).Last();
         ctx.Episode=n;

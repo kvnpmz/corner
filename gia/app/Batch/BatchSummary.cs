@@ -64,6 +64,8 @@ public sealed class BatchSummary(BatchStore store)
             FormattableString.Invariant($"{BatchPosts.Label(k.Key)} {BatchStore.When(k.Value.Obj().S("observed")):MMM d HH:mm}")));
         List<string> lines=[$"# Batch {name}","",$"{done.Count} of {parts.Count} review movies are ready. The batch is {word}. "+
             $"It was planned from numbers read at these times: {(read!="" ? read : "none")}.",""];
+        if (batch.S("contract")==BatchTen.Contract && new BatchLedger(store).Report(name) is JsonObject audit)
+            lines.AddRange(BatchOperations.Summary(audit));
         var numbers=batch.O("numbers");
         if (numbers.A("stale").Count>0 || numbers.A("missing").Count>0)
             lines.AddRange(["Not everything was current when it was planned. "+numbers.S("text"),""]);

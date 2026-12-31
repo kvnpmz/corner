@@ -124,6 +124,8 @@ public static partial class Verification
                 File.Delete(Receipt(ctx,false));
         }
         round.Finish();
+        if (Resources.RunId is string run)
+            Telemetry.Note(ctx,run,"verification",new {seconds=report.N("secs"),reused=report.I("reused"),checks=report.I("passed")});
         try { Attempts.Record(ctx,report); }
         catch (Exception e) when (Missing(e)) { log?.Invoke($"WARN checks/{Attempts.Name} did not get this round • "+e.Message); }
         if (whole && current!=null)

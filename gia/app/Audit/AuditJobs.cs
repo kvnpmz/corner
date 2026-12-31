@@ -92,6 +92,7 @@ public static partial class Audit
             {
                 string[] fields=["requested","completed","queue_seconds","execution_seconds","total_seconds"];
                 if (string.IsNullOrEmpty(j.Run) || fields.Any(k=>!data[k].IsNumber()) || !seen.Add(j.Run)) continue;
+                j.Measured=true;
                 j.A=data.N("requested");
                 j.B=data.N("completed");
                 j.Start=data["work_started"]?.Num() is double started && started!=0 ? started : j.B;

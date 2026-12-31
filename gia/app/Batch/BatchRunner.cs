@@ -190,6 +190,16 @@ public sealed partial class BatchRunner(BatchStore store)
             var storage=new Storage(store.Context);
             double nextSpaceCheck=0;
             string? hold=null;
+            void Sample()
+            {
+                try
+                {
+                    long size=BatchOperations.Bytes(store.Context,episodes.Keys.ToArray(),"work");
+                    batch["peak_work_bytes"]=Math.Max(batch.N("peak_work_bytes"),size);
+                }
+                catch (Exception e) when (e is Failure or IOException or UnauthorizedAccessException)
+                { batch["sample_error"]=e.Message; }
+            }
             while (true)
             {
                 string stop=Existing(stopPath)==null ? "" : File.ReadAllText(stopPath).Trim();
@@ -199,6 +209,7 @@ public sealed partial class BatchRunner(BatchStore store)
                     hold=storage.Hold(storage.Policy("verify_mib",512)*Storage.MiB);
                     if (hold!=null) Note(name,hold);
                     batch["storage_hold"]=hold;
+                    if (ten) Sample();
                 }
                 if (hold!=null && stop=="") stop="storage";
                 if (stop=="now")
@@ -239,6 +250,17 @@ public sealed partial class BatchRunner(BatchStore store)
                 bool finished=waiting.Length==0 && jobs.Count==0;
                 batch["state"]=finished ? "finished" : "started";
                 if (finished) batch["guides_after"]=plans.Guides();
+                if (ten && finished)
+                {
+                    Sample();
+                    batch["finished_at"]=BatchStore.Iso(store.Now);
+                    try { batch["operations"]=BatchOperations.Measure(store.Context,batch); }
+                    catch (Exception e) when (e is Failure or IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+                    {
+                        batch.Remove("operations");
+                        Note(name,"Operational measurements unavailable. "+e.Message);
+                    }
+                }
                 string latest=batch.ToJsonString();
                 if (latest!=shown)
                 {

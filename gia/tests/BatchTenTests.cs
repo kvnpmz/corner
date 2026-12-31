@@ -196,6 +196,12 @@ public sealed class BatchTenTests
         w.TenClient("ten",BatchWorld.Ten);
         var batch=w.Finish(BatchWorld.Ten,80);
         Assert.Equal(11,w.Rows("sessions").Length);
+        var audit=Files.Load(w.InBatch("production.json",BatchWorld.Ten)).Obj();
+        Assert.Equal(10,audit.A("sessions").Count);
+        Assert.True(audit.O("operations").N("elapsed_seconds")>=0);
+        Assert.Null(audit.O("operations")["credits"]);
+        Assert.Null(audit.O("operations")["queue_job_seconds"]);
+        Assert.Contains("Production measurements",File.ReadAllText(w.InBatch("REPORT.md",BatchWorld.Ten)));
         Assert.Equal(10,batch.O("episodes").Select(k=>k.Value.Obj().O("finished").S("sha256")).Distinct().Count());
         w.TenClient("ten",BatchWorld.Ten);
         Assert.Equal(11,w.Rows("sessions").Length);
@@ -205,6 +211,7 @@ public sealed class BatchTenTests
         Assert.Equal(Enumerable.Range(9101,10).Select(n=>w.At($"films/{n}/out/candidate.mp4")),
             playlist.Where(l=>!l.StartsWith('#')).Select(l=>Path.GetFullPath(l,folder)));
         Assert.Single(File.ReadAllLines(Path.Combine(folder,"released.m3u")));
+        Assert.Contains("Review 10",w.TenClient("open","latest"));
         Assert.Contains("9102",w.TenClient("open","9102"));
         Assert.Contains("Review 10",w.TenClient("open",BatchWorld.Ten));
         w.Set("note","Change the sound of the door.");

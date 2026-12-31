@@ -80,6 +80,7 @@ public sealed class BatchLedger(BatchStore store)
     public void Snapshot(JsonObject batch)
     {
         string name=batch.S("name");
+        batch["initial_bytes"]=BatchOperations.Bytes(store.Context,BatchPlans.Parse(name));
         var found=store.Load(plans.Home(name,BatchLearn.Findings)).Obj();
         batch["lessons"]=Lessons(found,batch.O("numbers"));
         batch["ideas"]=Sources(Path.Combine(store.Context.Home,"guides"),Path.Combine(store.Root,"..","instagram_ideas"));
@@ -112,7 +113,7 @@ public sealed class BatchLedger(BatchStore store)
             string.CompareOrdinal(x.S("prepared"),batch.S("prepared"))<0 && x.O("episodes").All(e=>e.Value!["finished"]!=null));
         var record=Data.Object(new {name,parts,released,state=batch.S("state"),previous=previous?.S("name"),reference="57-66",
             started=batch.S("prepared"),supervisors=batch.I("supervisors"),producer=batch["producer"],previous_plans=batch.A("previous_plans"),sessions,
-            retries=sessions.Length-rows.Count(m=>m.A("sessions").Count!=0)-rows.Sum(m=>m.O("revisions").Count),
+            retries=Math.Max(0,sessions.Length-rows.Count(m=>m.A("sessions").Count!=0)-rows.Sum(m=>m.O("revisions").Count)),
             owner_notes=rows.Sum(m=>m.O("revisions").Count),issues=rows.Select(m=>m.S("stopped")).Where(s=>s!=""),
             seconds_in_sessions=sessions.Where(s=>s["ended"]!=null).Sum(s=>(BatchStore.When(s.S("ended"))-BatchStore.When(s.S("started"))).TotalSeconds),
             story=parts.ToDictionary(n=>n,n=>store.Load(new BatchStory(store,n).Marker)?.Keys().Where(k=>k is "script" or "workprint")
@@ -120,6 +121,12 @@ public sealed class BatchLedger(BatchStore store)
             used=rows.Where(m=>m["finished"]!=null && m.S("idea")!="").Select(m=>m.S("idea")).Distinct(),
             films=batch["episodes"],lessons=batch["lessons"],unknown="active minutes, story minutes, first acceptance, queue, redraws, uncached input, output, credits and fixed estimate pending verified metrics"});
         string path=plans.Home(name,AuditName);
+        if (batch["operations"] is JsonObject measurements && batch.S("state")=="finished")
+        {
+            record["operations"]=measurements.DeepClone();
+            record["unknown"]="agent active minutes, total interventions, first acceptance, story minutes, uncached input, output, credits and costs";
+            record["operational_advice"]=Data.Array(BatchOperations.Advice(measurements,previous?["operations"] as JsonObject,record.I("retries")));
+        }
         if (!JsonNode.DeepEquals(store.Load(path),record)) store.Save(path,record);
         new BatchShelf(store).Refresh(batch);
         string tables=plans.Home(name,"comparison.md");
@@ -137,6 +144,8 @@ public sealed class BatchLedger(BatchStore store)
             store.Write(plans.Home(name,"pending.txt"),"Comparative tables pending. "+error.Message);
         }
     }
+
+    public JsonObject? Report(string name) => store.Load(plans.Home(name,AuditName));
 
     public static void AfterRelease(Context ctx,int n,Result result)
     {

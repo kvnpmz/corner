@@ -14,7 +14,7 @@ public sealed class AuditJob
 {
     public int Round;
     public double A, Start, B, Secs, Queued, NestedWait;
-    public bool Ok;
+    public bool Ok,Measured;
     public string Kind = "", Group = "", Result = "", Rest = "";
     public string? Run, Log, Sha;
     public JsonArray Activity = [];

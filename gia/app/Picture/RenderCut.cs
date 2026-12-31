@@ -59,6 +59,8 @@ public static partial class RenderCut
         Writable(ctx);
         if (Current(cut,source,engine,frames))
         {
+            if (Resources.RunId is string reuseId)
+                Telemetry.Note(ctx,reuseId,"picture",new {episode=ctx.Episode,mode,decision="reuse",sha=Files.Sha(path),seconds=0});
             result.Data["decision"]="reuse";
             result.Data["drawn_frames"]=0;
             result.Note($"PASS reuse {mode} {path}");
@@ -111,6 +113,9 @@ public static partial class RenderCut
         {
             ["candidate-engine.json"] = Directed.Encode(engine), ["render.json"] = Directed.Encode(report)
         });
+        if (Resources.RunId is string renderId)
+            Telemetry.Note(ctx,renderId,"picture",new {episode=ctx.Episode,mode,decision=result.Data["decision"],
+                sha=report.S("movie"),seconds=report.N("seconds")});
         result.Note($"PASS {mode} {path} {frames}");
         return report;
     }

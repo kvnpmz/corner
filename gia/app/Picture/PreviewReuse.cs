@@ -31,6 +31,7 @@ public static partial class RenderCut
         string At(string suffix) => Files.Inside(folder,name+suffix);
         string picture=Kept.Digest(new {ctx.Episode,name,first,end,visual,preset=Presets.Preset("clip")});
         string mix=Files.Inside(ctx.Out,"audio/mix.wav");
+        double start=Telemetry.Seconds;
         var prior=PriorClip(folder,name,picture,end-first);
         string action=prior==null ? "render" : prior.S("audio")==audio ? "reuse" : "remix";
         var pipeline=prior?.O("pipeline");
@@ -66,6 +67,8 @@ public static partial class RenderCut
         result.Artifacts["sheet"]=At(".preview.png");
         result.Artifacts["motion"]=At(".preview.json");
         result.Data["pipeline"]=pipeline;
+        if (Resources.RunId is string run)
+            Telemetry.Note(ctx,run,"picture",new {episode=ctx.Episode,mode="preview",decision=action,seconds=Telemetry.Seconds-start});
         result.Data["decision"]=action;
         result.Data["drawn_frames"]=action=="render" ? end-first : 0;
         return result;

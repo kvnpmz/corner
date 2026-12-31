@@ -50,6 +50,8 @@ public static class Kept
             foreach (string key in keys) if (known[key] is { } answer) needed[key] = answer;
         var missing = Enumerable.Range(0,keys.Length).Where(i => !needed.ContainsKey(keys[i])).ToArray();
         if (kind == "heard") missing = missing.DistinctBy(i => keys[i]).ToArray();
+        if (Resources.RunId is string run)
+            Telemetry.Note(ctx,run,"cache",new {kind,hits=keys.Count(needed.ContainsKey),misses=missing.Length});
         if (missing.Length > 0)
         {
             var replies = ask(missing).ToArray();
