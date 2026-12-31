@@ -22,31 +22,17 @@ public static partial class RenderCut
         var span = show.Plan.Beats[key] as JsonObject ?? shots.Select(Data.Obj).FirstOrDefault(s => s.S("id") == key);
         Require(span != null,key,"choose a cue or shot ID");
         int first = Math.Max(0,span.I("start")-3), end = Math.Min(show.Plan.Frames,span.I("end")+3);
-        var folder = Files.Inside(ctx.Out,"work/detail");
-        var temp = Directory.CreateDirectory(Files.Inside(folder,"."+Path.GetRandomFileName())).FullName;
-        var path = Files.Inside(folder,key+".mp4");
-        var sheet = Files.Inside(folder,key+".preview.png");
-        try
+        var runtime=Verification.Runtime(ctx);
+        JsonObject scene=[];
+        if (Files.Singular(Contracts.Contract(ctx,ctx.Episode!.Value)))
+            scene=SceneReuse.Keys(ctx,Verification.Plan(ctx,Verification.Before),runtime);
+        string visual=scene.S("picture",Kept.Digest(new {runtime,direction=binding.S("direction")}));
+        return Clip(ctx,show,key,first,end,visual,binding.S("mix"),()=>
         {
-            string preview = Path.Combine(temp,"preview.mp4");
-            var stats = Movie.Encode(ctx,show,preview,360,0,first,end,Files.Inside(ctx.Out,"audio/mix.wav"),"clip",
-                burn:Subtitles.Load(ctx.Out),production:true,cancel:cancel);
-            var (images,report) = Previews.Sidecars(preview,first,end,shots);
             Directed.Load(ctx);
             Require(JsonNode.DeepEquals(binding,Directed.Binding(ctx)),key,"changed during preview, retry");
             Writable(ctx);
-            Directed.Publish(folder,new Dictionary<string,byte[]>
-            {
-                [key+".preview.png"] = images, [key+".preview.json"] = report, [key+".mp4"] = File.ReadAllBytes(preview)
-            });
-            var result = new Result().Note($"PASS {path} [{first},{end})").Note($"PASS sheet {sheet}");
-            result.Artifacts["movie"] = path;
-            result.Artifacts["sheet"] = sheet;
-            result.Artifacts["motion"] = Files.Inside(folder,key+".preview.json");
-            result.Data["pipeline"] = stats.Json();
-            return result;
-        }
-        finally { Directory.Delete(temp,true); }
+        },cancel);
     }
 
     static string Archive(Cut cut)
@@ -73,11 +59,16 @@ public static partial class RenderCut
         Writable(ctx);
         if (Current(cut,source,engine,frames))
         {
+            result.Data["decision"]="reuse";
+            result.Data["drawn_frames"]=0;
             result.Note($"PASS reuse {mode} {path}");
             return Files.Load(cut.FileAt("render.json")).Obj();
         }
         var prior = ReusablePicture(cut,key,engine,frames);
-        string previous = Archive(cut);
+        bool keep=prior!=null && !draft && prior.S("audio")==source.S("mix");
+        string previous = keep ? path : Archive(cut);
+        result.Data["decision"]=keep ? "retain" : prior!=null ? "remix" : "render";
+        result.Data["drawn_frames"]=prior==null ? frames : 0;
         Directory.CreateDirectory(cut.Destination);
         if (draft) Capture(ctx,cut.FileAt("inputs"),engine);
         var clock = Stopwatch.StartNew();
@@ -87,7 +78,8 @@ public static partial class RenderCut
         JsonObject pipeline;
         if (prior != null)
         {
-            Encode.Remix(ctx,previous,path,frames,mix,cancel);
+            Require(Files.Sha(previous)==prior.S("movie"),mode,"checked video changed during reuse");
+            if (!keep) Encode.Remix(ctx,previous,path,frames,mix,cancel);
             gpu = prior.S("gpu");
             taps = prior.I("mapTaps");
             pipeline = prior.O("pipeline");
@@ -105,6 +97,7 @@ public static partial class RenderCut
         Directed.Prepared(ctx);
         Require(JsonNode.DeepEquals(engine,Hashes(ctx)) && JsonNode.DeepEquals(source,Directed.Binding(ctx)),
             mode,$"inputs changed during rendering, run gia build {ctx.Episode} prep");
+        if (keep) Require(Files.Sha(path)==prior!.S("movie"),mode,"checked video changed during reuse");
         if (mode == "candidate") Presets.Delivery(path);
         var report = Object(new
         {

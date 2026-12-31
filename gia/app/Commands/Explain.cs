@@ -50,6 +50,7 @@ public static class Explain
     {
         var args=ctx.Parse(values:"episode");
         string text=string.Join(" ",args.Words);
+        if (args.Words is ["changes"]) return Changes.Report(ctx,ctx.Select(args.Get("episode")));
         if (args.Words is ["-"])
         {
             var chars=new char[256*1024];

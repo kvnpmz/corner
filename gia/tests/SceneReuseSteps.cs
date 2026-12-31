@@ -96,6 +96,11 @@ public sealed class SceneReuseSteps : IDisposable
         line.A("words")[1]=.3;
         inputs["sound.lua"]="quieter";
         Assert.True(JsonNode.DeepEquals(next,Keys()));
+        inputs["library/music/score.wav"]="new mix";
+        Assert.True(JsonNode.DeepEquals(next,Keys()));
+        inputs["library/cast/marv.npz"]="other";
+        Assert.NotEqual(next.S("picture"),Keys().S("picture"));
+        inputs.Remove("library/cast/marv.npz");
         Assert.NotEqual(next.S("picture"),Keys("different chip").S("picture"));
     }
 

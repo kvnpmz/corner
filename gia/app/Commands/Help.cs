@@ -16,7 +16,7 @@ public static class Help
         "direct"=>"actions | N ACTION [SELECTOR] [--timing] [--motion] [--contacts] [--draft] [--wide] [--captions] [--crop RECT] [--lens NAME] [--on NAME] [--at POINT] [--bone NAME] [--try CHANGE]"+Wait,
         "doctor"=>"",
         "evidence"=>"N [--report | --packet | --history | --snapshot LABEL | --archive-iteration LABEL] [--check-audio] [--check-archive] [--check-delivery]",
-        "explain"=>"KEY | TEXT | - [--episode N]",
+        "explain"=>"changes --episode N | KEY | TEXT | - [--episode N]",
         "fork"=>"N [--from N] [--dry-run]",
         "gate"=>"N --sha SHA",
         "geometry"=>"[--cast NAME] [--path PATH] [--portrait] [--glb]",

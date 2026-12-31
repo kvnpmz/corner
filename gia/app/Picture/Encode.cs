@@ -118,7 +118,7 @@ public static class Encode
     }
 
     /// Copy the checked video packets and encode only the replacement master.
-    public static void Remix(Context ctx, string previous, string path, int frames, string mix, CancellationToken cancel = default)
+    public static void Remix(Context ctx, string previous, string path, int frames, string mix, CancellationToken cancel = default, int first = 0)
     {
         if (frames <= 0) throw new Failure("A movie needs at least one frame.");
         path = Presets.Check(ctx, path, null);
@@ -127,7 +127,7 @@ public static class Encode
         Publish(ctx, path, temp =>
         {
             Invoke("ffmpeg", ["-loglevel", "error", "-nostdin", "-n", "-protocol_whitelist", "file", "-i", previous,
-                    "-ss", "0.0", "-protocol_whitelist", "file", "-i", mix, "-map", "0:v:0", "-map", "1:a:0",
+                    "-ss", Seconds(first), "-protocol_whitelist", "file", "-i", mix, "-map", "0:v:0", "-map", "1:a:0",
                     "-t", Seconds(frames), "-c:v", "copy", ..Audio, temp], cancel);
             return frames;
         }, cancel);

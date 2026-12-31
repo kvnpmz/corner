@@ -25,6 +25,8 @@ public static class SceneReuse
         var common=Kept.Digest(new {plan=Verification.Choices(plan),runtime,untouched,
             facts=new[]{"version","tooling","actors","operations","beats"}.ToDictionary(k=>k,k=>receipt[k])});
         inputs.Remove("sound.lua");
+        foreach (string music in inputs.Keys().Where(name=>name.StartsWith("library/music/",StringComparison.Ordinal)).ToArray())
+            inputs.Remove(music);
         string picture=Kept.Digest(new {common,inputs,outputs});
         foreach (string key in new[]{"script.md","out/checks/night/options.json","out/take-decisions.json"}) inputs.Remove(key);
         outputs.Remove("candidate.srt");
