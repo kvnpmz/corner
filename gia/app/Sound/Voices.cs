@@ -32,6 +32,7 @@ public sealed class ExternalVoice(string setting, string version, params string[
     /// Run the owner's offline launcher, which finishes Marv before returning the file.
     public void Record(Context ctx, string voice, string delivery, string path, uint seed)
     {
+        Data.Require(fixedNames.Length == 0 || fixedNames.Contains(voice),setting,"choose an active voice");
         Check(ctx);
         string output = Files.Inside(ctx.Root, path);
         if (File.Exists(output)) throw Failure.Refuse($"Keep the existing recording {output}");
@@ -65,20 +66,23 @@ public static partial class Voicebank
     /// Preserve the original voice, delivery, alternate and revision cache identity.
     public static string TakeKey(string voice, string text, string alt) => TakeKey(voice,text,alt,MarvRevision);
 
-    static string TakeKey(string voice, string text, string alt, string revision)
+    static string TakeKey(string voice, string text, string alt, string revision, bool vulkan = false)
     {
-        List<string> key = [Parts.Voices[Speaker(voice)].Version, voice, text, alt];
+        string engine = Speaker(voice);
+        string version = engine == "pocket" && !vulkan ? LegacyPocketVersion : Parts.Voices[engine].Version;
+        List<string> key = [version, voice, text, alt];
         if (voice == "marv") key.Add(revision);
         return Files.Digest("[" + string.Join(", ", key.Select(QuoteKey)) + "]");
     }
 
     public static string TakePath(string voice, string text, string alt) => TakePath(voice,text,alt,MarvRevision);
 
-    static string TakePath(string voice, string text, string alt, string revision)
+    static string TakePath(string voice, string text, string alt, string revision, bool vulkan = false)
     {
         string slug = Slug().Replace(voice.ToLowerInvariant(),"-").Trim('-');
         string prefix = voice == "marv" ? $"pocket-marv-{revision}-" : $"{Speaker(voice)}-{slug}-";
-        return $"library/vo/cache/{prefix}{TakeKey(voice,text,alt,revision)[..24]}.wav";
+        if (vulkan) prefix += "vulkan-";
+        return $"library/vo/cache/{prefix}{TakeKey(voice,text,alt,revision,vulkan)[..24]}.wav";
     }
 
     /// A selected repair needs both the original recording and the edited one even after a fresh checkout.
@@ -100,7 +104,9 @@ public static partial class Voicebank
                 ? "jean" : Leads.GetValueOrDefault(actor,voices.O("voices").S(actor));
             string revision = path.StartsWith("library/vo/cache/pocket-marv-deadpan-tone-v1-",StringComparison.Ordinal)
                 ? "deadpan-tone-v1" : MarvRevision;
-            yield return TakePath(spec.S("voice",lead),spec.S("delivery",caption),spec.S("tag",$"{key}-{pick}"),revision);
+            bool vulkan = path.StartsWith("library/vo/cache/pocket-",StringComparison.Ordinal) &&
+                path.Contains("-vulkan-",StringComparison.Ordinal);
+            yield return TakePath(spec.S("voice",lead),spec.S("delivery",caption),spec.S("tag",$"{key}-{pick}"),revision,vulkan);
         }
     }
 

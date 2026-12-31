@@ -1,12 +1,30 @@
 # Pocket TTS
 
-Kyutai's official standalone Pocket TTS, set up to speak Marv (`marv`) and Gus (`javert`) without a network connection. `engine/sound.py` in The Corner calls it for those two voices. Every other character uses [Phonon](../phonon/README.md).
+GIA uses the offline Vulkan build of Pocket TTS for Marv (`marv`) and Gus (`javert`). Marv always uses his approved Closer profile. Jean is retired. Keep the older recordings and references for historical projects. Other characters use [Phonon](../phonon/README.md).
 
 ```
 tools/pocket-tts/say marv "Gus. Don't look now." out.wav
 ```
 
-`say VOICE TEXT OUT.wav [SEED]` writes a 24 kHz mono WAV. Pocket TTS has no seed, so the fourth argument is accepted and ignored, and each run gives a slightly different take. `say --version` prints `pocket-tts 3.3.0`.
+`say VOICE TEXT OUT.wav [SEED]` runs one Vulkan worker and writes a 24 kHz mono WAV. Omit the seed for a new variation. `say --version` reports the Pocket engine and model revision. Both the standalone command and GIA require a hardware GPU. The worker is compiled with `GGML_CPU=OFF` and `GGML_VULKAN=ON`.
+
+## GIA auditions on Vulkan
+
+`gia build N voices` uses the `[pocket]` settings in `gia.toml`. With `backend = "vulkan"` and `workers = 3`, each audition uses up to three resident Pocket TTS workers for new Marv and Gus readings. `limits.voice_slots` controls how many auditions may run at once. The studio keeps it at one. Marv’s finishing pass runs on the CPU while the GPU works on subsequent readings. The workers exit before Nano listens.
+
+GIA checks the existing libraries first. GPU takes carry their own engine key and a `-vulkan-` marker. Each delivery and alternate tag gets a stable seed independent of worker order. Give a reading a fresh tag to audition it again. Projects without a `[pocket]` section default to Vulkan and three workers. A CPU setting is rejected for new readings. Previously saved takes and decisions retain their original engine.
+
+`tools/pocket-tts/say --vulkan-check` verifies the model and lead voice checksums, opens the model and reports the device. A failed GPU request stops the audition. GIA passes a JSON array of `voice`, `text` and `seed` values to `say --vulkan-batch WORKERS EMPTY_DIRECTORY` over standard input. Outputs are numbered from zero in request order. GIA validates the complete batch before adding takes to the cache.
+
+### Rebuilding the local Vulkan worker
+
+Use a clean checkout of [pockettts.cpp](https://github.com/ServeurpersoCom/pockettts.cpp/tree/0faec4668fb40dc363685d75343d5f9f5f08c978) at `0faec4668fb40dc363685d75343d5f9f5f08c978` with its pinned ggml submodule. Build on the target machine with a C++17 compiler, CMake, Ninja, Vulkan development files, glslc and SPIR-V headers. From this directory run `./build-vulkan.sh /path/to/pockettts.cpp /path/to/build`. Extra arguments pass through to CMake. It installs `bin/pocket-vulkan` and both licenses.
+
+Place the [English April 2026 F32 conversion](https://huggingface.co/Serveurperso/pocket-tts-GGUF/resolve/b5a0115aee9658c110d747debb03edd548c4b9c7/pocket-tts-english_2026-04-F32.gguf) in `model/english-04-F32.gguf`. The expected SHA-256 is `26a14eff2cc59a2de6c893a745e505110be8ec588f19a3ff0b219cdbf66217d1`. The original model is Kyutai Pocket TTS, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The compiled worker and weights stay local. Run `./say --vulkan-check` after restoring them.
+
+## Voice assets and historical files
+
+The two active embeddings are `voices/marv.safetensors` and `voices/javert.safetensors`. The old standalone binary, tokenizer, YAML, original model and Jean profile below are historical files. Neither GIA nor `say` calls the old binary.
 
 | Piece | Source | In git |
 |---|---|---|
@@ -16,17 +34,17 @@ tools/pocket-tts/say marv "Gus. Don't look now." out.wav
 | `voices/jean.safetensors`, `voices/javert.safetensors` | the same repo, `languages/english_2026-04/embeddings/` at `a3055dcb533cf2ec90458008a01e7cef550bae2a` | no |
 | `voices/marv.safetensors` | Closer Marv profile, backed up as `test/tts_audition/marv_accent/profiles/d-strong-332.clear.safetensors` | no |
 | `english_2026-04.yaml` | the binary's built-in `english_2026-04` settings, with the model paths pointed here and the comments taken out | yes |
-| `say`, `marv.py`, `marv_tone.py`, `README.md`, `SHA256SUMS` | written for this workspace | yes |
+| `say`, `pocket_batch.py`, `vulkan-worker.cpp`, `build-vulkan.sh`, `marv.py`, `marv_tone.py`, `README.md`, `SHA256SUMS` | written for this workspace | yes |
 
-A missing model file can be downloaded again from `https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/<revision>/<path>`, with the revision and path from the table. `sha256sum -c SHA256SUMS` checks the installed files. The settings file holds absolute paths, so moving this folder means editing its two `_path` lines.
+`sha256sum -c SHA256SUMS` checks the voice files and historical assets. `./say --vulkan-check` checks the active Vulkan installation.
 
 ## Marv
 
-Use `say marv` to hear what Corner records for M. The approved example is `test/tts_audition/marv_accent/closer/0-Short-liked-closer-Gus.wav`, where this voice speaks second and Gus third. The voice file supplies the speaker, with a stronger Atlanta accent than the voice before it and crisp consonants of its own. The launcher applies the timing, pitch and finish of that audition to each new performance. Choose readings and pause edits for each scene in [the recording workflow](../../archive/python-corner/corner/DIRECTING.md#script-and-voices).
+Use `say marv` to hear the current voice. The approved example is `test/tts_audition/marv_accent/closer/0-Short-liked-closer-Gus.wav`, where Marv speaks second and Gus third. The launcher applies the timing, pitch and finish of that audition to each new performance.
 
 `marv.py` measures the spoken part using Corner's silence detection. It counts contractions and hyphenated words as single words and targets 5.5 words per second. FFmpeg's `atempo` speeds up slower reads by at most 7%. Quick reads keep their timing. Then `marv_tone.py` uses Praat to lower and narrow the pitch contour. It cuts 4.5 dB above 7.5 kHz, which softens the s sounds, and applies `sound.speech`, the dialogue treatment Corner gives every voice. The launcher adds 300 ms of silence at each end, which Corner trims before scheduling. Gus bypasses this processing.
 
-Corner caches the finished recordings under `pocket-marv-atlanta-clear-v1-`. The mixer recognizes that prefix and skips the dialogue processing already applied. Scene levels and effects still work. It also recognizes `pocket-marv-deadpan-tone-v1-`, the finished takes of the voice before this one. Keep `jean` and all earlier takes for older films. Bump `MARV_REVISION` in `archive/python-corner/corner/engine/sound.py` when the profile, timing or tone changes, and add the outgoing prefix to `MARV_FINISHED` so its takes still play through the mixer untouched.
+GIA keeps the `pocket-marv-atlanta-clear-v1-` prefix on finished Marv recordings. The mixer skips the dialogue processing already applied. It also recognizes `pocket-marv-deadpan-tone-v1-` for older films. Preserve those files and all original voice references.
 
 The offline launcher uses FFmpeg and the workspace Python environment with NumPy, SciPy and `praat-parselmouth==0.4.7`. When rebuilding that environment, install the pitch dependency alongside the existing numerical packages with `uv pip install --python /workspace/venv/bin/python praat-parselmouth==0.4.7`. No audition files are required at runtime.
 

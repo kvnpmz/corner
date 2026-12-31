@@ -27,6 +27,7 @@ public static partial class Voicebank
         int reused = 0, asked = 0;
         var bundle = new Dictionary<string,byte[]>();
         var pending = new List<(JsonObject Option,float[] Take,float[] Clip)>();
+        var recorded = voice == null ? RecordPocket(ctx,choices.Values.SelectMany(r => r.Variants),log) : null;
         foreach (var (key, reading) in choices)
         {
             var options = new JsonArray();
@@ -35,7 +36,7 @@ public static partial class Voicebank
             foreach (var spec in reading.Variants)
             {
                 int i = options.Count;
-                var e = Take(ctx,spec,true,repair,voice,log);
+                var e = ReadTake(ctx,spec,true,repair,voice,log,recorded);
                 Require(paths.Add(e.S("path")),key,"duplicate audition keys");
                 var path = Clip(ctx,key,i);
                 if (i < previous.Count && previous[i] is JsonObject saved &&
@@ -126,7 +127,7 @@ public static partial class Voicebank
             {
                 if (!approve && i != pick) continue;
                 var item = takes[i].Obj();
-                var e = Take(ctx,variants[i],repair:repair);
+                var e = ReadTake(ctx,variants[i],false,repair,null,null,null,item.O("event").S("engine"));
                 Require(JsonNode.DeepEquals(item["event"],e),key,"this take changed, audition and approve again");
                 if (approve)
                 {

@@ -108,6 +108,8 @@ The small command launcher and desktop packager are shell scripts. The five file
 
 Pocket TTS and Phonon still speak. FFmpeg still encodes. The optional external reviews and batch chats use the existing clients. GIA reads the earlier recordings from the original library and puts new takes in this copy. Back up the library, masters and private numbers separately. Those large or personal files stay out of Git.
 
+`./gia build N voices` runs one audition at a time with up to three Pocket TTS workers on a hardware Vulkan GPU. Marv uses the approved `marv` voice and Gus uses `javert`. Jean is retired. `./gia doctor` identifies the GPU. `pocket.workers` in `gia.toml` sets the worker count. See [Pocket TTS setup](../tools/pocket-tts/README.md#gia-auditions-on-vulkan) for the model and Vulkan worker build.
+
 ## Which workshop files stayed behind
 
 I checked all 36 Python files in the old kit. The engine still needs the first one’s work. The other 35 are earlier experiments, measurements and asset builders. No current guide asks a filmmaker to run them. They remain in place for reference.

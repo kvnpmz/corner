@@ -1,5 +1,5 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-275 files and 1849 entries.
+276 files and 1850 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
@@ -242,6 +242,7 @@ app/Sound/
   Nano ModelFile Backend DeviceName Identity Nano Hear Dispose
   NanoNative
   NanoResample Nano Resample
+  PocketBatch Voicebank
   PrepareSound Directed Binding Prepared Prep Precheck Prepare
   Readings Voicebank Bank Measure Inspect
   Recognition Backend Identity LastMisses Quantize Distinct AlignmentKey Batch

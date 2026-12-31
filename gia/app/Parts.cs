@@ -28,7 +28,7 @@ public static partial class Parts
 
     public static readonly IReadOnlyDictionary<string, IVoice> Voices = new Dictionary<string, IVoice>
     {
-        ["pocket"] = new ExternalVoice("pocket_tts", "pocket-tts 3.3.0", "marv", "javert", "jean"),
+        ["pocket"] = new ExternalVoice("pocket_tts", Voicebank.PocketVersion, "marv", "javert"),
         ["phonon"] = new ExternalVoice("phonon", "ptts 0.9.0")
     };
 

@@ -55,7 +55,9 @@ public static class Doctor
         var voices=new List<string>();
         foreach (var (key,voice) in Parts.Voices)
         {
-            Probe(key,()=>voice is ExternalVoice external ? external.Check(ctx) : voice.Version,false);
+            Probe(key,()=>key == "pocket"
+                ? Voicebank.CheckPocket(ctx)
+                : voice is ExternalVoice external ? external.Check(ctx) : voice.Version,false);
             if (checks[^1].ok) voices.Add(checks[^1].detail);
         }
         Probe("voices",()=>voices.Count>0 ? string.Join(", ",voices) : throw Failure.Missing("No voice tool is installed, so new lines cannot be recorded"),false);

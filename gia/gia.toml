@@ -13,6 +13,10 @@ nano = "/workspace/tools/nano"
 name = "nano"
 backend = "vulkan"
 
+[pocket]
+backend = "vulkan"
+workers = 3
+
 [drawing]
 path = "native"
 

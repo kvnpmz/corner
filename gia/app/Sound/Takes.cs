@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
@@ -43,6 +42,9 @@ public static partial class Voicebank
         return File.Exists(old) ? old : local;
     }
 
+    static void ValidateRecording(string path, string relative) =>
+        Require(Deviation(Sound.Wav(path)) > .004, relative, "near-silent take, audition a replacement");
+
     /// Validate new audio before making its name visible. A concurrent winner keeps its recording.
     static bool Store(Context ctx, string relative, Action<string> produce)
     {
@@ -53,8 +55,7 @@ public static partial class Voicebank
         try
         {
             produce(temp);
-            var samples = Sound.Wav(temp);
-            Require(Deviation(samples) > .004, relative, "near-silent take, audition a replacement");
+            ValidateRecording(temp,relative);
             try { File.Move(temp, path, false); return true; }
             catch (IOException) when (File.Exists(Files.Inside(ctx.Root,relative))) { Sound.Wav(path); return false; }
         }
@@ -70,24 +71,33 @@ public static partial class Voicebank
     }
 
     /// Fetch one specified reading. Only an audition may synthesize a missing file.
-    public static JsonObject Take(Context ctx, JsonObject spec, bool generate = false, Repair? repair = null, IVoice? synthesizer = null, Action<string>? log = null)
+    public static JsonObject Take(Context ctx, JsonObject spec, bool generate = false, Repair? repair = null, IVoice? synthesizer = null, Action<string>? log = null) =>
+        ReadTake(ctx,spec,generate,repair,synthesizer,log,generate && synthesizer == null ? RecordPocket(ctx,[spec],log) : null);
+
+    static JsonObject ReadTake(Context ctx, JsonObject spec, bool generate, Repair? repair, IVoice? synthesizer,
+        Action<string>? log, HashSet<string>? recorded, string? expectedEngine = null)
     {
         string id = spec.S("id"), voice = spec.S("voice"), delivery = spec.S("delivery"), tag = spec.S("tag");
         string engine = Speaker(voice);
         var tool = synthesizer ?? Parts.Voices[engine];
-        bool made=false;
+        // Old recordings are read-only. All new Pocket recordings must have come from the Vulkan batch.
+        bool pocket = synthesizer == null && engine == "pocket";
+        bool vulkan = pocket && (expectedEngine != null ? expectedEngine == PocketVersion : !HasLegacyTake(ctx,voice,delivery,tag));
+        string version = pocket && !vulkan ? LegacyPocketVersion : tool.Version;
+        bool made = false;
         string Fetch(string name, bool allow)
         {
-            string relative = TakePath(voice, delivery, name);
+            string relative = TakePath(voice,delivery,name,MarvRevision,vulkan);
             if (!File.Exists(Locate(ctx,relative)))
             {
-                if (!allow) throw new Failure($"{id}: no recording at {relative}, restore it or run gia build {ctx.Episode} voices");
-                uint seed = uint.Parse(TakeKey(voice,delivery,name)[..8], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+                if (!allow || pocket) throw new Failure($"{id}: no recording at {relative}, restore it or run gia build {ctx.Episode} voices");
+                uint seed = TakeSeed(voice,delivery,name);
                 made=Store(ctx,relative,temp => tool.Record(ctx, voice, delivery, temp, seed));
             }
             return relative;
         }
         string relative = Fetch(tag,generate);
+        made |= recorded?.Remove(relative) == true;
         string file = Locate(ctx,relative);
         string hash = Files.Sha(file);
         float[]? audition=null;
@@ -116,7 +126,7 @@ public static partial class Voicebank
             Require(changed.Length > 0 && changed.All(float.IsFinite),id,"bad repaired signal");
             Require(Files.Sha(file) == hash,id,"source changed during repair");
             tag += $"-{fix}-{hash[..16]}";
-            relative = TakePath(voice,delivery,tag);
+            relative = TakePath(voice,delivery,tag,MarvRevision,vulkan);
             if (generate && !File.Exists(Locate(ctx,relative))) Store(ctx,relative,path => Wave.WriteMono(path,changed));
             relative = Fetch(tag,false);
             file = Locate(ctx,relative);
@@ -128,7 +138,7 @@ public static partial class Voicebank
         Require(Files.Sha(file) == hash,id,"recording changed while reading it");
         var e = new JsonObject { ["id"] = id, ["speaker"] = spec.S("speaker"), ["text"] = spec.S("text") };
         if (delivery != spec.S("text")) e["delivery"] = delivery;
-        return e.Merge(Object(new { direction = spec.S("direction"), voice, engine = tool.Version, take = tag, path = relative,
+        return e.Merge(Object(new { direction = spec.S("direction"), voice, engine = version, take = tag, path = relative,
             sha256 = hash, start = 0, end = (samples.Length + Sound.Spf - 1)/Sound.Spf, samples = samples.Length }));
     }
 
