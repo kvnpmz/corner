@@ -61,6 +61,7 @@ public sealed partial class BatchRunner
             throw new Failure("Another supervisor has the film slots.");
         if (ten)
         {
+            _=ProductionChat.Saved(batch.O("budget"));
             Repository.RequireSharedBaseline(store.Context);
             if (!preparing && Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
             if (!preparing) Reconcile(batch);

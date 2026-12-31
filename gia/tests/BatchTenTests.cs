@@ -65,6 +65,10 @@ internal sealed partial class BatchWorld
                 cat fixture.toml; exit 0 ;;
             esac
             n=$(printf '%s' "$7" | cut -d- -f2)
+            if [ -e serial ]; then
+              echo "start $n" >> activity
+              trap 'echo "end $n" >> activity' EXIT
+            fi
             echo "$n" >> sessions
             if [ -e "quota$n" ]; then
               mv "quota$n" "handled$n"
@@ -138,7 +142,7 @@ public sealed class BatchTenTests
         using var w=new BatchWorld(false);
         w.StandIns();
         string config=w.Text("gia.toml");
-        w.Set("gia.toml",config+"production_provider = \"provider-a\"\nproduction_model = \"model-a\"");
+        w.Set("gia.toml",config+"capacity = 2\nproduction_provider = \"provider-a\"\nproduction_model = \"model-a\"");
         w.Set("invalid-plan");
         w.Set("delay9101");
         w.Set("quota9102");
@@ -160,7 +164,16 @@ public sealed class BatchTenTests
         w.Plans.Save(broken);
         var problem=Assert.Throws<Failure>(()=>new BatchTen(w.Place()).Begin(name,null,[],()=>{}));
         Assert.Contains("Incomplete saved production provider",problem.Message);
+        Assert.Throws<Failure>(()=>new BatchRunner(w.Place()).Start(name));
         w.Plans.Save(stopped);
+        Assert.Equal(2,stopped.O("budget").I("parallel"));
+        w.Set("gia.toml",config+"capacity = 1\nproduction_model = \"invalid model\"");
+        var calls=w.Rows("sessions");
+        var rejected=Assert.Throws<Failure>(()=>new BatchTen(w.Place()).Begin("9201-9210",null,[],()=>{}));
+        Assert.Contains("Invalid production provider or model",rejected.Message);
+        Assert.Null(w.Plans.Load("9201-9210"));
+        Assert.Equal(calls,w.Rows("sessions"));
+        w.Set("serial");
         w.TenClient("run",name);
         var partial=w.Finish(name,80);
         Assert.Equal(9,partial.O("episodes").Count(k=>k.Value!["finished"]!=null));
@@ -169,6 +182,14 @@ public sealed class BatchTenTests
         Assert.Equal(0,limited.I("failures"));
         Assert.Equal("quota",limited.A("sessions")[0].Obj().S("failure"));
         Assert.True(BatchStore.When(limited.A("sessions")[1].Obj().S("started")).ToUnixTimeSeconds()>=partial.N("pause"));
+        var activity=w.Rows("activity");
+        Assert.True(activity.Length>=4);
+        foreach (var pair in activity.Chunk(2))
+        {
+            Assert.StartsWith("start ",pair[0]);
+            Assert.Equal("end "+pair[0][6..],pair[1]);
+        }
+        w.Set("gia.toml",config+"production_provider = \"provider-b\"\nproduction_model = \"model-b\"");
         Files.Write(direction,original);
         var unclaimed=partial.O("episodes").O("9110");
         unclaimed["until"]=partial.N("deadline");

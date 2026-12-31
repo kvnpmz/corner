@@ -189,7 +189,7 @@ public sealed partial class BatchRunner(BatchStore store)
             }
             else foreach (var (n,mine) in episodes)
                 if (mine["finished"]==null && Over(n) is JsonObject movie) Finish(mine,movie);
-            int slots=ten ? Math.Min(batch.O("budget").I("parallel"),new BatchTen(store).Budget().I("parallel")) : limits.I("films_at_once");
+            int slots=ten ? Math.Min(batch.O("budget").I("parallel"),new BatchTen(store).Capacity()) : limits.I("films_at_once");
             Note(name,"working on "+BatchFresh.Parts(episodes.Keys));
             string? shown=null;
             var storage=new Storage(store.Context);

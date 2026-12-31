@@ -11,14 +11,22 @@ public sealed class BatchTen(BatchStore store)
     readonly BatchServices services=new(store);
     public const string Contract="ten-v2";
 
+    internal int Capacity()
+    {
+        var settings=store.Knobs.O("batch");
+        int parallel=Math.Min(5,Math.Min(settings.I("films_at_once"),store.Context.Settings.Number("batch.capacity",5)));
+        if (parallel<1 || settings.I("tries")<1 || settings.N("film_hours")<=0)
+            throw new Failure("No film capacity or attempt budget.");
+        return parallel;
+    }
+
     public JsonObject Budget()
     {
         var settings=store.Knobs.O("batch");
         var profile=ProductionChat.Current(store.Context);
-        int parallel=Math.Min(5,Math.Min(settings.I("films_at_once"),store.Context.Settings.Number("batch.capacity",5)));
+        int parallel=Capacity();
         int tries=Math.Min(2,settings.I("tries"));
         double hours=Math.Min(3,settings.N("film_hours"));
-        if (parallel<1 || tries<1 || hours<=0) throw new Failure("No film capacity or attempt budget.");
         return Data.Object(new {parallel,tries,hours,elapsed_hours=12,film_calls=4,batch_calls=41,planner_seconds=1200,
             credits="unknown",usage="session cap, token and spend meters unavailable",provider=profile.Provider,model=profile.Model});
     }
