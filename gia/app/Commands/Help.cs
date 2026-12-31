@@ -15,7 +15,7 @@ public static class Help
         "check"=>"N [--deep] [--replay]"+Wait,
         "direct"=>"actions | N ACTION [SELECTOR] [--timing] [--motion] [--contacts] [--draft] [--wide] [--captions] [--crop RECT] [--lens NAME] [--on NAME] [--at POINT] [--bone NAME] [--try CHANGE]"+Wait,
         "doctor"=>"",
-        "evidence"=>"N [--report | --packet | --history | --snapshot LABEL | --archive-iteration LABEL] [--check-audio] [--check-archive] [--check-delivery]",
+        "evidence"=>"N [--report | --packet | --history | --snapshot LABEL | --archive-iteration LABEL] [--check-audio] [--check-archive] [--check-delivery] [--movie FILE] [--board FILE] [--checks FILE] [--compare FILE] [--dry-run]",
         "explain"=>"changes --episode N | KEY | TEXT | - [--episode N]",
         "fork"=>"N [--from N] [--dry-run]",
         "gate"=>"N --sha SHA",

@@ -33,6 +33,24 @@ public sealed partial class GuideCommands
         }
     }
 
+    [Fact]
+    public void GlobalFlagsDoNotConsumeDeclaredCommandValues()
+    {
+        var values=Parts.Commands.SelectMany(entry=>Parsers(entry.Key,entry.Value))
+            .SelectMany(parser=>parser.Values.Split(' ',StringSplitOptions.RemoveEmptyEntries)).Distinct();
+        Assert.Contains("request",values);
+        foreach (string key in values)
+        {
+            var ctx=new Context(Root,["batch","ten","67-76","--"+key,"--json","--quiet"]);
+            Assert.False(ctx.Json,"--"+key);
+            Assert.True(ctx.Quiet);
+            Assert.Equal("--json",ctx.Parse("",key).Get(key));
+        }
+        var inline=new Context(Root,["batch","ten","67-76","--request=--json"]);
+        Assert.False(inline.Json);
+        Assert.Equal("--json",inline.Parse("","request").Get("request"));
+    }
+
     static string[] Split(string line) => Regex.Matches(line,"\"([^\"]*)\"|'([^']*)'|\\S+")
         .Select(m=>m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Success ? m.Groups[2].Value : m.Value).ToArray();
 

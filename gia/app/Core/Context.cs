@@ -48,7 +48,8 @@ public sealed class Context
     {
         "--cast", "--path", "--notes", "--decision", "--sha", "--episodes", "--discover", "--audit", "--scratch", "--from", "--until",
         "--wait", "--watch", "--only", "--episode", "--symbol", "--callers", "--budget", "--page", "--if-sha", "--base",
-        "--movie", "--compare", "--shot", "--frames", "--crop", "--board", "--before", "--frame", "--checks",
+        "--movie", "--compare", "--shot", "--frames", "--crop", "--board", "--frame", "--checks",
+        "--request", "--style", "--lock-fd", "--release-run",
         "--events", "--snapshot", "--archive-iteration", "--ask", "--choices", "--effort", "--against", "--title",
         "--replace", "--lens", "--on", "--at", "--bone", "--line", "--fine", "--by", "--try",
         "--lanes", "--minutes", "--measure", "--as-of", "--into", "--because", "--yes", "--no",
