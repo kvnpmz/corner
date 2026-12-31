@@ -2,7 +2,8 @@ local fair=require("fair")
 local cameras={
     midway={from={-2.97,1.691,2.9,-.002,1.384,2.9,47},to={-2.76,1.614,2.9,0,1.376,2.9,46}},
     marksman={-.63,1.495,1.62,.012,1.429,.462,46},
-    sweep={from={-2.56,1.579,2.9,0,1.34,2.90,46},to={-1.51,1.429,2.9,0,1.295,2.90,42},at=1245,over=23},
+    sweep={-2.56,1.579,2.9,0,1.34,2.90,46},
+    alone={from={-1.466,1.447,2.9,0,1.25,2.90,42},to={-1.245,1.387,2.9,0,1.26,2.90,42}},
     victor={-.10,1.53,1.68,0,1.395,.22,44},
     cross={.93,1.373,1.842,-.416,1.398,.06,30.5},
     marv={-.438,1.635,1.136,.423,1.557,.052,32},
@@ -58,6 +59,7 @@ cut("credit",1104,"M","marv")
 cut("fairground",fair.start,nil,"midway","range")
 cut("cork",fair.aim,"M","marksman","stall")
 cut("duck",fair.flight,nil,"sweep","range")
+cut("survivor",1250,nil,"alone","range")
 cut("trophy",fair.prize,"M","victor","stall")
 cut("terms",1145,"R","date")
 cut("business",1248,"both","pair")
