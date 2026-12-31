@@ -13,6 +13,8 @@ public static partial class Files
         [FieldOffset(24)] public uint Group;
         [FieldOffset(28)] public ushort Mode;
         [FieldOffset(32)] public ulong Inode;
+        [FieldOffset(40)] public long Bytes;
+        [FieldOffset(48)] public long Blocks;
         [FieldOffset(112)] public long Seconds;
         [FieldOffset(120)] public uint Nanoseconds;
         [FieldOffset(128)] public uint Major;
@@ -31,6 +33,28 @@ public static partial class Files
 
     static bool Identity(string path,out StatxInfo info) =>
         Statx(-100,path,0x100,0x100,out info) == 0 && (info.Mask&0x100) != 0;
+
+    internal static (ulong device,ulong inode,long bytes,long allocated,uint links,int type)? Space(string path) =>
+        OperatingSystem.IsLinux() && Statx(-100,path,0x100,0x705,out var i)==0 && (i.Mask&0x705)==0x705
+            ? (i.Device,i.Inode,i.Bytes,512*i.Blocks,i.Links,i.Mode&0xf000) : null;
+
+    internal static bool OpenElsewhere(string path)
+    {
+        if (!Identity(path,out var file)) return true;
+        foreach (var dir in Directory.EnumerateDirectories("/proc"))
+        {
+            if (!int.TryParse(Path.GetFileName(dir),out _)) continue;
+            try
+            {
+                foreach (string fd in Directory.EnumerateFileSystemEntries(dir+"/fd"))
+                    if (Statx(-100,fd,0,0x100,out var target)==0 && target.Device==file.Device && target.Inode==file.Inode)
+                        return true;
+            }
+            catch (DirectoryNotFoundException) { }
+            catch (UnauthorizedAccessException) { return true; }
+        }
+        return false;
+    }
 
     internal static bool NullDevice(string path) => OperatingSystem.IsLinux() &&
         Statx(-100,path,0x100,1,out var info)==0 && (info.Mask&1)!=0 &&

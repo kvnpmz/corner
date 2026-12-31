@@ -187,9 +187,20 @@ public sealed partial class BatchRunner(BatchStore store)
             int slots=ten ? Math.Min(batch.O("budget").I("parallel"),new BatchTen(store).Budget().I("parallel")) : limits.I("films_at_once");
             Note(name,"working on "+BatchFresh.Parts(episodes.Keys));
             string? shown=null;
+            var storage=new Storage(store.Context);
+            double nextSpaceCheck=0;
+            string? hold=null;
             while (true)
             {
                 string stop=Existing(stopPath)==null ? "" : File.ReadAllText(stopPath).Trim();
+                if (hold==null && Telemetry.Seconds>=nextSpaceCheck)
+                {
+                    nextSpaceCheck=Telemetry.Seconds+10;
+                    hold=storage.Hold(storage.Policy("verify_mib",512)*Storage.MiB);
+                    if (hold!=null) Note(name,hold);
+                    batch["storage_hold"]=hold;
+                }
+                if (hold!=null && stop=="") stop="storage";
                 if (stop=="now")
                 {
                     foreach (var (n,job) in jobs)
@@ -237,7 +248,7 @@ public sealed partial class BatchRunner(BatchStore store)
                 }
                 if (jobs.Count==0 && (stop!="" || finished))
                 {
-                    Note(name,finished ? "finished" : "stopped by hand");
+                    Note(name,finished ? "finished" : hold ?? "stopped by hand");
                     new BatchSummary(store).Build(name,ending:true);
                     return true;
                 }

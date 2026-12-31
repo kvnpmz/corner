@@ -33,6 +33,8 @@ public static class Help
         "reference"=>"find WORDS | frames N FRAMES | render | accept --style N",
         "release"=>"N [--sha SHA] [--status | --preflight | --withdraw] [--from STEP] [--until STEP] [--scratch DIR] [--dry-run] [--detach]",
         "review"=>"N [--overview | --shot ID | --frames LIST | --frame F | --motion | --changes | --contacts | --jitter | --speech | --line ID | --listen | --sheet] [--wide] [--ask QUESTION] [--events LIST] [--crop RECT] [--page N] [--movie FILE] [--board FILE] [--checks DIR] [--compare FILE] [--dry-run]",
+        "storage"=>"[PARTS]",
+        "cleanup"=>"[--preview] [N] | stage N ID | restore N ID | delete N ID --sha FULL_SHA256",
         "save"=>"N STEP",
         "status"=>"[N] [--watch SECONDS] [--brief] [--resume]",
         "verify"=>"N [--changed | --full] [--only GROUPS]"+Wait,

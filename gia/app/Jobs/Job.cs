@@ -153,6 +153,9 @@ public static partial class Jobs
             using var reserved=Resources.Reserve(ctx,measure["pool"]?.Str(),measure.I("slots"),
                 ctx.Settings.Number("limits.queue_timeout_seconds",1800),Stopped,Notify);
             if (Stopped()) throw new OperationCanceledException();
+            var storage=new Storage(ctx);
+            storage.Admit(measure.S("pool")=="render");
+            double nextSpaceCheck=Telemetry.Seconds+5;
             admitted=Telemetry.Seconds;
             measure["admitted"]=Telemetry.Now;
             double then=Telemetry.Now,mono=Telemetry.Seconds;
@@ -171,6 +174,11 @@ public static partial class Jobs
                         Telemetry.Cancel(ctx,run);
                         End(child);
                         break;
+                    }
+                    if (Telemetry.Seconds>=nextSpaceCheck)
+                    {
+                        nextSpaceCheck=Telemetry.Seconds+5;
+                        if (storage.Hold() is string reason) throw Failure.Refuse(reason);
                     }
                     if (progress.Update(log,Telemetry.Seconds-start)) Update();
                 }

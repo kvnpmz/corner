@@ -24,9 +24,7 @@ public static partial class Sound
             if (File.Exists(local))
             {
                 var data = File.ReadAllBytes(local);
-                if (data.Length > 64 && data.Length % 4 == 0 &&
-                    data.AsSpan(0,32).SequenceEqual(Convert.FromHexString(identity)) &&
-                    SHA256.HashData(data.AsSpan(0,data.Length-32)).AsSpan().SequenceEqual(data.AsSpan(data.Length-32)))
+                if (DecodeRetention.Valid(data,identity))
                     return MemoryMarshal.Cast<byte,float>(data.AsSpan(32,data.Length-64)).ToArray();
             }
         }
@@ -40,6 +38,9 @@ public static partial class Sound
             Convert.FromHexString(identity).CopyTo(data,0);
             MemoryMarshal.AsBytes(raw.AsSpan()).CopyTo(data.AsSpan(32));
             SHA256.HashData(data.AsSpan(0,data.Length-32),data.AsSpan(data.Length-32));
+            var home=new Context(Program.Home,["storage"]);
+            using var writer=Locks.TryLock(home,"speech-cache",Environment.ProcessId.ToString(),out _);
+            if (writer==null || File.Exists(local) || DecodeRetention.MakeRoom(home,Decoder.Value,4096L*((data.Length+4095)/4096))<0) return raw;
             Directory.CreateDirectory(Path.GetDirectoryName(local)!);
             string temp = local + "." + Guid.NewGuid().ToString("N");
             try

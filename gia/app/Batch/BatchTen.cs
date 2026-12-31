@@ -28,6 +28,7 @@ public sealed class BatchTen(BatchStore store)
         int[] parts=Parse(name);
         if (parts.Length!=10) throw Failure.Usage("Give exactly ten distinct episode numbers.");
         var settings=Budget();
+        if (dry || plans.Load(name)==null) new Storage(store.Context).RequireBatch(parts.Length,settings.I("parallel"),settings.I("tries"),lines);
         if (dry)
         {
             lines.Add(settings.ToJsonString());
