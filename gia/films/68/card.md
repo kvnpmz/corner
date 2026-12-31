@@ -1,4 +1,10 @@
 # Part 68 • Goon Intelligence Agency • Some Assembly Required
+Master • masters/part68.mp4
+SHA-256 • 34f528c1ca888a0a95b23b39db6a448a2f10f6e5d9e93b24bbc62755fd459b39
+Source commit • f77ac106cbb077ec40fb265cd1a799b2da1107db
+Script • films/68/script.md
+Frames • 1776 at 30 fps
+Duration • 0:59.200
 Story • Their getaway dinghy is sinking 3 miles offshore. Gus wants help bailing, but Marv needs the bucket to fish out one last jug of goon lotion.
 Cast • Special agents Marv (M, Pocket marv) and Gus (G, Pocket javert).
 Wardrobe • Marv wears his black NO PLANS TODAY shirt, blue jeans and earpiece. Gus wears the same shirt in white with plaid trousers.
