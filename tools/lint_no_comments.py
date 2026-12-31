@@ -49,6 +49,8 @@ PRUNE_PREFIXES = (
     "test/afterrain/study",
     "test/afterrain/Stella_Review.html",
     "test/clipping_audit",
+    "test/pocket-vulkan-20261231/work",
+    "test/voicestudio/revoice/recovered_listen.py",
     "test/virtual_crew",
     "tools/anthropic-skills",
     "tools/blender",
@@ -234,7 +236,41 @@ def yaml_comments(text: str) -> list[tuple[int, str]]:
     return out
 
 
-def js_comments(text: str, html: bool = False) -> list[tuple[int, str]]:
+def html_comments(text: str) -> list[tuple[int, str]]:
+    out = []
+    i = 0
+    line = 1
+    comment_open = re.compile(r"<!--", re.IGNORECASE)
+    script_open = re.compile(r"<script\b", re.IGNORECASE)
+    script_close = re.compile(r"</script\s*>", re.IGNORECASE)
+    while i < len(text):
+        comment = comment_open.search(text, i)
+        script = script_open.search(text, i)
+        if comment is None and script is None:
+            break
+        if comment is not None and (script is None or comment.start() < script.start()):
+            start = line + text.count("\n", i, comment.start())
+            end = text.find("-->", comment.end())
+            next_i = len(text) if end == -1 else end + 3
+            out.append((start, "<!-- ... -->"))
+            line += text.count("\n", i, next_i)
+            i = next_i
+            continue
+        tag_end = text.find(">", script.end())
+        if tag_end == -1:
+            break
+        content_start = tag_end + 1
+        close = script_close.search(text, content_start)
+        content_end = close.start() if close else len(text)
+        offset = line + text.count("\n", i, content_start) - 1
+        out.extend((offset + number, value) for number, value in js_comments(text[content_start:content_end]))
+        next_i = close.end() if close else len(text)
+        line += text.count("\n", i, next_i)
+        i = next_i
+    return out
+
+
+def js_comments(text: str) -> list[tuple[int, str]]:
     out = []
     i = 0
     line = 1
@@ -245,15 +281,6 @@ def js_comments(text: str, html: bool = False) -> list[tuple[int, str]]:
         ch = text[i]
         if ch == "\n":
             line += 1
-        if html and text.startswith("<!--", i):
-            start = line
-            j = text.find("-->", i + 4)
-            if j == -1:
-                j = len(text)
-            out.append((start, "<!-- ... -->"))
-            line += text.count("\n", i, j)
-            i = j + 3
-            continue
         if escaped:
             escaped = False
             i += 1
@@ -314,7 +341,7 @@ def comments_for(path: Path) -> list[tuple[int, str]]:
     if path.suffix in (".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"):
         return js_comments(text)
     if path.suffix == ".html":
-        return js_comments(text, html=True)
+        return html_comments(text)
     return []
 
 
