@@ -49,6 +49,46 @@ Put a new gesture in `house/gestures.lua` with the channels it moves, its rise a
 
 After adding, removing or renaming a shared function, the first command refreshes the saved map. Commit any change to it. The second checks that the map is current and under 4,000 estimated tokens. The third adds a film’s functions on screen only. Neither a film build nor a release rewrites the map. Lint checks the map, guide sizes, local file structure, cast and proof. Give a number if several films are in progress. `--strict` makes a failure stop the command. Warnings and pending work still show separately.
 
+## Storage and recovery
+
+Run `./gia storage 57-66 --json` to see measured film bytes and the next ten-film estimate. Each film includes its sources, evidence, versions and work. Hard links in the film inventory count once, against the first part seen. Library and master totals are separate inventories. Linked paths, special files and other volumes are excluded. Keep jobs on one volume. Free space is measured at the project root.
+
+The estimate uses the largest retained footprint among the last ten local releases, floored at 1 GiB per film. It adds one version per attempt, render and encoding space per concurrent renderer, and verification space per concurrent film. This is a planning allowance. Production polls free space and stops admitting jobs under pressure. A job that reaches the reserve is interrupted. Recover space safely and repeat the command to resume. Job locks stay local to a project. Voice, render and enabled transcription pools share studio limits across projects under the same GIA home. A zero host limit leaves that pool to project settings.
+
+These optional integer settings in `gia.toml` show defaults. The film budget covers all numbered film folders. Zero leaves it uncapped. MiB means 1,048,576 bytes.
+
+```toml
+[storage]
+reserve_mib = 8192
+films_mib = 0
+speech_mib = 512
+retain_days = 30
+auto_trim = 0
+retained_mib = 1024
+version_mib = 128
+render_mib = 2048
+verify_mib = 512
+encode_mib = 256
+```
+
+When the shared speech cache is full, GIA skips new entries. Only the studio setting `auto_trim = 1` permits pressure eviction of expired decoded samples with an intact checksum and matching original recording. Keep originals. If active descriptors cannot be checked, leave the file alone.
+
+Use `./gia cleanup --preview` or `./gia cleanup --preview N --json` to inspect eligible delivery leftovers and exclusions. GIA checks the release archive, original path, age, content, links and active users. A redundant movie must match the surviving master. Unlisted files, historical workprints, active films, takes, inputs and evidence stay protected. Each ID identifies one entry of one delivery manifest.
+
+* `./gia cleanup stage N ID` moves a verified file into owner review on the same volume. This frees zero bytes.
+* `./gia cleanup restore N ID` verifies and returns it to the post-delivery location. If interrupted, preview and repeat either operation. Each move is atomic and refuses overwrite.
+* Only after the owner explicitly authorizes permanent removal of that exact staged item, use `./gia cleanup delete N ID --sha SHA` with its full SHA-256. This cannot be undone. The allocated bytes unlinked and the volume's observed free-space change are separate measurements. A CLI cannot authenticate the person who gave consent.
+
+## Changes and versions
+
+`./gia explain changes --episode N` compares the live sources with the saved direction. Prepare again after edits. GIA checks the compiled performance, lettering, mix, toolchain and output bytes before reusing a cut. Shot previews keep the MP4, sheet and motion report together. A new mix can reuse checked video. Changes whose effects may cross a cut invalidate the shared picture. Follow [the rules](CONTRACT.md) for fresh review and exact owner approval.
+
+`./gia library --json` checks the production edition against the Part 66 manifest and the later cast compatibility fixes. An asset's exact path and SHA-256 identify the version. New editions need an explicit change to the approved reference after owner approval. Keep experiments apart. `./gia library N --json` reads the original recorded pins, including older compatibility inputs. A record lists dependencies available to that production, including some it may never have drawn. Use the cast restoration instructions below for missing files.
+
+## Batch measurements
+
+The ten-film supervisor adds operations to the existing production record and report. Open them from `./gia batch open latest`. Active job time merges overlapping intervals. Queuing, drawing with encoding and checks sum recorded work across jobs. Cache counts cover measured answers. Work size is sampled roughly every ten seconds and at completion. Short peaks and files outside each film's work folder can escape those samples. A repeated hash merits inspection and may be intentional. Comparisons require the same schema, batch size and job coverage for every film. Recommendations stay advisory. They do not change the creative rules, assets or checks. Audience findings, saved inspiration and original ideas keep their existing separate sources.
+
 ## The starter files
 
 `./gia fork N` installs a card and production records. There are no starter programs to edit. A chosen writer’s draft is kept under `out/briefs`. Leave `out/installation.json` and `out/contract.json` alone. A change to the promise a film depends on, or to what a release guarantees, needs a new version alongside `gia-directed-v1`, support for the older version and a rehearsal between films.

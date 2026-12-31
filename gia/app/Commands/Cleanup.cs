@@ -95,6 +95,8 @@ public static class Cleanup
             return result;
         }
         args.Require(3);
+        if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable(ReleaseAuthority.Worker)))
+            throw Failure.Refuse("Production workers can preview only. Leave cleanup to the owner.");
         string action=args[0],id=args[2];
         int part=ctx.Select(args[1]);
         if (args.Has("preview") || action is not ("stage" or "restore" or "delete") || action!="delete" && args.Has("sha"))

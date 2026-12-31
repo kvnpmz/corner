@@ -19,6 +19,10 @@ public static class Changes
     public static Result Report(Context ctx,int n)
     {
         var result=new Result().Note($"Part {n} • compared with the last preparation");
+        if (Path.Exists(ReleaseFiles.Master(ctx,n)) || Path.Exists(ReleaseFiles.Finished(ctx,n)))
+            return result.Note("Released film. Inspect the original pins and delivery record only.").Suggest($"gia library {n} --json");
+        if (Path.Exists(ReleaseFiles.Approval(ctx,n)) || Path.Exists(ReleaseFiles.Record(ctx,n,"state.json")))
+            return result.Note("Release in progress. Keep the reviewed bytes frozen.").Suggest($"gia release {n} --status");
         string file=Files.Inside(ctx.Out,"direction.json");
         if (!Files.Regular(file)) return result.Note("No prepared edit. Compile and check all stages.").Suggest($"gia build {n} prep");
         var before=Files.Load(file).Obj().O("inputs");

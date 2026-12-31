@@ -2,9 +2,23 @@
 
 GIA is the Goon Intelligence Agency. Marv and Gus are special agents. Each of their comedies tells one whole story in 50 to 60 seconds. You get a single upright movie with subtitles, ready to post.
 
-You choose the idea and decide whether to release the film. You can ask for scripts, plan an episode together or have a batch made while you're away. The filmmaking agent makes the movie here, watches it, fixes it and brings it back to you. GIA keeps the recordings, runs the checks and delivers the exact movie you approve. You handle posting.
+You choose the idea and decide whether to release the film. You can ask for scripts, plan an episode together or supervise a batch. The filmmaking agent makes the movie here, watches it, fixes it and brings it back to you. GIA keeps the recordings, runs the checks and delivers the exact movie you approve. You handle posting.
 
 **Start by watching [House Rules](masters/56-House-Rules.mp4).** Corner plays on the left, GIA on the right. GIA's sound plays first. Switch audio tracks to hear Corner. Try [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4) too. These are comparisons. The original releases are still in place. [Read the findings](REPORT.md) or [see how much time and chat space each command takes](guides/Costs.md).
+
+## Studio controls
+
+| Task | Command |
+|---|---|
+| Check capacity and availability without starting | `./gia batch ten 67-76 --dry-run` |
+| Check active work and the next action | `./gia status`, `./gia status N --resume`, `./gia batch status` |
+| Locate the review playlist, released films and individual checks | `./gia batch open latest`, `./gia batch open N` |
+| Inspect a candidate and its dependencies | `./gia review N --overview`, `./gia explain changes --episode N` |
+| Find the approved library or a film's recorded versions | `./gia library`, `./gia library N --json` |
+| Measure disk usage and preview eligible files | `./gia storage`, `./gia cleanup --preview` |
+| Review batch performance | `./gia batch report 58-66` with the desired range |
+
+Keep production supervised. Follow [Producing](guides/PRODUCING.md) to start a batch. [Storage and recovery](guides/MAINTENANCE.md#storage-and-recovery) covers retention, restoration and operational measurements.
 
 ## From idea to movie
 

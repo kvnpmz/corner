@@ -52,5 +52,8 @@ public sealed class IncrementalTests
         var result=Explain.Run(new Context(sample.Root,["explain","changes","--episode","16"]));
         Assert.Contains(result.Summary,s=>s.Contains("sound.lua") && s.Contains("mix"));
         Assert.Equal(before,Files.Sha(Path.Combine(ctx.Out,"direction.json")));
+        Files.Write(sample.At("masters/part16.mp4"),"frozen");
+        var frozen=Explain.Run(new Context(sample.Root,["explain","changes","--episode","16"]));
+        Assert.Equal("gia library 16 --json",Assert.Single(frozen.Next));
     }
 }
