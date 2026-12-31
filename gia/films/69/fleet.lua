@@ -123,7 +123,7 @@ local function car(m,f,i)
     local van=i==0
     local z=v.z(f,i)
     local lead=van and 1.49 or 1.62
-    local diff=f-when("moment.thump")-i*56
+    local diff=f>=1187 and 500 or f-when("moment.thump")-i*56
     local seat=lead*2/.134
     local function jolt(t)
         return -.13*pulse(t,0,3.35)+.087*pulse(t,5,3.76)-.044*pulse(t,10,3.3)+.012*pulse(t,15,3)

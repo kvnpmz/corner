@@ -5,7 +5,7 @@ local duty=require("duty")
 local street=require("house.street")
 local day={cool={.61,.605,.73},warm={.69,.51,.26},sun={-.68,.73,.52},haze={.58,.693,.755,.675},far={2.4,22},sky={.65,.78,.89},car={1,.97,1},street=0}
 local set={paint="procession.glsl",
-    sets={street=c.now,archive=c.avenue,road=c.avenue},pose=duty.pose,light=day,street=true,
+    sets={street=c.now,archive=c.avenue,road=c.avenue,drive=c.nextblock},pose=duty.pose,light={street=day,road=day,archive=day,drive="day"},street=true,
     car={street={pos={-3.45,0,-3.97},rot=ry(31),controls={}}}
 }
 function set.maps()
@@ -48,7 +48,7 @@ function set.moving(m,f)
     local shot=d.shot(f)
     c.passers(m,f)
     if shot.set=="archive" or shot.id=="arrival" then monitor(m,f) end
-    if shot.set=="road" or shot.id=="through" then
+    if shot.set=="road" or shot.set=="drive" or shot.id=="through" then
         if shot.id=="arrival" or shot.id=="through" then fleet.approach(m,f) else fleet.drive(m,f) end
     end
     for _,who in ipairs(shot.visible) do
@@ -57,7 +57,7 @@ function set.moving(m,f)
 end
 function set.extra(f)
     if d.shot(f).set=="street" then return {d.shadow({.487,0,.527},{.36,.35},.75),d.shadow({.487,.668,.527},{.266,.26},.68)} end
-    if d.shot(f).set=="road" or d.shot(f).id=="through" then return fleet.shade(f) end
+    if d.shot(f).set=="road" or d.shot(f).set=="drive" or d.shot(f).id=="through" then return fleet.shade(f) end
     return array{}
 end
 return set

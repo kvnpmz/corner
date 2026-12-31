@@ -50,7 +50,7 @@ local function broken(m)
     m:ball({0,.019,0},{.43,.01,.451},"4c6070","metal",9)
     m:ball({-.23,.03,.02},{.075,.004,.27},"9fa6a2","metal",6)
 end
-function c.avenue(m)
+local function block(m,passing)
     m:box({-2,-.094,0},{40,.18,86},"655660","plaster",.62)
     for i=-8,8 do
         m:box({-4,.001,4.2*i},{.09,.002,2.11},"eab45c","plaster")
@@ -78,9 +78,27 @@ function c.avenue(m)
         end
     end
 
+    if passing then return end
     m:at({1.2,0,-1.04},ry(-13),c.gate)
 
     m:at({-2.98,0,-4.82},broken)
+end
+function c.avenue(m) block(m,false) end
+function c.nextblock(m)
+    block(m,true)
+    for _,s in ipairs{-1,1} do
+        for i=-3,3 do
+            m:at({s==1 and 2.274 or -8.76,.09,7*i+1.2},ry(-90*s),function()
+                m:tube({{0,0,0},{0,5.11,0}},.058,"29404b","metal")
+                m:ball({0,5.111,0},.106,"c59355","metal")
+                m:at({0,4.76,.019},rx(-25),function()
+                    m:tube({{0,0,0},{0,0,1.508}},.033,"dfa859","metal")
+                    m:at({0,-.413,.84},ry(-90),function() m:hang("flag",1.31,.8,{0,0,0}) end)
+                    m:at({0,-.413,.84},ry(90),function() m:hang("flag",1.31,.8,{0,0,.005}) end)
+                end)
+            end)
+        end
+    end
 end
 function c.now(m)
     c.avenue(m)
