@@ -1,4 +1,5 @@
 local d=require("house.drawing")
+local hold=require("hold")
 local call={keys={{321,1},{414,1},{482,1},{791,2},{982,3},{1310,4},{1610,0}}}
 local cream,night,sun="fff4d4","0f2232","ffb94a"
 local function screen(active)
@@ -18,6 +19,7 @@ local function screen(active)
 end
 function call.maps(t)
  for _,n in ipairs{0,1,2,3,4,10} do t["pad"..n]=screen(n) end
+ hold.maps(t)
 end
 local function mark(f)
  local best=call.keys[1]
@@ -38,6 +40,10 @@ end
 function call.insert(f,shot)
  local base,C=spot("G.front",f)
  local o,R=call.mobile(base-C*vec(0,-.2,.17),C,f)
+ if shot.id=="flag" then
+  local push=ease(f,hold.start,hold.open)
+  return o+R*vec(.004,.003,.212-.010*push),o,45
+ end
  local near=shot.id=="thumb" or shot.id=="four"
  local lens=near and .202 or .285
  local above=shot.id=="hangup" and -.032 or -.019
@@ -48,7 +54,7 @@ function call.phone(m,f)
  local active=f>=1610 and 10 or t>=0 and t<=6 and n or 0
  m:box(O,{.087,.172,.013},"183445","grain")
  m:box({0,0,.002},{.084,.168,.01},"131526","metal")
- m:hang("pad"..active,.078,.156,{0,0,.0074},false,-1)
+ m:hang(hold.display(f) or "pad"..active,.078,.156,{0,0,.0074},false,-1)
  m:box({.043,.036,0},{.002,.026,.006},"e49d59","metal")
  m:box({0,0,-.0068},{.08,.165,.002},"245462","grain")
  for _,y in ipairs{.037,.062} do

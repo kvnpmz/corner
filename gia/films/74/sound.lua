@@ -54,7 +54,9 @@ function mix.design(s)
   fx("cloth",at,-40,.29,-.14)
  end
  for _,press in ipairs(call.keys) do key(s,press[1],press[2]) end
- s.radio("music/skyline_car.mp3",{at=489,start=19.26,["until"]=590,db=-26.75,heard="near",pan=.08,fade=.019,under=.33})
+ local pop=s.slice(s.raw("marv_pistol/sync.wav"),30*s.spf,42*s.spf)
+ s.add("foley",pop,{frame="moment.pop-1",db=-21.8,pan=.057,fade=.012})
+ s.radio("music/skyline_car.mp3",{at="moment.flag",start=19.26,["until"]=590,db=-26.75,heard="near",pan=.08,fade=.019,under=.33})
  local function skid(f,db)
   local t=a.clock(.343)
   local grit=a.air(r,#t,1300,4700)

@@ -1,4 +1,5 @@
 local road=require("road")
+local hold=require("hold")
 local scene={
  version=1,title="Please Listen Carefully",["end"]=1621,
  actors=ordered{"M",{sit={.37,-.239,0},idle="still"},"G",{stand={14.02,109.35,180},idle="tense"},"T",{stand={13.52,106.8,180},idle="tense"}},
@@ -13,7 +14,7 @@ local scene={
   equal={1.04,1.64,1.42,1.37,1.565,2.45,45},
   payoff={.266,1.07,.481,.412,1.027,-.157,55}
  },
- moments={first=321,again=414,hard=482,two=791,key=1310,latch=1317,full=1333,endcall=1610},
+ moments={first=321,again=414,hard=482,pop=hold.pop,flag=hold.open,two=791,key=1310,latch=1317,full=1333,endcall=1610},
  shots={},actions={
   {"escape","T","walk",1344,{to={1.65,1.31},via=road.turns(13.52,50.08,1.65),gait="chase",over=1344,face=187}},
   {"pursue","G","walk",1371,{to={1.39,2.55},via=road.turns(14.02,50.37,1.39),gait="chase",over=1371,face=200}},
@@ -38,8 +39,9 @@ take("waiter",347,"G")
 take("confirm",392,"G")
 take("plea",421,"G")
 take("thumb",464,"G")
-take("onhold",493,"TG")
-take("operator",526,"G")
+take("flag",hold.start,"G")
+take("onhold",hold.back,"TG")
+take("operator",545,"G")
 take("correct",597,"G")
 take("left",633,"TG",nil,"cross")
 take("lost",697,"G",nil,"cross")

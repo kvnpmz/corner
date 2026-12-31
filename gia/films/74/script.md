@@ -17,7 +17,7 @@ A key tone.
 **G / pushing** I'm pressing it.
 **M / harder** Harder.
 
-Another beep. Hold music.
+Gus presses 1 harder. Beep. The keypad clears. On the phone alone, a cartoon pistol points up into empty space. One flash and a pop. The pistol kicks back and a flag unfurls from the barrel. PLEASE HOLD. Skyline plays as the chase continues.
 
 **G / human** Let me speak to a special agent.
 **M / qualified** You are a special agent.

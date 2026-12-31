@@ -1,5 +1,6 @@
 local checks={cast=ordered{"M",{module="pencil"},"G","shirt","T",{adapter="formal",seed=7418,crown=false,tie=false,ring=false}}}
 checks.hidden={thecar="Wide exterior introducing the pink coupe and driver through the windscreen.",robber="Two runners with the masked robber leading.",breakin="The name on Gus's phone fills the frame.",customer="Following the cash bag from behind Gus.",press="The dial pad and fingertip are in close view.",confirm="Second press, over the keypad.",thumb="Only the hand hitting 1 is in frame.",onhold="Low tracking shot on both sets of feet.",left="Looking down on two runners making a turn.",secondkey="Phone and the 2 key.",other="Both men turn into the alley at a distance.",sighting="Looking past the robber and down the length of the alley to the car.",closing="Follow the robber as he nears the car.",four="A close view of the driver's door key.",barrier="Straight down on the red cap and open door.",yield="A masked face behind the door frame, with Gus arriving behind him.",hangup="The disconnect button is the final subject."}
+checks.hidden.flag="Gus holds the screen in close view. Only the on-hold drawing fires."
 function checks.floor(k,f,info)
     if k=="M" then return info.car end
     return 0
@@ -7,9 +8,25 @@ end
 local call=require("call")
 local d=require("house.drawing")
 local road=require("road")
-checks.match={0,42,148,321,482,687,791,949,1114,1310,1325,1334,1367,1570,1613}
+local hold=require("hold")
+checks.match={0,42,148,321,482,hold.start,hold.pop,hold.pop+1,hold.open,hold.back-1,687,791,949,1114,1310,1325,1334,1367,1570,1613}
 checks.silence={{"music",0,"moment.hard"},{"music","line.qualified.start"},{"dialogue","moment.key","line.split.start"},{"dialogue","line.more.end+1"}}
-checks.audible={{"music","moment.hard+10","moment.hard+34"},{"foley","moment.key","moment.key+3"},{"foley","moment.latch","moment.full+7"}}
+checks.audible={{"music","moment.hard+10","moment.hard+34"},{"foley","moment.pop","moment.pop+1"},{"foley","moment.key","moment.key+3"},{"foley","moment.latch","moment.full+7"}}
+--- Given the hard press, when the phone answers, then a single flash precedes the flag and the chase resumes.
+function checks.test_hold(play)
+ local shots,read=0,0
+ for f=when("moment.hard"),when("line.human.start") do
+  local map=hold.display(f)
+  assert((map~=nil)==(play.shot(f).id=="flag"))
+  if map=="burst" then
+   assert(f==when("moment.pop") and hold.display(f-1)=="ready" and hold.display(f+1)=="kick")
+   shots=shots+1
+  end
+  if map=="flag" or map=="wave" then read=read+1 end
+ end
+ assert(shots==1 and read>=22 and hold.display(when("moment.flag"))=="flag")
+ return string.format("PASS one handset flash at %d, PLEASE HOLD open for %d frames",hold.pop,read)
+end
 function checks.crossings(f,people)
  local pairs={}
  if people.T and people.G then

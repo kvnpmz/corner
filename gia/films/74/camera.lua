@@ -1,6 +1,6 @@
 local call=require("call")
 local cam={}
-local phone={press=1,thumb=1,confirm=1,four=1,hangup=1,breakin=1,secondkey=1}
+local phone={press=1,thumb=1,flag=1,confirm=1,four=1,hangup=1,breakin=1,secondkey=1}
 --- Keep the line of travel under the lens but leave the runner's footfall visible.
 local function track(k,f)
  local function at(t) return spot(k..".nose",t) end
