@@ -1,5 +1,5 @@
 local d=require("house.drawing")
-local r={shots={1454,1477,1500},base=vec(0,1.026,.419),muzzle=vec(.108,.1197,0)}
+local r={shots={1454,1482,1510},base=vec(0,1.026,.419),muzzle=vec(.108,.1197,0)}
 function r.fire(f)
     local kick,light=0,0
     for _,at in ipairs(r.shots) do
@@ -15,7 +15,7 @@ function r.pistol(f)
     local k=r.fire(f)
     local up=ease(f,1418,1452)
     local down=ease(f,100,170)
-    local lift=.054*(1-down)+.213*up-.103*ease(f,1522,1560)+.012*pulse(f,47,20)
+    local lift=.054*(1-down)+.213*up-.103*ease(f,1532,1570)+.012*pulse(f,47,20)
     local W=vec(-.317-.028*up,1.365+lift-.041*k,.302-.057*up)
     local R=ry(223-29*up)*rz(62+17*up+10*k)
     return W-R*vec(-.146,.051,.01),R,W

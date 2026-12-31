@@ -9,7 +9,7 @@ function mix.levels(e)
 end
 function mix.reflection(s,e,x)
     local wall=a.filt(x,210,3180)
-    s.add("atmosphere",wall,{line=e.id,offset=1540,db=-39,pan=e.speaker=="G" and .39 or -.39,fade=.006})
+    s.add("atmosphere",wall,{line=e.id,offset=1550,db=-39,pan=e.speaker=="G" and .39 or -.39,fade=.006})
     s.add("atmosphere",wall,{line=e.id,offset=3200,db=-46,pan=-.34,fade=.008})
 end
 function mix.design(s)
@@ -39,8 +39,8 @@ function mix.design(s)
     breeze(0,19,-43.7,-.27)
     breeze(450,15,-44.6,.43)
     breeze(814,16,-45.2,-.34)
-    breeze(1213,11.74,-43.9,.22)
-    touch("room",0,52.2,-52,0)
+    breeze(1213,12.10,-43.9,.22)
+    touch("room",0,1576/30,-52,0)
     local bell=chime(362,5.26,.83)
     for _,u in ipairs{{2,-34.1},{144,-36},{754,-35},{1167,-35.6}} do
         sound("atmosphere",bell,u[1],u[2],.33,.021)
@@ -73,13 +73,13 @@ function mix.design(s)
         sound("atmosphere",tail,f+10,-39,.29)
         local hit=v.lands[i]
         sound("foley",chime(1621+i*168,.31,17),hit,i==3 and -26 or -30,.04,.0004)
-        if i<3 then sound("foley",chime(1845,.15,35),hit+6,-34,.065) end
+        if i<3 then sound("foley",chime(1845,.15,35),hit+6,-41,.065) end
     end
     local t=a.clock(.354)
     local y=tau*(690*t+1120*t*t-2810*t*t*t)+.43*a.sin(356*t)
     local rubber=a.tanh(1.41*(a.sin(y)+.51*a.sin(2*y)+.34*a.sin(3*y))+.25*a.air(stream,#t,330,4835))
-    touch("click",1527,.066,-33)
-    sound("foley",rubber*(.76+.19*a.cos(t*99)),1529,-25.5,.056,.041)
-    touch("click",1542,.083,-35)
+    touch("click",1537,.066,-33)
+    sound("foley",rubber*(.76+.19*a.cos(t*99)),1539,-25.5,.056,.041)
+    touch("click",1552,.083,-35)
 end
 return mix

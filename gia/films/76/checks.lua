@@ -4,7 +4,7 @@ local brass=require("brass")
 local c={
     cast=ordered{"M","shirt","G","shirt"},
     principal={service="M"},
-    match={0,143,325,692,784,973,1014,1053,1161,1255,1392,1454,1477,1500,1531,1565},
+    match={0,143,325,692,784,973,1014,1053,1161,1255,1392,1454,1482,1510,1541,1575},
     silence={{"music",0},{"dialogue","line.brass.end+1"}},
     lands={{"foley","moment.returning"},{"foley","moment.first"},{"foley","moment.second"},{"foley","moment.third"}},
     audible={{"foley","moment.spring","moment.spring+8"}}
@@ -57,7 +57,7 @@ function c.test_salute(play)
         if i<3 then assert(math.abs(hit.y-1.038)<.001) else
             local a,B=r.pump(v.lands[i])
             assert(length(hit-(a+B*vec(0,.314,0)))<.012)
-            assert(brass.press(v.lands[i])==0 and brass.press(1531)>.99 and brass.press(1550)<.001)
+            assert(brass.press(v.lands[i])==0 and brass.press(1541)>.99 and brass.press(1560)<.001)
         end
     end
     return "PASS three bores up and clear, three case landings, one pump stroke after the last case reaches it."

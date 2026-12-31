@@ -53,8 +53,8 @@ local function bottle(m)
     m:at(O,ry(116),slug)
 end
 function b.press(f)
-    if f<=1526 or f>=1559 then return 0 end
-    return ease(f,1526,1531)-ease(f,1532,1542)+.09*pulse(f,1544,1.8)
+    if f<=1536 or f>=1569 then return 0 end
+    return ease(f,1536,1541)-ease(f,1542,1552)+.09*pulse(f,1554,1.8)
 end
 function b.draw(m,f)
     m:part("urn",bottle)

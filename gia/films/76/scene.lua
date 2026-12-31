@@ -1,9 +1,9 @@
 local r=require("rites")
-local s={version=1,title="Full Honors",["end"]=1566,
+local s={version=1,title="Full Honors",["end"]=1576,
  actors=ordered{"M",{stand={.269,0,-18},idle="calm",strength=.67},"G",{stand={-.264,0,18},idle="still"}},
  shots={{id="service",at=0,camera="grave",set="cemetery",visible={"M","G"},subtitles=1040}},
  cameras={grave={0,1.59,2.53,0,1.27,.16,35.8}},
- moments={first=r.shots[1],second=r.shots[2],third=r.shots[3],returning=1161,spring=1530},
+ moments={first=r.shots[1],second=r.shots[2],third=r.shots[3],returning=1161,spring=1540},
  base=require("visits").face,
  subtitles={honors={"I'm not firing a gun salute","for your goon lotion."},family={"Keep it down.","His kids are here."},repairs={"I had that seat replaced","twice."},kids={"Your dad","was a good man."},brass={"He saved your ass.","Now rain some brass."}},
  actions={

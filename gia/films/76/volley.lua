@@ -1,6 +1,6 @@
 local d=require("house.drawing")
 local r=require("rites")
-local v={lands={1474,1498,1526}}
+local v={lands={1474,1502,1536}}
 local goals={vec(-.047,1.038,.543),vec(.061,1.038,.551),vec(0,1.346,.419)}
 local function shell(m)
     m:lathe(O,{{-.022,0},{-.022,.011},{-.019,.011},{-.016,.009},{-.012,.011},{.02,.011},{.02,.009}},"f4b241","metal",10,.44,60)
