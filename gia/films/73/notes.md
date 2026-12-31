@@ -27,3 +27,31 @@ The fresh viewing of 69 pictures found no broken bodies or clothes. It called th
 The six marked pauses all have a job. Gus leaves a beat after Marv's name and a breath after “today.” The realtor checks her first solution in two beats, lets “No” stand alone before “He's bald,” addresses Marv before counting the houses and sets dinner before naming her condition. The radio is faint under the car line. The drawer scrape, three changes of room and final two taps are distinct. Marv drops his voice on “wine” and “two ninety nine.” The last nine ends the dialogue. The duck shuts its eye at 0:52.70, then opens it again.
 
 I reviewed decoded frame sequences and full-size details. I could judge timing against the encoded track, with no real-time phone playback, speaker test or stereo check. The comedy and comparison with Pencil Me In are my reading for the owner's first review.
+
+## Candidate 5bf70135c2d9047554d5dc7b2b6086732ece8555c85d7d00a34a726cff5ca543
+
+I watched all 1,772 decoded frames in order, checked both sides of every cut and heard the full 59.067 seconds in adjoining mono sections. I replayed the gallery with the lines on either side, the car radio and the closing rhyme.
+
+Rule 13 • coupe • 251 • The pink coupe sits outside the house as Gus explains where the witness could end up sleeping.
+
+Rule 13 • music • 246 • I hear Skyline through the car radio under Gus's warning. I matched the muffled rhythm and synth to the owner's track by ear.
+
+Rule 13 • gunshot • 1194 • Marv's gallery pistol flashes as I hear the short pop from marv_pistol/sync.wav. I checked the discharge at full size. Only painted targets stand downrange, clear of all people. One big suction dart topples both discs while the wooden duck ducks under it and wins. The gag is non-graphic.
+
+**How Marv got his wingman**
+
+The earlier cut went straight from “He's my wingman” to the realtor. I put five shots in that gap, frames 1145 through 1312. A bell takes us to the striped booth. The chipped yellow bill and green head identify the bird between the bullseyes. Marv aims right, the barrel lights up and the gun kicks. The report peaks in the flash frame at 0:39.80. Comparing the recording to the encoded sound gave zero samples of offset.
+
+I held the whole rack in view through both hits. The left disc tips at 1205. At 1221 there's daylight between the red cup and the bowed head. The right disc tips at 1235. At 1249 both are flat and only the duck stands. I cut closer on the rebound so the viewer can take in the result before the prize bell. I enlarged PRIZE and raised the stand into Marv's hands. At 1288 I can read the word and see him looking down at the survivor. There is no price on the stand. The path over the duck and the handoff both read in the phone-sized frames.
+
+**What stayed**
+
+I kept all 23 lines and the same approved takes. The eye still clears the mirror caption at 399 and looks through the keyhole at 499. At 999, 1018 and 1035 three rooms change around the same duck. We return to the realtor at 1313. The six marked pauses sound deliberate. Gus waits after Marv's name and again after “today.” She checks whether turning the duck worked, lets “No” hang before “He's bald,” pauses before the count of houses and gives Marv the date before she bars the duck.
+
+The drawer comes toward us at 1505 as Marv reaches in from the left. His fingers hold the wing on the lift. The joint portrait returns at 1678. The first price is the last caption at 1683. I hear Marv land “wine” and then “two ninety nine” in the same low register. Those are the last words. Two wooden taps mark the blink, closed at 1749 and open again by 1759. Outside the 168 added frames the dialogue, effects and music stems match the earlier cut. The closing camera, mouth timing and blink are unchanged relative to the line. The later clock shifts Marv's idle movement slightly.
+
+**Checks and limits**
+
+All 17 checks passed. GIA read all 31 captions back and measured −14.5 LUFS and −1.8 dBTP. Local listening caught all 23 lines. The fresh look at 76 pictures found no broken bodies or clothes. At 1186 the pistol hides part of Marv's far hand. At full size I followed the fingers from the dark cuff under the grip through recoil. Gus's white cuff looks wide at 1428 and 1452, but his hand stays connected as it turns above the caption. I kept both shots.
+
+Both earlier cuts are in out/versions. The previous notes, edit and review evidence also remain in out/desk/before-gallery. I reviewed decoded sequences and details at several scales, including phone size. I couldn't test real-time playback on a physical phone, its speaker or stereo placement. The owner has the final call on the laugh and the comparison with Pencil Me In.
