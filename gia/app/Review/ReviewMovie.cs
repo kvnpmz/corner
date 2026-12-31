@@ -107,7 +107,7 @@ public sealed class ReviewMovie
     public string Destination(string directory,string name)
     {
         Contracts.Guard(Context,Episode);
-        if (ReviewFiles.Released(Context) || File.Exists(Context.PathTo("masters",$"part{Episode}.mp4")))
+        if (ReviewFiles.Released(Context))
             throw Failure.Refuse("release inputs present, read-only review only");
         return FS.Inside(Context.Out,directory,name);
     }

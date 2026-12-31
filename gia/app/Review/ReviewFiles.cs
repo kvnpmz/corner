@@ -12,8 +12,7 @@ internal static class ReviewFiles
     internal static string Check(Context ctx,string name) => Files.Inside(ctx.Out,"checks",name);
 
     internal static bool Released(Context ctx) =>
-        new[] {"checks/release/state.json","checks/release/approval.json","release/approval.json","release/finished.json"}
-            .Any(s => File.Exists(Files.Inside(ctx.Out,s)));
+        ReleaseState.Read(ctx,ctx.Episode ?? throw Failure.Usage("A film number is required")).Frozen;
 
     internal static bool Missing(Exception e) =>
         e is Failure or IOException or InvalidDataException or UnauthorizedAccessException or JsonException or ArgumentException or InvalidOperationException;

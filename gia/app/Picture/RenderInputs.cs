@@ -8,16 +8,10 @@ public static partial class RenderCut
     /// Check the identity and release status of the single film we are about to draw.
     public static void Writable(Context ctx)
     {
-        if (File.Exists(Files.Inside(ctx.Out,"checks/release/state.json")))
-            throw Failure.Refuse("Release already started");
+        Contracts.Guard(ctx,ctx.Episode ?? throw Failure.Usage("A film number is required"));
         string card = Files.Inside(ctx.Film,"card.md");
         if (!File.Exists(card) || !Regex.IsMatch(File.ReadLines(card).FirstOrDefault() ?? "",$@"^# Part {ctx.Episode}\b"))
             throw Failure.Refuse($"Use the active film’s card at films/{ctx.Episode}/card.md");
-        if (File.Exists(ctx.PathTo("masters",$"part{ctx.Episode}.mp4")) ||
-            File.Exists(Files.Inside(ctx.Out,"release/finished.json")))
-            throw Failure.Refuse("Film already released");
-        foreach (string receipt in new[] { "checks/release/approval.json", "release/approval.json" })
-            if (File.Exists(Files.Inside(ctx.Out,receipt))) throw Failure.Refuse("Film already approved");
     }
 
     internal static IEnumerable<string> Tree(string root)

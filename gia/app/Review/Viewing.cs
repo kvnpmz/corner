@@ -19,8 +19,7 @@ public sealed class ViewedFilm
         Folder=ctx.PathTo("films",n.ToString(),"out");
         string released=ctx.PathTo("masters",$"part{n}.mp4");
         Movie=Files.Regular(released) ? released : Files.Inside(Folder,"candidate.mp4");
-        Closed=Movie==released || new[] {"checks/release/state.json","checks/release/approval.json","release/approval.json","release/finished.json"}
-            .Any(s=>Path.Exists(Files.Inside(Folder,s)));
+        Closed=ReleaseState.Read(ctx,n).Frozen;
         if (!Files.Regular(Movie))
         {
             string old=ctx.Settings.Text("paths.corner");

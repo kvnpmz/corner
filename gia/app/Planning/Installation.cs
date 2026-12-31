@@ -64,15 +64,14 @@ public static partial class Contracts
     public static void Guard(Context ctx, int n)
     {
         Between(ctx);
-        var path = PathFor(ctx,n,"out");
+        var release = ReleaseState.Read(ctx,n);
         string hint = $"gia release {n} --status";
-        if (Path.Exists(ctx.PathTo("masters",$"part{n}.mp4")) || Path.Exists(Files.Inside(path,"release","finished.json")))
+        if (release.Master || release.Finished)
             throw Failure.Refuse($"Part {n} is already released",hint);
-        if (ReleaseFiles.Last(ctx,n) is { } last && last.S("step") is not ("withdrawn" or "verified"))
+        if (release.Pending!=null)
             throw Failure.Refuse($"Part {n} has an unfinished release",hint);
-        foreach (var name in new[] { "checks/release/state.json","checks/release/approval.json","release/approval.json" })
-            if (Path.Exists(Files.Inside(path,name)))
-                throw Failure.Refuse($"Release already started for Part {n}, so its movie and sources stay as they are",hint);
+        if (release.Started)
+            throw Failure.Refuse($"Release already started for Part {n}, so its movie and sources stay as they are",hint);
     }
 
     internal static Dictionary<string, JsonObject> Records(int n) => new()

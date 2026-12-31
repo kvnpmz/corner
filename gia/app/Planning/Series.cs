@@ -28,16 +28,15 @@ public static partial class Contracts
     }
 
     /// Identify a number independently of any other film or original archive entry.
-    public static (string Word,string Why,string Hint) State(Context ctx, int n)
+    public static (string Word,string Why,string Hint) State(Context ctx, int n) => State(ctx,n,ReleaseState.Read(ctx,n));
+
+    internal static (string Word,string Why,string Hint) State(Context ctx,int n,ReleaseState evidence)
     {
         string folder = Slot(ctx,n), look = $"gia status {n}";
         string release = $"gia release {n} --status";
-        bool master = Path.Exists(ctx.PathTo("masters",$"part{n}.mp4"));
-        bool finished = Path.Exists(PathFor(ctx,n,"out","release","finished.json"));
-        if (finished) return ("released",$"Part {n} is already released",look);
-        if (Path.Exists(PathFor(ctx,n,"out","checks","release","state.json")))
+        if (evidence.InProgress)
             return ("releasing",$"Part {n} has an unfinished release",release);
-        if (master) return ("released",$"Part {n} is already released",look);
+        if (evidence.Frozen) return ("released",$"Part {n} is already released",look);
         foreach (var name in new[] { "md","checks.json" })
             if (Path.Exists(ctx.PathTo("masters",$"part{n}.{name}")))
                 return ("taken",$"Part {n} is already taken by masters/part{n}.{name}",look);

@@ -18,9 +18,9 @@ public static partial class Recovery
     public static JsonObject Situation(Context ctx,int n)
     {
         ctx.Episode=n;
-        var (word,why,next)=Contracts.State(ctx,n);
-        JsonObject? delivery=ReleaseFiles.Last(ctx,n);
-        if (delivery?.S("step") is "verified" or "withdrawn") delivery=null;
+        var evidence=ReleaseState.Read(ctx,n);
+        var (word,why,next)=Contracts.State(ctx,n,evidence);
+        JsonObject? delivery=evidence.Pending;
         string? contract=null,wiring=null,approved=null,candidate=null;
         bool known=true;
         if (word is "production" or "releasing" || delivery!=null)
@@ -34,8 +34,7 @@ public static partial class Recovery
             approved=Approved(ctx,n);
             string file=ReleaseFiles.Candidate(ctx,n);
             if (Files.Regular(file)) candidate=Files.Sha(file);
-            if (delivery!=null || Path.Exists(ReleaseFiles.Record(ctx,n,"state.json")) || Path.Exists(ReleaseFiles.Approval(ctx,n)))
-                word="releasing";
+            if (delivery!=null) word="releasing";
         }
         if (word=="released")
             try { Durable.Complete(ctx,n); }
