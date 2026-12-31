@@ -12,7 +12,8 @@ public static partial class Verification
         var names=allowed.A("steps").Select(Data.Obj).Where(step=>step["skip"]==null && step["blocked"]==null)
             .Select(step=>step.S("name")).ToHashSet(StringComparer.Ordinal);
         names.IntersectWith(prior.A("passed").Strings());
-        names.ExceptWith(["direction-ready","preflight","candidate-sidecar"]);
+        names.Remove("preflight");
+        names.ExceptWith(CheckCatalog.Rules.Where(r=>!r.Reusable).Select(r=>r.Name));
         if (candidateBuild && full) names.Add("candidate-sidecar");
         return names;
     }

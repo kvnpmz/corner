@@ -66,21 +66,8 @@ public static class Parts
         return Listeners.TryGetValue(name,out var create) ? create(ctx) : throw Failure.Usage($"Unknown listener {name}");
     }
 
-    public static readonly IReadOnlyDictionary<string,Action<CheckStep>> Checks=new Dictionary<string,Action<CheckStep>>
-    {
-        ["direction-ready"]=s=>s.Ready(),
-        ["review-direction-verify"]=s=>s.Direction(),
-        ["review-direction-candidate"]=s=>s.Rendered(),
-        ["direction-candidate"]=s=>s.Rendered(),
-        ["review-production-gates"]=s=>s.Gates(),
-        ["review-production-models"]=s=>s.Models(),
-        ["video-normal"]=s=>s.Video(),
-        ["video-deep"]=s=>s.Video(),
-        ["engine-check"]=s=>s.Engine(),
-        ["review-delivery-encode"]=s=>s.Delivery(),
-        ["review-production-screen"]=s=>s.Screen(),
-        ["candidate-sidecar"]=s=>s.Sidecar()
-    };
+    public static readonly IReadOnlyDictionary<string,Action<CheckStep>> Checks=
+        CheckCatalog.Rules.ToDictionary(rule=>rule.Name,rule=>rule.Run).AsReadOnly();
 
     public static readonly IReadOnlyDictionary<string, IBatchChat> ChatRunners = new Dictionary<string, IBatchChat>
     {

@@ -116,8 +116,7 @@ public sealed class ReleaseSteps(Context ctx,int n,string sha,Func<Context,JsonO
         string[] passed = index.A("passed").Strings();
         var extra = Verification.Extra(ctx).Where(row => row.Required).ToArray();
         foreach (var item in extra) Insist(!item.Missing,"missing required review "+item.Name);
-        string[] required = ["video-normal","video-deep","engine-check",..Contracts.Reviews.Select(s => "review-"+s),
-            ..extra.Select(row => "review-"+row.Name)];
+        string[] required = [..Contracts.ReleaseChecks,..extra.Select(row => "review-"+row.Name)];
         foreach (string name in required)
             if (!passed.Contains(name)) throw new Failure("missing candidate check "+name);
         var (checks,render) = Ratchet.CandidateRecord(ctx,n);

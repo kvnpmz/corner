@@ -190,7 +190,8 @@ public static partial class Verification
             {
                 movie=Movie(ctx) ?? throw new Failure("Missing review movie");
                 Quality(ctx,movie);
-                required.UnionWith(["engine-check","preflight","review-direction-candidate","review-delivery-encode","review-production-screen"]);
+                required.UnionWith(Contracts.ReleaseChecks);
+                required.Add("preflight");
             }
             required.UnionWith(steps.Where(s=>s["skip"]==null).Select(s=>s.S("name")));
             Require(index.I("episode")==n && index["sha256"]?.Str()==movie,"verification","episode or movie SHA changed");

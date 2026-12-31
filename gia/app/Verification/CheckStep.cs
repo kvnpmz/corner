@@ -89,19 +89,15 @@ public sealed record CheckStep(Context Context,JsonObject Step,Retained Prior,bo
     {
         int n=ctx.Episode!.Value;
         string kind=words[0];
-        string name=kind switch
-        {
-            "ready"=>"direction-ready","verify-direction"=>"review-direction-verify",
-            "rendered"=>"review-direction-candidate","delivery"=>"review-delivery-encode",
-            "engine-check"=>"engine-check","test" when words.Length>=2=>words[1].StartsWith("review_") ?
-                "review-"+words[1][7..] : words[1],
-            _=>throw Failure.Usage("Unknown check "+kind)
-        };
+        var rule=CheckCatalog.Build(kind);
+        string name=kind=="test" && words.Length>=2 ?
+            (words[1].StartsWith("review_") ? "review-"+words[1][7..] : words[1]) :
+            rule is {Route:CheckRoute.Step} ? rule.Name : throw Failure.Usage("Unknown check "+kind);
         if (kind=="test" && (Parts.Checks.ContainsKey(name) ||
             !(Verification.Own(ctx).A("tests").Strings().Contains(words[1]) ||
                 Verification.Extra(ctx).Any(item=>"review_"+item.Name==words[1] && !item.Missing))))
             throw Failure.Usage("Choose a declared function in checks.lua");
-        if (kind is "rendered" or "delivery" or "engine-check" || kind=="test" && words.Length==3)
+        if (rule?.Movie==true || kind=="test" && words.Length==3)
             Require(ctx.PathTo(words[^1])==Cut.At(ctx,"candidate").MoviePath,kind,"supply this film's candidate");
         var row=Object(new {name,argv=new string[]{"gia","build",n.ToString()}.Concat(words)});
         var result=new Result();

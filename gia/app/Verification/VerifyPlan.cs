@@ -8,8 +8,7 @@ public static partial class Verification
 {
     public static readonly string[] Groups=["standard","episode","release"];
     public static readonly string[] Before=["standard","episode"];
-    public static readonly string[] Standard=["direction-ready","review-direction-verify","review-production-gates",
-        "review-production-models","video-normal","video-deep"];
+    public static string[] Standard=>CheckCatalog.Rules.Where(r=>r.Standard).Select(r=>r.Name).ToArray();
     static readonly string[] Hooks=["check","check_stems","crossings","floor","review","landmarks","check_eyes","check_mouth"];
     static readonly string[] TestNames=["test_preflight","smoke","gates","exhaustive"];
 
@@ -84,7 +83,7 @@ public static partial class Verification
         int n=ctx.Episode!.Value;
         Contracts.Validate(ctx,n);
         if (groups.Length==0 || groups.Except(Groups).Any()) throw Failure.Usage("Unknown verification group");
-        string number=n.ToString(),candidate=$"films/{n}/out/candidate.mp4";
+        string number=n.ToString(),candidate=CandidateSidecar.Name(n);
         bool have=Files.Regular(ctx.PathTo(candidate)),standard=groups.Contains("standard"),
             episode=groups.Contains("episode"),release=groups.Contains("release");
         var steps=new List<JsonObject>();
@@ -96,28 +95,18 @@ public static partial class Verification
             if (movie) step["movie_review"]=true;
             steps.Add(step);
         }
-        void ReviewCheck(string group,string name)
+        void Fixed(string group,string name)
         {
-            bool movie=name is "delivery-encode" or "direction-candidate" or "production-screen";
-            if (movie && !release) return;
-            string[] args=name switch
-            {
-                "direction-verify"=>["verify-direction"],
-                "production-gates"=>["gates"],
-                "production-models"=>["models"],
-                "delivery-encode"=>["delivery",candidate],
-                "direction-candidate"=>["rendered",candidate],
-                "production-screen"=>["screen",candidate],
-                _=>throw Failure.Refuse("Unknown required review "+name)
-            };
-            Add(group,"review-"+name,["gia","build",number,..args],skip:movie ? needed : null,movie:movie);
+            var rule=CheckCatalog.Get(name);
+            if (rule.Movie && !release) return;
+            Add(group,name,rule.Arguments(number,candidate),rule.Route==CheckRoute.Video ? $"PASS films/{n} " : null,
+                skip:rule.Movie ? needed : null,movie:rule.Movie);
         }
-        Add(groups[0],"direction-ready",["gia","build",number,"ready"]);
+        Fixed(groups[0],"direction-ready");
         string[] tests=Own(ctx).A("tests").Strings();
         if (standard)
         {
-            Add("standard","video-normal",["gia","check",number,"--force"],$"PASS films/{n} ");
-            Add("standard","video-deep",["gia","check",number,"--deep","--force"],$"PASS films/{n} ");
+            foreach (var rule in CheckCatalog.Rules.Where(r=>r.Route==CheckRoute.Video)) Fixed("standard",rule.Name);
             foreach (string test in TestNames.Where(tests.Contains))
                 Add("standard",test,["gia","build",number,"test",test]);
         }
@@ -125,7 +114,8 @@ public static partial class Verification
         {
             foreach (string test in tests.Except(TestNames))
                 Add("episode",test,["gia","build",number,"test",test]);
-            foreach (string name in Contracts.Reviews) ReviewCheck("episode",name);
+            if (release) Fixed("release","engine-check");
+            foreach (string name in Contracts.Reviews) Fixed("episode","review-"+name);
             foreach (var (name,missing,required) in Extra(ctx))
             {
                 if (!release && !(missing && required)) continue;
@@ -135,27 +125,18 @@ public static partial class Verification
             }
         }
         else if (standard)
-            foreach (string name in new[]{"direction-verify","production-gates","production-models"}) ReviewCheck("standard",name);
+            foreach (var rule in CheckCatalog.Rules.Where(r=>r.Standard && r.Name.StartsWith("review-",StringComparison.Ordinal)))
+                Fixed("standard",rule.Name);
         if (release)
         {
-            if (have && !episode) Add("release","direction-candidate",["gia","build",number,"rendered",candidate],movie:true);
+            if (have && !episode) Fixed("release","direction-candidate");
+            if (episode && candidateBuild) Fixed("release","candidate-sidecar");
             Add("release","preflight",[]);
-            Add("release","engine-check",["gia","build",number,"engine-check",candidate],skip:needed,movie:true);
-            if (episode)
-            {
-                var engine=steps[^1];
-                steps.RemoveAt(steps.Count-1);
-                steps.Insert(steps.FindIndex(s=>s.S("name")=="review-delivery-encode"),engine);
-                if (candidateBuild) steps.Insert(steps.Count-1,Object(new
-                {
-                    group="release",name="candidate-sidecar",kind="command",argv=new[]{"gia","build",number,"sidecar"},
-                    prefix=(string?)null,skip=(string?)null,blocked=(JsonObject?)null
-                }));
-            }
+            if (!episode) Fixed("release","engine-check");
         }
         string[] early=["direction-ready","review-direction-verify","review-direction-candidate"];
         if (steps.Select(s=>s.S("name")).ToHashSet().SetEquals(Standard))
-            early=[..early,"review-production-gates","review-production-models"];
+            early=Standard;
         int Priority(JsonObject step)
         {
             if (step["blocked"]!=null) return -1;

@@ -23,10 +23,11 @@ public static class Build
         if (!Jobs.Worker)
             return Jobs.Run(ctx,number,Jobs.Join(args.Words.Skip(1)),["build",number.ToString(),..args.Words.Skip(1)],args);
         if (mode is "turn" or "fit" or "clip") return Proof.Sheet(ctx,args.Words.Skip(2).ToArray(),Resources.Cancel);
-        if (mode is "ready" or "verify-direction" or "rendered" or "delivery" or "engine-check" or "test")
-            return CheckStep.One(ctx,args.Words.Skip(1).ToArray());
         if (mode == "review") mode = "screen";
-        if (mode is "models" or "gates" or "sidecar" or "listen" or "dialogue" or "screen")
+        var rule=CheckCatalog.Build(mode);
+        if (rule?.Route==CheckRoute.Step || mode=="test")
+            return CheckStep.One(ctx,args.Words.Skip(1).ToArray());
+        if (rule?.Route==CheckRoute.Production || mode is "listen" or "dialogue")
             return Production.Check(ctx,mode,args.Count == 3 ? args[2] : null,Resources.Cancel);
         RenderCut.Writable(ctx);
         BatchStory.Before(ctx,number,mode=="candidate");

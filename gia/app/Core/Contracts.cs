@@ -8,8 +8,12 @@ public static partial class Contracts
 {
     const string HistoricalDefinition = "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86";
     const string HistoricalTemplates = "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82";
-    public static readonly string[] Reviews =
+    public static string[] Reviews =>
         ["delivery-encode","direction-verify","direction-candidate","production-gates","production-models","production-screen"];
+
+    // This floor cannot shrink when an implementation is omitted from the registry.
+    internal static string[] ReleaseChecks =>
+        ["video-normal","video-deep","engine-check",..Reviews.Select(s=>"review-"+s)];
 
     /// Historical records identify the original templates. GIA has no files to install into an episode.
     public static JsonObject Identity(int episode,bool historical=false)
