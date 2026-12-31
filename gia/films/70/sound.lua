@@ -14,7 +14,7 @@ end
 function mix.design(s)
     local r=rng(7031)
     local function fx(name,f,v,d,p)
-        s.fx(name,{at=f,seconds=d,db=v,pan=p or -.11,seed=8372+f})
+        s.fx(name,{at=f,seconds=d,db=v,pan=p or -.11,seed=8372+(f>=1661+race.extra and f-race.extra or f)})
     end
     local function play(t,f,db,p,fade)
         s.add("foley",t,{frame=f,db=db,pan=p or -.14,fade=fade or .0006})
@@ -34,10 +34,12 @@ function mix.design(s)
     end
     fx("traffic",0,-45.5,s.samples/48000,.17)
     fx("room",0,-51,s.samples/48000,.08)
-    s.radio("music/neon_drive.wav",{at=0,db=-34.4,heard="near",under=.49,pan=.17,fade=.033,
+    s.radio("music/neon_drive.wav",{at=0,["until"]=1531,db=-34.4,heard="near",under=.49,pan=.17,fade=.033,
         ["then"]={{47,"near",-30.8,11},{145,"near",-33.7,10},{477,"near",-31.2,7},{620,"near",-33.6,8},
         {798,"near",-30.9,9},{875,"near",-33.9,8},{1068,"muffled",-45,3},{1100,"near",-32,6},
-        {1160,"near",-38,6},{1227,"near",-35,7},{1278,"near",-32.7,12},{1531,"near",-37,9},{race.ready,"near",-42,4},{race.click,"near",-37,7},{1661+race.extra,"near",-26.7,7}}})
+        {1160,"near",-38,6},{1227,"near",-35,7},{1278,"near",-32.7,12}}})
+    s.radio("music/neon_drive.wav",{at=1531+race.extra,start=1531/30,db=-37,heard="near",under=.49,pan=.17,fade=.033,
+        ["then"]={{1661+race.extra,"near",-26.7,7}}})
     fx("cloth",5,-40,.39)
     fx("paper",111,-40,.35)
     fx("cloth",137,-41,.48)
