@@ -59,7 +59,7 @@ function call.phone(m,f)
 end
 function call.arms(p,f)
  local o,R=call.mobile(p.S,p.C,f)
- local grip=d.spec(o+R*vec(-.074,-.084,-.04),p.C*vec(.51,-1,.1),R*vec(.56,.83,-.058),R*Z,"slab")
+ local grip=d.spec(o+R*vec(-.074,-.084,-.04),p.C*vec(.86,-1,.69),R*vec(.56,.83,-.058),R*Z,"slab")
  local n,t=mark(f)
  local reach=ease(t,-19,-7)-ease(t,7,18)
  local hit=ease(t,-6,0)-ease(t,1,6)
@@ -73,6 +73,17 @@ function call.pump(p,f,k,s)
  local r=d.row(k,f)
  local go=1-ease(f,k=="T" and 1337 or 1362,k=="T" and 1358 or 1386)
  local a=r.walk*s
+ if k=="G" then
+  --- Swing the elbow behind the ribs and align the free fist with the forearm.
+  local wrist=p.S+p.C*mix(vec(-.235,-.55,.109),vec(-.178+.082*a,-.146+.123*a,.216+.157*a),go)
+  local arm=d.spec(wrist,p.C*vec(-.43,-.67,-1),p.C*Z,p.C*vec(.75,-.52,.24),"fist")
+  d.repose(p,{R=arm})
+  local forearm=p.P["wrist.R"]-p.P["lowerarm01.R"]
+  arm.fwd=forearm/length(forearm)
+  arm.thumb=vec(18,63,46)
+  arm.oppose=46
+  return arm
+ end
  local wrist=p.S+p.C*vec(s*(.235-.061*a*go),mix(-.55,-.178+.153*a,go),mix(.109,.195+.189*a,go))
  return d.spec(wrist,p.C*vec(s*.58,-1,-.56),p.C*vec(-s*.39,.71*go-.9*(1-go),.8),p.C*vec(-s,0,.15),"fist")
 end

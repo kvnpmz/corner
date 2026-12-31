@@ -1,0 +1,7 @@
+## Candidate 0e02d08e94d48b7ab2a8655bb4f0ecfe648b65ae931d6488ec117b110ef2c7d1
+
+I reviewed all 1,621 frames in six consecutive strips with the soundtrack and checked both sides of all 32 cuts again with sound off. The masked man clears the bank sign and runs ahead of Gus. The phone names Marv, and by the second corner we know exactly who is changing the menu. The close view at 0:37 lets us see him say “No.” The yellow 4, overhead door, raised palms and Gus behind the robber make a complete answer to “Cut him off.” The call ends after “more.”
+
+I heard the phone colour lift as we moved into the coupe. The first listen raised a doubt about “goon” at 0:04 and 0:12. Both orders of a comparison with the selected recordings retained it. “For” before “backup” is short and the articles before “goon” and “door” sound like a light uh. The mix carries the same syllables as the takes. I heard the key tones, hold music, skid, stop and the whole salary line. I could not test a physical phone speaker.
+
+The fresh viewer saw no broken body or clothing in 72 pictures. At full size in frames 250, 832, 854, 876, 1024, 1052 and 1080 I see the white inner cuffs around the wrists. The hand on the case stays seated. The free fist keeps tipping upward even on the backswing, which looks stiff at the wrist. Test an arm swing that follows the forearm. The quick changes under the phone are rows of paving stones passing behind the steady keys.

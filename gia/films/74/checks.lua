@@ -15,7 +15,7 @@ function checks.crossings(f,people)
  if people.T and people.G then
   pairs[#pairs+1]={"Bank robber",people.T.mesh,"Gus",people.G.mesh}
  end
- if people.G and (f==321 or f==414 or f==482 or f==791 or f==1310 or f==1610) then
+ if people.G and (f==321 or f==414 or f==482 or f==791 or f==982 or f==1310 or f==1610) then
   local p=people.G.pose
   local at,r=call.mobile(p.S,p.C,f)
   local phone=d.shape(function(m) m:at(at,r,function() call.phone(m,f) end) end)
