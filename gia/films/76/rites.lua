@@ -16,8 +16,9 @@ function r.pistol(f)
     local up=ease(f,1418,1452)
     local down=ease(f,100,170)
     local lift=.054*(1-down)+.213*up-.103*ease(f,1532,1570)+.012*pulse(f,47,20)
-    local W=vec(-.317-.028*up,1.365+lift-.041*k,.302-.057*up)
-    local R=ry(223-29*up)*rz(62+17*up+10*k)
+    local rest,offset,tilt=keys(f,{{0,0,0,0},{74,0,0,0},{161,-.024,-.032,9},{231,-.015,-.036,10},{354,-.058,-.047,11},{430,-.034,-.046,9},{537,-.049,-.044,11},{698,-.022,-.039,7},{806,-.065,-.046,12},{961,-.088,-.046,12},{1091,-.078,-.046,12},{1185,-.012,-.034,8},{1320,-.012,-.034,8},{1405,-.028,-.032,8},{1452,0,0,0}})
+    local W=vec(-.309-.036*up+offset*.88,1.365+lift-.041*k+rest+.099*(ease(f,165,226)-ease(f,332,404))+.059*(ease(f,504,534)-ease(f,615,660)),.302-.057*up+offset*.54)
+    local R=ry(223-29*up)*rz(62+17*up+10*k+tilt)
     return W-R*vec(-.146,.051,.01),R,W
 end
 function r.pump(f)
@@ -27,6 +28,14 @@ function r.pump(f)
     return r.base+vec(.032*lift,.163*lift,.038*lift),ry(-116*turn)*rz(-6*lift)
 end
 local function pumpHand(f,p)
+    if f>=79 and f<=199 then
+        local a=ease(f,79,107)-ease(f,157,199)
+        local dip=ease(f,107,125)
+        local close=d.spec({.042-.043*dip,1.549-.100*dip,.331},{.49,-1,-.23},{-.94,-.04,.19},{.15,-.98,.07},"flat")
+        local hand=d.blend(d.hang(p,-1),{a,close})
+        hand.wrist=hand.wrist+vec(.057,0,.028)*sin(pi*a)
+        return hand
+    end
     local w=ease(f,940,977)-ease(f,1164,1204)
     local o,R=r.pump(f)
     local roll=ease(f,989,1032)
@@ -41,7 +50,7 @@ local function salute(f,p)
     local pledge=ease(f,1159,1198)-ease(f,1373,1425)
     local L=d.blend(d.hang(p,1),{two,d.spec({-.076,1.392,.272},{.45,-1,.02},{.24,1,0},{0,.14,1},"two")},{pledge,d.spec({-.094,1.358,.197},{.71,-1,-.24},{-.93,.32,.12},{-.21,-.23,-1},"flat")})
     L.wrist=L.wrist+Z*(.097*(sin(pi*two)+sin(pi*pledge)))
-    return d.repose(p,{R=d.spec(W,{-.37,-1,-.56},R*X,-R*Z,"trigger"),L=L})
+    return d.repose(p,{R=d.spec(W,{-.75,-1,-.56},R*X,-R*Z,"trigger"),L=L})
 end
 local function mourn(f,p)
     return d.repose(p,{R=pumpHand(f,p)})
