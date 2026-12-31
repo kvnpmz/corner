@@ -25,9 +25,10 @@ public static class BatchCommand
             "refresh"=>ctx.Parse("collect","wait"),
             "describe"=>ctx.Parse("missing"),
             "watch"=>ctx.Parse("","minutes"),
+            "revise"=>ctx.Parse("fresh"),
             "stop"=>ctx.Parse("now"),
             "learn" or "stories" or "film" or "reject" or "status" or "check" or "report" or "run" or "work" or "drop" or
-                "produce" or "revise"=>ctx.Parse(),
+                "produce"=>ctx.Parse(),
             _=>throw Failure.Usage("Choose status, prepare, check, recover, run, watch, stop, drop, report, learn, refresh, describe, film, stories, posts, confirm, reject, link, ask, question, replay, produce or revise")
         };
         switch (command)

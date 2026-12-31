@@ -162,6 +162,8 @@ public sealed partial class BatchRunner
         {
             int n=int.Parse(part);
             var mine=value.Obj();
+            if (batch["revision_round"] is JsonObject round && !round.O("parts").ContainsKey(part) && mine.S("revision")=="")
+                continue;
             if (store.Held("produce"+part)) continue;
             if (mine.A("sessions").LastOrDefault() is JsonObject session && session["ended"]==null && Claimed(n,session))
                 SettlePrimary(batch,n,-1);
@@ -180,7 +182,8 @@ public sealed partial class BatchRunner
         string name=batch.S("name");
         var budget=batch.O("budget");
         var sessions=(mine["sessions"]??=new JsonArray()).Arr();
-        double end=Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline")));
+        var revision=mine.O("revisions").O(mine.S("revision"));
+        double end=Math.Min(batch.N("deadline"),revision.N("until",mine.N("until",batch.N("deadline"))));
         void Hold(string reason) => mine["stopped"]=reason;
         var pending=sessions.LastOrDefault() as JsonObject;
         if (pending?["ended"]!=null) pending=null;
@@ -219,7 +222,8 @@ public sealed partial class BatchRunner
             if (pending==null)
             {
                 pending=Data.Object(new {id,role=mine.S("revision")=="" ? "primary" : "revision",started=Iso(store.Now),
-                    until=mine.N("until"),direction=mine.S("page_sha"),plan=batch.S("plan_sha")});
+                    until=Math.Min(end,revision.N("until",mine.N("until"))),direction=mine.S("page_sha"),plan=batch.S("plan_sha")});
+                if (mine.S("revision")!="") pending["revision"]=mine.S("revision");
                 sessions.Add(pending);
                 batch["calls"]=batch.I("calls",1)+1;
             }

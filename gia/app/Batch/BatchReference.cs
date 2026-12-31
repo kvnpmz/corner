@@ -61,7 +61,7 @@ public static class BatchReference
         }
         if (!JsonNode.DeepEquals(pins,Pin(home))) throw new Failure("The Part 66 reference changed since preflight.");
         var guides=plans.Guides();
-        var frozen=batch.O("rules");
+        var frozen=batch["revision_round"] is JsonObject round ? round.O("rules") : batch.O("rules");
         foreach (var source in frozen.Keys().Union(guides.Keys()))
             if (!JsonNode.DeepEquals(frozen[source],guides[source])) throw new Failure($"Stale direction. {source} changed since preflight.");
     }

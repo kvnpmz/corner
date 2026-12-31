@@ -25,10 +25,11 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
                 return 0;
             case "revise" when plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
                     Parse(args[1]).Any(part=>b.O("episodes").ContainsKey(part.ToString()))):
-                new BatchTen(store).Revise(Parse(args[1]),args[2]);
+                new BatchTen(store).Revise(Parse(args[1]),args[2],args.Has("fresh"));
                 lines.Add("Revision request recorded once.");
                 return 0;
             case "produce": case "revise":
+                if (args.Has("fresh")) throw Failure.Usage("--fresh requires a finished ten-film batch.");
                 if (!int.TryParse(args[1],out int n) || n<=0) throw Failure.Usage("Give a positive film number.");
                 if (args.Words.ElementAtOrDefault(2)!="primary" && plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
                     b.O("episodes").ContainsKey(n.ToString()))) throw new Failure("Resume this film through its supervisor.");

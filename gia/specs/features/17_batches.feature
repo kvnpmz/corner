@@ -76,3 +76,9 @@ Feature: Learn from finished films and make a batch for the owner to review
     When the producer checks Rule 13 across the plan
     Then every missing run of three is identified
     And adding comic shots to the second, fourth and seventh films covers all ten
+
+  @BATCH12 @tested
+  Scenario: Revise selected checked films under a new owner rule
+    Given a finished ten-film batch with expired film windows and an earlier guide
+    When the owner requests fresh revisions of two exact cuts
+    Then only the two requested cuts change and the original production limits stay recorded

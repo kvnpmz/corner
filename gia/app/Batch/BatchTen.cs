@@ -237,7 +237,7 @@ public sealed class BatchTen(BatchStore store)
         return null;
     }
 
-    public void Revise(int[] parts,string notes)
+    public void Revise(int[] parts,string notes,bool fresh=false)
     {
         using var guard=store.Lock("prepare");
         var batch=plans.Everything().LastOrDefault(b=>b.S("contract")==Contract && parts.All(n=>b.O("episodes").ContainsKey(n.ToString())))
@@ -247,28 +247,60 @@ public sealed class BatchTen(BatchStore store)
         if (runner.Running(name)) throw new Failure("Pause the batch before editing a checked cut.");
         var path=Files.Inside(store.Context.Home,Path.GetFullPath(notes));
         if (!Written(path)) throw new Failure("Give a local file with the owner's notes.");
-        var messages=parts.Length==1 ? Data.Object(new Dictionary<string,string>{{parts[0].ToString(),File.ReadAllText(path)}}) : BatchStore.Read(path).Obj();
-        bool changed=false;
+        var messages=!fresh && parts.Length==1 ? Data.Object(new Dictionary<string,string>{{parts[0].ToString(),File.ReadAllText(path)}}) : BatchStore.Read(path).Obj();
+        var changed=new JsonObject();
+        var budget=batch.O("budget");
+        var now=store.Now;
+        var limits=store.Knobs.O("batch");
+        var guides=fresh ? plans.Guides() : null;
+        double end=Math.Min(batch.N("deadline"),now.AddHours(Math.Min(limits.N("film_hours"),budget.N("hours"))).ToUnixTimeSeconds());
+        if (fresh && (batch.S("state")!="finished" || batch.O("episodes").Any(k=>k.Value!["finished"]==null)))
+            throw Failure.Refuse("Fresh revisions require a completed batch. Resume unfinished work first.");
         foreach (int n in parts)
         {
-            var mine=batch.O("episodes").O(n.ToString());
-            string text=messages.S(n.ToString()).Trim();
+            string number=n.ToString();
+            var mine=batch.O("episodes").O(number);
+            var request=fresh ? messages.O(number) : null;
+            string text=(request?.S("notes") ?? messages.S(number)).Trim();
             if (text=="") throw new Failure($"Missing note for Part {n}.");
-            string id=Files.Digest(text);
+            string id=Files.Digest(request==null ? text : request.S("sha256")+"\n"+request.S("recurring")+"\n"+text);
             var history=(mine["revisions"]??=new JsonObject()).Obj();
             if (history.ContainsKey(id)) continue;
             if (mine["finished"]==null || BatchFilm.Master(store.Context,n)!=null) throw new Failure($"Part {n} needs an unreleased checked cut.");
-            if (Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline")))<=store.Now.ToUnixTimeSeconds())
+            if ((fresh ? end : Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline"))))<=now.ToUnixTimeSeconds())
                 throw Failure.Refuse($"Part {n}: the production window has ended. No review cuts were replaced.");
-            history[id]=Data.Object(new {text,at=BatchStore.Iso(store.Now),before=mine["finished"]});
+            var entry=Data.Object(new {text,at=BatchStore.Iso(now),before=mine["finished"]});
+            if (request!=null)
+            {
+                Data.Fields(request,"sha256 notes recurring",$"Part {n}");
+                var chosen=BatchMath.Words(request.S("recurring"));
+                if (!BatchRecurring.Valid(chosen) || BatchMath.Words(mine.S("recurring")).Contains("gunshot") && !chosen.Contains("gunshot"))
+                    throw Failure.Refuse($"Part {n}: give Rule 13 choices and keep any assigned gunshot.");
+                if (store.Held("produce"+number) || mine.A("sessions").Count>=budget.I("film_calls") ||
+                    mine.I("failures")>=Math.Min(limits.I("tries"),budget.I("tries")))
+                    throw Failure.Refuse($"Part {n}: no free revision attempt.");
+                runner.CheckDirection(batch,n,mine);
+                if (request.S("sha256")!=mine.O("finished").S("sha256") || runner.Current(n,mine).Review==null)
+                    throw Failure.Refuse($"Part {n}: the current checked movie must match the supplied SHA-256.");
+                entry["until"]=end;
+                entry["rules"]=guides!.DeepClone();
+                entry["recurring"]=request.S("recurring");
+                mine["recurring"]=request.S("recurring");
+            }
+            history[id]=entry;
             mine["revision"]=id;
             mine.Remove("finished");
-            changed=true;
+            changed[number]=id;
         }
-        if (!changed) return;
-        BatchReference.Current(batch,plans,store.Context.Home);
+        if (changed.Count==0) return;
+        if (fresh)
+        {
+            if (batch.I("calls")+changed.Count>budget.I("batch_calls")) throw Failure.Refuse("Batch calls exhausted.");
+            if (!guides!.Keys().Order().SequenceEqual(batch.O("rules").Keys().Order()))
+                throw Failure.Refuse("Restore the complete guide set before a fresh revision.");
+            batch["revision_round"]=Data.Object(new {parts=changed,rules=guides,at=BatchStore.Iso(now)});
+        }
         batch["state"]="started";
-        plans.Save(batch);
-        runner.Start(name);
+        runner.Start(name,batch);
     }
 }

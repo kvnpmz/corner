@@ -43,9 +43,11 @@ public sealed partial class BatchRunner
     }
 
     /// Start a detached supervisor, or take back the request to stop one already running.
-    public bool Start(string name)
+    public bool Start(string name) => Start(name,plans.Load(name) ??
+        throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first."));
+
+    internal bool Start(string name,JsonObject batch)
     {
-        var batch=plans.Load(name) ?? throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first.");
         string stop=StopFile(name);
         if (Running(name)) { if (Existing(stop)!=null) File.Delete(stop); return true; }
         BatchReference.Current(batch,plans,store.Context.Home);

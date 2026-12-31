@@ -49,8 +49,8 @@ public static class CommandGuide
         new("report BATCH","Show the review movies, hashes, decisions and problems"),
         new("produce N [write|plan|build|all] [PAGE]","Make one film in separate chats",
             "Leave off the step to run all three. A direction page, when given, comes from a checked plan."),
-        new("revise N NOTES","Start a fresh chat with the owner’s notes for a film",
-            "Give the path to a local text file. The film must already have a production log.")
+        new("revise N NOTES [--fresh]","Start a review session with the owner’s notes",
+            "For a finished ten-film batch, --fresh takes JSON keyed by part with sha256, notes and recurring. It starts a new film window under the current guides, within the original batch budget.")
     ];
 
     static readonly Entry[] Workshop =

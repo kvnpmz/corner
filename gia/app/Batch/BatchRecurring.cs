@@ -14,6 +14,9 @@ internal static class BatchRecurring
         ["gunshot"]=film=>film.Shot
     };
 
+    internal static bool Valid(string[] chosen) => chosen.Length>0 &&
+        chosen.All(Evidence.ContainsKey) && chosen.Distinct().Count()==chosen.Length;
+
     internal static IEnumerable<string> Problems(int[] parts,JsonObject plan,Dictionary<int,JsonObject> saved)
     {
         var shots=new Dictionary<int,bool>();
@@ -21,7 +24,7 @@ internal static class BatchRecurring
         {
             var field=(plan["part"+n] as JsonObject)?["recurring"];
             var chosen=field.IsString() ? Words(field.Str()) : [];
-            if (chosen.Length==0 || chosen.Any(key=>!Evidence.ContainsKey(key)) || chosen.Distinct().Count()!=chosen.Length)
+            if (!Valid(chosen))
                 yield return $"Part {n}: Rule 13 needs recurring with one or more space-separated choices from coupe, music, gunshot.";
             shots[n]=chosen.Contains("gunshot");
         }
