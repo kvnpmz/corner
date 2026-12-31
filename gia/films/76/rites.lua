@@ -28,13 +28,14 @@ function r.pump(f)
     return r.base+vec(.032*lift,.163*lift,.038*lift),ry(-116*turn)*rz(-6*lift)
 end
 local function pumpHand(f,p)
-    if f>=79 and f<=199 then
-        local a=ease(f,79,107)-ease(f,157,199)
+    if f>=77 and f<=194 then
+        local rise=ease(f,77,100)-ease(f,166,194)
+        local reach=ease(f,90,109)-ease(f,156,178)
         local dip=ease(f,107,125)
-        local close=d.spec({.042-.043*dip,1.549-.100*dip,.331},{.49,-1,-.23},{-.94,-.04,.19},{.15,-.98,.07},"flat")
-        local hand=d.blend(d.hang(p,-1),{a,close})
-        hand.wrist=hand.wrist+vec(.057,0,.028)*sin(pi*a)
-        return hand
+        local close=d.spec({.012-.052*dip,1.526-.087*dip,.362},{.98,-.62,-.16},{-.94,.08,.35},{-.1,-.98,.07},"flat")
+        -- Lift behind the nozzle before the palm sweeps left.
+        local up=d.spec({.135,1.415,.222},{.60,-.9,-.08},{-.91,.28,.23},{-.24,-.94,.1},"flat")
+        return d.blend(d.hang(p,-1),{rise*(1-reach),up},{reach,close})
     end
     local w=ease(f,940,977)-ease(f,1164,1204)
     local o,R=r.pump(f)
