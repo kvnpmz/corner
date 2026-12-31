@@ -9,18 +9,19 @@ public static class Evidence
     static void Audio(ReviewMovie clip,bool required)
     {
         var data=clip.Metrics;
-        if (!data["integrated_LUFS"].IsNumber() || !data["true_peak_dBTP"].IsNumber() ||
-            data["sync_windows"] is not JsonArray { Count:3 } windows ||
-            !windows.All(w=>w is JsonObject o && o["delay_samples"].IsInt() && o["correlation"].IsNumber()))
+        var audio=AudioEvidence.Read(data);
+        if (audio.Invalid is string invalid)
         {
-            if (required) throw new Failure("Missing or invalid engine audio measurements");
-            clip.Lines.Add("Audio measurements incomplete");
+            if (required) throw new Failure("Missing or invalid engine audio measurements • "+invalid);
+            clip.Data["audio"]=Object(new {within_limits=false,reason=invalid});
+            clip.Lines.Add("Audio measurements incomplete • "+invalid);
             return;
         }
-        double lufs=data.N("integrated_LUFS"),peak=data.N("true_peak_dBTP");
+        var windows=data.A("sync_windows");
+        double lufs=audio.Loudness,peak=audio.Peak;
         var delays=windows.Select(w=>w.Obj().I("delay_samples")).ToArray();
-        double minimum=windows.Min(w=>w.Obj().N("correlation"));
-        bool passed=lufs is >= -16.5 and <= -13.8 && peak<=-1 && delays.All(d=>d is >= -1 and <= 1) && minimum>=.90;
+        double minimum=audio.Correlation;
+        bool passed=audio.LevelsPass && audio.SyncPass;
         clip.Data["audio"]=Object(new {integrated_LUFS=lufs,true_peak_dBTP=peak,sync_windows=windows,within_limits=passed});
         string line=$"{lufs:G} LUFS  {peak:G} dBTP  lag [{string.Join(", ",delays)}] samples  min correlation {minimum:F5}";
         if (required && !passed) throw new Failure("Recorded audio outside limits • "+line);

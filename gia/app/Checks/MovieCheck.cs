@@ -13,9 +13,9 @@ public static partial class MovieCheck
     public static string[] Failures(JsonObject results)
     {
         var reasons = new List<string>();
-        if (LevelIssues(results["integrated_LUFS"].Num(),results["true_peak_dBTP"].Num()).Length > 0) reasons.Add(Levels);
-        if (results["sync_windows"].Arr().Select(Data.Obj).Any(w =>
-            Math.Abs((long)w["delay_samples"].Int()) > 1 || w["correlation"].Num() < .90)) reasons.Add(Delay);
+        var audio = AudioEvidence.Read(results);
+        if (!audio.LevelsPass) reasons.Add(Levels);
+        if (!audio.SyncPass) reasons.Add(Delay);
         reasons.AddRange(Ratchet.Flags.Where(key => results[key].Arr().Count > 0));
         return reasons.ToArray();
     }

@@ -53,34 +53,20 @@ public static partial class Ratchet
              && render.I("msaa") == 4 && render.S("preset") == "fast",
             "format, decode, sample count or preset differs from the production rules");
         double seconds = Number(checks["duration_seconds"]);
-        long samples = 1600L * frames;
-        Need(checks["camera_frames"].Int() == frames && checks["mix_samples_per_channel"].Int() == samples
+        Need(checks["camera_frames"].Int() == frames
              && Math.Abs(seconds - frames / 30d) < .0001,"picture and sound clocks disagree");
-        var windows = checks["sync_windows"].Arr().Select(Data.Obj).ToArray();
-        Need(windows.Length == 3 && windows.Select(w => Count(w["start_sample"])).Distinct().Count() == 3,
-            "need three distinct sync windows");
-        int lag = 0;
-        double corr = 1;
-        foreach (var window in windows)
-        {
-            int length = Count(window["length"]);
-            double r = Number(window["correlation"]);
-            Need(length > 0 && length <= samples - window.I("start_sample")
-                 && window["delay_samples"].IsInt() && r is >= -1 and <= 1,"invalid sync windows");
-            lag = Math.Max(lag,Math.Abs(window.I("delay_samples")));
-            corr = Math.Min(corr,r);
-        }
-        double lufs = Number(checks["integrated_LUFS"]), peak = Number(checks["true_peak_dBTP"]);
+        var audio = AudioEvidence.Read(checks);
+        if (audio.Invalid is string invalid) throw Failure.Refuse(invalid);
         Need(Flags.All(key => checks[key] is JsonArray),"invalid picture flags");
         var flags = Flags.ToDictionary(key => key,key => checks[key].Arr().Count);
         var failures = Flags.Where(key => flags[key] != 0).ToList();
-        if (lufs is < -16.5 or > -13.8 || peak > -1) failures.Add("loudness or peak");
-        if (lag > 1 || corr < .9) failures.Add("sync");
+        if (!audio.LevelsPass) failures.Add("loudness or peak");
+        if (!audio.SyncPass) failures.Add("sync");
         if (checks["status"].Str() != "pass" || checks["failures"] is not JsonArray { Count: 0 }) failures.Add("engine checks");
         var metrics = Data.Object(new
         {
             episode = n, sha256 = sha, frames, seconds, shots = Count(checks["shots"]), lines = Count(checks["voices"]),
-            LUFS = lufs, dBTP = peak, max_lag_samples = lag, min_correlation = corr, flags,
+            LUFS = audio.Loudness, dBTP = audio.Peak, max_lag_samples = audio.Lag, min_correlation = audio.Correlation, flags,
             zero_motion_noncut_frames = Count(checks["zero_motion_noncut_frames"]),
             internal_width = Count(render["internalWidth"]), map_taps = Count(render["mapTaps"]),
             msaa = render.I("msaa"), preset = render.S("preset")
