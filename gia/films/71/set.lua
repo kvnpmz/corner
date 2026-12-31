@@ -22,9 +22,9 @@ function set.maps()
     return maps
 end
 local function fob(m,p,side,angle)
-    local a=p.P["finger2-3."..side]+vec(.008,0,.007)
-    if side=="R" then a=d.grip(p,side,{1,2}) end
-    m:at(a+vec(0,-.006,.008),ry(14),function(m) prop.keys(m,angle) end)
+    local a=side=="R" and d.grip(p,side,{1,2})+vec(0,-.006,.008)
+        or d.grip(p,side,{2})+vec(.004,-.012,.001)
+    m:at(a,ry(14),function(m) prop.keys(m,angle,side=="L" and -46 or 0) end)
 end
 function set.details(key,m,p)
     local f=p.frame

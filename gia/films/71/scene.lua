@@ -26,7 +26,7 @@ local scene={version=1,title="Proof of Life",["end"]="line.trade.end+58",
  },
  props={phone={at="M.ear.L",by="ear",turn={0,-3,-45},solid={box={.032,.19,.028},at={0,-.095,0}},spots={ear={0,.091,-.048}},set="suite"}},
  shots=array{},actions={
-    {"takephone","M","hand",0,{side="L",to="phone",grip="handset",rise=0,wrist={-.025,-.079,.077},fwd={.44,.9,0},shape="hold"}},
+    {"takephone","M","hand",0,{side="L",to="phone",grip="handset",rise=0,wrist={.078,.006,.045},fwd={-1,0,0},elbow={.78,-1,.22},shape="hold"}},
     {"appeal","M","look",0,{to={32,1},already=true}},
     {"watch","G","look",0,{to={-29,0},already=true}},
     {"label","M","hand",0,{side="R",pose="show",wrist={.004,.002,.251},rise=0}},
