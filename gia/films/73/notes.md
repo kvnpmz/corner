@@ -1,0 +1,7 @@
+## Candidate e00a1b080003de8f5d9b1db3a66607e468932faa3f1b3dbec3172b4d1dbe73f4
+
+First full cut, 53.467 s. I watched the decoded frames in order, checked both sides of each cut, heard the whole encoded track in mono and ran local listening. I could hear all 23 lines. The stop after “No” lets the offer of a replacement die before “He's bald.” At 0:33 the duck stays still as the three rooms change. The date, sale, price and two wooden clicks all land in that order. The bill and eyes read at small size. The grip on the wing holds as the duck clears the drawer at 0:45.6.
+
+Compared with the first workprint I moved the sale sign off the windshield, cleared the realtor's badge and the second shelf, and came in closer on Gus and Marv at 0:42. The encodes now show both of Gus's eyes in that shot. All 15 technical checks passed. The mix measured −14.2 LUFS and −2.4 dBTP with zero measured lag. I could not check playback on a phone or assess stereo here.
+
+I want two changes for the next cut. The mirror subtitle crosses the near edge of the duck's eye at frame 399. At 1260 the fresh viewing found a rough angle on Gus's left wrist, with no broken bodies or clothes in 69 samples. I checked the full frame and followed the cuff from 1254 to 1269. The forearm to middle knuckle bend at 1260 is about 14 degrees, but the words hide the joint just as the palm turns. Lift the hand a third of a second earlier and raise the mirror caption so both actions stay in view.

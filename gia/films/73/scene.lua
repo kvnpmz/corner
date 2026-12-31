@@ -31,8 +31,8 @@ cut("deadline",158,"G","gus")
 cut("lodgings",231,nil,"curb","front")
 cut("spin",273,nil,"spin")
 cut("solution",303,"R","tour")
-cut("flaw",341,"M","agent")
-cut("reflection",379,"M","silver")
+cut("flaw",341,"M","agent","parlor",824)
+cut("reflection",379,"M","silver","parlor",824)
 cut("file",417,"R","tour")
 cut("shut",459,nil,"file","drawer")
 cut("watchful",499,nil,"hole","drawer",1020)
@@ -120,7 +120,7 @@ local scene={version=1,title="The Wingman",["end"]="line.price.end+39",
  {"finish","R","look",1229,{to="M",manner="snap"}},
  {"sober","G","feel",1232,{mood="neutral"}},
  {"agency","G","look",1239,{to="M",share=.84}},
- {"enough","G","hand",1272,{pose="open",side="L",rise=21,["until"]=1294,fall=14}},
+ {"enough","G","hand",1262,{pose="open",side="L",rise=21,["until"]=1294,fall=14}},
  {"both","M","look",1265,{to="G",cheat=14,share=.59}},
  {"signed","M","nod",1310,{strength=.34}},
  {"low","M","look",1314,{to="lock",manner="snap"}},
