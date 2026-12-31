@@ -11,8 +11,12 @@ function a.signal(p,salute)
     return rotate
 end
 function a.phone(f)
-    local up=ease(f,when("line.tape.start-10"),when("line.tape.end-8"))-ease(f,when("line.lead.end"),when("line.job.start+14"))
-    return vec(.812-.026*up,1.194+.266*up,.313+.071*up),ry(-83-38*(1-up))*rx(-14)*rz(-6+7*up)
+    local up=ease(f,when("line.tape.start-10"),when("line.tape.end-8"))-ease(f,when("line.wave.start+17"),when("line.wave.end+12"))
+    -- Rest the phone on his palm and bring it across his chest as the screen turns to Marv.
+    local arc=sin(pi*up)
+    local center=mix(vec(.886,1.252,.354),vec(.8,1.467,.268),up)
+    local turn=ry(-165+92*up)*rx(-74+64*up)*rz(62-66*up)
+    return center+vec(.037,.043,-.029)*arc,turn
 end
 function a.case(m)
     m:box(O,{.087,.176,.012},"ce8751","metal")
@@ -36,7 +40,7 @@ function a.pose(k,f)
     elseif k=="G" then
         local o,r=a.phone(f)
         local forward=r*vec(.52,.84,.12)
-        local arm=d.spec(o+r*vec(-.032,-.112,-.062),vec(-.66,-1,-.25),forward,r*Z,"slab")
+        local arm=d.spec(o+r*vec(-.032,-.112,-.062),vec(-.4,-1,.05),forward,r*Z,"slab")
         return d.repose(p,{R=arm})
     end
     return p
