@@ -1,0 +1,70 @@
+local d=require("house.drawing")
+local r={shots={1454,1477,1500},base=vec(0,1.026,.419),muzzle=vec(.108,.1197,0)}
+function r.fire(f)
+    local kick,light=0,0
+    for _,at in ipairs(r.shots) do
+        local t=f-at
+        if t>=0 and t<16 then
+            kick=keys(t,{{0,0},{2,1},{8,-.15},{15,0}})
+            light=keys(t,{{0,.8},{1,.96},{3,.24},{6,0}})
+        end
+    end
+    return kick,light
+end
+function r.pistol(f)
+    local k=r.fire(f)
+    local up=ease(f,1418,1452)
+    local down=ease(f,100,170)
+    local lift=.054*(1-down)+.213*up-.103*ease(f,1522,1560)+.012*pulse(f,47,20)
+    local W=vec(-.317-.028*up,1.365+lift-.041*k,.302-.057*up)
+    local R=ry(223-29*up)*rz(62+17*up+10*k)
+    return W-R*vec(-.146,.051,.01),R,W
+end
+function r.pump(f)
+    local show=ease(f,978,1022)
+    local turn=ease(f,990,1032)
+    local lift=show-ease(f,1125,1161)
+    return r.base+vec(.032*lift,.163*lift,.038*lift),ry(-116*turn)*rz(-6*lift)
+end
+local function pumpHand(f,p)
+    local w=ease(f,940,977)-ease(f,1164,1204)
+    local o,R=r.pump(f)
+    local roll=ease(f,989,1032)
+    local arm=d.touching("R",o+vec(-.03,.217,.012+.011*roll),{.59,-1,-.35},{.48-.32*roll,.28,.78},{.83,.09,-.5+.19*roll},"hold","fingers")
+    local a=d.blend(d.hang(p,-1),{w,arm})
+    a.wrist=a.wrist+vec(.062,0,.072)*sin(pi*w)
+    return a
+end
+local function salute(f,p)
+    local o,R,W=r.pistol(f)
+    local two=ease(f,652,687)-ease(f,707,763)
+    local pledge=ease(f,1159,1198)-ease(f,1373,1425)
+    local L=d.blend(d.hang(p,1),{two,d.spec({-.076,1.392,.272},{.45,-1,.02},{.24,1,0},{0,.14,1},"two")},{pledge,d.spec({-.094,1.358,.197},{.71,-1,-.24},{-.93,.32,.12},{-.21,-.23,-1},"flat")})
+    L.wrist=L.wrist+Z*(.097*(sin(pi*two)+sin(pi*pledge)))
+    return d.repose(p,{R=d.spec(W,{-.37,-1,-.56},R*X,-R*Z,"trigger"),L=L})
+end
+local function mourn(f,p)
+    return d.repose(p,{R=pumpHand(f,p)})
+end
+local staging={G=salute,M=mourn}
+function r.pose(k,f)
+    return staging[k](f,d.crew(k,f))
+end
+function r.details(k,m,p)
+    if k=="M" then
+        local w=p.P["wrist.R"]
+        local a=norm(w-p.P["lowerarm01.R"])
+        local h=norm(p.P["finger3-1.R"]-w)
+        m:tube({w-.032*a,w-.007*a,w+.02*h,w+.046*h},{.029,.032,.029,.024},"c77e58","grain",14,.67,8)
+        return
+    end
+    for _,side in ipairs{"L","R"} do
+        local w=p.P["wrist."..side]
+        local h=norm(p.P["finger3-1."..side]-w)
+        local a=norm(w-p.P["lowerarm01."..side])
+        m:tube({w-.055*a,w-.016*a,w,w+.022*h,w+.042*h},{.028,.028,.028,.03,.027},"814a33","grain",14,.8,8)
+        m:ball(w,.029,"834c36","flesh",14,.72,8)
+        m:tube({w-.052*a,w-.018*a,w-.005*a},{.044,.045,.042},"e2dacf","rib",16,.72,8)
+    end
+end
+return r
