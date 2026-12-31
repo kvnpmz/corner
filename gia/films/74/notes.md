@@ -33,3 +33,35 @@ The full movie listener understood the call and the door and heard no words mask
 The fresh viewer saw 72 pictures and found nothing broken. I checked its two rough details at full size and through the adjacent frames. At 250, 453 and 832 the white cuff looks broad around the fist when the forearm faces the camera. At 1144 the cuff makes a small point below the caption as the fist comes across Gus's chest. The wrist stays joined through both movements. I kept the series shirt.
 
 I used frame sequences and decoded audio. I could not check the feel of uninterrupted playback on a physical phone or judge audience response. There is no automatic gaze target test. I judged Gus's looks down at the phone and up toward the car from the images. The nine offscreen lines rely on the call, the chasing shots and the reactions for attribution. My comparison with Part 66 is in out/parity.json. Final judgment belongs to the owner.
+
+## Candidate 862dc647e39d0eba063fc662e40c1273589dda01e17efe1c0bc73c1146ed83fd
+
+### Rule 13
+
+Rule 13 • gunshot • 499 • I saw one bright flash at the muzzle and heard one synchronized pop. The cartoon pistol kicks back and unfurls a PLEASE HOLD flag. Gus asked for backup and got a longer wait. The pistol points up into empty teal space. All the action stays inside the phone display, clear of people, passersby and cars. Nothing is hit and there is no injury.
+
+Rule 13 • music • 505 • I heard Skyline start as the red flag opened fully. The tune continues across the cut to the runners, dips under Gus asking for a special agent and clears before Marv answers.
+
+Rule 13 • coupe • 919 • The painted pink hood fills the bottom of the shot. Through the windscreen I can see Marv already forming the prompt about the red hat. The closer view catches him finishing it.
+
+### What changed
+
+I kept the original hard tap on 1 at 482. At 492 the finger has cleared and the dial pad gives way to the little revolver. I used a closer, straighter view to keep the blank space above the barrel visible. In the old cut the camera was already on the runners when the new flash lands. Now they return at 529, still running, and we come in close on Gus at 545. The footfalls carry across the insert. None of the voices moved.
+
+I compared the two movies at the same frames in [this sheet](out/work/comparisons/hold-0d2e32b6c197-862dc647e39d.png). The earlier movies are in out/versions and I kept the previous sources, workprint and review evidence in out/work/cuts. The decoded pictures differ only within 464 through 632. The 23 take locks, dialogue stem and subtitles match the prior cut byte for byte.
+
+### What I saw and heard
+
+I reviewed all 1,621 frames in order in six sequences with the decoded soundtrack, then both sides of the 33 cuts with sound off. I enlarged the taps, the gun, the flag, the reveal and the wrist details. The muzzle points at a blank field in 498. At full resolution I see a white centre, yellow points and an orange rim in 499. The smaller flash at 500 is the tail of the same shot as the barrel rocks back. The pole springs out in 501 and 502. The cloth unrolls in 503 and 504. Both words read even in the small view for 24 frames, 505 through 528, before the next subtitle.
+
+I replayed the beep, pop and music against the old hold cue. The new pop is the short report from marv_pistol/sync.wav. Its peak and the flash share frame 499 in the finished MP4. Matching the recorded report to the decoded audio gave zero samples of offset. The same passage from skyline_car.mp3 now starts 16 frames later and plays through 589. GIA's audio listener described the pop in isolation from the picture as a loud slam. With the flash I hear the gun go off once. No words are covered.
+
+The red cap leads Gus out of the bank and around the bakery. I checked the gap over the hood at 937 and the closer view of Marv's moving lips at 949. The eyes, hairline, shirt and coiled receiver agree with Part 66 at 325 and 1255. The mouth opens and closes for “No” at 1108 through 1119. The 4 lights at 1310, the door swings across before the robber stops, and both palms come up by 1367. He never touches the door. I hear the latch, skid and stop. The final stresses are “door” and “more”. The only response is Gus tapping END at 1610.
+
+I replayed the ten lines the packet called out and compared first, confirm and door directly with their locked readings. The quiet “For” is audible before “backup”. The light vowel before “goon” and “door” can sound like “the” in the takes too. The change from speakerphone to the open window is clear. All 31 captions survived the encode. The mix measured −14.3 LUFS with a −1.8 dBTP peak.
+
+### Limits
+
+The fresh viewer found nothing broken in 72 pictures. I checked both rough details at full scale in adjacent frames. At 250, 453 and 832 the white cuff looks wide around Gus's approaching fist. At 1144 its inner edge makes a small point by the subtitle. The wrist stays attached throughout. These are the same details as in the preceding cut and I kept the series shirt and arm movement.
+
+I used consecutive frames and audio, with larger stills for detail. I could not test real-time playback or the speaker on a physical phone. I judged the glances and offscreen voices from the cut. Audience response and final parity with Part 66 are for the owner to judge.
