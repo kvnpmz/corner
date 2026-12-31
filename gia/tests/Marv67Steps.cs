@@ -16,10 +16,10 @@ public sealed class Marv67Steps : IDisposable
         project.Delete(true);
     }
 
-    [Given("Marv and Gus in the same staged shot for Parts 66, 67 and 68")]
+    [Given("Marv and Gus in the same staged shot for Parts 66, 67, 68 and 100")]
     public void Stage()
     {
-        foreach (int part in new[] { 66, 67, 68 })
+        foreach (int part in new[] { 66, 67, 68, 100 })
         {
             var ctx = new Context(Program.Home, ["--project", project.FullName]) { Episode = part };
             void Add(string file, string text) => Files.Write(Files.Inside(ctx.Film,file + ".lua"),text);
@@ -31,6 +31,7 @@ public sealed class Marv67Steps : IDisposable
                 }
                 """);
             Add("voices", "return {silent=true,lines={}}");
+            if (part == 68) Add("checks", "return {cast=ordered{'M','shirt','G','shirt'}}");
             Add("set", """
                 return {sets=function(m) end, light="day", camera=function(f)
                     return vec(0,1.68,1.95), spot("M.nose",f), 28
@@ -87,17 +88,23 @@ public sealed class Marv67Steps : IDisposable
         Assert.True(b.Mesh.Values.All(block => block.All(float.IsFinite)));
     }
 
-    [Then("both neighbouring casts and Gus keep their series geometry")]
-    public void Unchanged()
+    [Then("later parts keep the same Marv while Part 66 and Gus remain unchanged")]
+    public void Continuity()
     {
         Assert.Equal(Figure.Create("M",66).Base, plays[66].Actor("M").Base);
-        foreach (var pair in new[] { (68,"M"), (67,"G"), (68,"G") })
+        void Same(string key, int reference, int part)
         {
-            var a = actors[(66,pair.Item2)];
-            var b = actors[pair];
+            var a = actors[(reference,key)];
+            var b = actors[(part,key)];
             Assert.Equal(a.Pose.H, b.Pose.H);
             Assert.Equal(a.Mesh.Keys, b.Mesh.Keys);
             foreach (var (name, block) in a.Mesh) Assert.True(block.SequenceEqual(b.Mesh[name]),name);
         }
+        foreach (int part in new[] { 68, 100 })
+        {
+            Same("M", 67, part);
+            Assert.Equal(plays[67].Show.Cameras[12].Aim, plays[part].Show.Cameras[12].Aim);
+        }
+        foreach (int part in new[] { 67, 68, 100 }) Same("G", 66, part);
     }
 }

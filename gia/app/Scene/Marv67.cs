@@ -19,7 +19,7 @@ sealed partial class Marv67 : IRoleFit
 
     public static IRoleFit? Select(Context ctx, ScenePlan plan, JsonObject cast)
     {
-        if (ctx.Episode != 67 || !plan.Setup.Actors.ContainsKey("M")) return null;
+        if (ctx.Episode is null or < 67 || !plan.Setup.Actors.ContainsKey("M")) return null;
         var role = cast["M"];
         if (role is JsonObject options)
         {
@@ -33,7 +33,7 @@ sealed partial class Marv67 : IRoleFit
     {
         var design = stock.Design with { Rest = FigureDesign.MarvHead };
         var actor = new Figure(stock.Key, design, stock.Adapter);
-        if (actor.Base.Length != 1650) throw new Failure("Part 67 needs the series Marv head.");
+        if (actor.Base.Length != 1650) throw new Failure("Marv’s fit needs the series head.");
         foreach (var (i, z) in Nose) actor.Base[i] = actor.Base[i] with { Z = z };
         actor.FinishExpression = ShapeFace;
         actor.FaceOverride = (mesh, pose) =>
@@ -116,7 +116,7 @@ sealed partial class Marv67 : IRoleFit
         {
             if (source.PressCoat != null) source.PressCoat(world, faces);
             else source.Press?.Invoke(world);
-            if (world.Length != 743) throw new Failure("Part 67 needs the series shirt.");
+            if (world.Length != 743) throw new Failure("Marv’s fit needs the series shirt.");
             foreach (var (i, weight) in UpperBack) world[i] += inward * (.025 * weight);
         };
         return p;

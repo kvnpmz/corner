@@ -233,8 +233,8 @@ Feature: Produce and inspect a cut without losing previous work
     But a changed renderer, subtitle, movie or missing proof requires a fresh picture
 
   @Marv67 @tested
-  Scenario: Fit Marv for Part 67 only
-    Given Marv and Gus in the same staged shot for Parts 66, 67 and 68
+  Scenario: Keep the approved Marv from Part 67 onward
+    Given Marv and Gus in the same staged shot for Parts 66, 67, 68 and 100
     When the camera follows Marv and the renderer dresses both agents
     Then Part 67 uses the approved face and upper back with matching head marks
-    And both neighbouring casts and Gus keep their series geometry
+    And later parts keep the same Marv while Part 66 and Gus remain unchanged
