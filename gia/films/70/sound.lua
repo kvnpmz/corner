@@ -55,7 +55,7 @@ function mix.design(s)
     foot(1248,-28,112)
     foot(1250,-33,139)
     foot(1258,-34,154)
-    foot(1263,-32,130)
+    foot(1264,-32,130)
     for _,strike in ipairs{{1252,1641,-33},{1254,1954,-36},{1264,1535,-32},{1266,2340,-36},{1271,1635,-39},{1352,1620,-40},{1537,1541,-37}} do
         ring(table.unpack(strike))
     end
@@ -66,7 +66,7 @@ function mix.design(s)
     end
     fx("cloth",1410,-39,.55)
     fx("door",1661,-28,.27,-.22)
-    fx("cloth",1668,-33,.4,.08)
+    fx("cloth",1666,-34,.29,.08)
     fx("latch",1679,-27,.18,.02)
     ring(1680,915,-35)
     s.engine({key=1683,at=1696,db=-29,pan=.02,heard="near",seed=7066})
