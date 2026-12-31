@@ -26,7 +26,7 @@ function b.details(k,m,p)
     if k=="G" then
         if p.frame>=1661 then
             local pull=1-ease(p.frame,1664,1679)
-            m:belt(p,1,{-.367,-.026+.043*pull,-.609+.052*pull},ry(0))
+            m:belt(p,1,{-.345,-.032+.025*pull,-.421+.043*pull},ry(0))
         end
         local a=mix(d.grip(p,"R",{1}),d.grip(p,"R",{2}),.37)
         local path={}
@@ -35,6 +35,6 @@ function b.details(k,m,p)
             path[#path+1]=a+p.C*vec(.03*sin(t*6)+t*.009*sin(p.frame*.16),-.208*t,.013*sin(t*10)+.012*t)
         end
         m:tube(path,.00193,"ffd564","grain",7,.5,-1)
-    else m:belt(p,1,{-.01,.058,-.046},ry(0)) end
+    else m:belt(p,1,{.026,.027,.09},ry(0)) end
 end
 return b
