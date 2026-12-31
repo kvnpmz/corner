@@ -25,7 +25,7 @@ local scene={
         home={from={-.178,1.532,1.492,.408,1.52,.062,36},to={.358,1.377,2.766,.388,1.365,.179,42},at=1608,over=36},fixed={.358,1.377,2.766,.388,1.365,.179,42}
     },
     shots={},
-    moments={twelve=424,first=513,second=1252,blind=1658},
+    moments={twelve=424,first=513,second=1252,blind=1670},
     subtitles={
         fired={"Marv, if they catch you","gooning again,","you're fired."},
         lesson={"It's 1 sentence.","When you get the urge,","take a walk."},
@@ -82,7 +82,7 @@ shot("resolve",1290,"G","wait")
 shot("answer",1450,"M","teacher")
 shot("out",1486,"G","leaving","exit")
 shot("saying",1570,"M","home","room",914)
-shot("shutter",1659,nil,"fixed","shade",nil,"Let the blind meet the sill and leave the official excuse.")
+shot("shutter",1671,nil,"fixed","shade",nil,"Let the blind meet the sill and leave the official excuse.")
 function scene.camera(f,sh)
     local u=f-915
     if sh.camera=="parade" then
@@ -91,10 +91,10 @@ function scene.camera(f,sh)
         return {-.27+.237*a,1.37-.57*a,z+5.46-1.59*a},{0,1.527-.501*a,z},44
     elseif sh.camera=="medal" then
         local a=ease(f,971,1059)
-        return {.053,.67+a*.49,u*.044+2.497},{0,1.185+a*.077,u*.044},40
+        return {.053,.67+a*.49,u*.044+2.604},{0,1.185+a*.077,u*.044},40
     end
     local a=(f-753)/13
-    return {a*.36+.526,1.326-a*.166,2.247},{a*.36,.607-a*.166,0},35
+    return {a*.36+.526,1.253-a*.166,2.571},{a*.36,.53-a*.166,0},35
 end
 local function thought(f,row)
     local head,chin,x,y,brow,tilt,lean=keys(f,row)

@@ -61,12 +61,12 @@ function mix.design(s)
     end
     effect("cloth",1492,.41,-39,-.07)
     effect("click",1642,.084,-30,.073)
-    local t=a.clock(16/30)
+    local t=a.clock(28/30)
     local air=a.air(r,#t,208,2821)*(.76+.24*a.cos(t*82))
     lay(air,1642,-34,0,.049)
-    for f=1645,1657,3 do effect("click",f,.06,-38,.14) end
-    effect("latch",1658,.146,-27,.06)
-    effect("door",1659,.27,-31,-.13)
-    effect("knock",1665,.114,-37,.09)
+    for f=1645,1669,4 do effect("click",f,.06,-38,.14) end
+    effect("latch",1670,.146,-27,.06)
+    effect("door",1671,.27,-31,-.13)
+    effect("knock",1677,.114,-37,.09)
 end
 return mix

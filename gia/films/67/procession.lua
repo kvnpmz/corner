@@ -97,7 +97,7 @@ local function group(m,f,shot)
 end
 function p.watch(m)
     o.floor(m)
-    m:box({0,1.52,-1.3},{7,3.12,.146},"1a2d35","metal")
+    m:box({0,2.15,-1.3},{7,4.4,.146},"1a2d35","metal")
     m:box({0,.774,-.54},{2.744,.104,.894},"422c27","elm")
     m:box({0,.382,-.676},{2.578,.709,.561},"261d27","elm")
     for j=1,4 do

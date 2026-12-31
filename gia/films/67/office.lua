@@ -65,7 +65,7 @@ function o.floor(m)
     end
 end
 function o.panels(m,w)
-    m:box({0,1.81,0},{w,3.62,.1},"ce9c65","plaster",1.46)
+    m:box({0,2.11,0},{w,4.22,.1},"ce9c65","plaster",1.46)
     m:box({0,.522,.056},{w,1.044,.039},wood,"elm")
     for j=-math.floor(w),math.floor(w) do
         m:box({j*.5,.532,.09},{.044,1,.045},"663926","elm")
@@ -160,8 +160,8 @@ function o.hands(m,f)
     m:ball({0,0,.033},.017,brass,"metal")
 end
 function o.shade(m,f)
-    local y=2.01-1.231*ease(f,1640,1658)+.033*math.max(0,sin((f-1658)*.58))*(1-ease(f,1658,1670))
-    m:at({.378,y,1.454},function()
+    local y=2.045-1.33*ease(f,1639,1670)+.033*math.max(0,sin((f-1670)*.58))*(1-ease(f,1670,1681))
+    m:at({.378,y,1.246},function()
         m:box({0,.711,0},{1.32,1.427,.022},"254946","cloth",1.51)
         for j=0,22 do m:box({0,.028+j*.06,.015},{1.273,.007,.007},"2d5551","cloth") end
         for _,s in ipairs{-1,1} do

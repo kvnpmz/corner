@@ -19,10 +19,10 @@ function flight.shoe(t,s)
     local k=math.floor((t-s)*.5)*2+s
     local u=math.max(0,t-k-1)
     local v=ease(u,.02,.82)
-    return k*tread+2*tread*v,-k*rise-2*rise*ease(u,.51,1)+.101*sin(math.pi*u),u
+    return k*tread+2*tread*v,-k*rise-2*rise*ease(u,.36,1)+.101*sin(math.pi*u),u
 end
 local function legs(m,t,z,color,trouser)
-    local h=vec((t-.48)*tread,.921-rise*(t-.42)+.03*cos(2*math.pi*t),z)
+    local h=vec((t-.48)*tread,.868-rise*(t-.42)+.013*cos(2*math.pi*t),z)
     m:ball(h,{.143,.16,.177},trouser,"thread",9)
     for s=0,1 do
         local x,y,u=flight.shoe(t,s)
