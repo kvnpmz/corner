@@ -1,4 +1,4 @@
-local checks={cast=ordered{"M","shirt","G","shirt"},hidden={lift="Marv lifts the jug into the foreground.",closed="Close on cap, wrist and handle.",tie="Marv draws the line tight.",tide="Water laps at the rim.",catchhold="Gus grips the handle at the waterline."}}
+local checks={cast=ordered{"M","shirt","G","shirt"},hidden={drifter="The isolated pink jug is in focus in front of the hand on the bucket.",lift="Marv lifts the jug into the foreground.",closed="Close on cap, wrist and handle.",tie="Marv draws the line tight.",tide="Water laps at the rim.",catchhold="Gus grips the handle at the waterline."}}
 local d=require("house.drawing")
 local gear=require("gear")
 checks.silence={{"dialogue","line.morning.end+2","line.hold.start-1"},{"dialogue","line.rhyme.end+2"}}

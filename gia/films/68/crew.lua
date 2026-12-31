@@ -52,6 +52,7 @@ function crew.base(k,f)
     local rope=k=="M" and (ease(f,453,486)-ease(f,669,696)) or 0
     local shift=k=="G" and (ease(f,1230,1246)-ease(f,1250,1268)) or 0
     lean=lean+reach*20+rope*5+sweep*7
+    if k=="G" then lean=lean+6*(ease(f,43,67)-ease(f,109,132)) end
     p=p-reach*6-down*3-shift*5
     gy=gy+down*8
     local bob=ease(f,1229,1265)*sin(f*.105+beat*.032)*1.5
