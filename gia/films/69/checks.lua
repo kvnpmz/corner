@@ -12,7 +12,7 @@ function c.crossings(f,people)
     return keep
 end
 c.silence={{"music",0,"shot.convoy.start"},{"music","shot.question.start"},{"dialogue","line.lotion.end+1"}}
-c.lands={{"foley","moment.toot"},{"foley","moment.toot+7"},{"foley","moment.thump"},{"foley","moment.thump+56"}}
+c.lands={{"foley","moment.toot"},{"foley","moment.toot+9"},{"foley","moment.thump"},{"foley","moment.thump+56"}}
 c.match={0,136,374,548,688,699,710,759,996,1054,1260,1539}
 --- Given his lesson, when the second horn sounds, then the same arm folds from stop into a salute before the truck passes.
 function c.test_salute(play)

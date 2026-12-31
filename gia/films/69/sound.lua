@@ -1,5 +1,5 @@
 local a=require("house.audio")
-local mix={gain=.6}
+local mix={gain=.32}
 local tau=2*pi
 function mix.levels(e)
     return {pan=e.speaker=="M" and -.056 or .056,db=-17,fade=.0018}
@@ -24,13 +24,13 @@ local function horn(s,r,f,len,db,far)
 end
 --- Two axles, a spring bouncing back and water on the wheel wells.
 local function hit(s,r,f,weight,level)
-    local t=a.clock(.44)
+    local t=a.clock(.61)
     local low=tau*weight*t+2.44*(1-a.exp(-60*t))
     local drop=(a.sin(low)+.61*a.sin(1.54*low))*a.exp(-17*t)
     local snap=a.air(r,#t,251,1755)*a.exp(-53*t)
-    local spray=a.air(r,#t,540,5024)*t*a.exp(-11.4*t)
+    local spray=a.air(r,#t,540,5024)*t*a.exp(-10.7*t)
     s.add("foley",drop+.66*snap,{frame=f,db=level,fade=.002,pan=-.11})
-    s.add("foley",spray,{frame=f+1,db=level-9,fade=.007,pan=-.21})
+    s.add("foley",spray,{frame=f+1,db=level-9,fade=.043,pan=-.21})
     s.add("foley",a.sin(2.2*low)*a.exp(-24*t)+.5*snap,{frame=f+5,db=level-8,pan=.06,fade=.003})
 end
 local function roll(s,r,f,seconds,loud)
@@ -40,7 +40,7 @@ local function roll(s,r,f,seconds,loud)
     local motor=a.sin(w)+.33*a.sin(w*2)+.24*a.sin(w*3)+.06*a.sin(w*6)
     local road=a.air(r,#t,161,892)+.26*a.air(r,#t,816,3817)
     local level=.18+.82*a.sin(pi*u)^2
-    s.add("foley",(motor+road*.8)*level,{frame=f,db=loud,fade=.06,pan=-.13})
+    s.add("atmosphere",(motor+road*.8)*level,{frame=f,db=loud,fade=.06,pan=-.13})
 end
 function mix.design(s)
     local r=rng(6961)
@@ -57,10 +57,10 @@ function mix.design(s)
     roll(s,r,604,5.64,-35)
     local beep=when("moment.toot")
     horn(s,r,beep,4,-25,false)
-    horn(s,r,beep+7,6,-24,false)
+    horn(s,r,beep+9,6,-24,false)
     rustle(beep+7,.37,-32)
     roll(s,r,957,2.19,-32)
-    roll(s,r,1024,1.88,-31)
+    roll(s,r,1024,2.13,-31)
     local pothole=when("moment.thump")
     hit(s,r,pothole,96,-24)
     hit(s,r,pothole+22,108,-26)
