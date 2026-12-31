@@ -23,6 +23,7 @@ void main(){
         vec3 light=vec3(1.,.67,.35);
         result+=light*(.119*rim+.019);
         if(artist!=0) result*=vec3(1.122,1.088,1.095);
+        if(artist==2) result+=.077*vec3(1.,.73,.44)*max(0.,dot(n,normalize(vec3(1.,.48,-.61))));
     }
     if(glass>.5 && pos.z<.5){
         vec3 d=(pos-eye)*((.53-eye.z)/(pos.z-eye.z))+eye;

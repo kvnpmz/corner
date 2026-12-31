@@ -18,9 +18,9 @@ function studio.values(f)
 end
 function studio.details(key,m,p)
     if key=="R" then
-        m:at(p.S+p.C*{.081,-.067,.171},p.C*ry(18),function()
-            m:box(O,{.123,.044,.009},"c58237","metal")
-            m:hang("badge",.058,.019,{0,0,.006},false,-1)
+        m:at(p.S+p.C*{.091,-.031,.163},p.C*ry(18),function()
+            m:box(O,{.106,.038,.009},"c58237","metal")
+            m:hang("badge",.05,.016,{0,0,.006},false,-1)
         end)
     end
 end

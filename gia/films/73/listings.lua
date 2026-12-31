@@ -19,12 +19,13 @@ function l.outside(m)
             end
         end
     end
-    m:at({.091,0,2.38},ry(33),function()
-        m:box({-.473,.95,0},{.092,1.9,.104},"ffefd7","grain")
-        m:box({-.02,1.71,0},{1.198,.083,.093},"ffe5be","grain")
-        m:box({.05,1.408,.027},{.87,.37,.056},"4c2729","elm")
-        m:hang("sale",.424,.174,{.05,1.408,.061},false,-1)
-        for s=-1,1,2 do m:box({.05+s*.271,1.645,.02},{.017,.13,.02},"261e28","metal") end
+    m:at({-2.74,0,-2.313},function()
+        m:box({0,1.29,0},{1.757,2.56,.393},"773c27","elm")
+        m:box({0,1.22,.135},{1.56,2.365,.292},"253b3b","elm")
+        m:box({0,2.524,0},{1.914,.15,.552},"f9b27b","plaster")
+        m:box({0,1.923,.308},{1.483,.612,.066},"5a241c","elm")
+        m:hang("sale",.712,.266,{0,1.923,.347},false,-1)
+        m:ball({.531,1.144,.305},.061,"f0b761","metal")
     end)
 end
 --- Three conflicting interiors with exactly the same carving at the same scale.
@@ -43,9 +44,9 @@ end
 function l.lodge(m)
     for i=-6,6 do m:tube({{-1,i*.173,-.576},{1,i*.173,-.576}},.095,i%2==1 and "924229" or "c0733f","elm",10) end
     for i=-2,2 do
-        m:box({i*.18,-.068,.05},{.157,.234,.544},"5f3125","elm")
+        m:box({i*.18,-.169,.05},{.157,.234,.544},"5f3125","elm")
     end
-    for i=-2,2 do m:ball({i*.161,.32,-.38},{.14,.28,.08},i%2==1 and "476340" or "285038","grain",6) end
+    for i=-2,2 do m:ball({i*.166,.34-(i%3)*.07,-.462},{.137,.242,.084},i%2==1 and "476340" or "285038","grain",6) end
     perch(m,"632e26")
 end
 function l.suite(m)
