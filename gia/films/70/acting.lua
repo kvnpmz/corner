@@ -1,3 +1,4 @@
+local r=require("sprint")
 local function play(f,rows)
     local yaw,pitch,x,y,brow,roll,bx=keys(f,rows)
     return {yaw=yaw,pitch=pitch,gazeX=x,gazeY=y,brow=brow,roll=roll,bx=bx}
@@ -63,4 +64,11 @@ local function answer(f)
     return u
 end
 local perform={G=complain,M=answer}
-return function(k,f) return perform[k](f) end
+return function(k,f)
+    if k=="G" and f>=r.line and f<1548+r.extra then
+        return play(f,{{r.line,12,4,15,-9,-.21,-2,0},{1545,4,4,6,-5,-.1,0,18},
+            {r.late,4,4,6,-5,-.1,0,18},{r.late+4,4,4,4,-23,.46,0,18},
+            {r.late+13,5,19,5,-16,.13,4,16},{r.late+19,5,20,5,-16,-.29,4,16}})
+    end
+    return perform[k](r.before(f))
+end

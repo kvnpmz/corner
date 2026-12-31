@@ -1,7 +1,8 @@
+local r=require("sprint")
 local b=require("blocking")
 local g,m,both,none={"G"},{"M"},{"G","M"},array{}
-local scene={version=1,title="Shotgun",["end"]=1712,
-    moments={paws=1248,collar=1264,buckle=1679},
+local scene={version=1,title="Shotgun",["end"]=1712+r.extra,
+    moments={paws=1248,collar=1264,pop=r.pop,snap=r.click,late=r.late,buckle=1679+r.extra},
     actors=ordered{
       "M",{sit={.345,-.239,0},seat=.26,idle="calm",tempo=.84,rest={bx=-13}},
       "G",{stand={-1.41,-.57,62},idle="still",tempo=.77}
@@ -26,20 +27,24 @@ local scene={version=1,title="Shotgun",["end"]=1712,
         dare={-.54,1.485,.176,-1.388,1.558,-.574,44},
         arrive={.037,1.199,.58,-.444,.832,-.088,68},
         pet={-.39,1.027,.644,-.40,.921,-.029,64},
-        spot={-.15,1.15,.579,-.377,.95,-.011,60},
+        stripe={-.895,1.045,-.159,-1.692,.138,-.586,66},
+        starter={0,1.076,.49,0,1.076,0,60},
+        spot={.002,1.029,.479,-.561,.687,0,80},
+        beaten={-.718,1.36,.155,-1.733,1.528,-.369,45},
         contest={-.768,1.389,-.134,-1.373,1.59,-.51,58},
         tally={from={-.225,1.078,.391,.328,1.042,-.242,53},to={-.16,1.081,.312,.312,1.08,-.24,46}},
         middle={from={0,1.06,.362,0,.937,-.79,49},to={0,1.045,.205,0,.95,-.81,47},over=37}
     },
     shots={},
     actions={
-        {"cramped","G","place",1661,{sit={0,-.922,0},seat=.204}},
+        {"starting","G","place",r.line,{stand={-2,-.54,62}}},
+        {"cramped","G","place",1661+r.extra,{sit={0,-.922,0},seat=.204}},
         {"icily","G","blink",83},{"noanswer","G","blink",400},{"coldblink","M","blink",852},
-        {"decision","G","blink",1396},{"ruling","M","blink",1610},{"squeeze","G","blink",1681}
+        {"decision","G","blink",1396},{"ruling","M","blink",1610+r.extra},{"squeeze","G","blink",1681+r.extra}
     }
 }
 local function take(id,at,actors,lens,place)
-    table.insert(scene.shots,{id=id,at=at,visible=actors,subtitles=id=="mirror" and 1040 or nil,camera=lens or id,set=place or "lane"})
+    table.insert(scene.shots,{id=id,at=at,visible=actors,subtitles=(id=="mirror" or id=="claim") and 1040 or nil,camera=lens or id,set=place or "lane"})
 end
 take("leave",0,g)
 take("pair",47,both)
@@ -72,8 +77,12 @@ take("badge",1342,none,"pet")
 take("rank",1366,m,"near")
 take("yield",1391,g,"out")
 take("claim",1474,g,"dare")
-take("stay",1524,none,"spot")
-take("tally",1548,m)
-take("verdict",1613,m,"near")
-take("middle",1661,g)
+take("marks",r.line,g,"stripe","track")
+take("starter",r.ready,none,"starter","sky")
+take("left",r.gone,g,"stripe","track")
+take("stay",r.win,g,"spot")
+take("beaten",r.reaction,g)
+take("tally",1548+r.extra,m)
+take("verdict",1613+r.extra,m,"near")
+take("middle",1661+r.extra,g)
 return scene

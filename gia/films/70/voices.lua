@@ -24,6 +24,6 @@ return {lines={
  title={gap=5,pick=1,why="The longer Daisy sounds formal in the correction.",direction="Correct him on her rank",reads={"Special Agent Daisy.","Special agent Daisy."}},
  fine={gap=11,pick=0,why="Both orders found the longer concession more resigned.",direction="Offer a compromise while saving face",reads={"Fine. She can come.","Fine, she can come."}},
  front={gap=7,pick=0,why="Shotgun comes out as a single claim and the last syllable has room.",direction="The remaining condition",reads={"But I'm riding shotgun.","But I'm riding shot gun."}},
- bust={gap=19,pick=1,why="Clean weight on coke with a small separation before the make of car.",direction="Compare their records, give the make of car the weight",reads={"She found a kilo of coke in a Cadillac.","She found a kilo of coke, in a Cadillac.","She found a kilo of coke in a cadillac."}},
+ bust={gap=19+84,pick=1,why="Clean weight on coke with a small separation before the make of car.",direction="Compare their records, give the make of car the weight",reads={"She found a kilo of coke in a Cadillac.","She found a kilo of coke, in a Cadillac.","She found a kilo of coke in a cadillac."}},
  back={gap=10,pick=0,why="The lower delivery keeps the direction crisp. Both versions were understood.",direction="A simple comparison, then a travel instruction",reads={"You found a hair. Get in the back.","You found a hair, get in the back.","You found a hair. Get in the back."}}
 }}

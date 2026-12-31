@@ -44,7 +44,9 @@ Two paws catch the sill. A golden head and a police shield come up over the blan
 **G / fine** Fine. She can come.
 **G / front** But I'm riding shotgun.
 
-Daisy stays put.
+Cut to the starting line. Gus's shoes and Daisy's paws are level. A starter pistol pops a blank straight up into empty sky. Back at the stripe, only the shoes are left.
+
+The latch clicks. Daisy is already buckled into the front seat on her blanket. Gus hasn't budged. He looks down.
 
 **M / bust** She found a kilo of coke in a Cadillac.
 **M / back** You found a hair. Get in the back.

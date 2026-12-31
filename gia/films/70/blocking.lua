@@ -1,7 +1,10 @@
 local d=require("house.drawing")
+local r=require("sprint")
 local b={base=require('acting')}
 function b.pose(k,f)
-    local p=d.crew(k,f)
+    local atLine=k=="G" and f>=r.ready and f<r.late
+    local p=d.crew(k,atLine and r.ready-1 or f)
+    f=r.before(f)
     if k=="M" then
         local arms,feet={},{}
         for i,side in ipairs{"L","R"} do
@@ -28,15 +31,16 @@ function b.pose(k,f)
 end
 function b.details(k,m,p)
     if k=="G" then
-        if p.frame>=1661 then
-            local pull=1-ease(p.frame,1664,1679)
+        local t=r.before(p.frame)
+        if t>=1661 then
+            local pull=1-ease(t,1664,1679)
             m:belt(p,1,{-.345,-.032+.025*pull,-.421+.043*pull},ry(0))
         end
         local a=mix(d.grip(p,"R",{1}),d.grip(p,"R",{2}),.37)
         local path={}
         for i=-1,28 do
             local t=i/28
-            path[#path+1]=a+p.C*vec(.03*sin(t*6)+t*.009*sin(p.frame*.16),-.208*t,.013*sin(t*10)+.012*t)
+            path[#path+1]=a+p.C*vec(.03*sin(t*6)+t*.009*sin(r.before(p.frame)*.16),-.208*t,.013*sin(t*10)+.012*t)
         end
         m:tube(path,.00193,"ffd564","grain",7,.5,-1)
     else m:belt(p,1,{.026,.027,.09},ry(0)) end

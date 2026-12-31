@@ -1,4 +1,5 @@
 local a=require("house.audio")
+local race=require("sprint")
 local mix={gain=.38}
 local tau=2*math.pi
 function mix.levels(e)
@@ -36,7 +37,7 @@ function mix.design(s)
     s.radio("music/neon_drive.wav",{at=0,db=-34.4,heard="near",under=.49,pan=.17,fade=.033,
         ["then"]={{47,"near",-30.8,11},{145,"near",-33.7,10},{477,"near",-31.2,7},{620,"near",-33.6,8},
         {798,"near",-30.9,9},{875,"near",-33.9,8},{1068,"muffled",-45,3},{1100,"near",-32,6},
-        {1160,"near",-38,6},{1227,"near",-35,7},{1278,"near",-32.7,12},{1531,"near",-37,9},{1661,"near",-26.7,7}}})
+        {1160,"near",-38,6},{1227,"near",-35,7},{1278,"near",-32.7,12},{1531,"near",-37,9},{race.ready,"near",-42,4},{race.click,"near",-37,7},{1661+race.extra,"near",-26.7,7}}})
     fx("cloth",5,-40,.39)
     fx("paper",111,-40,.35)
     fx("cloth",137,-41,.48)
@@ -65,10 +66,19 @@ function mix.design(s)
         play(q*a.exp(-t*16),f,-39,-.14,.018)
     end
     fx("cloth",1410,-39,.55)
-    fx("door",1661,-28,.27,-.22)
-    fx("cloth",1666,-34,.29,.08)
-    fx("latch",1679,-27,.18,.02)
-    ring(1680,915,-35)
-    s.engine({key=1683,at=1696,db=-29,pan=.02,heard="near",seed=7066})
+    fx("click",race.ready,-32,.092,.03)
+    fx("click",race.ready+7,-32,.092,.03)
+    local pop=a.slice(a.raw("marv_pistol/sync.wav"),30*1600,44*1600)
+    play(pop,race.pop-1,-22,.01,.003)
+    local t=a.clock(.308)
+    local dash=a.air(rng(7016),#t,320,3920)*a.sin(t*math.pi/.308)^3
+    play(dash,race.gone-3,-30,.19)
+    fx("latch",race.click,-23,.166,.21)
+    ring(race.click+2,1275,-32)
+    fx("door",1661+race.extra,-28,.27,-.22)
+    fx("cloth",1666+race.extra,-34,.29,.08)
+    fx("latch",1679+race.extra,-27,.18,.02)
+    ring(1680+race.extra,915,-35)
+    s.engine({key=1683+race.extra,at=1696+race.extra,db=-29,pan=.02,heard="near",seed=7066})
 end
 return mix

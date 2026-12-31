@@ -1,4 +1,4 @@
-local d=require("house.drawing")
+local r=require("sprint")
 local dog={}
 local honey,flax,milk,rust,ochre,ink="e39838","ffc966","ffe5a1","a85820","c97724","27191d"
 local navy,blue,gold="102637","214161","fdb534"
@@ -124,6 +124,9 @@ function dog.draw(m,f,t)
         m:at(foot,ry((1-step)*67+s*6),paw)
     end
     local yaw,nod,tilt=keys(t,{{-16,3,-8,2},{-4,9,-3,0},{4,4,11,-6},{10,10,-14,-4},{20,13,-7,1},{38,23,-7,2},{49,18,-4,0},{64,-27,-12,-8},{86,-38,-10,-9},{99,-34,-8,-4},{117,15,-8,6},{138,27,-4,1},{148,-23,-8,-14},{181,-35,-11,-12},{200,-36,-8,-4},{219,2,0,0},{236,6,1,1},{245,21,-10,9},{267,23,-10,9},{283,6,-1,0},{312,3,-3,2},{331,20,-6,14},{354,19,-7,13},{371,4,-3,1}})
+    if f>=r.win then
+        yaw,nod,tilt=keys(f-r.win,{{0,18,-8,0},{5,19,0,1},{11,19,-4,0},{18,21,-6,0},{26,23,-7,10},{34,23,-7,9}})
+    end
     local head=c+R*vec(.02*sin(yaw*.024),.269+.007*sin(t*.18),.059)
     local throat=c+R*vec(0,.161,.041)
     m:tube({c,throat,head},{.148,.122,.105},honey,"grain",11,.42)
@@ -139,5 +142,30 @@ function dog.draw(m,f,t)
         m:at({0,-.067,.159},rz(24*math.exp(-.07*math.abs(t-7))*sin(t*.57)+2*sin(t*.146)),function(m) m:part("shield",shield) end)
     end)
     m:at(head,R*ry(yaw)*rx(nod)*rz(tilt),function(m) face(m,f,t,yaw,tilt,nod) end)
+end
+--- The same dog lowers her shoulders over the starting stripe, weight on both front paws.
+function dog.ready(m,t)
+    local set=ease(t,3,19)
+    local c=vec(0,.329-.098*set,-.118+.048*set)
+    local haunch=vec(0,.346+.041*set,-.463)
+    m:tube({haunch,mix(haunch,c,.55),c},{.145,.151,.134},ochre,"grain",11,.58)
+    m:ball(haunch,{.166,.149,.132},ochre)
+    m:ball(c,{.151,.157,.142},honey)
+    for _,s in ipairs{-1,1} do
+        local front=vec(.086*s,.006,.106)
+        local rear=vec(.126*s,.006,-.392)
+        m:ball(haunch+vec(.097*s,-.057,0),{.088,.13,.123},honey)
+        m:tube({haunch+vec(.112*s,0,0),rear+vec(0,.103,-.085),rear+Y*.035},{.078,.041,.034},flax)
+        m:tube({c+X*(.087*s),front+vec(0,.069,-.027),front+Y*.035},{.069,.037,.038},flax,"grain",9,.46)
+        m:at(front,ry(s*7),paw)
+        m:at(rear,ry(s*3),paw)
+    end
+    local head=c+vec(0,.161-.038*set,.131)
+    m:tube({c,head},{.14,.107},flax)
+    m:at(c+vec(0,.054,.062),rx(33),function(m)
+        m:tube({{0,-.031,0},{0,.024,0}},.142,navy,"cloth",14)
+        m:at({0,-.064,.145},rz(-5+9*set),function(m) m:part("shield",shield) end)
+    end)
+    m:at(head,ry(-13*(1-set))*rx(-18+7*set),function(m) face(m,t,t+188,0,0,0) end)
 end
 return dog
