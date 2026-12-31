@@ -37,6 +37,16 @@ For planning, the producer starts with `gia batch prepare PARTS`, fills in the p
 
 Read `learning/DAILY_BRIEF.md` inside the private folder for the next batch. Read `learning/LEARNINGS.md` for the films and evidence behind each answer. Each batch keeps the brief as it stood when planned.
 
+The daily brief uses each platform’s last successful reading within the configured age limit. Older readings stay in the full history. Only current platforms can support or contradict a lesson. A hint can suggest a test. A writer gets at most three lessons with fair or strong evidence.
+
+## Where ideas come from
+
+Learning and planning match `private/instagram/overlays.csv` to `../instagram_ideas/videos/_corner_index/concepts.json` by post ID. GIA keeps the index in private `learning/inspiration.json` and reuses unchanged entries. Update the source files as new captions and concepts arrive. No video scan is needed.
+
+Plans offer up to four ideas. Unused personal ideas from [IDEAS.md](IDEAS.md) come first, in the owner’s words. The other suggestions describe how a joke works. GIA checks earlier stories and skips marked, duplicate and already assigned ideas. The selected turn goes to the writer for a new plot and original lines.
+
+## Check the evidence
+
 Use `gia batch stories` to see what has been tried. `gia batch film 37` shows a single film. `gia batch posts` asks about uncertain matches, which are left out until settled. Follow the suggested `gia batch confirm` or `gia batch reject` command. An agent can use `gia batch link` with `--because` but cannot overrule you. For a different cut, add `--other-edit` so its views count while watch numbers stay separate.
 
 Try `gia batch ask "goon_first <= 5"`, `gia batch ask --traits` or `gia batch ask --measure follow`. Results compare films from around the same posting time at about the same age. The first sixteen parts stay on record but outside comparisons. Each platform stands alone. Readings near a day, three days and a week may be marked approximate. Missing readings stay missing.

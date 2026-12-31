@@ -31,7 +31,8 @@ internal sealed partial class BatchWorld : IDisposable
         why = ""
         """;
 
-    public readonly string Root=Files.Inside(Gia.Program.Home,".build","batch-tests",Guid.NewGuid().ToString("N"));
+    readonly string workspace=Files.Inside(Gia.Program.Home,".build","batch-tests",Guid.NewGuid().ToString("N"));
+    public readonly string Root;
     public readonly DateTimeOffset Now=BatchStore.When("2026-12-18T09:00:00-06:00");
     public readonly BatchStore Store;
     public readonly BatchRecords Records;
@@ -47,6 +48,7 @@ internal sealed partial class BatchWorld : IDisposable
 
     public BatchWorld(bool starter=true)
     {
+        Root=Files.Inside(workspace,"gia");
         Directory.CreateDirectory(Root);
         Assert.True(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SHOWRUNNER_ROOT")));
         Assert.True(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SHOWRUNNER_LEARNING")));
@@ -220,6 +222,6 @@ internal sealed partial class BatchWorld : IDisposable
             catch (Failure) {}
             Until(()=>!Runner.Running(name),25,name);
         }
-        if (Directory.Exists(Root)) Directory.Delete(Root,true);
+        if (Directory.Exists(workspace)) Directory.Delete(workspace,true);
     }
 }

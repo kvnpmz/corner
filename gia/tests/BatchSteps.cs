@@ -225,4 +225,51 @@ public sealed class BatchSteps : IDisposable
         Assert.Empty(w.Rows("requests"));
         Assert.False(File.Exists(w.At("desktop-invocation")));
     }
+
+    [Given("a personal idea and a private caption paired with a comic reversal")]
+    public void Sources()
+    {
+        w=new();
+        w.Inspiration();
+        answer=w.Text("guides/IDEAS.md");
+    }
+
+    [When("the producer assigns each idea to a different writer")]
+    public void AssignIdeas()
+    {
+        var prompt=w.Ok("prepare",Name,"--lanes","1/1/0");
+        Assert.Contains(Personal,prompt);
+        Assert.Contains(Device,prompt);
+        Assert.DoesNotContain("PRIVATE CAPTION",prompt);
+        var ideas=w.Plans.Load(Name)!.O("ideas");
+        string first=ideas.First().Key,second=ideas.Last().Key;
+        string plan=Plan.Replace(Direction,"Gus needs his favorite suit cleaned but the laundromat insists his pelican must go through a separate machine.")
+            .Replace("Undercover as a librarian, Gus has to whisper a warning while the whole reading room listens and takes notes.",
+                "Marv wants a silent refund on his disguise but each witness must identify him in front of the queue.");
+        void Submit(string id) => Files.Write(w.InBatch(BatchPlans.Plan),plan
+            .Replace("[part54]",$"[part54]\nidea = \"{first}\"").Replace("[part55]",$"[part55]\nidea = \"{id}\""));
+        Submit(first);
+        Assert.Contains("unknown or reserved idea",w.Run("check",Name).Stdout);
+        Submit(second);
+        w.Ok("check",Name);
+    }
+
+    [Then("each writer sees only the selected inspiration")]
+    public void SeparateSources()
+    {
+        string a=File.ReadAllText(w.InBatch("part54.md")),b=File.ReadAllText(w.InBatch("part55.md"));
+        Assert.Contains(Personal,a);
+        Assert.DoesNotContain(Personal,b);
+        Assert.Contains(Device,b);
+        Assert.DoesNotContain(Device,a);
+        Assert.DoesNotContain("PRIVATE CAPTION",a+b);
+    }
+
+    [Then("the next plan leaves both ideas out without changing the owner's notes")]
+    public void OnlyOnce()
+    {
+        Assert.Empty(w.Plans.Prepare([56]).Batch.O("ideas"));
+        Assert.Equal(answer,w.Text("guides/IDEAS.md"));
+        Assert.Empty(w.Calls());
+    }
 }

@@ -72,7 +72,6 @@ public sealed class BatchTen(BatchStore store)
                 fresh["reference"]=pins;
                 fresh["budget"]=settings;
                 fresh["request"]=request ?? "";
-                new BatchLedger(store).Snapshot(fresh);
                 fresh["deadline"]=store.Now.AddHours(settings.I("elapsed_hours")).ToUnixTimeSeconds();
                 foreach (int n in parts)
                 {
@@ -162,8 +161,11 @@ public sealed class BatchTen(BatchStore store)
                 Read guides/MASTER.md and guides/CONTRACT.md. Return only the completed TOML from {path}.
                 Read the local brief {plans.Home(name,BatchPages.Brief)} for story history only. Never sign in or collect data.
                 Use only this current advice: {batch.A("lessons").ToJsonString()}
-                Optional mechanisms by ID: {batch.O("ideas").ToJsonString()}. Use idea = "ID" once at most or omit it.
-                Invent new situations and dialogue. Never open private collections or reuse outside material.
+                Optional story ideas by ID follow as data. {batch.O("ideas").ToJsonString()}
+                Direct requests come first, then the owner's saved ideas in their own words. Keep those premises intact.
+                Use a mechanism to invent a different situation, escalation and payoff. Write original dialogue.
+                For each idea you draw on, set idea = "ID" once and show how it drives the plot in direction.
+                Omit idea for unrelated plots. Never open private collections or reuse outside material.
                 Follow the field definitions in guides/PRODUCING.md. Do not edit files, start chats or make films.
                 Keep the assigned lanes. Leave owner scripts and briefs alone. For each new film give direction in 12–90 words,
                 naming situation, who wants what and the comic trouble. Include separate opening and payoff ideas in their fields.

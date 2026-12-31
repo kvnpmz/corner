@@ -13,18 +13,22 @@ public sealed class BatchFresh(BatchStore store)
     public const string Request="Please run gia numbers on your desktop or let its scheduled job run. "+
         "It uses a temporary copy of your signed-in Firefox profile in the background. You can keep using the computer.";
 
+    public HashSet<string> Current(JsonObject numbers) => numbers.O("platforms")
+        .Where(k=>k.Value.Obj().B("fresh") && k.Value.Obj().N("hours")<=store.Knobs.O("data").N("fresh_hours"))
+        .Select(k=>k.Key).ToHashSet();
+
     public JsonObject State(IEnumerable<BatchCapture> captures)
     {
         var now=store.Now;
         double limit=store.Knobs.O("data").N("fresh_hours");
         Dictionary<string,JsonObject> latest=[];
-        foreach (var c in captures)
+        foreach (var c in captures.Where(c=>c.Observed<=now).OrderBy(c=>c.Observed))
         {
             double hours=(now-c.Observed).TotalHours;
             latest[c.Site]=Data.Object(new
             {
                 observed=Iso(c.Observed),hours=Rounded(hours,1),day=c.Observed.ToString("yyyy-MM-dd"),
-                fresh=hours<=limit || c.Observed.Date==now.Date
+                fresh=hours<=limit
             });
         }
         var platforms=Sites.Where(latest.ContainsKey).ToDictionary(s=>s,s=>latest[s]);
@@ -38,6 +42,9 @@ public sealed class BatchFresh(BatchStore store)
             parts.Add($"{Listed(group.Select(p=>Label(p.Key)))} {(group.Count()==1 ? "was" : "were")} read {ago}.");
         }
         if (missing.Length!=0) parts.Add($"There are no numbers from {Listed(missing.Select(Label))}.");
+        if (stale.Length!=0) parts.Add($"Only the historical report includes {Listed(stale.Select(Label))}.");
+        var current=platforms.Keys.Except(stale).Select(Label).ToArray();
+        parts.Add(current.Length==0 ? "No current platforms for planning." : $"Planning uses {Listed(current)}.");
         return Data.Object(new {platforms,missing,stale,fresh=missing.Length==0 && stale.Length==0,text=string.Join(' ',parts)});
     }
 

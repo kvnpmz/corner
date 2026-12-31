@@ -28,16 +28,32 @@ public sealed partial class BatchLearn
                 scores.Add(beaten/near.Length);
             }
         }
-        var rows=marks.Select(k=>
+        return Rank(marks.Select(k=>(k.Key,k.Value.ToDictionary(item=>item.Key,item=>Rounded(item.Value.Average(),2)))));
+    }
+
+    static JsonObject Rank(IEnumerable<(int Part,Dictionary<string,double> Scores)> marks)
+    {
+        var rows=marks.Where(k=>k.Scores.Count>0).Select(k=>
         {
-            var each=k.Value.ToDictionary(item=>item.Key,item=>Rounded(item.Value.Average(),2));
+            var each=k.Scores;
             var row=Data.Object(new {platforms=each,weakest=each.Values.Min(),average=Rounded(each.Values.Average(),2),on=each.Count});
-            return (n:k.Key,row);
+            return (n:k.Part,row);
         });
         JsonObject result=[];
         foreach (var (n,row) in rows.OrderByDescending(k=>k.row.I("on")==3).ThenByDescending(k=>k.row.N("weakest"))
             .ThenByDescending(k=>k.row.N("average")).ThenBy(k=>k.n)) result[n.ToString()]=row;
         return result;
+    }
+
+    public static JsonObject ForPlanning(JsonObject found,ISet<string> current)
+    {
+        var standing=Rank(found.O("standing").Select(k=>(int.Parse(k.Key),k.Value.Obj().O("platforms")
+            .Where(s=>current.Contains(s.Key)).ToDictionary(s=>s.Key,s=>s.Value.Num()))));
+        return Data.Object(new
+        {
+            @checked=found["checked"],questions=CurrentQuestions(found,current),standing,
+            rewards=found.A("rewards").Select(Data.Obj).Where(r=>current.Contains(r.S("platform")))
+        });
     }
 
     public static JsonArray Rewards(Dictionary<int,JsonObject> table,ISet<int> only)

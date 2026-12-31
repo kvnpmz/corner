@@ -183,14 +183,35 @@ public sealed partial class BatchLearn(BatchStore store)
         if (!Measures.TryGetValue(measure,out var rule))
             throw new Failure($"Unknown measure {measure}. Use one of {string.Join(", ",Measures.Keys)}.");
         var parts=rule.Figures.Select(f=>Compare(table,facts,yes,no,f)).ToArray();
-        var winners=parts.Where(p=>p.S("grade") is "clear" or "likely").ToArray();
-        var sides=winners.Select(p=>p.N("share")>.5 ? "yes" : "no").Distinct().ToArray();
-        var grades=parts.Select(p=>p.S("grade")).ToHashSet();
         var tests=PlannedTests(saved,key).Select(t=>new
         {
             part=t.Part,side=t.Side,delivered=Check(facts.GetValueOrDefault(t.Part) ?? [],question.S(t.Side))
         }).ToArray();
         var kept=tests.Where(t=>t.delivered==true).Select(t=>t.part).ToHashSet();
+        if (kept.Count>=3)
+        {
+            int[] Group(int[] values) => values.Where(kept.Contains).ToArray() is {Length:>0} subset ? subset : values;
+            foreach (var (figure,part) in rule.Figures.Zip(parts))
+            {
+                var r=Compare(table,facts,Group(yes),Group(no),figure,true);
+                if (r.I("pairs")>=6 && Math.Abs(r.N("share")-.5)>=.15 &&
+                    r.A("yes").Concat(r.A("no")).Count(n=>kept.Contains(n.Int()))>=3)
+                    part["tested_side"]=r.N("share")>.5 ? "yes" : "no";
+            }
+        }
+        var (strength,side)=Verdict(parts);
+        var result=Data.Object(new { ask=question.S("ask"),measure,strength,side,platforms=parts,films=yes.Length+no.Length,tests });
+        foreach (string field in Kept)
+            if (question.ContainsKey(field)) result[field]=question[field]?.DeepClone();
+        return result;
+    }
+
+    // Apply the same corroboration and disagreement tests to history and to the current subset.
+    static (string Strength,string? Side) Verdict(JsonObject[] parts)
+    {
+        var winners=parts.Where(p=>p.S("grade") is "clear" or "likely").ToArray();
+        var sides=winners.Select(p=>p.N("share")>.5 ? "yes" : "no").Distinct().ToArray();
+        var grades=parts.Select(p=>p.S("grade")).ToHashSet();
         string? side=sides.Length==1 ? sides[0] : null;
         string strength;
         if (side==null && winners.Length>0) strength="mixed";
@@ -200,21 +221,29 @@ public sealed partial class BatchLearn(BatchStore store)
                 (p.N("share")>.5)!=(side=="yes") && Math.Abs(p.N("share")-.5)>=.15);
             bool backed=winners.Length>=2 || winners.Any(p=>p.S("grade")=="clear" && p.N("luck")<=.01);
             strength=disagree ? "mixed" : grades.Contains("clear") && backed ? "fair" : "hint";
-            if (strength=="fair" && kept.Count>=3)
-            {
-                int[] Group(int[] values) => values.Where(kept.Contains).ToArray() is {Length:>0} subset ? subset : values;
-                foreach (var figure in rule.Figures)
-                {
-                    var r=Compare(table,facts,Group(yes),Group(no),figure,true);
-                    if (r.I("pairs")>=6 && (r.N("share")>.5)==(side=="yes") && Math.Abs(r.N("share")-.5)>=.15)
-                    { strength="strong"; break; }
-                }
-            }
+            if (strength=="fair" && parts.Any(p=>p.S("tested_side")==side)) strength="strong";
         }
         else strength=grades.All(g=>g=="too little data") ? "too little data" : grades.Contains("open") ? "open" : "no difference";
-        var result=Data.Object(new { ask=question.S("ask"),measure,strength,side,platforms=parts,films=yes.Length+no.Length,tests });
-        foreach (string field in Kept)
-            if (question.ContainsKey(field)) result[field]=question[field]?.DeepClone();
+        return (strength,side);
+    }
+
+    static JsonObject CurrentQuestions(JsonObject found,ISet<string> current)
+    {
+        JsonObject result=[];
+        foreach (var (key,value) in found.O("questions"))
+        {
+            var entry=value.Obj();
+            if (entry.B("retired")) continue;
+            var parts=entry.A("platforms").Select(Data.Obj).Where(p=>current.Contains(p.S("platform"))).ToArray();
+            if (parts.Length==0) continue;
+            if (parts.Length==entry.A("platforms").Count)
+            {
+                result[key]=entry.DeepClone();
+                continue;
+            }
+            var (strength,side)=Verdict(parts);
+            result[key]=entry.Merge(Data.Object(new {strength,side,platforms=parts}));
+        }
         return result;
     }
 

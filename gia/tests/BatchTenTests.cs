@@ -61,6 +61,7 @@ internal sealed partial class BatchWorld
             case "$7" in
               Plan*)
                 echo plan >> sessions
+                printf '%s\n' "${10}" > producer.prompt
                 if [ -f invalid-plan ]; then mv invalid-plan detected; echo '[part9101]'; exit 0; fi
                 cat fixture.toml; exit 0 ;;
             esac
@@ -231,11 +232,32 @@ public sealed class BatchTenTests
         if (!Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"))) return;
         using var w=new BatchWorld(false);
         w.StandIns();
+        w.History(days:8);
+        w.Capture(BatchStore.Local(DateTimeOffset.UtcNow).AddHours(-1),sites:["youtube","instagram"]);
+        w.Inspiration();
+        string id=Files.Digest("instagram:signal");
+        w.Set("fixture.toml",w.Text("fixture.toml").Replace("[part9101]",$"[part9101]\nidea = \"{id}\""));
         w.TenClient("ten",BatchWorld.Ten);
         var batch=w.Finish(BatchWorld.Ten,80);
+        Assert.Equal(["tiktok"],batch.O("numbers").A("stale").Strings());
+        var lesson=batch.A("lessons").Select(Data.Obj).Single(k=>k.S("key")=="early-goon");
+        Assert.Equal(["youtube"],lesson.A("platforms").Strings());
+        string prompt=w.Text("producer.prompt");
+        Assert.Contains(lesson.S("change"),prompt);
+        Assert.Contains(BatchWorld.Device,prompt);
+        Assert.Contains(id,prompt);
+        Assert.DoesNotContain("PRIVATE CAPTION",prompt);
+        string page=File.ReadAllText(w.InBatch("part9101.md",BatchWorld.Ten));
+        Assert.Contains(lesson.S("change"),page);
+        Assert.Contains(BatchWorld.Device,page);
+        Assert.DoesNotContain(lesson.S("evidence"),page);
+        Assert.DoesNotContain(id,page);
+        Assert.DoesNotContain(BatchWorld.Device,File.ReadAllText(w.InBatch("part9102.md",BatchWorld.Ten)));
+        Assert.Equal(id,w.Records.Load(9101)!.O("intended").S("idea"));
         Assert.Equal(11,w.Rows("sessions").Length);
         Assert.All(w.Rows("profiles"),row=>Assert.Equal("codex-acp gpt-6.3-astra 1",row));
         var audit=Files.Load(w.InBatch("production.json",BatchWorld.Ten)).Obj();
+        Assert.Equal([id],audit.A("used").Strings());
         Assert.Equal(10,audit.A("sessions").Count);
         Assert.True(audit.O("operations").N("elapsed_seconds")>=0);
         Assert.Null(audit.O("operations")["credits"]);

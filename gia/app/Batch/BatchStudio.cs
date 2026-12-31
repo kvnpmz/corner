@@ -145,7 +145,7 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
             return Show(name);
         }
         lines.AddRange(learning.Missing(info.Numbers,info.Undescribed,info.Gaps));
-        if (!info.Numbers.B("fresh") || info.Undescribed.Length!=0)
+        if (fresh.Current(info.Numbers).Count==0 || info.Undescribed.Length!=0)
             lines.Add($"After that, run gia batch prepare {name} again, so the brief knows about it. If it cannot be done, go on.");
         var owner=batch.O("episodes").Where(k=>k.Value.Obj().S("start")!="free").Select(k=>int.Parse(k.Key)).ToArray();
         if (owner.Length!=0) lines.Add($"There is a script or brief for {BatchFresh.Parts(owner)} already. It will be made as it is.");
@@ -155,6 +155,11 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
         lines.AddRange(store.Words.O("family").O("values").Select(k=>$"  {k.Key}: {k.Value}"));
         lines.Add("Places for \"place\":");
         lines.AddRange(store.Words.O("place").O("values").Select(k=>$"  {k.Key}: {k.Value}"));
+        if (batch.O("ideas").Count>0)
+        {
+            lines.Add("Optional ideas. Put the ID in idea once if used. Direct requests and personal ideas come first.");
+            foreach (var (id,value) in batch.O("ideas")) lines.Add($"  {id} {value!.ToJsonString()}");
+        }
         lines.AddRange([$"NEXT: fill in {plans.Home(name,Plan)}",$"      then run: gia batch check {name}"]);
         return 0;
     }

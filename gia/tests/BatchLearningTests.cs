@@ -27,6 +27,7 @@ internal sealed partial class BatchWorld
                     views:viral && n==1 ? 200000 : 1000+n);
             }
         Capture(first.AddDays((start+days)*2+4));
+        Capture(Now);
     }
 }
 
@@ -60,6 +61,7 @@ public sealed class BatchLearningTests
         w.History(days:3,start:3,count:4,opposite:true);
         var middle=w.Study(w.Place(w.Now.AddDays(1))).Found.O("questions").O("early-goon");
         w.History(days:5,start:6,count:6,opposite:true);
+        w.Capture(w.Now.AddDays(2));
         var (_,found,_,after)=w.Study(w.Place(w.Now.AddDays(2)));
         var entry=found.O("questions").O("early-goon");
         Assert.DoesNotContain(middle.S("strength"),BatchPages.Confident);

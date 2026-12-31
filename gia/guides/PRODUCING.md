@@ -6,7 +6,7 @@ You choose a direction for every episode. Separate chats write, plan and make th
 
 ## What you may change
 
-You write one file, the plan of your batch. If an episode uses an idea from [IDEAS.md](IDEAS.md), also put its number after that idea there. The program and the chats it starts write everything else.
+You write one file, the plan of your batch. GIA records the ideas you select. Leave [IDEAS.md](IDEAS.md) in the owner’s words.
 
 * Leave the guides, the tools, scripts, briefs and episodes alone. If a part of the process is broken or could be better, say so in your last message. Repairing it is a job of its own in a chat of its own.
 * Don't write scripts or make scenes yourself, and don't start extra chats for it.
@@ -23,7 +23,7 @@ In the GIA folder type `./gia` where this page says `gia`. What the program prin
 
 1. **Prepare.** `gia batch prepare PARTS` measures new films, finds their posts, works out what the numbers say and prints a brief of one page. If the batch exists already, it says where that one stopped. Go on from there.
 2. **Get what it asks for.** If the numbers are old, send the owner the sentence it prints and run `gia batch refresh --wait 9`, up to three times. The owner’s PC needs Firefox, geckodriver and the signed-in profile. The background job runs at 08:00 Chicago time with a catch-up after boot. Use `gia batch refresh --collect` only on that PC with the owner's permission. If films lack a description, run `gia batch describe --missing`. Then prepare again. If something can't be had, go on without it. The brief says how old its numbers are.
-3. **Read.** Start with [MASTER.md](MASTER.md), which wins over every other guide. Then take in the brief and [WRITING.md](WRITING.md) from "The characters" through "Episode structure". Look in [IDEAS.md](IDEAS.md) too, the owner's own ideas first, and use an idea for one episode only. `gia batch stories` lists every story told so far, one line each, and `gia batch film 37` tells you about a single film. That is all you need. Leave old scripts, past chats and the raw numbers alone.
+3. **Read.** Start with [MASTER.md](MASTER.md), which wins over every other guide. Then take in the brief and [WRITING.md](WRITING.md) from "The characters" through "Episode structure". Consider the ideas supplied with the plan. The owner’s request comes first, then their saved ideas. For a meme, borrow how the joke turns and invent a different situation, escalation and payoff. `gia batch stories` lists every story told so far, one line each, and `gia batch film 37` tells you about a single film. Leave old scripts, private collections, past chats and the raw numbers alone.
 4. **Plan.** Fill in the plan file that prepare names, as described below. Then run `gia batch check NAME`. It says what is missing, or accepts the plan and writes one page for the chats of each episode. If the owner asked to see the plan first, show them the directions and stop here.
 5. **Run.** `gia batch run NAME` starts the work in the background. From now on the plan and the brief stay as they are.
 6. **Stay with it.** Repeat `gia batch watch NAME` until the batch is no longer running. It comes back as soon as an episode moves on, or after nine minutes. If your tool can't wait that long, add `--minutes 2`. Allow one to two hours per film. The batch settings permit up to five chats side by side. Coordinate heavy work with other productions and the machine’s limits. Tell the owner briefly when a movie is ready.
@@ -39,6 +39,7 @@ The plan has one block for each episode.
 | `builds_on` | The numbers of one or two films from the brief whose strength this one should have. An experiment can leave it empty |
 | `family`, `place` | The kind of story and where it mostly plays, in the words prepare lists |
 | `direction` | Where to look for the idea, in 12 to 90 words. For a variation, it also says what is different this time |
+| `idea` | If a supplied idea inspired the plot, copy its ID into this field once. Otherwise leave it empty. Give each writer an original story to develop |
 | `wish` | What the owner asked for in this episode, in their words. A wish for the whole batch goes into every episode. Otherwise leave it empty |
 | `test`, `side` | At most one question from "Worth testing next" and the side to try. Most episodes can do without |
 | `why` | Your reason, for the records. The writer never sees it. This is the only place for numbers |

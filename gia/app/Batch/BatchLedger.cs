@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 
 namespace Gia;
 
@@ -9,86 +8,33 @@ public sealed class BatchLedger(BatchStore store)
     readonly BatchPlans plans=new(store);
     const string AuditName="production.json";
     static string Fingerprint(string file) => Files.Regular(file) ? Files.Sha(file) : "unknown";
-    static string Mechanism(string line)
-    {
-        if (Regex.IsMatch(line,"(?i)fan|enemy|friend|opponent|pretend|cover")) return "A role reversal turns an opponent into an ally.";
-        if (Regex.IsMatch(line,"(?i)timer|time|late|early|clock|minute")) return "Let an everyday delay collide with an urgent deadline.";
-        if (Regex.IsMatch(line,"(?i)remember|recogn|knows|evidence|secret|lie")) return "An ordinary object betrays a confident bluff.";
-        return "";
-    }
-
-    public JsonObject Sources(string guides,string folder)
-    {
-        var cursor=store.Load("inspiration.json") ?? new JsonObject();
-        var index=(cursor["ideas"]??=new JsonObject()).Obj();
-        string file=Path.Combine(guides,"IDEAS.md");
-        string sha=Fingerprint(file);
-        if (cursor.S("guide")!=sha)
-        {
-            index.Clear();
-            cursor["guide"]=sha;
-            bool owned=false;
-            if (sha!="unknown") foreach (string line in File.ReadLines(file))
-            {
-                if (line.StartsWith("## ")) { owned=line=="## My ideas"; continue; }
-                if (!(owned ? line.StartsWith("* ") : Regex.IsMatch(line,@"^\d+\. ")) || Regex.IsMatch(line,@"\(Part \d+")) continue;
-                string text=Regex.Replace(line,@"^(?:\*|\d+\.)\s+","");
-                string mechanism=Mechanism(text);
-                if (mechanism!="") index[Files.Digest(text)]=Data.Object(new {owned,mechanism});
-            }
-        }
-        string videos=Path.Combine(folder,"videos");
-        if (Directory.Exists(videos) && new DirectoryInfo(videos).LinkTarget==null)
-        {
-            var media=(cursor["media"]??=new JsonObject()).Obj();
-            int skip=cursor.I("offset"),count=0;
-            foreach (string path in Directory.EnumerateFiles(videos,"*.mp4").Skip(skip).Take(4))
-            {
-                count++;
-                if (!Files.Regular(path)) continue;
-                var stat=new FileInfo(path);
-                string id=Files.Digest(Path.GetFileName(path)),stamp=$"{stat.Length}-{stat.LastWriteTimeUtc.Ticks}";
-                if (media.O(id).S("stamp")==stamp) continue;
-                var probe=ProcessTool.Run("ffprobe",["-v","error","-protocol_whitelist","file,pipe","-show_entries","format=duration",
-                    "-of","default=nk=1:nw=1",path],store.Root,5);
-                if (probe.Code!=0 || !double.TryParse(probe.Stdout.Trim(),out double duration) || duration<=0) continue;
-                string mechanism=duration<8 ? "Try a short setup and immediate reversal." : "Allow a longer buildup before a sudden change.";
-                media[id]=Data.Object(new {stamp,mechanism});
-            }
-            cursor["offset"]=count==4 ? skip+count : 0;
-        }
-        store.Save(store.PathAt("inspiration.json"),cursor);
-        var used=plans.Everything().SelectMany(b=>b.O("episodes").Select(e=>e.Value.Obj().S("idea"))).ToHashSet();
-        var sample=new JsonObject();
-        foreach (var row in index.Concat(cursor.O("media")).OrderByDescending(x=>x.Value.Obj().B("owned"))
-                     .Where(x=>!used.Contains(x.Key)).DistinctBy(x=>x.Value.Obj().S("mechanism")).Take(4))
-            sample[row.Key]=row.Value.Obj().S("mechanism");
-        return sample;
-    }
+    public JsonObject Sources(string guides,string folder) =>
+        new BatchIdeas(store,guides,folder).Sample(plans.Everything(),new BatchRecords(store).Everything());
 
     public JsonArray Lessons(JsonObject found,JsonObject numbers)
     {
-        if (!numbers.B("fresh") || numbers.O("platforms").Any(k=>k.Value.Obj().N("hours")>store.Knobs.O("data").N("fresh_hours"))) return [];
-        return Data.Array(BatchPages.Guidance(found).Where(k=>k.Entry.S("strength") is "strong" or "fair")
-            .Where(k=>k.Entry.A("platforms").Select(Data.Obj).Where(p=>p.S("grade") is "clear" or "likely")
-                .All(p=>(p.N("yes_median")>p.N("no_median"))==(k.Entry.S("side")=="yes")))
+        var current=BatchLearn.ForPlanning(found,new BatchFresh(store).Current(numbers));
+        return Data.Array(BatchPages.Guidance(current)
             .Take(3).Select(k=>new {key=k.Key,change=k.Entry.S("if_"+k.Entry.S("side")),measure=k.Entry.S("measure"),
+                platforms=k.Entry.A("platforms").Select(Data.Obj).Where(p=>p.S("grade") is "clear" or "likely").Select(p=>p.S("platform")),
                 confidence=k.Entry.S("strength"),evidence=BatchPages.Evidence(k.Entry),review=store.Now.AddDays(14).ToString("yyyy-MM-dd"),
                 reverse="Withdraw if the effect reverses, the platforms disagree or the evidence ages out."}));
     }
 
-    public void Snapshot(JsonObject batch)
+    public void Snapshot(JsonObject batch,JsonObject? found=null,Dictionary<int,JsonObject>? saved=null)
     {
         string name=batch.S("name");
-        batch["initial_bytes"]=BatchOperations.Bytes(store.Context,BatchPlans.Parse(name));
-        var found=store.Load(plans.Home(name,BatchLearn.Findings)).Obj();
+        found??=store.Load(plans.Home(name,BatchLearn.Findings)).Obj();
         batch["lessons"]=Lessons(found,batch.O("numbers"));
-        batch["ideas"]=Sources(Path.Combine(store.Context.Home,"guides"),Path.Combine(store.Root,"..","instagram_ideas"));
+        var previousBatches=plans.Everything().Where(b=>b.S("name")!=name).ToArray();
+        batch["ideas"]=new BatchIdeas(store).Sample(previousBatches,saved ?? new BatchRecords(store).Everything());
+        if (batch.S("contract")!=BatchTen.Contract) return;
+        batch["initial_bytes"]=BatchOperations.Bytes(store.Context,BatchPlans.Parse(name));
         var pages=new JsonObject();
         foreach (string file in new[]{BatchPages.Brief,BatchPages.Learnings}) pages[file]=Fingerprint(store.PathAt(file));
         batch["sources"]=pages;
         batch["baseline"]=Fingerprint(store.Context.PathTo("benchmarks","AUDIT-57-66.md"));
-        foreach (var previous in plans.Everything().Where(b=>b.S("contract")==BatchTen.Contract && b.S("state")=="finished"))
+        foreach (var previous in previousBatches.Where(b=>b.S("contract")==BatchTen.Contract && b.S("state")=="finished"))
             Update(previous);
     }
 

@@ -150,7 +150,7 @@ public sealed partial class BatchPages(BatchStore store)
         return line=="" ? "no analytics yet" : line;
     }
 
-    public string Report(JsonObject found,Dictionary<int,JsonObject> saved)
+    public string Report(JsonObject found,Dictionary<int,JsonObject> saved,string freshness="")
     {
         var live=found.O("questions").Where(q=>!q.Value.Obj().B("retired")).ToArray();
         var order=BatchLearn.Strengths.Keys.ToList();
@@ -159,6 +159,7 @@ public sealed partial class BatchPages(BatchStore store)
         string span=numbers.Length>0 ? $"Parts {numbers.Min()} to {numbers.Max()}" : "none yet";
         List<string> lines=["# What we have learned","",
             FormattableString.Invariant($"Worked out by the program on {When(found.S("checked")):MMMM d, yyyy} from {numbers.Length} posted films ({span}). {Capital(CaptureLine(found))}."),
+            "","This report includes all saved history. The daily brief weighs only current platforms. "+freshness,
             "","These are patterns, not proof. A film can do well for reasons nobody wrote down. "+
             $"Nothing here changes a creative rule. {Writing} and the owner decide.","",
             "The program compares films that went up on the same day, at about the same age, and counts how often each side wins. "+

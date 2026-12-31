@@ -56,3 +56,10 @@ Feature: Learn from finished films and make a batch for the owner to review
     Given an empty film in a project belonging to the workspace owner
     When one production command writes, plans and makes the film
     Then the planner and filmmaker each receive a folder and draft owned by the workspace owner
+
+  @BATCH09 @tested
+  Scenario: Turn a saved joke into an original story alongside the owner's idea
+    Given a personal idea and a private caption paired with a comic reversal
+    When the producer assigns each idea to a different writer
+    Then each writer sees only the selected inspiration
+    And the next plan leaves both ideas out without changing the owner's notes

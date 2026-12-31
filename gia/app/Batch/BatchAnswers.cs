@@ -24,7 +24,7 @@ public sealed class BatchAnswers(BatchStore store)
         yield return now.S("text");
         foreach (var gap in gaps) yield return gap;
         foreach (var (site,why) in fresh.LastAttempt()) yield return $"The last collection got nothing new from {Label(site)}: {why}.";
-        if (!now.B("fresh"))
+        if (fresh.Current(now).Count==0)
         {
             yield return $"TO DO: newer numbers. Tell the owner: \"{Request}\"";
             yield return $"       Then run, up to three times: gia batch refresh --wait {store.Knobs.O("data").N("wait_minutes")}";
@@ -43,7 +43,8 @@ public sealed class BatchAnswers(BatchStore store)
         var data=BatchResults.Load(store,remember:true);
         var (found,saved)=learn.Update(data);
         var now=fresh.State(data.Captures);
-        new BatchPages(store).Publish(found,saved,now.S("text"));
+        new BatchPages(store).Publish(found,saved,now);
+        new BatchIdeas(store).Index();
         List<string> lines=[];
         if (report.New.Count+report.Changed.Count>0)
             lines.Add($"Measured {BatchFresh.Parts(report.New.Concat(report.Changed).Order())}.");
@@ -68,7 +69,7 @@ public sealed class BatchAnswers(BatchStore store)
         if (store.Load(BatchLinks.FileName) is JsonObject links) target.Save(BatchLinks.FileName,links);
         var data=BatchResults.Load(target,asOf);
         var (found,saved)=new BatchLearn(target).Update(data);
-        new BatchPages(target).Publish(found,saved,new BatchFresh(target).State(data.Captures).S("text"));
+        new BatchPages(target).Publish(found,saved,new BatchFresh(target).State(data.Captures));
         return [FormattableString.Invariant($"With what was known on {asOf:MMMM d 'at' HH:mm}: {found.A("films").Count} films compared."),
             "  "+target.PathAt(Learnings),"  "+target.PathAt(Brief)];
     }

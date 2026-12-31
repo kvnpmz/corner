@@ -59,7 +59,7 @@ internal sealed partial class BatchWorld
         new BatchRecords(place).Refresh();
         var data=BatchResults.Load(place);
         var (found,saved)=new BatchLearn(place).Update(data);
-        string page=new BatchPages(place).Publish(found,saved,new BatchFresh(place).State(data.Captures).S("text"));
+        string page=new BatchPages(place).Publish(found,saved,new BatchFresh(place).State(data.Captures));
         return (data,found,saved,page);
     }
 

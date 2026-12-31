@@ -11,7 +11,7 @@ public sealed partial class BatchPlans(BatchStore store)
 {
     public const string Plan="plan.toml",State="batch.json",Owner="owner";
     public static readonly string[] LaneNames=["proven","variation","experiment"];
-    public static readonly string[] Fields=["lane","builds_on","family","place","direction","wish","test","side","why"];
+    public static readonly string[] Fields=["lane","builds_on","family","place","direction","wish","test","side","why","idea"];
     static readonly string[] Shared=["MASTER","Story","WRITING","PLAN_NEXT","Brief","Prompts","FILMMAKING","CONTRACT","DIRECTING","WRITE_ALONE","PLAN_ALONE"];
     readonly BatchServices services=new(store);
     readonly BatchRecords records=new(store);
@@ -149,7 +149,7 @@ public sealed partial class BatchPlans(BatchStore store)
             string mine=starts[n]!="free" ? Owner : lanes[next++];
             lines.AddRange([$"[part{n}]",$"lane = \"{mine}\""]);
             if (mine!=Owner)
-                lines.AddRange(["builds_on = []","family = \"\"","place = \"\"","direction = \"\"","wish = \"\"","test = \"\"","side = \"\""]);
+                lines.AddRange(["builds_on = []","family = \"\"","place = \"\"","direction = \"\"","idea = \"\"","wish = \"\"","test = \"\"","side = \"\""]);
             if (ten && mine!=Owner) lines.AddRange(["opening = \"\"","payoff = \"\""]);
             lines.AddRange(["why = \"\"",""]);
         }
@@ -169,7 +169,7 @@ public sealed partial class BatchPlans(BatchStore store)
         var (found,saved)=new BatchLearn(store).Update(data);
         var now=fresh.State(data.Captures);
         var others=saved.Where(k=>!parts.Contains(k.Key)).ToDictionary();
-        string text=new BatchPages(store).Publish(found,others,now.S("text"));
+        string text=new BatchPages(store).Publish(found,others,now);
         int count=start.Values.Count(kind=>kind=="free");
         var chosen=!string.IsNullOrEmpty(wanted) ? GivenLanes(wanted,count) : Lanes(freeze!=null && count==10 ? [] : others,count,store.Knobs.O("mix"));
         string empty=Template(parts,start,chosen,freeze!=null);
@@ -184,6 +184,7 @@ public sealed partial class BatchPlans(BatchStore store)
             empty_plan=Files.Digest(empty),episodes=parts.ToDictionary(n=>n,n=>new {start=start[n]})
         });
         freeze?.Invoke(batch);
+        new BatchLedger(store).Snapshot(batch,found,others);
         Save(batch);
         return (batch,new(text,now,fresh.Coverage(data.Table,saved).Concat(BatchFresh.Moved(found)).ToArray(),fresh.Undescribed(saved)));
     }
