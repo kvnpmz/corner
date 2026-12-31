@@ -1,4 +1,5 @@
 local a=require("house.audio")
+local delay=require("final").extra
 local tau=math.pi*2
 local mix={gain=-.68}
 function mix.levels(e)
@@ -30,7 +31,7 @@ function mix.design(s)
         local crack=a.air(r,#t,350,3380)*a.exp(-80*t)
         hit(thump+1.17*crack,f,level)
     end
-    noise("room",0,-47,1623/30)
+    noise("room",0,-47,s.samples/48000)
     noise("traffic",56,-38,29/30,.10)
     s.radio("music/neon_drive.wav",{at=0,start=0,["until"]=585,db=-30.2,heard="near",under=.53,pan=-.06,fade=.036})
     noise("cloth",10,-41,.58,-.24)
@@ -74,17 +75,26 @@ function mix.design(s)
     noise("knock",1278,-27,.145,.21)
     ring(1280,1391,32,-36,-.24)
     ring(1282,1900,28,-41,-.18)
+    -- Start on the first report sample of the library take, with no handling or case.
+    local pop=when("moment.pop")
+    local burst=a.slice(a.raw("marv_pistol/sync.wav"),31*1600,41*1600)
+    hit(burst*a.exp(-4*a.time(burst)),pop,-21.8,-.055)
+    noise("paper",pop+3,-39,.31,.13)
+    local land=when("moment.crown")
+    ring(land,1568,10,-29,.07)
+    ring(land,2356,17,-34,.09)
+    ring(land+5,1568,27,-38,.07)
     for i=1,58 do
         local clap=a.clock(.083)
         local strike=a.air(r,#clap,441+i*9,2543+i*37)*a.exp(-48*clap)
-        hit(strike,1285+math.floor(.677*i),-40-i*.13,.74*cos(i*1.1),(i*467)%1419)
+        hit(strike,1285+delay+math.floor(.677*i),-40-i*.13,.74*cos(i*1.1),(i*467)%1419)
     end
-    s.radio("music/neon_drive.wav",{at=1287,start=0,["until"]=1623,db=-31,heard="near",under=.52,pan=-.06,fade=.054})
-    noise("cloth",1346,-39,.54,.12)
-    noise("click",1360,-35,.1,.15)
-    noise("cloth",1523,-42,.41,.11)
-    noise("click",1600,-32,.12,.21)
-    ring(1601,1025,21,-32,.15)
-    ring(1604,1492,22,-34,.15)
+    s.radio("music/neon_drive.wav",{at=1287+delay,start=0,["until"]=1623+delay,db=-31,heard="near",under=.52,pan=-.06,fade=.054})
+    noise("cloth",1346+delay,-39,.54,.12)
+    noise("click",1360+delay,-35,.1,.15)
+    noise("cloth",1523+delay,-42,.41,.11)
+    noise("click",1600+delay,-32,.12,.21)
+    ring(1601+delay,1025,21,-32,.15)
+    ring(1604+delay,1492,22,-34,.15)
 end
 return mix

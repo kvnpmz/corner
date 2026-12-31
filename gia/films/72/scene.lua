@@ -1,4 +1,6 @@
 local a=require("acting")
+local final=require("final")
+local delay=final.extra
 local shots={}
 local function cut(id,at,people,cam,y,place)
     local visible=array{}
@@ -37,15 +39,18 @@ cut("bookmark",1151,"M","reply")
 cut("phone",1181,"M","phone")
 cut("join",1221,"TGM","front")
 cut("wrestle",1240,"TM","pin")
-cut("won",1304,"G","gus")
-cut("reclaim",1358,"M","phone",248)
-cut("never",1395,"G","close")
-cut("clock",1465,"M","marv")
-cut("next",1531,"M","read")
-return {version=1,title="The Other Arm",["end"]=1623,
+cut("salute",final.salute,"","trophy",nil,"rostrum")
+cut("award",final.award,"","winner")
+cut("won",1304+delay,"G","gus")
+cut("reclaim",1358+delay,"M","pickup",1030)
+cut("never",1395+delay,"G","close")
+cut("clock",1465+delay,"M","marv")
+cut("next",1531+delay,"M","read")
+return {version=1,title="The Other Arm",["end"]=1623+delay,
     actors=ordered{"M",{stand={.407,-.15,-68},idle="calm"},"G",{stand={-.055,-.639,4},idle="still"},"T",{stand={-.47,.077,83},idle="still"}},
     base=a.base,shots=shots,
-    moments={ring=37,crack=449,rest=1211,lock=1244,bell=1257,hit=1278,lift=1360,skip=1600},
+    moments={ring=37,crack=449,rest=1211,lock=1244,bell=1257,hit=1278,
+        pop=final.pop,crown=final.land,lift=1360+delay,skip=1600+delay},
     cameras={
         front={0,1.78,2.19,0,1.357,0,60},
         start={.18,1.58,.736,-.064,1.518,-.525,39},
@@ -61,6 +66,11 @@ return {version=1,title="The Other Arm",["end"]=1623,
         reply={-.62,1.676,.054,.32,1.577,-.087,36},
         champ={.806,1.654,.102,-.384,1.53,.087,39},
         phone={-.034,1.578,.948,.223,1.337,.276,42},
+        pickup={from={-.034,1.578,.948,.223,1.268,.276,49},
+            to={-.034,1.578,.948,.223,1.337,.276,47},at=1362+delay,over=27},
+        trophy={-.202,1.384,1.139,-.160,1.326,.553,44},
+        winner={from={-.192,1.43,.904,.18,1.354,.317,45},
+            to={-.035,1.28,.801,.257,1.244,.318,36},at=final.award,over=15},
         pin={.028,1.896,-1.117,0,1.372,-.078,50}
     },
     subtitles={

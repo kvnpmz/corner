@@ -1,3 +1,4 @@
+local delay=require("final").extra
 return {lines={
     bet={at=1,direction="Put the risk up front, then give the reason without a smile",pick=2,why="The clip and the blind comparison both separate coupe from on. Room for keys after Marv.",reads={"Marv, I bet our pink coupe on your goon arm.","Marv. I bet our pink coupe on your goon arm.","Marv, I bet our pink coop on your goon arm."}},
     charity={at=118,direction="Very mild correction, let charity carry it",pick=2,why="Clear name then a level correction with the stress on match.",reads={"Gus, this is a charity arm wrestling match.","Gus. This is a charity arm wrestling match.","Gus, this is a charity arm wrestling match."}},
@@ -15,9 +16,9 @@ return {lines={
     minute={at=1015,direction="A courteous acknowledgment",pick=0,why="The softer him sounds like an aside to his partner.",reads={"That's nice of him.","That's nice of him."}},
     scroll={at=1051,direction="Ask his partner for this one courtesy",pick=0,why="A contained complaint after a short pause on the name.",reads={"Marv, would you put your damn phone down?","Marv. Would you put your damn phone down?"}},
     save={at=1155,direction="Routine explanation",pick=0,why="Even throughout, with a clean end on place before the action.",reads={"I'm saving my place.","I'm saving my place."}},
-    pin={at=1307,direction="Check exactly what he saw",pick=3,why="The past tense comes through and the low question gives left hand the weight.",reads={"You just pinned the champ with your left hand.","You just pinned the champ, with your left hand.","You just pinned... the champ with your left hand.","You just pinned the champ with your left hand?"}},
-    never={at=1400,direction="None of the evidence fits",pick=0,why="Goon has a longer vowel and the question trails off.",reads={"You don't even goon with that one.","You don't even goon with that one."}},
-    done={at=1468,direction="State the working hours of the right hand",pick=1,why="A small division after clocks out, then down onto done.",reads={"My right clocks out when the video's done.","My right clocks out, when the video's done.","My right clocks out when the video's done."}},
-    next={at=1531,direction="Let next one land in a low register, no sales pitch",pick=2,why="Lowest finish of the three and a distinct last syllable for the rhyme.",reads={"My left holds the phone while I find the next one.","My left holds the phone, while I find the next one.","My left holds the phone while I find the next one."}},
+    pin={at=1307+delay,direction="Check exactly what he saw",pick=3,why="The past tense comes through and the low question gives left hand the weight.",reads={"You just pinned the champ with your left hand.","You just pinned the champ, with your left hand.","You just pinned... the champ with your left hand.","You just pinned the champ with your left hand?"}},
+    never={at=1400+delay,direction="None of the evidence fits",pick=0,why="Goon has a longer vowel and the question trails off.",reads={"You don't even goon with that one.","You don't even goon with that one."}},
+    done={at=1468+delay,direction="State the working hours of the right hand",pick=1,why="A small division after clocks out, then down onto done.",reads={"My right clocks out when the video's done.","My right clocks out, when the video's done.","My right clocks out when the video's done."}},
+    next={at=1531+delay,direction="Let next one land in a low register, no sales pitch",pick=2,why="Lowest finish of the three and a distinct last syllable for the rhyme.",reads={"My left holds the phone while I find the next one.","My left holds the phone, while I find the next one.","My left holds the phone while I find the next one."}},
 }}
 

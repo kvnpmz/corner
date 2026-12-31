@@ -31,6 +31,7 @@ local function crest()
 end
 function paper.maps()
     return {seal=d.sign("1",206,206,"ab5b27","ffeb7f",nil,true):grain(5),
+        first=d.sign("1",206,206,"9c2630","ffef98",nil,true):grain(5),
         benefit=crest(),bank=money(),
         finals=d.sign("FINALS",706,190,night,cream,gold,true):grain(4),
         lotion=d.sign("LOTION",640,338,"fff2c7","1b5048","ba813f",true):grain(3)}

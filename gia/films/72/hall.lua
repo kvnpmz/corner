@@ -10,6 +10,22 @@ local function sconce(m,x)
         m:tube({{x+j*.104,1.805,.274},{x+j*.079,2.06,.249}},.009,"a65c2a","metal",7)
     end
 end
+-- A separate, velvet-backed awards stand outside the wrestling table.
+function h.rostrum(m)
+    m:box({-.148,1.324,-.033},{1.06,1.04,.056},"174452","plaster",1.6,61)
+    for _,s in ipairs{-1,1} do
+        m:box({-.148+.213*s,1.32,0},{.012,1.1,.012},gold,"metal")
+        for j=0,4 do
+            local x=-.148+(.268+j*.042)*s
+            local z=.03+.022*sin(j*2)
+            m:tube({{x,1,z},{x,1.33,z+.016},{x,1.9,z}},.044,
+                j%2==0 and "832034" or "b83440","cloth",10)
+        end
+    end
+    m:box({-.148,1.056,.48},{.75,.097,.42},wood,"elm",2)
+    m:box({-.148,1.108,.48},{.754,.008,.42},"164345","cloth",3)
+    m:box({-.148,1.095,.48},{.759,.008,.43},gold,"metal")
+end
 local function bunting(m,y,z)
     local cord={}
     for i=-10,10 do

@@ -1,4 +1,5 @@
 local d=require("house.drawing")
+local final=require("final")
 local a={}
 local function facing(f,path)
     local y,p,x,v,r,b,l=keys(f,path)
@@ -64,9 +65,10 @@ local function champ(f)
 end
 local parts={G=gus,M=marv,T=champ}
 function a.base(k,f)
-    return parts[k](f)
+    return parts[k](final.original(f))
 end
 function a.phone(f)
+    f=final.original(f)
     local up=ease(f,601,659)
     local down=ease(f,1184,1211)-ease(f,1360,1390)
     local lift=ease(f,1520,1549)
@@ -119,6 +121,7 @@ function a.lock(f,s)
 end
 local function phoneHand(f)
     local o,b=a.phone(f)
+    f=final.original(f)
     local t=ease(f,1184,1209)-ease(f,1361,1390)
     local grip=d.touching("L",o+b*vec(-.018,-.012+.008*t,.013),vec(.96-.15*t,-.57-.47*t,.77+.14*t),b*vec(-1,.043-.34*t,.21+.14*t),b*vec(.08,.1,-1),"hold","fingers")
     local slip=ease(f,1211,1218)-ease(f,1340,1360)
@@ -141,7 +144,7 @@ function a.pose(k,f)
     wrestle.thumb=vec(14,37,24)
     wrestle.oppose=39
     local free=k=="M" and phoneHand(f) or contender(f)
-    local clasp=k=="M" and ease(f,1217,1244)-ease(f,1303,1341) or ease(f,1224,1244)
+    local clasp=k=="M" and ease(f,1217,1244)-ease(final.original(f),1303,1341) or ease(f,1224,1244)
     local l=d.blend(free,{clasp,wrestle})
     l.wrist=l.wrist+vec(.013,.111,0)*sin(clasp*math.pi)
     local right=s==1 and brace(s) or d.hang(p,-1)

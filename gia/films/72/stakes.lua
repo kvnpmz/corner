@@ -1,5 +1,7 @@
 local a=require("acting")
 local d=require("house.drawing")
+local final=require("final")
+local victory=require("victory")
 local s={}
 local gilt="e7ae48"
 local function keys(m)
@@ -48,8 +50,14 @@ function s.move(m,f)
     local o,r=a.key(f)
     m:at(o,r,keys)
     local pos,ang=a.phone(f)
-    for _,k in ipairs(d.shot(f).visible) do
-        if k=="M" then m:at(pos,ang,s.phone) end
+    local shot=d.shot(f)
+    local show=shot.id=="award"
+    for _,k in ipairs(shot.visible) do
+        if k=="M" then show=true end
+    end
+    if show then m:at(pos,ang,s.phone) end
+    if f>=final.salute and (show or shot.id=="salute") then
+        victory.show(m,f,shot.id)
     end
     if f>618 and f<907 then
         for _,side in ipairs{-1,1} do

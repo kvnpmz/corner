@@ -1,11 +1,17 @@
 uniform float club;
 uniform float bounce;
+uniform float flare;
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id==60) {
         c=c*vec3(1.23,1.07,.82)+vec3(.1,.041,.01);
         return -1;
     }
     int mat=stagePaint(id,c,n,v,loc);
+    if(id==62) c=c*vec3(1.17,1.12,.94)+vec3(.15,.076,.008);
+    if(flare>0.) {
+        vec3 delta=pos-vec3(-.131,1.413,.535);
+        c+=flare*vec3(1.,.56,.14)*.0028/(.002+dot(delta,delta));
+    }
     if(club>.5 && cabin==0) {
         float side=max(abs(pos.x)-2.23,abs(pos.z)-1.75);
         if(id==61) {

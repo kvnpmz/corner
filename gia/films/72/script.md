@@ -24,6 +24,8 @@ The champ picks left, but while Gus tries to buy back the car, Marv puts down hi
 
 Marv lowers the phone. The bell rings. One short pull and the champ hits the pad.
 
+Alone on its trophy stand, the victory pistol pops once into empty air. Gold confetti and a little crown fly up. The crown lands on the unattended phone. A beat for the winner. Marv collects it on “left hand.”
+
 **G / pin** You just pinned the champ with your left hand.
 **G / never** You don't even goon with that one.
 **M / done** My right clocks out when the video's done.
