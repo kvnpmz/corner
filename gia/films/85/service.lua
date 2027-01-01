@@ -103,10 +103,10 @@ function b.pose(k,f)
     elseif k=="G" then
         if f>=when("shot.washed.start") and f<when("shot.towels.start") then
             local a=ease(f,"line.wash.start+20","line.wash.start+74")
-            return d.repose(p,{R=d.spec({.465-.141*a,1.14+.274*a+.072*ease(f,"line.wash.end-11","moment.puff+3"),.342},{-.45,-1,-.55},{-.82,.015,.68},{-.83,0,-1},"hold")})
+            return d.repose(p,{R=d.spec({.465-.141*a,1.14+.187*a+.159*ease(f,"line.wash.end-9","moment.puff+5"),.342},{-.45,-1,-.55},{-.82,.015,.68},{-.83,0,-1},"hold")})
         elseif f>=when("shot.inspection.start") and f<when("shot.riddle.start") then
             local a=ease(f,"line.back.start+7","line.back.start+76")
-            return d.repose(p,{R=d.spec({.295-.114*a,1.04+.23*a,.32-.182*a},{-.3,-1,-.26},{-.63,.14,.78},{-.9,0,-.69},"hold")})
+            return d.repose(p,{R=d.spec({.329-.115*a,1.04+.256*a,.335-.161*a},{-.3,-1,-.26},{-.63,.14,.78},{-.9,0,-.69},"hold")})
         elseif f>=when("shot.taxi.start") and f<when("shot.decision.start") then
             return d.repose(p,{R=b.hand(k,f)})
         end

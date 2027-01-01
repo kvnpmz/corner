@@ -28,7 +28,7 @@ void main(){
         float glint=smoothstep(.131,.138,abs(a))*(1.-smoothstep(.154,.19,abs(a)));
         result=result*vec3(.893,.968,1.02)+vec3(.023,.048,.064)+glint*vec3(.097,.126,.141);
     }
-    result+=vec3(.78,.48,.172)*flare/(1.+length(pos-vec3(-.243,1.88,-.09))*2.);
+    result+=vec3(.92,.58,.218)*flare*exp(-4.55*length(pos-vec3(-.281,1.836,-.093)));
     result+=glow*vec3(.075,.045,.014)*edge;
 }
 #define main scenePainted

@@ -67,7 +67,7 @@ end
 
 --- Dark oak bays, oyster tile, lather mugs, stacked linen and cut glass on the back bar.
 function shop.room(m)
-    box(m,0,1.7,-1.22,8,3.6,.18,"296061","plaster")
+    box(m,0,2.7,-1.22,11,5.6,.18,"296061","plaster")
     box(m,0,0,.14,8,.018,5,"bda685","plaster")
     for i=-10,10 do for j=-3,5 do
         if (i+j)%2==1 then box(m,i*.323,.009,j*.323,.319,.004,.319,"38464a","grain") end
@@ -127,7 +127,7 @@ function shop.room(m)
             m:tube({{x+.217,1.18,-.814},{x+.261,1.29,-.823}},{.036,.06},"dea660","grain")
         end
     end
-    for _,x in ipairs{-3.68,3.68} do box(m,x,1.65,.22,.18,3.4,3.26,"345355","plaster") end
+    for _,x in ipairs{-3.68,3.68} do box(m,x,2.45,.22,.18,5.4,3.26,"345355","plaster") end
 end
 
 --- The mirror insert is seen along the wall glass's return sightline, with a brass bevel in front.
