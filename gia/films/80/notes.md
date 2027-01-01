@@ -7,3 +7,49 @@ Rule 13 • music • 1377 • I compared the radio with the owner's Neon Drive 
 Rule 13 • gunshot • 1048 • I saw the flash at full size and heard the studio pistol crack in sync. Marv avoids a walk by shooting a button down an empty lane. Out comes confetti and a passing grade. Nobody is downrange or hurt.
 
 The fresh viewer saw two rough spots. At 1027 Marv's free hand is halfway to the grip and lines up with the pedestal. At 1450, 1475, 1499 and 1524 his belt vanishes into the shoulder. I checked all five at full size. I kept this cut under out/kept/range02 and tried a higher belt anchor and an earlier reach for the grip.
+
+## Candidate 0eb68f594a3ad5dabede7dce0f9e6e7df84fa36523e4765d8f47867f02bdc387
+
+First cut for the owner. I kept the script and all 23 lines through both renders. Marv gets Gus to admit he does all the work, right down to signing for him. I chose to give Gus the win in the range and lose him half the car.
+
+### What I saw and heard
+
+I stepped through all 1,587 frames in order with the corresponding sections of the mono mix. I listened again across the cuts, inspected both sides of all 31 joins and opened the key gestures, fastest motion and ending at full size.
+
+The rope and CLOSED sign are legible before Gus speaks. Marv lifts the pump on “to goon?” At 5.53 seconds the clock backs up the noon deadline. Gus looks down after “Marv,” then gives him the rule. Gus's finger lands on the M of the signature at frame 528, leaving the empty boxes in view. Marv looks up and compliments the forgery.
+
+I heard “Use silencers” at 6.8 seconds. The two s sounds run together. The continuous local transcription gave “You silencers.” I compared the takes, replayed the mix and checked 6.60 to 8.10 seconds in isolation. The isolated transcript and the listening service both heard “Use silencers.” I kept the lower reading.
+
+Gus takes half a second after “red button” for us to see it. The cut back down the empty lane gives “long walk” its scale. The click, crack, whirr and bell have space before “Bullseye.” The 0.68 second pause there gives Gus time to look back at Marv. I heard both “ride” and “side” above the radio. After the last syllable the second blind springs up and Gus turns to it. No more speech.
+
+Rule 13 • coupe • 1377 • The painted pink coupe fills the courtyard view with Gus at the wheel and Marv in the passenger seat.
+Rule 13 • music • 1377 • I matched the clipped chords and bass of the owner's Neon Drive to the radio by ear. It comes up on the cut outside and stays under the last exchange.
+Rule 13 • gunshot • 1048 • I saw the muzzle flash at full size and heard the studio pistol crack in sync. Its peak falls in that same frame at 34.935 seconds. Marv shoots the door button to save himself a walk. The lane is empty, Gus is behind the firing line and nobody is hurt. The button tumbles away in confetti, revealing a bullseye and a passing grade.
+
+### Revisions and limits
+
+The early clipboard cut jumped. Moving the close view to frame 517 let the board settle before the finger entered. The view down the pistol now keeps the flash and the red button together. In the coupe I left the fixed glass out of the camera's way so the eyes keep their colour.
+
+Against the previous candidate, Marv's far hand now reaches the grip earlier at 1027 and his seat belt stays continuous over his shoulder through the rhyme. I kept the earlier workprints and first candidate. The sound is identical. The checks passed and the fresh viewer found nothing broken. I checked all ten wrist frames it singled out, from 86 to 1358. The cuff makes an angular corner against the bottle hand. The wrist stays joined and the grip holds. I kept the low poly edge.
+
+This was a frame by frame review with sound in sections. I could not test real time phone playback or stereo separation. The delivery and the laugh are for the owner to judge.
+
+### Scenarios covered by checks.lua
+
+```gherkin
+Feature: Passenger Side
+  Scenario: Gus proves who signed
+    Given Gus raises Marv's time sheet
+    When he points to the signature
+    Then his finger meets the M before Marv answers
+
+  Scenario: The agency gets its first useful act
+    Given only Marv is in the firing shot
+    When he hits the button down the empty lane
+    Then the cover rises after the flash and exposes the test
+
+  Scenario: The rule follows the agents to the car
+    Given Gus has the wheel and Marv occupies the other seat
+    When Marv finishes his rhyme
+    Then only the passenger gets privacy
+```

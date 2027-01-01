@@ -37,7 +37,7 @@ Marv draws and fires straight down the empty lane. The red button pops through i
 Marv collects his lotion.
 
 **M / outside** I'll go goon in the car.
-**G / car** We work in that car.
+**G / car** We work in this car.
 
 At the coupe. Gus is on the driver's side. Marv is already settled in his seat.
 

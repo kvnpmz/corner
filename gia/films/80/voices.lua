@@ -19,7 +19,7 @@ return {lines={
     caught={gap=13,direction="Register the defeat and concede it",reads={"That's work.","That's work."},pick=0,why="The full stop is clear, with quiet recognition in work."},
     welcome={gap=10,direction="A routine induction",reads={"Welcome to the agency.","Welcome to the agency."},pick=1,why="Low and formal. Agency comes out whole."},
     outside={gap=20,direction="Go to the next available spot",reads={"I'll go goon in the car.","I'll go goon, in the car.","I'll go goon in the car."},pick=1,why="The second go has a full nasal consonant before in the car."},
-    car={gap=19,direction="Same rule in the field",reads={"We work in that car.","We work in that car."},pick=0,why="The stress on work challenges the location at once."},
-    ride={gap=10,direction="One simple distinction",reads={"You drive. I ride.","You drive, I ride.","You drive. I ride.","You drive, I ride."},pick=2,why="The pause lets us see the driver before he gives his own job."},
+    car={gap=19,direction="Same rule in the field",reads={"We work in this car.","We work in this car."},pick=1,why="The stress on work challenges the location at once."},
+    ride={gap=11,direction="One simple distinction",reads={"You drive. I ride.","You drive, I ride.","You drive. I ride.","You drive, I ride."},pick=2,why="The pause lets us see the driver before he gives his own job."},
     side={gap=8,direction="No change of tone for the conclusion",reads={"I goon on the passenger side.","I goon on the passenger side.","I goon, on the passenger side.","I goon. On the passenger side.","I goon... on the passenger side."},pick=2,why="A low single thought with a distinct oo and n before on. Side answers ride without an extra stop."},
 }}
