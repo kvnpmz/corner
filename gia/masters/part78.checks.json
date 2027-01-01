@@ -1,0 +1,317 @@
+{
+  "episode": 78,
+  "approval": {
+    "episode": 78,
+    "approved_sha256": "88d165cd0111ab2f6e6be70127c9cae31bfe133ea571eb263034294245c02cec",
+    "candidate_sha256": "88d165cd0111ab2f6e6be70127c9cae31bfe133ea571eb263034294245c02cec",
+    "candidate_sidecar_sha256": "a6d0b75291ce6732a8e827604e340a179731002fb851b891b6f2d506776667b6",
+    "commit": "0749182f9b2c70dc26c108a3b5ce742e6aae0cc6"
+  },
+  "verified": {
+    "master_sha256": "88d165cd0111ab2f6e6be70127c9cae31bfe133ea571eb263034294245c02cec",
+    "checks": 11,
+    "status": "ok",
+    "at": "2027-01-01T22:09:40.3948019Z"
+  },
+  "checks": {
+    "shots": 30,
+    "voices": 20,
+    "cast": {
+      "G": "javert",
+      "M": "marv"
+    },
+    "onscreen_curves": [
+      "M",
+      "G",
+      "E"
+    ],
+    "camera_frames": 1608,
+    "silent_shots": [
+      "count",
+      "starter",
+      "power",
+      "roll",
+      "halt",
+      "pinch",
+      "single"
+    ],
+    "no_dialogue_ranges": [
+      [
+        0,
+        1
+      ],
+      [
+        84,
+        90
+      ],
+      [
+        126,
+        130
+      ],
+      [
+        235,
+        241
+      ],
+      [
+        300,
+        309
+      ],
+      [
+        389,
+        395
+      ],
+      [
+        456,
+        480
+      ],
+      [
+        526,
+        534
+      ],
+      [
+        578,
+        589
+      ],
+      [
+        652,
+        659
+      ],
+      [
+        700,
+        707
+      ],
+      [
+        757,
+        766
+      ],
+      [
+        812,
+        829
+      ],
+      [
+        857,
+        1123
+      ],
+      [
+        1251,
+        1257
+      ],
+      [
+        1286,
+        1298
+      ],
+      [
+        1360,
+        1366
+      ],
+      [
+        1384,
+        1391
+      ],
+      [
+        1419,
+        1437
+      ],
+      [
+        1483,
+        1493
+      ],
+      [
+        1541,
+        1608
+      ]
+    ],
+    "overlaps": [],
+    "offscreen_lines": [
+      "closed",
+      "driver",
+      "steady",
+      "sweat",
+      "train",
+      "freight"
+    ],
+    "across_cuts": [
+      "closed",
+      "cost",
+      "driver",
+      "sweat",
+      "train",
+      "freight"
+    ],
+    "min_median_max_gap_seconds": [
+      0.16333,
+      0.27,
+      8.87
+    ],
+    "file": "masters/part78.mp4",
+    "sha256": "88d165cd0111ab2f6e6be70127c9cae31bfe133ea571eb263034294245c02cec",
+    "bytes": 14569768,
+    "faststart": true,
+    "frames": 1608,
+    "duration_seconds": 53.6,
+    "track_seconds": {
+      "video": 53.6,
+      "audio": 53.6,
+      "file": 53.6
+    },
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0,
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 263480,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.6,
+    "true_peak_dBTP": -2.1,
+    "mix_samples_per_channel": 2572800,
+    "decoded_samples_including_padding": 2573312,
+    "sync_windows": [
+      {
+        "start_sample": 279424,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.999983142503654
+      },
+      {
+        "start_sample": 857941,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9995507962909687
+      },
+      {
+        "start_sample": 1868458,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999900174440076
+      }
+    ],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "noncut_extrema_frame_value": {
+      "mean": [
+        [
+          1055,
+          61.732829861111114
+        ],
+        [
+          1123,
+          149.9865585425461
+        ]
+      ],
+      "contrast": [
+        [
+          462,
+          32.85442606305475
+        ],
+        [
+          1540,
+          60.92425513496977
+        ]
+      ],
+      "motion": [
+        [
+          1118,
+          0
+        ],
+        [
+          1561,
+          10.699253472222223
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0
+        ],
+        [
+          694,
+          0.01023042174391679
+        ]
+      ],
+      "near_white": [
+        [
+          85,
+          0
+        ],
+        [
+          763,
+          0.019973145350788854
+        ]
+      ]
+    },
+    "min_std_any_frame": 32.84977881520095,
+    "darkest": 1055,
+    "brightest": 1123,
+    "suspect_exposure": [],
+    "large_changes": [],
+    "intentional_holds": [
+      {
+        "start": 1200,
+        "end": 1253,
+        "why": "Hold on the evidence while Gus counts the drop.",
+        "shot": "travel"
+      }
+    ],
+    "duplicate_frames": [
+      1118,
+      1119,
+      1120,
+      1214,
+      1230,
+      1234,
+      1235,
+      1238,
+      1239,
+      1242,
+      1243,
+      1246,
+      1247,
+      1249,
+      1250,
+      1251,
+      1252
+    ],
+    "unexpected_duplicates": [],
+    "zero_motion_noncut_frames": 23,
+    "still_ranges": [
+      [
+        1104,
+        1121
+      ],
+      [
+        1200,
+        1253
+      ],
+      [
+        1536,
+        1546
+      ]
+    ],
+    "undeclared_stills": [],
+    "near_freeze_ranges": [],
+    "status": "pass",
+    "failures": [],
+    "verification_seconds": 19.02
+  },
+  "render": {
+    "movie": "88d165cd0111ab2f6e6be70127c9cae31bfe133ea571eb263034294245c02cec",
+    "frames": 1608,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "contract": {
+    "schema": 1,
+    "episode": 78,
+    "contract": "gia-directed-v1",
+    "style": "style-1",
+    "definition_sha256": "649a661be951bea02eab8194cb57fb11074ba551882074076ad7bd0cb08000e3",
+    "templates_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "manifest_sha256": "f9518cbb23b961e45cd0c68bbd108e5fdb09ec624a23b04eb23503734a961d82"
+}
