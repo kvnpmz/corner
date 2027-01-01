@@ -72,7 +72,7 @@ local scene={
         {"matter","M","blink",266},
         {"easy","G","feel",277,{mood="neutral",strength=.6}},
         {"alibi","G","turn",311,{values={roll=-3,pitch=-1},rise=14,fall=17}},
-        {"record","M","hand",357,{side="R",to="M.ear.R",grip="touch",rise=23,["until"]=386,fall=26}},
+        {"record","M","hand",338,{side="R",to="M.ear.R",grip="touch",rise=34,["until"]=392,fall=31}},
         {"number","M","nod",376,{strength=.35}},
         {"speechless","G","almost",397,{fall=11}},
         {"stops","G","feel",414,{mood="doubt",strength=.39}},

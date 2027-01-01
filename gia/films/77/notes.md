@@ -1,0 +1,3 @@
+## Candidate d4d396391e3f72117dd2ee185f4a4d9dedd77ad3d56d108c25c752a8eaf443ae
+
+I reviewed the complete 52.23 s first candidate with decoded frame sequences, the soundtrack and full size cuts. The studio viewer found no broken poses in its sample. On closer inspection from a second angle the cuff cut across the returning fingers near 395. The taking angle cropped most of the wrist, but the same awkward bend showed at the edge on the way up near 348. I kept this cut in out/work/cutA. The next cut starts the reach while Gus offers his alibi, meets the earpiece as Marv begins his badge line and leaves the release until the reply. I moved the cloth and click with his hand.
