@@ -83,10 +83,10 @@ local function bake(m)
     m:ball({.006,.058,.011},.006,"ff8271","grain")
 end
 function H.phone(f)
-    local u=ease(f,1166,1198)-.19*ease(f,1326,1353)-.27*ease(f,1453,1483)-.46*ease(f,1581,1615)
+    local u=ease(f,1166,1198)-.19*ease(f,1326,1353)-.27*ease(f,1453,1483)-.54*ease(f,1496,1523)
     local a=sin(pi*u)
-    local o=mix(vec(-.561,.979,.214),vec(-.285,1.444,.538),u)+vec(.013,.021,.08)*a
-    return o,ry(165+26*u)*rx(-56+27*u)*rz(-14+17*u)
+    local o=mix(vec(-.501,1.003,.254),vec(-.285,1.444,.538),u)+vec(.013,.021,.08)*a
+    return o,ry(166+25*u)*rx(-45+16*u)*rz(-7+10*u)
 end
 function H.case(m)
     m:box(O,{.09,.177,.014},"ad6931","metal",.25)
@@ -114,13 +114,13 @@ local function call(p,f,k)
     local arms={}
     local o,r=H.pocket(f)
     arms.L=d.touching("L",o+r*vec(.006,.03,.024),p.C*vec(.78,-1,-.26),r*vec(-.27,-.97,-.04),r*vec(-.54,.14,-1),"pinch","pinch")
-    if f>=1166 then
+    if f>=1166 and f<1524 then
         o,r=H.phone(f)
-        arms.R=d.spec(o+r*vec(-.032,-.112,-.062),vec(-.45,-1,-.3),r*vec(.52,.84,.12),r*Z,"slab")
+        arms.R=d.spec(o+r*vec(-.025,-.129,-.054),vec(-.45,-1,-.3),r*vec(.348,.922,.112),r*Z,"slab")
     end
     return d.repose(p,arms)
 end
-local pose={bakery=corner,yard=call,lot=function(p,f) return B.pose(p,f-650) end}
+local pose={bakery=corner,yard=call,curb=call,lot=function(p,f) return B.pose(p,f-650) end}
 function H.pose(k,f)
     local p=d.crew(k,f)
     local place=pose[d.shot(f).set]

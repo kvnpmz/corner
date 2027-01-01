@@ -68,7 +68,7 @@ function A.bakery(m)
             end) end
         end)
     end
-    m:hang("bread",.478,.103,{-.376,1.867,.592},false,-1)
+    
     m:at({-5,-.112,-3.96},ry(76),function() m:vehicle("van",2) end)
     m:at({5.21,-.112,-3.87},ry(82),function() m:vehicle("car",3) end)
 end
@@ -114,7 +114,7 @@ local function site(m)
             m:box({x,1.47*i,-4.657},{3,.115,.114},"825437","metal")
         end
     end
-    m:hang("works",.91,.52,{3.47,1.52,-2.635},false,-1)
+    m:hang("works",.94,.512,{-4.52,1.27,-2.635},false,-1)
     for _,x in ipairs{-4.36,3.33} do
         barricade(m,x,-1.29,2.53)
         cone(m,x-.72,-.83)

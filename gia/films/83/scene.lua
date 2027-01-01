@@ -1,5 +1,6 @@
 local H=require("business")
 local c={
+    plate={from={.014,-.104,.391,.007,.006,0,49},to={.008,-.077,.346,.004,-.014,0,47},curve="ease"},
     through={from={-.445,1.521,1.591,-.432,1.525,.174,39},to={-.42,1.582,1.479,-.417,1.537,.167,38},curve="ease"},
     partners={.197,1.67,2.81,.003,1.402,.131,51},
     risk={-.136,1.65,1.253,-.396,1.545,.065,37},
@@ -14,9 +15,9 @@ local c={
     works={1.174,1.607,1.086,-.26,1.426,.094,36},
     powder={.335,1.512,2.25,.238,1.233,.19,46},
     shell={-.179,1.61,1.826,-.044,1.372,.779,51},
-    exhibit={-.19,1.398,1.535,-.083,1.018,.836,44},
+    exhibit={from={-.19,1.52,1.535,-.083,1.204,.836,46},to={-.19,1.398,1.535,-.083,1.02,.836,44},over=16,curve="ease"},
     measure={.46,1.346,1.908,-.275,1.395,.277,37},
-    close={-.042,1.675,1.033,-.383,1.572,.033,36},
+    close={-.042,1.675,1.033,-.385,1.56,.033,39},
     closer={from={.135,1.579,1.324,-.382,1.461,.071,43},to={.191,1.631,1.059,-.362,1.541,.051,36},curve="ease"},
     soft={-.182,1.584,1.357,.364,1.504,.084,39},
     phone="lua",
@@ -24,7 +25,7 @@ local c={
     read={.041,1.667,1.137,-.328,1.557,.123,39},
     meal={.114,1.626,1.25,-.376,1.528,.054,39},
     button={-.403,1.598,1.068,.377,1.536,.041,36},
-    caught={-.027,1.424,2.654,0,1.236,.04,48}
+    caught={-.035,1.424,2.943,-.027,1.166,.04,48}
 }
 local shots={}
 local function cut(id,f,k,cam,place,h,hold)
@@ -36,7 +37,7 @@ cut("pane",60,"both","partners","bakery",1040)
 cut("progress",93,"M","reply","bakery")
 cut("risk",117,"G","risk","bakery")
 cut("clean",169,"G","stroke","bakery",1040)
-cut("snap",207,"G","glass","bakery",1040)
+cut("snap",199,"G","glass","bakery",1040)
 cut("other",286,"M","reply","bakery")
 cut("went",323,"G","through","bakery",1040)
 cut("jam",357,"M","pastry","bakery",1040)
@@ -47,14 +48,14 @@ cut("what",572,"G","gus","curb")
 cut("works",620,"M","works","lot")
 cut("flash",642,"M","powder","lot")
 cut("eject",660,nil,"shell","lot")
-cut("drop",681,nil,"exhibit","lot",1040)
+cut("drop",684,nil,"exhibit","lot",1040)
 cut("bagged",720,"G","question")
 cut("level",771,"M","measure","lot",1040)
 cut("bad",804,"M","marv")
 cut("penny",842,"G","closer")
 cut("retired",932,"G","gus")
 cut("misses",981,"M","soft")
-cut("toast",1031,"M","marv")
+cut("toast",1031,nil,"plate","breakfast",1040)
 cut("quiet",1096,"G","close")
 cut("buzz",1166,"G","ring")
 cut("proof",1229,"G","phone",nil,1040)
@@ -62,9 +63,9 @@ cut("son",1312,"G","read")
 cut("appointment",1399,"M","soft")
 cut("lasagna",1426,"G","meal")
 cut("partners",1524,"M","button")
-cut("again",1588,"both","caught")
-local scene={version=1,title="Quality Time",["end"]=1626,cameras=c,shots=shots,
-    moments={shutter=212,bang=650,brass=690,ring=1167,last=1613},
+cut("again",1599,"both","caught")
+local scene={version=1,title="Quality Time",["end"]=1636,cameras=c,shots=shots,
+    moments={shutter=205,bang=650,brass=690,ring=1167,last=1613},
     actors=ordered{"M",{stand={.41,0,-28},idle="calm"},"G",{stand={-.41,0,28},idle="still"}},
     subtitles={tail={"Marv, a detective's tracking","your goon breaks."},sunday={"Sunday.","He's making lasagna."},time={"I do the crime.","You get quality time."}},
     actions={{"aim","M","place",620,{stand={-.57,0,69}}},{"return","M","place",804,{stand={.41,0,-28}}}}}
