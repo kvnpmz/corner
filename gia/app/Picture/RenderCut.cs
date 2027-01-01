@@ -100,11 +100,12 @@ public static partial class RenderCut
         Require(JsonNode.DeepEquals(engine,Hashes(ctx)) && JsonNode.DeepEquals(source,Directed.Binding(ctx)),
             mode,$"inputs changed during rendering, run gia build {ctx.Episode} prep");
         if (keep) Require(Files.Sha(path)==prior!.S("movie"),mode,"checked video changed during reuse");
-        if (mode == "candidate") Presets.Delivery(path);
+        string preset = Presets.Preset(ctx,mode);
+        if (mode == "candidate") Presets.Delivery(path,preset);
         var report = Object(new
         {
             movie = Files.Sha(path), width, internalWidth = width, height = width*16/9,
-            direction = source.S("direction"), frames, msaa = samples, mode, preset = Presets.Preset(mode),
+            direction = source.S("direction"), frames, msaa = samples, mode, preset,
             gpu, mapTaps = taps, pictureKey = key, videoFrom = prior?.S("movie"),
             seconds = clock.Elapsed.TotalSeconds, engine, audio = Files.Sha(mix),
             subtitles = Files.Sha(Files.Inside(ctx.Out,"candidate.srt")), pipeline

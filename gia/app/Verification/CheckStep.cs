@@ -15,7 +15,7 @@ public sealed record CheckStep(Context Context,JsonObject Step,Retained Prior,bo
     internal void Rendered() => Log("PASS rendered "+Production.Candidate(Context,Movie));
     internal void Delivery()
     {
-        Presets.Delivery(Movie);
+        Presets.Delivery(Movie,Presets.Preset(Context,"candidate"));
         Log("PASS delivery encode");
     }
 

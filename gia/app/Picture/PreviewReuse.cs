@@ -29,7 +29,7 @@ public static partial class RenderCut
         Writable(ctx);
         var folder=Files.Inside(ctx.Out,"work/detail");
         string At(string suffix) => Files.Inside(folder,name+suffix);
-        string picture=Kept.Digest(new {ctx.Episode,name,first,end,visual,preset=Presets.Preset("clip")});
+        string picture=Kept.Digest(new {ctx.Episode,name,first,end,visual,preset=Presets.Preset(ctx,"clip")});
         string mix=Files.Inside(ctx.Out,"audio/mix.wav");
         double start=Telemetry.Seconds;
         var prior=PriorClip(folder,name,picture,end-first);

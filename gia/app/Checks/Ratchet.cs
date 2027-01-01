@@ -50,7 +50,7 @@ public static partial class Ratchet
             "render.json does not match the candidate");
         Need(checks.S("video") == "720x1280 30/1 H.264 High yuv420p BT.709" &&
              checks.S("audio") == "AAC-LC stereo 48000" && checks.B("faststart") && checks.S("full_decode") == "pass"
-             && render.I("msaa") == 4 && render.S("preset") == "fast",
+             && render.I("msaa") == 4 && Presets.IsDelivery(render.S("preset")),
             "format, decode, sample count or preset differs from the production rules");
         double seconds = Number(checks["duration_seconds"]);
         Need(checks["camera_frames"].Int() == frames

@@ -20,10 +20,19 @@ public static partial class Parts
         return Drawing.TryGetValue(strategy,out var path) ? path : throw Failure.Usage($"Unknown drawing path {strategy}");
     }
 
-    public static readonly IReadOnlyDictionary<string, Func<string?, bool>> Encoders = new Dictionary<string, Func<string?, bool>>
+    public sealed record Encoder(string[] Options, IReadOnlyDictionary<string,string>? Delivery);
+    public static readonly IReadOnlyDictionary<string, Encoder> Encoders = new Dictionary<string, Encoder>
     {
-        ["superfast"] = mode => mode is "turn" or "fit" or "clip" or "workprint",
-        ["fast"] = mode => mode is not ("turn" or "fit" or "clip" or "workprint")
+        ["superfast"] = new([], null),
+        ["fast"] = new(["-aq-strength", "0.6"], new Dictionary<string,string>
+        {
+            ["ref"] = "2", ["subme"] = "6", ["mixed_ref"] = "1", ["trellis"] = "1", ["rc_lookahead"] = "30"
+        }),
+        ["veryfast"] = new(["-x264-params", "subme=3:rc-lookahead=20"], new Dictionary<string,string>
+        {
+            ["ref"] = "1", ["subme"] = "3", ["mixed_ref"] = "0", ["trellis"] = "0", ["rc_lookahead"] = "20",
+            ["aq"] = "1:1.00"
+        })
     };
 
     public static readonly IReadOnlyDictionary<string, IVoice> Voices = new Dictionary<string, IVoice>
