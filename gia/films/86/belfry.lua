@@ -15,7 +15,7 @@ function b.gun(f)
 end
 function b.arm(p,f)
     local o,R=b.gun(f)
-    return d.repose(p,{L=d.spec(o+R*vec(-.134,.038,-.008),{.43,-1,-.76},R*X,R*Z,"trigger")})
+    return d.repose(p,{L=d.spec(o+R*vec(-.134,.038,-.008),{-.31,-.87,-1.1},R*X,R*Z,"trigger")})
 end
 function b.tower(m)
     m:at(b.pivot,function()

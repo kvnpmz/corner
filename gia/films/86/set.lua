@@ -46,7 +46,9 @@ end
 function set.details(k,m,p)
     if k=="M" and p.frame>=1101 then
         local car=chase.car(p.frame)
-        m:belt(p,1,car.pos,car.rot)
+        m:at(car.rot*vec(0,.026,.008),function()
+            m:belt(p,1,car.pos,car.rot)
+        end)
     end
 end
 local handlers={
