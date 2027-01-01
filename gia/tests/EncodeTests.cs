@@ -78,7 +78,9 @@ public sealed class EncodeTests : IDisposable
             return Draw(f);
         }, path, 90, 1, 21, mix, "workprint");
         Assert.Equal(Enumerable.Range(1, 20), frames);
-        Assert.Equal("15.0", Presets.Settings(path)["crf"]);
+        var settings = Presets.Settings(path);
+        Assert.Equal("15.0", settings["crf"]);
+        Assert.Equal("1:1.00", settings["aq"]);
         Assert.Throws<Failure>(() => Presets.Delivery(path));
         NoTemporaryFiles();
     }
@@ -88,7 +90,9 @@ public sealed class EncodeTests : IDisposable
     {
         string output = ctx.PathTo("pictures.mp4");
         Encode.Sample(ctx, [new byte[720 * 1280 * 3]], output);
-        Assert.Equal("6", Presets.Delivery(output)["subme"]);
+        var settings = Presets.Delivery(output);
+        Assert.Equal("6", settings["subme"]);
+        Assert.Equal("1:0.60", settings["aq"]);
         string digest = Files.Sha(output);
         Assert.Throws<Failure>(() => Encode.Sample(ctx, [Draw(0)], output));
         Assert.Equal(digest, Files.Sha(output));

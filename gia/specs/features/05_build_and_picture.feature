@@ -229,6 +229,7 @@ Feature: Produce and inspect a cut without losing previous work
     Given a passing movie whose picture inputs and burned captions are unchanged
     When the build receives a new master
     Then copying the checked video and encoding the new sound produces the bytes of a full encode
+    And the video keeps the fast preset at CRF 15 with AQ strength 0.6
     And the new movie must pass review
     But a changed renderer, subtitle, movie or missing proof requires a fresh picture
 

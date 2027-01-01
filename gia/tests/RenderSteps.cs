@@ -122,8 +122,10 @@ public sealed class RenderSteps : IDisposable
         Presets.Encode(context,Frame,full,90,0,Count,mix,"candidate");
         Assert.NotEqual(movie,Files.Sha(newMovie));
         Assert.Equal(File.ReadAllBytes(full),File.ReadAllBytes(newMovie));
-        Presets.Delivery(newMovie);
     }
+
+    [Then("the video keeps the fast preset at CRF 15 with AQ strength 0.6")]
+    public void DeliverySettings() => Assert.Equal("1:0.60",Presets.Delivery(newMovie)["aq"]);
 
     [Then("the new movie must pass review")]
     public void ReviewAgain()
