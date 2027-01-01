@@ -14,10 +14,13 @@ function b.cup(k,f)
     return vec(-.265+.261*a-.112*c,1.242-.14*a+.031*sin(pi*a)-.024*c,.988-.236*a+.13*c)
 end
 function b.hand(k,f)
-    local s=k=="M" and -1 or 1
-    local palm=b.cup(k,f)+vec(.027*s,-.076,-.006)
-    local guide=k=="M" and vec(-.65,-1,-.33) or vec(.85,-.68,.38)
-    return d.touching("L",palm,guide,vec(-.93*s,.045,.35),vec(0,1,0),"flat","palm")
+    if k=="G" then
+        local palm=b.cup(k,f)+vec(.027,-.076,-.006)
+        return d.touching("L",palm,vec(.85,-.68,.38),vec(-.93,.045,.35),vec(0,1,0),"flat","palm")
+    end
+    local u=ease(f,"line.cup.start+9","line.choke.start+18")
+    local palm=b.cup(k,f)+vec(-.009-.018*u,-.076,-.025+.019*u)
+    return d.touching("L",palm,vec(-.65,-1,-.33),vec(.32+.61*u,.045,.95-.6*u),vec(0,1,0),"flat","palm")
 end
 
 --- Folded rim and barber stripes make the paper cup traceable through the exchange.
