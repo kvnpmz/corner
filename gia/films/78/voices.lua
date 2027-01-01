@@ -1,0 +1,22 @@
+return {lines={
+ closed={pick=0,why="Both ends of closed are distinct and the question falls on break.",at=1,direction="Read back the reason for the closure",reads={"You closed the freight line for a goon break?","You closed the freight line, for a goon break?","You closed the freight line for a goon break."}},
+ clock={pick=0,why="The short version puts Gus back on the clock immediately.",gap=6,direction="Correct his timekeeping, low",reads={"I haven't started my break.","I haven't started, my break."}},
+ cost={pick=1,why="He gives one million weight and the pause after line is only half a second.",gap=4,direction="Tell him the cost per hour, quietly",reads={"Open the line. We're losing a million an hour.","Open the line, we're losing one million an hour.","Open the line. We're losing a million dollars an hour."}},
+ drop={pick=0,why="Drop and out run together in a single low thought.",gap=6,direction="A small requirement",reads={"I need the last drop out of my lotion tube.","I need the last drop, out of my lotion tube."}},
+ cramp={pick=0,why="He reaches cramped in one breath without the long break after thing.",gap=9,direction="Feel the ache come back",reads={"I squeezed that thing till my hand cramped.","I squeezed that thing, till my hand cramped."}},
+ help={pick=1,why="A gentler best followed by the matter of fact dismissal.",gap=6,direction="Let him down easy",reads={"You did your best. I called in a professional.","You did your best, I called in a professional."}},
+ driver={pick=0,why="Just a lift on engineer as he sees the cab.",gap=24,direction="Place his occupation",reads={"A railroad engineer?","A railroad engineer."}},
+ steady={pick=0,why="No hesitation separates hand from the rest of the reference.",gap=8,direction="A good reference",reads={"Steadiest hand in the business.","Steadiest hand, in the business."}},
+ sweat={pick=0,why="Clear question without any emphasis on the joke at the end.",gap=11,direction="Point out the sweat",reads={"Then why's he sweating through his hat?","Then why's he sweating through his hat."}},
+ station={pick=0,why="Station lands without a hitch after stopping.",gap=7,direction="Matter of scale",reads={"He's used to stopping at a station.","He's used to stopping, at a station."}},
+ inches={pick=0,why="Low today and a clear three, with a hiss at the end of inches.",gap=7,direction="A precise distance",reads={"Today he's gotta stop in three inches.","Today, he's gotta stop in three inches."}},
+ over={pick=1,why="The stretched four gives his partner a second to consider.",gap=9,direction="Do the calculation",reads={"What if he goes four?","What if he goes four."}},
+ cap={pick=0,why="He spends less than a second on it and the p still pops.",gap=17,direction="State the risk, level",reads={"I lose the cap.","I lose, the cap.","I lose the cap."}},
+ train={pick=2,why="He gets as far as one drop before the pause, then names the cargo.",gap=266,direction="Survey the result, give the drop its full weight",reads={"You used a freight train to squeeze out one drop of goon lotion.","You used a freight train, to squeeze out one drop of goon lotion.","You used a freight train to squeeze out one drop, of goon lotion."}},
+ empty={pick=0,why="Just audible stress on you. Empty runs down smoothly.",gap=6,direction="Remind him of his mistake",reads={"You said it was empty.","You said, it was empty."}},
+ order={pick=0,why="Slow and distinct on just, a practical alternative.",gap=12,direction="Offer the economical solution",reads={"Why didn't you just order more?","Why didn't you just order more."}},
+ did={pick=0,why="No drawn out vowel. The shortest possible answer.",gap=6,direction="Obviously",reads={"I did.","I did..."}},
+ where={pick=0,why="One question, no long stop after so.",gap=7,direction="Ask after the delivery",reads={"So where is it?","So, where is it?"}},
+ eight={pick=0,why="The clipped t on eight makes the deadline sharp.",gap=18,direction="Quote the delivery terms, low",reads={"I paid to have it here by eight.","I paid to have it here, by eight."}},
+ freight={pick=0,why="A low ending and a clean t to match eight.",pick=0,why="The clipped t on eight makes the deadline sharp.",gap=10,direction="A customer quietly assigns the blame",reads={"Some asshole's holding up the freight.","Some asshole's holding up the freight...","Some asshole's holding up, the freight."}}
+}}
