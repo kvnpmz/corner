@@ -7,7 +7,8 @@ local c={
     both={0,1.173,3.113,0,1.054,.05,46},
     marv={.424,1.656,.863,-.469,1.566,.04,33},
     front={-.144,1.624,1.247,-.456,1.583,.061,34},
-    gus={-.32,1.637,.933,.477,1.595,-.131,34},
+    caught={.124,1.65,1.089,-.413,1.602,.092,34},
+    gus={-.32,1.637,.933,.477,1.608,-.131,35},
     bottle={.3,1.59,1.375,-.398,1.425,.132,40},
     arm={-1.937,1.66,.827,-.504,1.36,.359,63},
     muzzle={-.761,1.70,-.247,-.603,1.51,1.11,44},
@@ -32,12 +33,12 @@ cut("partners",340,"M","marv")
 cut("years",391,"G","gus")
 cut("ever",439,"M","marv")
 cut("sheet",481,"G","gus")
-cut("name",512,"G",nil,nil,1040)
-cut("mine",565,"M","marv")
+cut("name",517,"G",nil,nil,1040)
+cut("mine",554,"M","marv")
 cut("never",605,"G","gus")
 cut("anywhere",690,"M","bottle",nil,1040)
 cut("idea",755,"G","gus")
-cut("door",787,"M","marv")
+cut("door",787,"M","bottle")
 cut("hit",827,"G","gus")
 cut("lock",865,nil,nil,nil,1030,"Read the button once.")
 cut("tunnel",899,nil,nil,nil,1030,"Give the width of the empty lane a beat.")
@@ -47,9 +48,9 @@ cut("arm",1014,"M")
 cut("muzzle",1040,"M")
 cut("view",1051,nil,nil,nil,1030,"The cover retracts and reveals the test.")
 cut("passed",1124,"G","gus")
-cut("work",1204,"M","front")
+cut("work",1204,"M","caught")
 cut("welcome",1247,"G","gus")
-cut("collect",1302,"M","bottle")
+cut("collect",1302,"M","bottle",nil,1040)
 cut("motor",1370,"MG",nil,"yard")
 cut("wheel",1401,"G",nil,"yard")
 cut("seat",1438,"M",nil,"yard")

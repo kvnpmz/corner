@@ -19,7 +19,15 @@ function set.pose(k,f)
     return b.pose(k,f)
 end
 function set.details(k,m,p)
-    if p.frame>=1370 then m:belt(p,k=="G" and 1 or -1,O,ry(0)) end
+    if p.frame>=1370 then
+        m:belt(p,k=="G" and 1 or -1,O,ry(0))
+    elseif k=="M" then
+        local w=p.P["wrist.L"]
+        local n=norm(w-p.P["lowerarm01.L"])
+        local h=norm(p.P["finger3-1.L"]-w)
+        m:tube({w-.024*n,w-.006*n,w+.016*h,w+.043*h},{.029,.033,.032,.026},"ad714d","grain",12,.72,8)
+        m:tube({w-.061*n,w-.029*n,w-.007*n,w+.004*h},{.05,.05,.045,.039},"1b192a","rib",14,.56,8)
+    end
 end
 function set.values(f)
     return {discharge=f==1048 and .49 or f==1049 and .21 or f==1050 and .046 or 0,booth=f<1370 and 1 or 0}
