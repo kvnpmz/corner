@@ -75,10 +75,10 @@ function mix.design(s)
  s.radio("music/neon_drive.wav",{at=1414,start=31,["until"]=1502,db=-28,under=.3,heard="near",fade=.08,pan=.035})
  s.engine({key=1415,at=1425,leave=1488,db=-32,heard="near",["then"]={{1492,"distant",-45,16}}})
  fx("cloth",1507,-36,.43,.15)
- for _,f in ipairs{1525,1536,1541,1559} do ring(f,1445+(f%3)*369,-38,27,.18) end
+ for _,f in ipairs{1525,1536,1541} do ring(f,1445+(f%3)*369,-38,27,.18) end
  fx("latch",1561,-27,.135)
- fx("cloth",1565,-32,.623)
- local roll=a.clock(.68)
+ fx("cloth",1565,-32,.54)
+ local roll=a.clock(.54)
  local slats=(.6+.36*a.sin(roll*163))*a.air(stream,#roll,122,1743)
  add(slats,1566,-35,0,.05)
  fx("door",1586,-28,.235)

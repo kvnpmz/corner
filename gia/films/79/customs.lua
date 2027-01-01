@@ -72,7 +72,7 @@ function staff.gun(f)
  local kick=f>803 and pulse(f,806,2.8) or 0
  local drop=ease(f,815,833)
  local r=rz(32+37*up+9*kick-7*drop)
- local hand=vec(.314+.043*up-.025*kick,1.205+.561*up-.039*kick-.26*drop,.278-.04*up)
+ local hand=vec(.314+.055*up-.020*kick,1.205+.589*up-.026*kick-.26*drop,.278-.04*up)
  return hand-r*vec(-.144,.058,-.009),r,hand
 end
 function staff.shooter(p,f)
