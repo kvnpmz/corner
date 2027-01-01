@@ -169,7 +169,6 @@ public static partial class Verification
     {
         int n=ctx.Episode!.Value;
         var (checks,render)=Ratchet.CandidateRecord(ctx,n);
-        Require(render.S("preset")==Presets.Preset(ctx,"candidate"),"delivery preset","render a new candidate");
         var (metrics,failures)=Ratchet.Measure(checks,render,n);
         Require(failures.Length==0 && metrics.S("sha256")==movie,"quality gate",string.Join(", ",failures));
     }

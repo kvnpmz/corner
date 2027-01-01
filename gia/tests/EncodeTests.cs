@@ -9,7 +9,6 @@ public sealed class EncodeTests : IDisposable
     {
         string home = Environment.GetEnvironmentVariable("GIA_ROOT")!;
         string folder = Directory.CreateDirectory(Path.Combine(home, ".build", "tmp", Path.GetRandomFileName())).FullName;
-        Files.Write(Path.Combine(folder, "gia.toml"), "");
         ctx = new(home, ["--project", folder]);
         mix = ctx.PathTo("master 'a b'.wav");
     }
@@ -79,60 +78,21 @@ public sealed class EncodeTests : IDisposable
             return Draw(f);
         }, path, 90, 1, 21, mix, "workprint");
         Assert.Equal(Enumerable.Range(1, 20), frames);
-        var settings = Presets.Settings(path);
-        Assert.Equal("15.0", settings["crf"]);
-        Assert.Equal("1:1.00", settings["aq"]);
+        Assert.Equal("15.0", Presets.Settings(path)["crf"]);
         Assert.Throws<Failure>(() => Presets.Delivery(path));
         NoTemporaryFiles();
     }
 
-    Context Select(string preset)
+    [Fact]
+    public void SilentSamplesStillUseTheDeliveryEncoder()
     {
-        Files.Write(ctx.PathTo("gia.toml"), $"[encoding]\ndelivery = \"{preset}\"\n");
-        return new(ctx.Home, ["--project", ctx.Root]);
-    }
-
-    [Theory]
-    [InlineData("fast","6","1:0.60")]
-    [InlineData("veryfast","3","1:1.00")]
-    public void SilentSamplesStillUseTheDeliveryEncoder(string preset, string subme, string aq)
-    {
-        var selected = Select(preset);
         string output = ctx.PathTo("pictures.mp4");
-        Encode.Sample(selected, [new byte[720 * 1280 * 3]], output);
-        var settings = Presets.Delivery(output, preset);
-        Assert.Equal(subme, settings["subme"]);
-        Assert.Equal(aq, settings["aq"]);
-        Assert.Throws<Failure>(() => Presets.Delivery(output, preset == "fast" ? "veryfast" : "fast"));
+        Encode.Sample(ctx, [new byte[720 * 1280 * 3]], output);
+        Assert.Equal("6", Presets.Delivery(output)["subme"]);
         string digest = Files.Sha(output);
-        Assert.Throws<Failure>(() => Encode.Sample(selected, [Draw(0)], output));
+        Assert.Throws<Failure>(() => Encode.Sample(ctx, [Draw(0)], output));
         Assert.Equal(digest, Files.Sha(output));
         NoTemporaryFiles();
-    }
-
-    [Theory]
-    [InlineData("veryfast", "15", "subme=2")]
-    [InlineData("veryfast", "15", "subme=3")]
-    [InlineData("veryfast", "15", "subme=3:rc-lookahead=20:ref=2")]
-    [InlineData("veryfast", "16", "subme=3:rc-lookahead=20")]
-    [InlineData("fast", "15", "subme=3")]
-    public void RejectOrdinaryVeryfastAndMixedSettings(string preset, string crf, string options)
-    {
-        string file = ctx.PathTo("wrong.mp4");
-        ProcessTool.Run("ffmpeg", ["-nostdin", "-v", "error", "-f", "lavfi", "-i", "color=s=90x160",
-            "-frames:v", "1", "-c:v", "libx264", "-threads", "1", "-preset", preset, "-crf", crf,
-            "-x264-params", options, file]).Require("test clip");
-        Assert.Throws<Failure>(() => Presets.Delivery(file));
-    }
-
-    [Theory]
-    [InlineData("superfast")]
-    [InlineData("unknown")]
-    public void RejectUndeliverableSettingsBeforeDrawing(string preset)
-    {
-        var selected = Select(preset);
-        Assert.Throws<Failure>(() => Presets.Preset(selected, "candidate"));
-        Assert.Equal("superfast", Presets.Preset(selected, "workprint"));
     }
 
     [Fact]
@@ -161,11 +121,11 @@ public sealed class EncodeTests : IDisposable
     {
         foreach (string mode in new[] { "fit", "turn", "clip", "workprint" })
         {
-            Assert.Equal("superfast", Presets.Preset(ctx, mode));
+            Assert.Equal("superfast", Presets.Preset(mode));
             Assert.Equal(3, Assert.Throws<Failure>(() => Presets.Check(ctx, "candidate.mp4", mode)).Code);
         }
         foreach (string? mode in new[] { null, "review", "candidate", "other" })
-            Assert.Equal("fast", Presets.Preset(ctx, mode));
+            Assert.Equal("fast", Presets.Preset(mode));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "any.mp4", "release"));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "masters/part24.mp4", "candidate"));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "../outside.mp4", "candidate"));

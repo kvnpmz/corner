@@ -1,5 +1,5 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-276 files and 1851 entries.
+276 files and 1850 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
@@ -175,7 +175,7 @@ app/Picture/
   PipelineWorkers Dispose Count PipelineWorkers Read
   Play PictureFrame Context Show Lua Crew Staging Checks Cast Cut Shots Frames Sets Lights Play Dispose Actor Place Pose Person Build Prepare Geometry
   Positions Where Levels
-  Presets IsDelivery Preset Check Encode Settings Delivery
+  Presets Preset Check Encode Settings Delivery
   PreviewReuse RenderCut Clip
   Previews Dimensions Decode Pictures Sidecars
   PreviewsCompare Previews Shots SaveReview Earlier Compare Changes

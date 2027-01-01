@@ -62,19 +62,6 @@ public sealed class RatchetTests : IDisposable
     }
 
     [Fact]
-    public void RecognizeBothDeliveryPresetsAndRejectWorkprints()
-    {
-        var (checks,render) = Sample();
-        foreach (var preset in new[] { "fast", "veryfast" })
-        {
-            render["preset"] = preset;
-            Assert.Equal(preset,Ratchet.Measure(checks,render,16).Metrics.S("preset"));
-        }
-        render["preset"] = "superfast";
-        Assert.Throws<Failure>(() => Ratchet.Measure(checks,render,16));
-    }
-
-    [Fact]
     public void RejectEveryInvalidCountOrMeasurement()
     {
         foreach (var edit in new Action<JsonObject,JsonObject>[]

@@ -43,7 +43,7 @@ public static partial class Screening
         var checks = Files.Load(Files.Inside(dest,"checks.json")).Obj();
         Require(render.S("movie") == sha && checks.S("sha256") == sha && checks.S("status") == "pass" &&
             checks.S("full_decode") == "pass" && checks.I("frames") == play.Frames && render.I("msaa") == 4 &&
-            render.I("width") == 720 && render.I("internalWidth") == 720 && render.S("preset") == Presets.Preset(ctx,"candidate"),
+            render.I("width") == 720 && render.I("internalWidth") == 720 && render.S("preset") == "fast",
             movie,"restore a checked full-size render");
         var (draft,length,compared) = Workprint(play);
         int fast = checks.O("noncut_extrema_frame_value").A("motion")[1].Arr()[0].Int();
