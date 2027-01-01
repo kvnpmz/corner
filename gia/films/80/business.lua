@@ -98,9 +98,9 @@ function b.pose(k,f)
         local trigger=d.spec(x+y*grip,{-.71,-1,-.3},y*X,-1*y*Z,"trigger")
         local brace=d.spec(x+y*vec(-.149,.013,-.063),{.9,-.61,-.31},y*vec(.98,.08,.29),y*vec(-.41,.38,.82),"hold")
         local reach=ease(f,984,1007)-ease(f,1085,1110)
-        local support=ease(f,1014,1037)-ease(f,1063,1086)
+        local support=ease(f,1008,1031)-ease(f,1063,1086)
         arms.R=d.blend(d.hang(p,-1),{reach,trigger})
-        arms.L=d.blend(d.hang(p,1),{carry,jar,{.033,.03,.048}},{support,brace,{.07,.01,.11}})
+        arms.L=d.blend(d.hang(p,1),{carry,jar,{.033,.03,.048}},{support,brace,{.04,.081,.068}})
     end
     return d.repose(p,arms)
 end

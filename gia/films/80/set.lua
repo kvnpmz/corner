@@ -20,7 +20,7 @@ function set.pose(k,f)
 end
 function set.details(k,m,p)
     if p.frame>=1370 then
-        m:belt(p,k=="G" and 1 or -1,O,ry(0))
+        m:belt(p,k=="G" and 1 or -1,k=="M" and vec(0,.043,.021) or O,ry(0))
     elseif k=="M" then
         local w=p.P["wrist.L"]
         local n=norm(w-p.P["lowerarm01.L"])
