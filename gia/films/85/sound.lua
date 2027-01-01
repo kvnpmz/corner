@@ -1,0 +1,81 @@
+local a=require("house.audio")
+local tau=2*math.pi
+local mix={gain=-.34}
+function mix.levels(e)
+    return {db=e.speaker=="M" and -17.35 or -17.15,pan=e.speaker=="M" and -.053 or .053,fade=.0018}
+end
+function mix.reflection(s,e,x)
+    local scatter=a.filt(x,246,3490)
+    s.add("atmosphere",scatter,{line=e.id,offset=769,db=-37,pan=.29,fade=.004})
+    s.add("atmosphere",scatter,{line=e.id,offset=1511,db=-40.7,pan=-.35,fade=.005})
+end
+function mix.design(s)
+    local r=rng(8501)
+    local function play(x,f,db,pan,fade)
+        s.add("foley",x,{frame=f,db=db,pan=pan or 0,fade=fade or .001})
+    end
+    local function fx(name,f,db,seconds,pan)
+        s.fx(name,{at=f,db=db,seconds=seconds,pan=pan or 0,seed=8509+f})
+    end
+    local function ping(f,hz,db,fall)
+        local t=a.clock(.58)
+        local x=(a.sin(tau*hz*t)+.454*a.sin(tau*hz*2.37*t)+.132*a.sin(tau*hz*4.1*t))*a.exp(-fall*t)
+        play(x+.11*a.air(r,#t,317,7320)*a.exp(-175*t),f,db,.106)
+    end
+    local function smack(f,db)
+        local t=a.clock(.116)
+        play((.67*a.sin(tau*(541*t-1460*t*t))+.25*a.air(r,#t,159,2600))*a.exp(-39*t),f,db,.02)
+    end
+    local function hydraulic(f)
+        local t=a.clock(.61)
+        local leather=a.sin(tau*(123*t+38*t*t)+.45*a.sin(127*t))+.51*a.sin(tau*267*t)
+        fx("latch",f,-34,.148,.01)
+        play((a.air(r,#t,208,1307)+.58*leather)*a.sin(5.11*t),f+2,-33,.018,.008)
+        fx("knock",f+21,-30,.193,.01)
+    end
+    s.fx("room",{db=-50})
+    fx("traffic",0,-46,8.6,-.29)
+    fx("cloth",17,-40,.39,-.18)
+    fx("click",31,-37,.123,-.19)
+    local bell=when("moment.bell")
+    s.radio("music/neon_drive.wav",{at=0,heard="muffled",start=9.25,db=-36,under=.46,pan=.086,
+        ["then"]={{"shot.curb.start","near",-24,3},{"shot.dome.start","muffled",-39,4}},
+        ["until"]="line.stall.end",fade=.08})
+    ping(bell,1090,-31,6)
+    ping(bell+5,954,-32,7)
+    fx("cloth",244,-33,.31)
+    fx("cloth",458,-38,.42,.13)
+    local puff=when("moment.puff")
+    fx("click",puff-1,-33,.093,.14)
+    local t=a.clock(.608)
+    local wind=a.air(r,#t,132,2967)+.26*a.air(r,#t,2653,7648)
+    local motor=a.sin(tau*(180*t+83*t*t+2.8*a.sin(6.9*t)))+.18*a.sin(tau*607*t)
+    play((wind+.116*motor)*a.sin(5.16*t),puff,-25,.126,.031)
+    fx("cloth",754,-33,.48)
+    fx("latch",790,-36,.13)
+    fx("cloth",804,-36,.47)
+    ping(843,1261,-40,18)
+    for _,f in ipairs{913,932,952,973,992} do smack(f,-35) end
+    fx("paper",1116,-35,.39,-.17)
+    local drop=when("moment.spit")
+    smack(drop,-30)
+    local wet=a.clock(.224)
+    play(a.sin(tau*(305*wet+1259*wet*wet))*a.exp(-25*wet),drop+7,-26,-.012)
+    fx("paper",drop+7,-31,.13)
+    hydraulic(drop+11)
+    ping(1278,954,-35,7)
+    fx("cloth",1323,-36,.28,.115)
+    local fire=when("moment.bang")
+    fx("cloth",1399,-33,.386,-.14)
+    fx("latch",1419,-30,.12,-.145)
+    play(a.slice(s.raw("marv_pistol/sync.wav"),30*1600,60*1600),fire-1,-22,-.09,.0006)
+    ping(fire+1,1244,-30,11)
+    local roll=a.clock(.71)
+    play((.75*a.air(r,#roll,230,2106)+a.sin(tau*86*roll))*(.65+.32*a.sin(112*roll)),fire+5,-32,.063,.032)
+    fx("door",fire+25,-26,.24,-.016)
+    fx("click",fire+29,-34,.083)
+    fx("cloth",1470,-35,.29)
+    hydraulic(1497)
+    fx("cloth",1591,-43,.45,-.063)
+end
+return mix

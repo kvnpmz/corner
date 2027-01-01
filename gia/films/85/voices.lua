@@ -1,0 +1,23 @@
+return {lines={
+    clock={pick=0,why="Low placement and clear Gus. Goon lands in the first second.",at=1,direction="Private reminder about a calendar conflict, low and even.",reads={"Gus, you're cutting into my goon break.","Gus. You're cutting into my goon break.","Gus, you're cutting into my goon break."}},
+    hair={pick=0,why="The lift on hair settles cleanly onto thief, keeping this between partners.",gap=6,direction="State the job quietly with the door still in view."},
+    walks={pick=0,why="Clear letters, with just enough space to look to the door before he walks.",gap=5,direction="An unwelcome consequence, flat.",reads={"No DNA, he walks.","No D N A, he walks.","No DNA. He walks."}},
+    there={pick=0,why="The three words connect cleanly and come down hard on time.",gap=18,direction="Confirm a sighting. No surprise."},
+    cover={pick=0,why="The most audible bald of the readings. One dry thought across the reveal.",gap=40,direction="Audit the expense, land low on bald man.",reads={"We opened a barber shop for a bald man.","We opened a barbershop, for a bald man.","We opened a barber shop, for a bald man.","We opened a barber shop for a bald, man."}},
+    deluxe={pick=1,why="Quick and matter of fact on the service name.",gap=11,direction="Defend the booking, just a trace of pride."},
+    stall={pick=1,why="A legible final chair and a level request.",gap=11,direction="Discreet cue for a partner, clipped."},
+    wash={pick=1,why="The lower register and the space for the dryer turn this into a list of work already done.",gap=10,direction="Report two completed tasks without a trace of irony."},
+    out={pick=0,why="Lands towels clearly and goes straight to the shortage.",gap=23,direction="Lower for the actual service problem."},
+    bag={pick=0,why="Sustained goon, matter of fact on bag.",gap=8,direction="A solution so obvious it hardly bears mentioning."},
+    clean={pick=1,why="Best weight on clean without a change in volume.",gap=10,direction="Give clean the smallest bit of weight.",reads={"I need a clean one.","I need a clean one."}},
+    yours={pick=1,why="Close to the same downward cadence as the first bag.",gap=15,direction="Identical to the previous instruction, except for the pronoun."},
+    back={pick=0,why="The pause after Sir buys the customer time to turn. Clear question without the longer hole.",gap=26,direction="As formal as you would be with a man with hair.",reads={"Sir, would you like to see the back?","Sir. Would you like to see the back?"}},
+    what={pick=0,why="Lower ending, he is genuinely looking for the answer.",gap=10,direction="Actual curiosity without inflection.",reads={"The back of what.","The back of what?"}},
+    glass={pick=0,why="Clear Gus and a short quiet mirror.",gap=25,direction="Keep eyes ahead and speak under the breath.",reads={"Gus, look in the mirror.","Gus. Look in the mirror."}},
+    chew={pick=5,why="A longer first vowel carries the pronoun through to chewing, with a low gum.",gap=19,direction="Dry identification, down on gum.",reads={"He's chewing gum.","He's chewing gum.","He’s chewing gum.","He is chewing gum.","He's chewing gum...","Heez chewing gum."}},
+    spit={pick=2,why="Makes the connection on the same breath with the least wait before DNA.",gap=11,direction="Make the connection without excitement.",reads={"His spit's on it. That's our DNA.","His spit's on it. That's our D N A.","His spit's on it, that's our DNA."}},
+    cup={pick=1,why="The pause before please gives it a service voice.",gap=14,direction="Routine house rule, gentle and efficient."},
+    choke={pick=0,why="One unhurried descent onto back. Keeps the last consonant.",gap=8,direction="Practical explanation, no wink."},
+    car={pick=0,why="A beat between the all clear and the suggestion, with two distinct go sounds.",gap=72,direction="Relieve a colleague, more concerned with the cup.",reads={"He's gone, Marv. Go goon in the car.","He's gone, Marv. Go goon in the car.","He's gone Marv, go goon in the car."}},
+    mine={pick=2,why="Space for the chair catch after recline, then gum and mine in one low breath.",gap=74,direction="Low inventory. Divide the spoils with no change of tone.",reads={"Hot towel. Full recline. You take the gum. This chair's mine.","Hot towel, full recline. You take the gum, this chair's mine.","Hot towel. Full recline. You take the gum, this chair's mine."}}
+}}
