@@ -36,6 +36,9 @@ local function hull(m)
     m:box({0,2.49,-1.972},{2.209,.097,4.119},trim,"metal")
     m:box({0,.471,-1.481},{1.982,.142,.961},"724c38","elm")
     m:box({0,.432,-.102},{1.94,.161,.371},"865b48","elm")
+    m:box({0,.195,-.024},{1.364,.313,.115},"162934","metal")
+    m:box({0,.228,.039},{.507,.141,.025},"9aae9f","metal")
+    for i=-2,2 do m:box({.084*i,.225,.055},{.048,.077,.024},"334651","metal") end
     m:box({0,.384,.04},{2.268,.148,.284},trim,"metal")
     for j=-4,4 do m:box({j*.226,.382,.186},{.125,.139,.011},yellow,"metal") end
     m:box({0,2.575,-.57},{1.024,.127,.22},shadow,"metal")
@@ -85,7 +88,7 @@ function v.draw(m,f)
             local u=v.up(f,i)
             local turn=ease(f,1384,1397)-ease(f,1405,1416)
             local high=ease(f,1416,1432)
-            m:at({sign*.361,-.452+u*(i==1 and 1.386 or 1.506),-.598},ry(-4*sign),function()
+            m:at({sign*.361,-.764+u*(i==1 and 1.698 or 1.818),-.598},ry(-4*sign),function()
                 men.upper(m,i,f,-sign*39*turn+sign*18*high,-16+11*turn,sign*(high-turn),.61+.39*high)
                 for _,k in ipairs{-1,1} do
                     local a=vec(k*.197,.115,0)
