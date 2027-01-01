@@ -34,11 +34,11 @@ local function shot(id,t,who,cam,y)
     shots[#shots+1]={id=id,at=t,visible=v,camera=cam,set="winter",subtitles=y}
 end
 shot("hook",0,"M","offer",872)
-shot("terms",59,"G","explain",851)
-shot("stone",99,nil,"granite",1035)
+shot("terms",65,"G","explain",851)
+shot("stone",105,nil,"granite",1035)
 shot("target",144,nil,"lane")
-shot("promise",184,"G","explain",851)
-shot("loophole",223,"M","fine")
+shot("promise",190,"G","explain",851)
+shot("loophole",228,"M","fine")
 shot("agreed",252,"G","partner")
 shot("penalty",320,"both","two")
 shot("wax",378,"M","shine",1040)
@@ -76,7 +76,7 @@ local scene={
     subtitles={winter={"If I work nights all winter,","when do I goon?"},wager={"1 throw.","That stone ends up in a ring,","I'll work nights."},deal={"Any ring.","You miss,","you work nights."},spring={"You said any ring.","You're on nights till spring."}},
     actions={
         {"request","M","feel",0,{mood="neutral"}},
-        {"nod","G","nod",71,{strength=.58}},
+        {"nod","G","nod",77,{strength=.58}},
         {"judge","M","expression",231,{values={brow=.39,smile=.06}}},
         {"read","G","blink",288},
         {"sign","G","nod",351,{strength=.42}},

@@ -56,7 +56,7 @@ end
 function set.details(k,m,p)
     if k=="M" and p.frame>=1351 then
         local c=l.car(p.frame)
-        m:belt(p,1,c.pos,c.rot)
+        m:belt(p,1,c.pos+c.rot*vec(.022,.042,.076),c.rot)
     end
 end
 

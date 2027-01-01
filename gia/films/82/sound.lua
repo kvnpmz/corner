@@ -45,7 +45,7 @@ function mix.design(s)
     fx("room",0,s.samples/48000,-54)
     for i=0,7 do gust(i*221,math.min(8.6,(s.samples/1600-i*221)/30),-44.6+.8*cos(i),.36*sin(i*2.1)) end
     fx("cloth",45,.38,-42,-.12)
-    stone(100,244,-33)
+    stone(106,244,-33)
     gust(131,1.62,-35.4,.37)
     fx("cloth",351,.56,-40,-.07)
     for i=0,4 do
