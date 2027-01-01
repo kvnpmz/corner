@@ -21,7 +21,7 @@ void main(){
         if(shop>0.){
             vec3 tint=mix(vec3(.33,.81,.88),warm,smoothstep(-.27,.28,pos.x));
             result+=rim*tint*.125;
-            float lift=artist==0?.019:.066;
+            float lift=artist==0?.019:(artist==1?.066:.103);
             result+=lift*warm*(1.-result)*smoothstep(1.29,1.63,pos.y);
             result+=vec3(.09,.043,.023)*signal*exp(-8.*length(pos-vec3(-.34,1.29,.38)));
         } else {

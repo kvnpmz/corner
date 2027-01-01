@@ -10,7 +10,7 @@ At the outdoor range, a phone buzzes against a sand bank. Gus fires down the emp
 **M / sync** It's synced to his watch.
 **G / out** Get me off his family plan.
 
-At the repair counter, a smoking phone and a singing wrist.
+At the repair counter, a wrecked phone and a singing wrist.
 
 **C / names** Which line is yours, Honey or Sugar?
 **G / agents** We're special agents.
@@ -20,7 +20,7 @@ At the repair counter, a smoking phone and a singing wrist.
 The watch sounds again.
 
 **G / done** I hit done.
-**M / did** Did you goon?
+**M / did** Did you goon first?
 **G / no** No.
 **M / knows** It knows.
 
@@ -44,7 +44,7 @@ Silence at the wrist.
 **C / free** You each get a free phone case.
 **C / love** Pick a picture of someone you love.
 
-They make their choices in private. Outside, by the pink coupe, Marv shows off his case. Gus slowly turns his over. Same portrait.
+They make their choices in private. Outside, by the pink coupe, Marv shows off his case. Gus slowly turns his over. Same portrait. The two cases clack together.
 
 **G / both** We both picked you.
 **M / room** I gave you space.
