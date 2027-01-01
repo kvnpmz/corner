@@ -1,0 +1,288 @@
+{
+  "episode": 82,
+  "approval": {
+    "episode": 82,
+    "approved_sha256": "183520991156c2dc42df395ace6df588bb3a435ceab6f3a5b401039721a16968",
+    "candidate_sha256": "183520991156c2dc42df395ace6df588bb3a435ceab6f3a5b401039721a16968",
+    "candidate_sidecar_sha256": "8e8746b85987bc7289bff63785e9c11a47416f40a00261ec7a8fbe1d4e75cc68",
+    "commit": "b79ec3111b5dd47413d2b8238eaff9c8cebf71bc"
+  },
+  "verified": {
+    "master_sha256": "183520991156c2dc42df395ace6df588bb3a435ceab6f3a5b401039721a16968",
+    "checks": 11,
+    "status": "ok",
+    "at": "2027-01-01T22:10:52.4052803Z"
+  },
+  "checks": {
+    "shots": 35,
+    "voices": 18,
+    "cast": {
+      "M": "marv",
+      "G": "javert"
+    },
+    "onscreen_curves": [
+      "M",
+      "G"
+    ],
+    "camera_frames": 1698,
+    "silent_shots": [
+      "launch",
+      "racing",
+      "flight",
+      "brake",
+      "ignition",
+      "circle"
+    ],
+    "no_dialogue_ranges": [
+      [
+        0,
+        2
+      ],
+      [
+        64,
+        69
+      ],
+      [
+        226,
+        231
+      ],
+      [
+        250,
+        256
+      ],
+      [
+        373,
+        397
+      ],
+      [
+        442,
+        447
+      ],
+      [
+        471,
+        478
+      ],
+      [
+        570,
+        582
+      ],
+      [
+        612,
+        716
+      ],
+      [
+        775,
+        781
+      ],
+      [
+        819,
+        823
+      ],
+      [
+        892,
+        964
+      ],
+      [
+        991,
+        1089
+      ],
+      [
+        1137,
+        1153
+      ],
+      [
+        1192,
+        1198
+      ],
+      [
+        1313,
+        1320
+      ],
+      [
+        1348,
+        1540
+      ],
+      [
+        1592,
+        1604
+      ],
+      [
+        1663,
+        1698
+      ]
+    ],
+    "overlaps": [],
+    "offscreen_lines": [
+      "wager",
+      "polish",
+      "miss",
+      "trouble",
+      "dam",
+      "ramp",
+      "final"
+    ],
+    "across_cuts": [
+      "wager",
+      "deal",
+      "miss",
+      "trouble",
+      "dam",
+      "ramp",
+      "final",
+      "spring"
+    ],
+    "min_median_max_gap_seconds": [
+      0.16,
+      0.23667,
+      6.42333
+    ],
+    "file": "masters/part82.mp4",
+    "sha256": "183520991156c2dc42df395ace6df588bb3a435ceab6f3a5b401039721a16968",
+    "bytes": 16908534,
+    "faststart": true,
+    "frames": 1698,
+    "duration_seconds": 56.6,
+    "track_seconds": {
+      "video": 56.6,
+      "audio": 56.6,
+      "file": 56.6
+    },
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0,
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 260678,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.3,
+    "true_peak_dBTP": -1.8,
+    "mix_samples_per_channel": 2716800,
+    "decoded_samples_including_padding": 2717696,
+    "sync_windows": [
+      {
+        "start_sample": 217024,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999897044487774
+      },
+      {
+        "start_sample": 1328341,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9998686406210818
+      },
+      {
+        "start_sample": 1964458,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9997585228992246
+      }
+    ],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "noncut_extrema_frame_value": {
+      "mean": [
+        [
+          1367,
+          56.76022569444444
+        ],
+        [
+          933,
+          183.5340451388889
+        ]
+      ],
+      "contrast": [
+        [
+          1392,
+          20.013360119927867
+        ],
+        [
+          1157,
+          76.20924669610099
+        ]
+      ],
+      "motion": [
+        [
+          1387,
+          0
+        ],
+        [
+          663,
+          19.391788194444445
+        ]
+      ],
+      "near_black": [
+        [
+          83,
+          0
+        ],
+        [
+          1349,
+          0.004854902535541551
+        ]
+      ],
+      "near_white": [
+        [
+          1,
+          0
+        ],
+        [
+          932,
+          0.06852430555555555
+        ]
+      ]
+    },
+    "min_std_any_frame": 20.013360119927867,
+    "darkest": 1367,
+    "brightest": 933,
+    "suspect_exposure": [],
+    "large_changes": [],
+    "intentional_holds": [
+      {
+        "start": 1249,
+        "end": 1279,
+        "why": "The stone is absolutely still for Gus's ruling. Compare the upright red handle with the one at the centre of the donut.",
+        "shot": "stopped"
+      }
+    ],
+    "duplicate_frames": [
+      1387,
+      1388,
+      1389
+    ],
+    "unexpected_duplicates": [],
+    "zero_motion_noncut_frames": 3,
+    "still_ranges": [
+      [
+        1249,
+        1279
+      ]
+    ],
+    "undeclared_stills": [],
+    "near_freeze_ranges": [],
+    "status": "pass",
+    "failures": [],
+    "verification_seconds": 19.42
+  },
+  "render": {
+    "movie": "183520991156c2dc42df395ace6df588bb3a435ceab6f3a5b401039721a16968",
+    "frames": 1698,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "contract": {
+    "schema": 1,
+    "episode": 82,
+    "contract": "gia-directed-v1",
+    "style": "style-1",
+    "definition_sha256": "649a661be951bea02eab8194cb57fb11074ba551882074076ad7bd0cb08000e3",
+    "templates_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "manifest_sha256": "410339f4c59a35634dc853f187320a63c9866d7e4b62c0e927ea3baa1a8f2649"
+}
