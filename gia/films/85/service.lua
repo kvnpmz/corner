@@ -7,17 +7,17 @@ local cream,teal,gold,dark,lip="fff3d0","237474","e5b451","211d29","ba242e"
 function b.cup(k,f)
     if k=="G" then
         local a=ease(f,"line.car.start+11","line.car.start+46")
-        return vec(.274+.032*a,1.405-.059*a,.388-.067*a)
+        return vec(.332+.018*a,1.405-.046*a,.342-.025*a)
     end
     local a=ease(f,"line.cup.start+3","line.choke.start+21")
     local c=ease(f,"moment.spit+7","moment.spit+22")
     return vec(-.265+.261*a-.112*c,1.242-.14*a+.031*sin(pi*a)-.024*c,.988-.236*a+.13*c)
 end
 function b.hand(k,f)
-    local left=k=="M"
-    local s=left and -1 or 1
+    local s=k=="M" and -1 or 1
     local palm=b.cup(k,f)+vec(.027*s,-.076,-.006)
-    return d.touching(left and "L" or "R",palm,vec(.65*s,-1,-.33),vec(-.93*s,.045,.35),vec(0,1,0),"flat","palm")
+    local guide=k=="M" and vec(-.65,-1,-.33) or vec(.85,-.68,.38)
+    return d.touching("L",palm,guide,vec(-.93*s,.045,.35),vec(0,1,0),"flat","palm")
 end
 
 --- Folded rim and barber stripes make the paper cup traceable through the exchange.
@@ -103,12 +103,12 @@ function b.pose(k,f)
     elseif k=="G" then
         if f>=when("shot.washed.start") and f<when("shot.towels.start") then
             local a=ease(f,"line.wash.start+20","line.wash.start+74")
-            return d.repose(p,{R=d.spec({.465-.141*a,1.14+.187*a+.159*ease(f,"line.wash.end-9","moment.puff+5"),.342},{-.45,-1,-.55},{-.82,.015,.68},{-.83,0,-1},"hold")})
+            return d.repose(p,{L=d.spec({.505-.164*a,1.14+.18*a+.148*ease(f,"line.wash.end-9","moment.puff+5"),.342},{1,-.8,.25},{-.82,.015,.68},{-.83,0,-1},"hold")})
         elseif f>=when("shot.inspection.start") and f<when("shot.riddle.start") then
             local a=ease(f,"line.back.start+7","line.back.start+76")
             return d.repose(p,{R=d.spec({.329-.115*a,1.04+.256*a,.335-.161*a},{-.3,-1,-.26},{-.63,.14,.78},{-.9,0,-.69},"hold")})
         elseif f>=when("shot.taxi.start") and f<when("shot.decision.start") then
-            return d.repose(p,{R=b.hand(k,f)})
+            return d.repose(p,{L=b.hand(k,f)})
         end
     end
     return p
@@ -134,7 +134,7 @@ function b.details(k,m,p)
         end
     elseif k=="G" then
         if id=="washed" or id=="dryer" then
-            m:at(d.grip(p,"R")+vec(.01,0,.01),rz(-49+56*ease(f,"line.wash.start+20","line.wash.start+74")+3*pulse(f,"moment.puff",4)),dryer)
+            m:at(d.grip(p,"L")+vec(.01,0,.01),rz(-49+56*ease(f,"line.wash.start+20","line.wash.start+74")+3*pulse(f,"moment.puff",4)),dryer)
         elseif id=="inspection" then
             m:at(d.grip(p,"R"),ry(-22)*rz(14*ease(f,"line.back.start+4","line.back.start+74")),mirror)
         elseif id=="taxi" then m:at(b.cup(k,f),b.paper) end
