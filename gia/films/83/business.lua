@@ -116,7 +116,7 @@ local function call(p,f,k)
     arms.L=d.touching("L",o+r*vec(.006,.03,.024),p.C*vec(.78,-1,-.26),r*vec(-.27,-.97,-.04),r*vec(-.54,.14,-1),"pinch","pinch")
     if f>=1166 and f<1524 then
         o,r=H.phone(f)
-        arms.R=d.spec(o+r*vec(-.025,-.129,-.054),vec(-.45,-1,-.3),r*vec(.348,.922,.112),r*Z,"slab")
+        arms.R=d.spec(o+r*vec(-.002,-.137,-.054),vec(-.18+.5*ease(f,1178,1196)*(1-ease(f,1447,1490)),-1,-.30),r*vec(.094,.985,.125),r*Z,"slab")
     end
     return d.repose(p,arms)
 end

@@ -1,5 +1,6 @@
 local B=require("brass")
 local H=require("business")
+local audio=require("house.audio")
 local checks={
     cast=ordered{"M","shirt","G","shirt"},
     hidden={clean="The frame isolates the print and wiping hand below Gus's chin.",flash="Marv's right sleeve, hand and pistol above the mound fill this insert.",proof="Over the shoulder we see the message and hand. Gus reads his father's accusation off camera."},
@@ -8,6 +9,11 @@ local checks={
     audible={{"music","shot.skyline.start+2","shot.deaf.end-2"},{"foley","moment.bang","moment.bang+6"},{"foley","moment.brass","moment.brass+6"}},
     match={0,110,189,212,380,417,641,650,654,672,687,780,1020,1220,1275,1502,1565,1625}
 }
+--- Given the whole rehearsal, when Marv finishes "inside", cut in the silence before his next sentence.
+function checks.repair(id,name,raw)
+    assert(id=="inside" and name=="firstsentence")
+    return audio.slice(raw,0,48*audio.spf)
+end
 --- Given a vacant work site, when Marv fires, then only the dirt is downrange and the casing falls into the bag behind the muzzle.
 function checks.test_catch(play)
     local f=when("moment.bang")
