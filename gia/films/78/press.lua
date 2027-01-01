@@ -52,8 +52,8 @@ local function edge(f,x)
 end
 --- The moving circle bears on the foil. Once crimped, the tail stays flat.
 function p.height(f,x)
-    local h=.0035+.017*ease(x,-.021,.098)
-    return mix(math.min(edge(f,x*.78+.016)-.00025,h),h,ease(x,.040,.122)*(1-.57*ease(f,1024,1056)))
+    local h=(.0035+.021*ease(x,-.021,.099))*(1-.56*ease(f,1026,1056)*ease(x,.033,.082)*(1-ease(x,.1,.135)))
+    return mix(math.min(edge(f,x*.78+.016)-.00025,h),h,ease(x,.04,.102))
 end
 local function tube(m,f)
     local function height(x) return p.height(f,x) end

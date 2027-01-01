@@ -109,11 +109,11 @@ local function engine(m)
 end
 function f.run(m,t)
     local dist=press.distance(t)
-    local rock=pulse(t,969,6)+.33*pulse(t,987,7)
+    local rock=pulse(t,970,4.7)-.4*pulse(t,981,5)+.29*pulse(t,991,8)
     m:at({0,0,dist},function()
         bogie(m,-.11)
         bogie(m,-7.611)
-        m:at({0,-.024*rock,0},rx(.23*rock),function() m:part("motor",engine) end)
+        m:at({0,-.043*rock,0},rx(.65*rock),function() m:part("motor",engine) end)
     end)
     if t>=959 then
         for _,j in ipairs{-1,1} do
