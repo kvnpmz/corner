@@ -76,6 +76,17 @@ end
 function shore.build(m)
     m:quad({{-65,0,88},{65,0,88},{65,0,-46},{-65,0,-46}},"a5ccdd","plaster",{28,30},nil,60)
     shoreLine(m)
+    local sky=rng(82042)
+    for j=0,30 do
+        local a=360*j/31
+        local at=vec(0,sky:uniform(12,24),20)+ry(a)*vec(0,0,53)
+        m:at(at,ry(a),function()
+            for k=1,4 do
+                local w=sky:uniform(3,11)
+                m:ball({sky:uniform(-5,4),k*.38,0},{w,.11+k*.108,2.1},k<3 and "ffbf96" or "e69387","plaster",9,.13,64)
+            end
+        end)
+    end
     m:at({-7.67,0,-5.12},fence)
     m:at({6,0,13},ry(90),fence)
     for _,s in ipairs{-1,1} do

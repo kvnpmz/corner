@@ -9,6 +9,7 @@ float scuff(vec2 p,float radius,float start){
     return wall*tread*step(arc,circle);
 }
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
+    if(id==64){c=c*.36+.64*vec3(.95,.646,.568);return -1;}
     if(id==60){
         vec2 p=pos.xz;
         vec2 grain=mapAt(tex,uv*vec2(.81,6.7)).rg;
@@ -17,6 +18,9 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         float grazing=pow(1.-abs(v.y),4.);
         c*=.88+.132*grain.x+.052*strip+.027*rake;
         c+=vec3(.20,.056,.022)*(grazing+.053*rake);
+        float bank=zone(p,vec2(2.26,33.43),vec2(2.,2.07));
+        c*=1.-.32*bank;
+        c+=.047*smoothstep(.932,1.,sin(p.y*15.+p.x*3.1+grain.y*.8))*smoothstep(1.04,1.21,grain.r);
         float r=length(p-vec2(0.,8.05))+.024*(grain.y-1.);
         vec3 house=r<.32?vec3(.88,.91,.92):r<.82?vec3(.84,.124,.112):r<1.37?vec3(.91,.95,.96):vec3(.078,.286,.467);
         if(r<1.96)c=mix(c,house,.976);

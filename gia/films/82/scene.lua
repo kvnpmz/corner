@@ -1,6 +1,6 @@
 local l=require("lake")
 local cams={
- offer={.606,1.655,1.14,.112,1.54,.043,39},
+ offer={.575,1.655,1.126,.106,1.57,.043,38},
  explain={.203,1.63,1.18,.892,1.533,.034,36},
  granite={from={-.93,.59,.973,-.01,.19,.665,65},to={-.888,.418,.92,-.013,.168,.665,66}},
  lane={from={.07,4.1,1.64,0,.34,8.3,60},to={0,3.8,2.65,0,.51,8.85,60}},
@@ -15,15 +15,15 @@ local cams={
  result={.819,1.579,1.22,.902,1.548,.068,41},
  danger={.258,1.605,1.23,.099,1.542,.058,41},
  carline="lua",
- plan={.715,1.576,1.072,.892,1.523,.076,41},
- fire={-.693,1.465,.765,.912,1.477,.551,57},
+ plan={.736,1.596,1.295,.892,1.586,.076,40},
+ fire={-.719,1.465,.744,.913,1.477,.523,56},
  collapse={-4.4,1.687,32.42,.61,.934,33.99,69},
  ramp={-3.23,.823,33.35,.04,.55,33.31,77},
  vault="lua",
  settle="lua",
  please={.655,1.651,1.329,.099,1.5,.066,38},
  rule={.189,1.64,1.226,.9,1.54,.057,36},
- look={0,.665,41.89,0,.18,40.64,50},
+ look={0,.665,41.89,0,.103,40.64,56},
  driver="lua",
  orbit={0,17,40.99,0,0,40.65,63},
  prove={from={0,17,40.99,0,0,40.65,63},to={0,15.78,40.94,0,0,40.65,63}}
@@ -33,21 +33,21 @@ local function shot(id,t,who,cam,y)
     local v=who=="both" and {"M","G"} or who and {who} or array{}
     shots[#shots+1]={id=id,at=t,visible=v,camera=cam,set="winter",subtitles=y}
 end
-shot("hook",0,"M","offer")
-shot("terms",59,"G","explain")
+shot("hook",0,"M","offer",872)
+shot("terms",59,"G","explain",851)
 shot("stone",99,nil,"granite",1035)
 shot("target",144,nil,"lane")
-shot("promise",184,"G","explain")
+shot("promise",184,"G","explain",851)
 shot("loophole",223,"M","fine")
 shot("agreed",252,"G","partner")
 shot("penalty",320,"both","two")
 shot("wax",378,"M","shine",1040)
-shot("winter",443,"M","note")
-shot("friction",475,"G","ask")
+shot("winter",443,"M","note",881)
+shot("friction",475,"G","ask",910)
 shot("credit",572,"M","fine")
 shot("launch",622,"M","push")
 shot("racing",662,nil,"run")
-shot("past",675,nil,"over","high")
+shot("past",675,nil,"over",1020)
 shot("score",731,"G","result")
 shot("yours",778,"M","danger",240)
 shot("collision",806,nil,"carline",240)
@@ -57,15 +57,16 @@ shot("powder",912,nil,"collapse")
 shot("jump",970,nil,"ramp")
 shot("flight",1009,nil,"vault")
 shot("brake",1054,nil,"settle")
-shot("safe",1087,"G","result")
+shot("safe",1087,"G","result",880)
 shot("loan",1142,"M","please")
-shot("refusal",1195,"G","rule")
+shot("refusal",1195,"G","rule",950)
 shot("stopped",1249,nil,"look",1040)
-shot("warning",1279,"G","rule")
+shots[#shots].hold="The stone is absolutely still for Gus's ruling. Compare the upright red handle with the one at the centre of the donut."
+shot("warning",1279,"G","rule",856)
 shot("instead",1316,"M","fine")
 shot("ignition",1351,"M","driver")
 shot("circle",1385,"M","orbit")
-shot("objection",1536,"G","plan")
+shot("objection",1536,"G","plan",915)
 shot("quote",1595,"M","driver",1036)
 shot("proof",1651,"M","prove","high")
 local scene={
@@ -123,7 +124,8 @@ function scene.camera(f,shot)
         return vec(-5.07,1.19,z-.39),vec(0,1.02,z),53
     end
     if shot.id=="brake" then
-        return vec(-.87,.432,p.z+1.29),p+vec(0,.182,.048),51
+        local z=39.913+.61*(p.z-39.913)
+        return vec(-1.292,.641+.09*p.y,z+1.665),vec(0,.36+.232*p.y,z+.022),52
     end
     local c=l.car(f)
     return c.pos+c.rot*vec(.645,1.154,.465),c.pos+c.rot*vec(.376,1.062,-.182),54
