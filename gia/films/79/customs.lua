@@ -59,12 +59,19 @@ function staff.uniform(k,m,p)
   end
   if k=="B" then
    for i=0,2 do
-    local x=.071+.031*i
-    m:box({x,-.113,.121},{.028,.041,.008},i==1 and "60958e" or red,"cloth")
-    m:ball({x,-.143,.123},{.014,.016,.005},gold,"metal")
+    local x=.056+.036*i
+    m:box({x,-.091,.146},{.033,.056,.01},i==1 and "60958e" or red,"cloth")
+    m:ball({x,-.129,.149},{.017,.018,.007},gold,"metal")
    end
   end
  end)
+end
+--- The chief touches his medals just as Gus gets to rank.
+function staff.rank(p,f)
+ local u=ease(f,401,433)-ease(f,448,468)
+ local press=.025*(1-pulse(f,439,3))
+ local index=d.touching("R",p.S+p.C*vec(.056,-.129,.156+press),{-.77,-1,.39},{.87,.34,-.32},{-.4,-.2,-.92},"point","index")
+ return d.repose(p,{R=d.blend(d.hang(p,-1),{u,index,{.018,-.005,.174}})})
 end
 --- Bring the flare above the eave before the single discharge.
 function staff.gun(f)

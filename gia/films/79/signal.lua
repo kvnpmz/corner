@@ -48,7 +48,7 @@ function signal.oncar(m,f)
   m:tube({{-.648,.666,.877},{-.648,.965,.877},{x,1.664,.812}},{.012,.009,.005},"bcb5a5","metal")
   m:ball({-.648,.862,.877},{.031,.052,.031},"323043","metal")
   m:ball({x,1.679,.812},.018,cream,"metal")
-  m:at({x,1.651,.83},rz(7+4*sin(.13*f)),function() signal.sock(m,f) end)
+  m:at({x,1.651,.83},rz(7+4*sin(.13*f)-24*pulse(f,849,50)),function() signal.sock(m,f) end)
  end
  signal.roof(m,f)
 end

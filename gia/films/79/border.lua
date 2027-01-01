@@ -79,7 +79,7 @@ function b.road(m)
    m:at({0,0,.164},function() striped(m,2.71) end)
    m:box({0,.26,.12},{.486,.52,.54},mid,"metal")
    m:box({0,2.82,.16},{.318,.59,.16},iron,"metal")
-   for k=0,1 do m:ball({0,2.933-k*.229,.25},{.105,.105,.05},k==0 and "ff5442" or "317462","grain",14,.63,k==0 and -1 or 0) end
+
   end)
  end
  m:box({0,3.352,-3.74},{4.55,.78,.36},mid,"metal")
@@ -91,14 +91,27 @@ function b.road(m)
   m:at({-1.65+.412*j,1.044,-5.68},function() m:box(O,{.415,.135,.128},j%2==0 and red or butter,"metal") end)
  end
 end
+function b.lamps(m,f)
+ local go=f>=1436
+ for _,s in ipairs{-1,1} do
+  for k=0,1 do
+   local lit=(k==1)==go
+   m:ball({s*1.97,3.023-k*.229,-3.49},{.105,.105,.05},k==0 and (lit and "ff5442" or "6e3332") or (lit and "57f9a3" or "31645c"),"grain",14,.63,lit and -1 or 0)
+  end
+ end
+end
 function b.outside(m)
  town(m)
  m:at({-1.55,0,-2.44},function() striped(m,3) end)
  m:box({0,2.59,-2.39},{3.66,.67,.21},mid,"metal")
- m:hang("office",3.45,.573,{0,2.59,-2.265},false,-1)
+
  m:box({0,1.059,-2.47},{3.41,2.31,.18},"815446","elm")
- m:box({0,1.817,-2.317},{2.17,.36,.13},dark,"metal")
- m:hang("chief",2.12,.31,{0,1.817,-2.235},false,-1)
+ m:box({0,1.817,-2.319},{2.17,.061,.042},"6b382e","elm")
+ for _,s in ipairs{-1,1} do
+  m:box({s*.69,1.49,-2.22},{.34,2.176,.09},red,"cloth",2)
+  m:box({s*.69,1.49,-2.165},{.06,2.18,.036},butter,"cloth")
+  m:box({s*.69,1.49,-2.14},{.036,2.18,.021},gold,"cloth")
+ end
 end
 --- A single booth with a key in the stile, a roller blind and an open service hatch.
 function b.post(m)

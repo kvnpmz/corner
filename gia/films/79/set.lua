@@ -7,7 +7,16 @@ local day={
  haze={.89,.77,.64,.78}, far={3.4,36}, sky={.52,.715,.78},car={1.04,.97,1.03},street=0
 }
 local b=require("border")
-local set={maps=function() return doc.maps(b.maps()) end,sets={road=b.road,post=b.post,outside=b.outside,hail=function() end,paper=doc.desk},light=day,car={road={glass=false,omit={"shelf"}}}}
+local function travel(f)
+ return 1.05*clip((f-1436)/55)^2
+end
+local function car(f)
+ if d.shot(f).set=="road" then
+  local z=travel(f)
+  return {glass=false,omit={"shelf"},pos={0,0,z},controls={travel=z}}
+ end
+end
+local set={maps=function() return doc.maps(b.maps()) end,sets={road=b.road,post=b.post,outside=b.outside,hail=function() end,paper=doc.desk},light=day,car=car}
 local channel={"pitch","yaw","roll","blink","gazeX","gazeY","jaw","fric","round","wide","brow","smile","by","bz"}
 --- Keep the performance channels while solving hands and feet in the car.
 local function seated(k,f)
@@ -30,13 +39,14 @@ local function seated(k,f)
   end
  end
  c.y=.378+pos.y
- pos=vec(pos.x,0,pos.z)
+ pos=vec(pos.x,0,pos.z+travel(f))
  return d.ride(f,k=="G",{},pos,identity(),c)
 end
 function set.pose(k,f)
  local scene=d.shot(f).set
  if scene=="road" then return seated(k,f) end
  local p=d.crew(k,f)
+ if scene=="outside" then return staff.rank(p,f) end
  if scene=="paper" then return doc.pose(p,f) end
  if scene=="post" and k=="M" then return doc.hold(p,f) end
  if scene=="hail" and k=="H" then return staff.shooter(p,f) end
@@ -44,10 +54,13 @@ function set.pose(k,f)
 end
 function set.details(k,m,p)
  if k=="B" or k=="Q" then staff.uniform(k,m,p) end
- if d.shot(p.frame).set=="road" and k~="Q" and k~="B" then m:belt(p,k=="G" and 1 or -1,O) end
+ if d.shot(p.frame).set=="road" and k~="Q" and k~="B" then m:belt(p,k=="G" and 1 or -1,{0,0,travel(p.frame)}) end
 end
 function set.moving(m,f)
- if d.shot(f).set=="road" then signal.oncar(m,f) end
+ if d.shot(f).set=="road" then
+  b.lamps(m,f)
+  m:at({0,0,travel(f)},function() signal.oncar(m,f) end)
+ end
  if d.shot(f).set=="paper" then doc.moving(m,f) end
  if d.shot(f).set=="post" then
   b.blind(m,f)
