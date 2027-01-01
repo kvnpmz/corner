@@ -1,5 +1,5 @@
 local a=require("house.audio")
-local mix={gain=.45}
+local mix={gain=.13}
 local tau=math.pi*2
 function mix.levels(e)
     return {db=e.id=="shake" and -16.7 or -17.1,pan=e.speaker=="M" and -.057 or .054,fade=.0015}
@@ -7,9 +7,9 @@ end
 function mix.process(e,x)
     local dry=a.speech(x)
     if e.id=="backup" then
-        local air=a.filt(dry,305,4080)
+        local air=a.filt(dry,220,5060)
         local u=a.interp(a.time(x),{1.997,2.263},{0,1})
-        return (1-u)*(.18*dry+.92*air+.42*a.filt(air,1550,3550))+u*dry
+        return (1-u)*(.69*dry+.41*air+.23*a.filt(air,1550,3950))+u*dry
     end
     if e.id=="olive" or e.id=="intact" then return .68*dry+.38*a.filt(dry,220,5010) end
     return dry
@@ -45,7 +45,7 @@ function mix.design(s)
     end
     s.fx("room",{db=-49,seed=8407})
     fx("traffic",0,-44,6.4,-.12)
-    s.radio("music/skyline_car.mp3",{at=0,["until"]=202,start=19.26,db=-25.3,under=.51,heard="near",pan=-.086,fade=.014,["then"]={{64,"distant",-40,9},{137,"near",-30,7},{179,"distant",-41,14}}})
+    s.radio("music/skyline_car.mp3",{at=0,["until"]=202,start=19.26,db=-25.3,under=.43,heard="near",pan=-.086,fade=.014,["then"]={{64,"distant",-40,9},{137,"near",-30,7},{179,"distant",-41,14}}})
     burst(0,.114,1260,6650,-35,12)
     fx("cloth",14,-38,.61,-.21)
     fx("click",40,-34,.073)

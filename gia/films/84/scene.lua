@@ -11,10 +11,10 @@ local cameras={
     free={.43,1.557,1.674,-.045,1.51,.015,38},
     lunch={from={-.195,1.492,1.28,0,1.27,.035,43},to={-.117,1.493,.806,0,1.332,.07,43},curve="ease"},
     edge={.421,1.172,.748,0,1.311,.06,40},
-    inflate={-.136,1.36,1.72,.002,1.105,.084,40},
+    inflate={from={-.136,1.361,1.829,.002,1.186,.084,41},to={-.081,1.304,1.628,.002,1.087,.084,41},at=586,over=33},
     landing="lua",
     pad={.313,1.465,.981,.204,1.088,.49,41},
-    amount={.262,1.52,.894,.526,1.463,.204,36},
+    amount={from={.29,1.54,1.003,.526,1.462,.204,36},to={.303,1.518,.877,.55,1.477,.204,36},at=680,over=28},
     garnish={from={.132,1.007,.694,0,.914,.072,40},to={.092,1.052,.528,0,.935,.076,37},curve="ease"},
     hall={from={-.223,1.361,2.073,-.103,1.446,5.61,49},to={-.157,1.588,.23,-.147,1.21,5.72,57}},
     safe={-.166,1.27,.13,-.133,1.064,5.77,58},
@@ -28,31 +28,31 @@ end
 cut("call",0,"M","post","gate",1038)
 cut("backup",69,"G","control","booth")
 cut("partner",137,"M","marv","gate")
-cut("reporting",183,"G","gus","booth")
+cut("reporting",186,"G","gus","booth")
 cut("caught",211,nil,"lunch","vendor",1034)
 cut("simple",288,"M","marvLow","gate")
-cut("layer",316,"G","control","booth")
+cut("layer",318,"G","control","booth")
 cut("risk",361,nil,"edge","vendor",1040)
 cut("evacuation",425,nil,"hall","aisle",1030)
 cut("rescue",493,"G","control","booth")
-cut("button",541,"G","pad","booth","high")
+cut("button",544,"G","pad","booth",240)
 cut("deploy",570,nil,"inflate","vendor",1032)
 cut("estimate",633,"M","marvLow","gate")
-cut("six",677,nil,"amount","vendor")
+cut("six",680,nil,"amount","vendor",896)
 cut("quote",709,"G","order","booth")
 cut("funds",740,"M","marv","gate")
 cut("order",788,"G","gus","booth")
 cut("period",843,"M","bill","gate")
-cut("correction",899,"G","order","booth")
+cut("correction",899,"G","order","booth",893)
 cut("rethink",938,"M","answer","gate")
-cut("dispatch",1024,"G","control","booth")
+cut("dispatch",1026,"G","control","booth")
 cut("empty",1077,nil,"safe","aisle")
 cut("confirm",1101,"M","marv","gate")
 cut("green",1134,"G","gus","booth")
 cut("draw",1159,"M","pull","gate")
 cut("fire",1191,"M","report","aisle")
 cut("spring",1207,nil,"landing","vendor")
-cut("survived",1270,"G","order","booth")
+cut("survived",1270,"G","order","booth",894)
 cut("proof",1323,nil,"garnish","vendor",1032)
 cut("handover",1377,"G","free","booth")
 cut("terms",1486,"M","endpost","gate",1026)
