@@ -85,12 +85,18 @@ end
 function H.phone(f)
     local u=ease(f,1166,1198)-.19*ease(f,1326,1353)-.27*ease(f,1453,1483)-.54*ease(f,1496,1523)
     local a=sin(pi*u)
-    local o=mix(vec(-.501,1.003,.254),vec(-.285,1.444,.538),u)+vec(.013,.021,.08)*a
+    local o=mix(vec(-.501,1.094,.238),vec(-.285,1.444,.538),u)+vec(.013,.021,.08)*a
     return o,ry(166+25*u)*rx(-45+16*u)*rz(-7+10*u)
 end
-function H.case(m)
+function H.back(m)
     m:box(O,{.09,.177,.014},"ad6931","metal",.25)
+end
+function H.glass(m)
     m:box({0,0,.007},{.086,.172,.004},"161628","metal",.23)
+end
+function H.case(m)
+    H.back(m)
+    H.glass(m)
     m:hang("message",.082,.157,{0,-.002,.0093},false,-1)
     m:box({0,.071,-.009},{.081,.025,.007},"282231","grain")
     for _,x in ipairs{-.026,-.006} do
@@ -116,7 +122,7 @@ local function call(p,f,k)
     arms.L=d.touching("L",o+r*vec(.006,.03,.024),p.C*vec(.78,-1,-.26),r*vec(-.27,-.97,-.04),r*vec(-.54,.14,-1),"pinch","pinch")
     if f>=1166 and f<1524 then
         o,r=H.phone(f)
-        arms.R=d.spec(o+r*vec(-.002,-.137,-.054),vec(-.18+.5*ease(f,1178,1196)*(1-ease(f,1447,1490)),-1,-.30),r*vec(.094,.985,.125),r*Z,"slab")
+        arms.R=d.spec(o+r*vec(-.002,-.137,-.057),vec(-.18+.5*ease(f,1178,1196)*(1-ease(f,1447,1490)),-1,-.30),r*vec(.094,.985,.044),r*Z,"slab")
     end
     return d.repose(p,arms)
 end
@@ -164,8 +170,6 @@ function H.map()
     q:ellipse({54,259,566,754},nil,"ee321b",11)
     q:arc({50,250,570,762},198,365,"ff4a25",7)
     q:fit("ACCOMPLICE",{36,795,583,893},"a22418")
-    q:rounded_rectangle({29,957,561,1124},43,"ffefd0")
-    for i=1,3 do q:ellipse({96*i+68,1018,96*i+114,1064},"193441") end
     return q:grain(4)
 end
 return H

@@ -1,6 +1,7 @@
 local B=require("brass")
 local H=require("business")
 local audio=require("house.audio")
+local d=require("house.drawing")
 local checks={
     cast=ordered{"M","shirt","G","shirt"},
     hidden={clean="The frame isolates the print and wiping hand below Gus's chin.",flash="Marv's right sleeve, hand and pistol above the mound fill this insert.",proof="Over the shoulder we see the message and hand. Gus reads his father's accusation off camera."},
@@ -45,6 +46,13 @@ function checks.test_exhibit(play)
 end
 function checks.crossings(f,people)
     if people.M and people.G then return {{"Gus",people.G.mesh,"Marv",people.M.mesh,.002}} end
+    if people.G and f>=1166 and f<1524 then
+        local where,r=H.phone(f)
+        local glass=d.shape(function(m) m:at(where,r,H.glass) end)
+        local body=d.shape(function(m) m:at(where,r,H.back) end)
+        local hand=d.hand_shapes("G").R
+        return {{"Gus's hand",hand,"phone glass",glass,0},{"Gus's hand",hand,"phone case",body,.003}}
+    end
     return {}
 end
 return checks

@@ -71,8 +71,8 @@ local scene={version=1,title="Quality Time",["end"]=1636,cameras=c,shots=shots,
     actions={{"aim","M","place",620,{stand={-.57,0,69}}},{"return","M","place",804,{stand={.41,0,-28}}}}}
 function scene.camera(f,shot)
     local o,r=H.phone(f)
-    local z=.262-.032*ease(f,1231,1260)
-    return o+r*vec(.008,.004,z),o+r*vec(0,-.019,0),53
+    local z=.226-.025*ease(f,1231,1260)
+    return o+r*vec(.005,.011,z),o+r*vec(0,-.006,0),53
 end
 scene.base=require("acting").base
 return scene
