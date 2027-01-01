@@ -143,6 +143,15 @@ Feature: Deliver approved bytes once and recover safely
     Then each has its own release record and movie
     And a second simultaneous writer for the same release is refused
 
+  @L16 @tested
+  Scenario: Leave each released film where the owner picks it up to post
+    Given a reviewed, committed production with a matching approved hash
+    And an outdated copy of it in the folder for posting
+    When the operator releases that hash
+    Then the folder for posting holds the released movie under its part number
+    And repeating the release after the owner deleted that copy does not bring it back
+    And a folder that cannot be written is reported without stopping a release
+
   # test_ratchet.test_delivery_checks_movie_without_archive
   # test_production.test_unstamped_16_is_historical_only
   @L12 @tested

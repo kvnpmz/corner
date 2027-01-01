@@ -163,14 +163,46 @@ public sealed class ReleaseSteps(Context ctx,int n,string sha,Func<Context,JsonO
         Delivered();
     }
 
+    /// Leave one plain copy for the owner to post and delete. A problem with it never holds up the release.
+    string ForPosting()
+    {
+        string name = $"to-post/part{n}.mp4";
+        try
+        {
+            string target = ctx.PathTo(name),folder = Path.GetDirectoryName(target)!;
+            Ensure(ctx,folder);
+            string temp = Files.Inside(folder,"."+Path.GetRandomFileName());
+            try
+            {
+                File.Copy(Master(ctx,n),temp);
+                Insist(Files.Sha(temp) == sha,"the copy differs from the released film");
+                Files.Own(temp,folder);
+                File.Move(temp,target,true);
+            }
+            finally { File.Delete(temp); }
+            result.Artifacts["to_post"] = target;
+            return "TO POST "+name;
+        }
+        catch (Exception error) when (error is Failure or IOException or UnauthorizedAccessException)
+        {
+            return $"WARN Part {n} is released, but {name} could not be written. {error.Message}";
+        }
+    }
+
     void Delivered()
     {
-        if (!Done("deliver")) Mark("deliver",new { master_sha256 = sha });
+        string? copy = null;
+        if (!Done("deliver"))
+        {
+            copy = ForPosting();
+            Mark("deliver",new { master_sha256 = sha });
+        }
         result.Data["step"] = "deliver";
         result.Data["film"] = Relative(ctx,Master(ctx,n));
         result.Artifacts["master"] = Master(ctx,n);
         result.Note($"DELIVERED {Relative(ctx,Master(ctx,n))} {sha}");
         result.Note("ARCHIVED "+Relative(ctx,ctx.Film));
+        if (copy != null) result.Note(copy);
     }
 
     public Result Execute(string? from=null,string? until=null,bool dry=false,string? scratch=null)

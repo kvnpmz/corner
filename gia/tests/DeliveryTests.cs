@@ -35,6 +35,7 @@ public sealed class DeliveryTests
         Assert.Equal("1",sample.Git("rev-list","--count",source+"..HEAD"));
         Assert.Equal(sample.Git("rev-parse","HEAD"),sample.Git("rev-parse","refs/tags/part16"));
         Assert.Equal("",sample.Git("status","--porcelain"));
+        Assert.Equal(ReleaseProject.Sha(16),Files.Sha(sample.At("to-post/part16.mp4")));
         Durable.Complete(ctx,16);
         Assert.Equal(["custom"],Repository.ExtraReviews(ctx,16));
     }

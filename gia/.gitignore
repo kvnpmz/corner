@@ -19,6 +19,7 @@
 **/*.pyc
 library/
 masters/*.mp4
+to-post/
 *.sqlite*
 *.db*
 *.log

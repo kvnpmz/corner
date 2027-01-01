@@ -142,7 +142,7 @@ If a release stops halfway, follow [the rules](CONTRACT.md#release). The same co
 
 ## Records and studies
 
-The master, card and release record belong in `masters`. The sources and working material of a film stay in `films/N`. `./gia index refill` rebuilds the film index and private numbers from files. It works offline. An index cannot prove approval.
+The master, card and release record belong in `masters`. Copies in `to-post` can go at any time. The sources and working material of a film stay in `films/N`. `./gia index refill` rebuilds the film index and private numbers from files. It works offline. An index cannot prove approval.
 
 The original studio keeps its fixed history index, protected list, story ledger through Part 18, benchmark reports, workshop studies and early film records. The archive and discard folders and the other experiments in this workspace stay untouched. They record the past. Never treat old instructions there as current. Leave decisions about deletion to the owner. GIA’s own measurements are in the comparison report at `/workspace/archive/gia/rebuild-trial/REPORT.md` and [the command benchmarks](Costs.md).
 

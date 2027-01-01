@@ -69,6 +69,7 @@ Start with [your own short list](guides/MASTER.md). It wins over every other gui
 
 * `films/N/` holds the brief, script, the filmmaker's notes and a **card**, a short record of the story, cast, ending and exact movie. The Lua files say how to voice, shoot, mix and check it. A **take** is one reading of one line.
 * `films/N/out/` holds generated work. Look for `work/early/night/workprint.mp4`, `candidate_N.mp4` and `checks/review-packet.md`. The packet says what's been checked and what still needs your judgment.
+* `to-post/partN.mp4` is a copy of a released movie for you to upload. Delete it once it’s posted. GIA won’t put it back.
 * `masters/partN.mp4` is a released movie. Side-by-side comparisons have titles in their filenames. `library/` holds shared cast, cars, textures, music and new recordings.
 * **Production Marv (Part 66)** starts with `library/cast/marv.npz`. Use the assembled ensemble character for likeness work. The [early SH2 model](guides/MAINTENANCE.md#cast-assets) is for historical playback only.
 * `./gia index film 56` finds the earlier release. `./gia index frames 56 0,276,1543` shows pictures from it. Add `--local` for a released GIA movie. Use `./gia direct 56 rehearse 0,39,ride` to draw from the GIA translation here. `./gia index refill` rebuilds search and the private tables of video numbers from the files.

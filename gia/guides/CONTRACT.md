@@ -56,7 +56,7 @@ Only the owner can take an approval back, and only before the film is in `master
 2. If the release is interrupted, the filmmaking agent runs the same command again. GIA carries on from where it stopped.
 3. The filmmaking agent tells the owner where the film is, its SHA-256 and running time, and what the agent still can't verify.
 
-GIA delivers the approved movie to `masters/partN.mp4` without changing a byte. The MP4 stays out of Git and is backed up separately. GIA commits the film card and check record, which include the movie's SHA-256. It keeps the film in `films/N/`, with its working files under `out/`. The filmmaking agent has no guide to edit and nothing to commit by hand.
+GIA delivers the approved movie to `masters/partN.mp4` without changing a byte and leaves a copy in `to-post/` for the owner to upload and delete. The MP4 stays out of Git and is backed up separately. GIA commits the film card and check record, which include the movie's SHA-256. It keeps the film in `films/N/`, with its working files under `out/`. The filmmaking agent has no guide to edit and nothing to commit by hand.
 
 ## When something goes wrong
 

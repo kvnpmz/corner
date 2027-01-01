@@ -165,7 +165,7 @@ List any additional files by path relative to the film and set `gpu=true` when t
 
 ## Releasing
 
-See [the release rules](CONTRACT.md#release). Only the owner can approve the exact movie, in chat, with its full SHA-256. Keep a separate backup of the delivered MP4. It stays out of Git. The release tag points to the commit with its card and check record. The film stays in its own folder.
+See [the release rules](CONTRACT.md#release). Only the owner can approve the exact movie, in chat, with its full SHA-256. Keep a separate backup of the delivered MP4. It stays out of Git. The release tag points to the commit with its card and check record. The film stays in its own folder. GIA also leaves a copy as `to-post/partN.mp4` for the owner to upload and delete.
 
 | Command | What it does |
 |---|---|
