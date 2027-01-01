@@ -110,7 +110,7 @@ public sealed partial class ReleaseStepsTests : IDisposable
         switch (conflict)
         {
             case "a different named hash": named = new string('0',64); break;
-            case "different candidate bytes": Files.Write(Output("candidate.mp4"),"other movie"); break;
+            case "different candidate bytes": Files.Write(Output("candidate_16.mp4"),"other movie"); break;
             case "an engine source change": Files.Write(project.At("app/demo.cs"),"other engine"); break;
             case "episode sources changed after approval":
                 Run(ctx).Execute(until:"promote");
@@ -137,7 +137,7 @@ public sealed partial class ReleaseStepsTests : IDisposable
         Assert.False(File.Exists(Movie));
         Assert.False(File.Exists(Evidence));
         Assert.Equal(expected,File.ReadAllText(changed));
-        Assert.True(File.Exists(Output("candidate.mp4")));
+        Assert.True(File.Exists(Output("candidate_16.mp4")));
     }
 
     [Given("the archive or discard destination is linked, on another filesystem or blocked by a file")]

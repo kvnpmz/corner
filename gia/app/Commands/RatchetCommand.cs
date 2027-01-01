@@ -6,7 +6,7 @@ public static class RatchetCommand
 {
     static int Latest(Context ctx)
     {
-        int[] choices = [..Contracts.Live(ctx).Where(n => Files.Regular(ctx.PathTo("films",n.ToString(),"out","candidate.mp4")))];
+        int[] choices = [..Contracts.Live(ctx).Where(n => Files.Regular(ReleaseFiles.Candidate(ctx,n)))];
         if (choices.Length > 1) throw Failure.Refuse("several candidates, use gia ratchet N");
         return choices.Length == 1 ? choices[0] : Contracts.Delivered(ctx,true).LastOrDefault();
     }
@@ -47,7 +47,7 @@ public static class RatchetCommand
         if (record && Path.Exists(ctx.PathTo("benchmarks",$"part{n}.json")))
             throw Failure.Refuse($"preserving the existing Part {n} benchmark");
         bool candidate = !Path.Exists(ctx.PathTo("masters",$"part{n}.mp4")) &&
-            (File.Exists(Files.Inside(ctx.Out,"candidate.mp4")) || Contracts.State(ctx,n).Word is "production" or "releasing");
+            (File.Exists(ReleaseFiles.Candidate(ctx,n)) || Contracts.State(ctx,n).Word is "production" or "releasing");
         bool delivered = !candidate && File.Exists(Contracts.Master(ctx,n));
         var result = new Result { Episode = n };
         JsonObject current;

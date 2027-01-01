@@ -16,7 +16,7 @@ public sealed partial class ReleaseStepsTests
         var command=new Context(project.Root,["gate","16","--sha",sha]);
         var gate=Gate.Run(command,(c,n,s)=>Preflight.Run(c,n,s,["candidate","review"]),Packet.Insist);
         Assert.Equal(0,gate.Code);
-        reviewed=File.ReadAllBytes(Output("candidate.mp4"));
+        reviewed=File.ReadAllBytes(Output("candidate_16.mp4"));
     }
 
     [When(@"^the filmmaker receives (.*)$")]
@@ -35,7 +35,7 @@ public sealed partial class ReleaseStepsTests
             "explicit owner approval for this episode and its full hash"=>(Sender.Owner,yes),
             _=>throw new ArgumentException(example)
         };
-        if (example.EndsWith("changed bytes")) File.AppendAllText(Output("candidate.mp4"),"changed");
+        if (example.EndsWith("changed bytes")) File.AppendAllText(Output("candidate_16.mp4"),"changed");
         if (example.EndsWith("stale review evidence")) File.AppendAllText(Output("checks/evidence-index.json")," ");
         try { selected=Select(ctx,16,sender,text,sha); }
         catch (Failure) when (example.EndsWith("stale review evidence")) { selected=null; }

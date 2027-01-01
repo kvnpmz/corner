@@ -53,7 +53,7 @@ internal sealed partial class BatchWorld
             case "$1" in
               listen) printf '{"local":true,"seconds":55,"source":"%s"}\n' "$2"; exit 0 ;;
               gate) printf '{"packet":{"candidate":{"sha256":"%s"}}}\n' "$4"; exit 0 ;;
-              look) if [ "$3" = --json ]; then printf '{"look":{"by":"fixture","sha256":"%s"}}\n' "$(sha256sum "films/$2/out/candidate.mp4" | cut -d' ' -f1)"; exit 0; fi ;;
+              look) if [ "$3" = --json ]; then printf '{"look":{"by":"fixture","sha256":"%s"}}\n' "$(sha256sum "films/$2/out/candidate_$2.mp4" | cut -d' ' -f1)"; exit 0; fi ;;
             esac
             case "$1" in
             """));
@@ -130,8 +130,8 @@ public sealed partial class BatchStoryTests
         w.Set(folder+"out/story.json",proof.ToJsonString());
         w.Set(folder+"out/prepared.json","{}");
         w.Set(folder+"out/work/early/night/workprint.mp4","early "+n);
-        w.Set(folder+"out/candidate.mp4",movie);
-        w.Set(folder+"out/candidate.sha256",Files.Digest(movie+"\n")+$"  films/{n}/out/candidate.mp4");
+        w.Set(folder+$"out/candidate_{n}.mp4",movie);
+        w.Set(folder+"out/candidate.sha256",Files.Digest(movie+"\n")+$"  films/{n}/out/candidate_{n}.mp4");
         w.Set(folder+"out/candidate.srt",Subtitles.Write(Data.Array(new[]{first,proof.S("rule"),proof.S("turn"),proof.S("rhyme")}
             .Select((text,i)=>new {start=30*i,end=30*(i+1),text}))).Trim());
         w.Set(folder+"out/clarity.json",Data.Object(new {sha256=Files.Digest($"early {n}\n"),
@@ -317,7 +317,7 @@ public sealed class BatchTenTests
         Assert.False(Directory.Exists(w.At("masters")));
         string folder=w.Store.PathAt("shelf","latest");
         var playlist=File.ReadAllLines(Path.Combine(folder,"review.m3u"));
-        Assert.Equal(Enumerable.Range(9101,10).Select(n=>w.At($"films/{n}/out/candidate.mp4")),
+        Assert.Equal(Enumerable.Range(9101,10).Select(n=>w.At($"films/{n}/out/candidate_{n}.mp4")),
             playlist.Where(l=>!l.StartsWith('#')).Select(l=>Path.GetFullPath(l,folder)));
         Assert.Single(File.ReadAllLines(Path.Combine(folder,"released.m3u")));
         Assert.Contains("Review 10",w.TenClient("open","latest"));

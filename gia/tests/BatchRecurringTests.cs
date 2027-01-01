@@ -69,7 +69,7 @@ public sealed class BatchRecurringTests : IDisposable
     public void IncludeCurrentUnreleasedNeighborBeforeItHasMeasurements()
     {
         Set(77);
-        const string file="films/76/out/candidate.mp4";
+        const string file="films/76/out/candidate_76.mp4";
         w.Set(file,"review");
         var cut=Data.Object(new {sha256=Files.Sha(w.At(file)),recurring=new[]{"music"}});
         var neighbor=Data.Object(new {name="76",state="finished"});
@@ -125,7 +125,7 @@ public sealed class BatchRecurringTests : IDisposable
     {
         var checkedPlan=w.Ready();
         var mine=checkedPlan.O("episodes").O("55");
-        const string folder="films/55/",movie=folder+"out/candidate.mp4";
+        const string folder="films/55/",movie=folder+"out/candidate_55.mp4";
         w.Set(movie,"test movie");
         string sha=Files.Sha(w.At(movie));
         w.Set(folder+"out/candidate.sha256",sha+"  "+movie);

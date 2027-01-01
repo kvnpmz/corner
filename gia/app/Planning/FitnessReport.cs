@@ -51,7 +51,7 @@ public static partial class Fitness
             {
                 Contracts.Validate(ctx,n.Value);
                 if (prepared) _ = Verification.Sources(ctx);
-                if (File.Exists(Files.Inside(ctx.Out,"candidate.mp4"))) _ = Verification.Proof(ctx);
+                if (File.Exists(ReleaseFiles.Candidate(ctx,n.Value))) _ = Verification.Proof(ctx);
             }
             catch (Exception error) when (Damaged(error)) { findings.Add(new("F7","failure",error.Message)); }
             if (File.Exists(Files.Inside(ctx.Out,"direction.json")))

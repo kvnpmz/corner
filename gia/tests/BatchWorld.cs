@@ -155,9 +155,9 @@ internal sealed partial class BatchWorld : IDisposable
             "{\"speaker\":\"M\",\"text\":\"I came, I saw, I goon by law.\",\"start\":1500,\"end\":1560}]");
         Set(home+"out/shots.json","""{"frames":1650,"shots":[{"start":0,"end":800,"set":"office"},{"start":800,"end":1650,"set":"street"}]}""");
         Set(home+"card.md",$"# Studio Sample • Part {n} • Film {n}");
-        Set(home+"out/candidate.mp4","fake cut "+n);
-        string sha=Files.Sha(At(home+"out/candidate.mp4"));
-        Set(home+"out/candidate.sha256",$"{sha}  films/{n}/out/candidate.mp4");
+        Set(home+$"out/candidate_{n}.mp4","fake cut "+n);
+        string sha=Files.Sha(At(home+$"out/candidate_{n}.mp4"));
+        Set(home+"out/candidate.sha256",$"{sha}  films/{n}/out/candidate_{n}.mp4");
         if (!evidence) return sha;
         Set(home+"out/checks/review-packet.json",Data.Object(new {candidate=new {sha256=sha,frames=1650}}).ToJsonString());
         Set(home+"out/audio/sources.json","""["library/props/marv_pistol/sync.wav"]""");

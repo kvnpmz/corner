@@ -100,7 +100,7 @@ public sealed class JobSteps : IDisposable
         initial=Simulated(ctx,["build","33","candidate"],"candidate",log);
         var tracker=new Progress();
         foreach (string line in new[]{"Verifying standard,episode","Verifying standard,episode","PASS clearance 12",
-            "PASS pipeline workers=3","PASS candidate films/33/out/candidate.mp4 1510","PASS clearance 12","Verifying standard,episode"})
+            "PASS pipeline workers=3","PASS candidate films/33/out/candidate_33.mp4 1510","PASS clearance 12","Verifying standard,episode"})
         {
             File.AppendAllText(log,line[..4]);
             Assert.False(tracker.Update(log,announced.Count+.25));

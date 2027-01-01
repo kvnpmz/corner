@@ -62,7 +62,7 @@ public sealed class ReleaseCommandTests
         Assert.Equal(["packet-stale"],Keys());
         Files.Write(Path.Combine(ctx.Out,"candidate.sha256"),ReleaseProject.Sha(16)+"  elsewhere.mp4\n");
         Assert.Contains("sidecar-format",Keys());
-        File.Delete(Path.Combine(ctx.Out,"candidate.mp4"));
+        File.Delete(Path.Combine(ctx.Out,"candidate_16.mp4"));
         File.Delete(Path.Combine(ctx.Out,"candidate.sha256"));
         Assert.Equal(["candidate-missing"],Keys());
     }
@@ -126,7 +126,7 @@ public sealed class ReleaseCommandTests
         Files.Write(path,"candidate16");
         Assert.Throws<Failure>(() => Run(ctx).Execute());
         Assert.Equal(ReleaseProject.Sha(16),Files.Sha(path));
-        Assert.False(Files.SameFile(path,Path.Combine(ctx.Out,"candidate.mp4")));
+        Assert.False(Files.SameFile(path,Path.Combine(ctx.Out,"candidate_16.mp4")));
         Assert.Equal("",project.Git("tag","--list"));
     }
 

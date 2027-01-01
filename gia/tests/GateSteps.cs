@@ -128,12 +128,12 @@ public sealed class GateSteps : IDisposable
     [Then("a different hash or malformed sidecar prevents passage")]
     public void Wrong()
     {
-        string sha=p.Sha,relative="films/26/out/candidate.mp4",side=p.Local("candidate.sha256");
+        string sha=p.Sha,relative="films/26/out/candidate_26.mp4",side=p.Local("candidate.sha256");
         string other=new('a',64);
         Assert.Contains("sha-mismatch",Preflight.Run(p.Ctx,26,other,["candidate"]).A("findings").Select(f=>f.Obj().S("key")));
         Assert.Equal(3,Assert.Throws<Failure>(()=>TestGate(other)).Code);
         Assert.Equal(3,Assert.Throws<Failure>(()=>TestGate(sha[..12])).Code);
-        foreach (string row in new[]{sha+" "+relative,sha+"  films/25/out/candidate.mp4",sha.ToUpperInvariant()+"  "+relative,
+        foreach (string row in new[]{sha+" "+relative,sha+"  films/25/out/candidate_25.mp4",sha.ToUpperInvariant()+"  "+relative,
             sha+"  "+relative+"\nother"})
         {
             Files.Write(side,row+"\n");

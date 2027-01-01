@@ -38,7 +38,7 @@ public sealed class FilmIndexSteps : IDisposable
         Files.Save(Source("performance.json"),new[] { new { id=1,start=2,end=5,speaker="G",line="The traveller forgot the ticket.",words=new[]{0.0,0.02,0.04,0.05,0.08} } });
         Files.Write(Project.FileAt("card.md"),"# Part 7 • Earthquake\nNot yet released.");
         Files.Write(Project.FileAt("script.md"),"M • The sky is falling.\n");
-        Files.Write(Project.FileAt("out/candidate.mp4"),"unreleased workprint");
+        Files.Write(Project.FileAt("out/candidate_7.mp4"),"unreleased workprint");
         before=Inputs();
     }
 

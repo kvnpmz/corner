@@ -62,7 +62,7 @@ public static partial class Status
         if (!Directory.Exists(folder)) return ([],new());
         string PathOf(string name) => Files.Inside(folder,name);
         string[] names=["brief.md","card.md","script.md","voices.lua","out/approved.json","scene.lua","set.lua","blocking.lua",
-            "sound.lua","checks.lua","out/prepared.json","out/work/early/night/workprint.mp4","out/candidate.mp4",
+            "sound.lua","checks.lua","out/prepared.json","out/work/early/night/workprint.mp4","out/"+ReleaseFiles.ReviewName(ctx.Out,n),
             "out/checks/review-packet.md","notes.md"];
         var files=names.Where(name=>Files.Singular(PathOf(name))).ToArray();
         var info=Object(new {folder,files,candidate_sha256=candidate,@fixed=System.Array.Empty<string>(),references=System.Array.Empty<string>()});

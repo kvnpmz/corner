@@ -162,14 +162,16 @@ public sealed class EncodeTests : IDisposable
         foreach (string mode in new[] { "fit", "turn", "clip", "workprint" })
         {
             Assert.Equal("superfast", Presets.Preset(ctx, mode));
-            Assert.Equal(3, Assert.Throws<Failure>(() => Presets.Check(ctx, "candidate.mp4", mode)).Code);
+            foreach (string name in new[] { "candidate.mp4", "candidate_87.mp4" })
+                Assert.Equal(3, Assert.Throws<Failure>(() => Presets.Check(ctx, name, mode)).Code);
         }
+        Assert.Equal(ctx.PathTo("candidate_late.mp4"), Presets.Check(ctx, "candidate_late.mp4", "clip"));
         foreach (string? mode in new[] { null, "review", "candidate", "other" })
             Assert.Equal("fast", Presets.Preset(ctx, mode));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "any.mp4", "release"));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "masters/part24.mp4", "candidate"));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "../outside.mp4", "candidate"));
-        string path = Presets.Check(ctx, "out/candidate.mp4", "candidate");
+        string path = Presets.Check(ctx, "out/candidate_87.mp4", "candidate");
         Files.Write(ctx.PathTo("out/checks/release/approval.json"), "{}");
         Assert.Equal(3, Assert.Throws<Failure>(() => Presets.Check(ctx, path, "candidate")).Code);
         File.Delete(ctx.PathTo("out/checks/release/approval.json"));

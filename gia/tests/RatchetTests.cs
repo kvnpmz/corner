@@ -13,7 +13,7 @@ public sealed class RatchetTests : IDisposable
         string sha = Files.Digest("candidate");
         var checks = Data.Object(new
         {
-            file = "films/16/out/candidate.mp4", sha256 = sha, bytes = 9, frames = 3, camera_frames = 3,
+            file = "films/16/out/candidate_16.mp4", sha256 = sha, bytes = 9, frames = 3, camera_frames = 3,
             mix_samples_per_channel = 4800, duration_seconds = .1, full_decode = "pass", faststart = true,
             video = "720x1280 30/1 H.264 High yuv420p BT.709", audio = "AAC-LC stereo 48000",
             shots = 1, voices = 1, integrated_LUFS = -15, true_peak_dBTP = -2,
@@ -29,7 +29,7 @@ public sealed class RatchetTests : IDisposable
         string home = Environment.GetEnvironmentVariable("GIA_ROOT")!;
         string folder = Directory.CreateDirectory(Path.Combine(home,".build","tmp",Path.GetRandomFileName())).FullName;
         ctx = new(home,["--project",folder]) { Episode = 16 };
-        candidate = Path.Combine(ctx.Out,"candidate.mp4");
+        candidate = Path.Combine(ctx.Out,"candidate_16.mp4");
         sidecar = Path.Combine(ctx.Out,"candidate.sha256");
         checks = Path.Combine(ctx.Out,"checks/checks.json");
         render = Path.Combine(ctx.Out,"checks/render.json");
@@ -168,7 +168,7 @@ public sealed class RatchetTests : IDisposable
         Files.Write(sidecar,original);
         Files.Write(candidate,"not right");
         Assert.Throws<Failure>(() => Ratchet.CandidateRecord(ctx,16));
-        Assert.Equal("films/16/out/candidate.mp4",Ratchet.Read(checks).S("file"));
+        Assert.Equal("films/16/out/candidate_16.mp4",Ratchet.Read(checks).S("file"));
     }
 
     [Fact]
@@ -201,7 +201,7 @@ public sealed class RatchetTests : IDisposable
     {
         string link = ctx.PathTo("alias");
         Directory.CreateSymbolicLink(link,ctx.Out);
-        Assert.Throws<Failure>(() => Ratchet.Local(Path.Combine(link,"candidate.mp4")));
+        Assert.Throws<Failure>(() => Ratchet.Local(Path.Combine(link,"candidate_16.mp4")));
         File.Delete(render);
         File.CreateSymbolicLink(render,checks);
         Assert.Throws<Failure>(() => Ratchet.CandidateRecord(ctx,16));

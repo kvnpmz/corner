@@ -71,7 +71,7 @@ public sealed partial class BatchFilm
         if (Directory.Exists(live))
             foreach (string path in Directory.EnumerateDirectories(live))
                 if (int.TryParse(Path.GetFileName(path),out int n) && n>0 && n.ToString()==Path.GetFileName(path) &&
-                    BatchStore.Existing(ctx.PathTo("films",n.ToString(),"out","candidate.mp4"))!=null) parts.Add(n);
+                    BatchStore.Existing(ReleaseFiles.Candidate(ctx,n))!=null) parts.Add(n);
         return parts.Order().ToArray();
     }
 
@@ -88,7 +88,7 @@ public sealed partial class BatchFilm
         probe=ctx.Settings.Text("batch.ffprobe","ffprobe");
         string live=ctx.PathTo("films",n.ToString());
         string? FileAt(string root,string path) => BatchStore.Existing(Files.Inside(root,path));
-        Movie=master ?? FileAt(live,"out/candidate.mp4");
+        Movie=master ?? BatchStore.Existing(ReleaseFiles.Candidate(ctx,n));
         State=master!=null ? "released" : Movie!=null ? "review" : Directory.Exists(live) ? "in production" : "none";
         string library=old ? ctx.Settings.Text("paths.corner") : ctx.Root;
         string archive=ctx.Settings.Text("paths.archive");
@@ -116,7 +116,7 @@ public sealed partial class BatchFilm
     {
         if (Movie==null) return null;
         if (State=="released" && checks?.O("approval")["approved_sha256"] is JsonNode sha) return sha.Str();
-        if (State=="review" && BatchStore.Existing(Path.ChangeExtension(Movie,"sha256")) is string path)
+        if (State=="review" && BatchStore.Existing(Path.Combine(Path.GetDirectoryName(Movie)!,"candidate.sha256")) is string path)
         {
             string? digest=CandidateSidecar.ReviewDigest(number,path);
             return digest!=null && Files.Sha(Movie)==digest ? digest : null;

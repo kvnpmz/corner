@@ -104,7 +104,7 @@ public sealed class CheckRound
         if (frames.Length>0 && !issues.Any(s=>s.Contains($"gia review {n} ") || s.Contains($"gia direct {n} ")))
         {
             string joined=string.Join(',',frames);
-            record["look"]=record.A("argv").Strings().Any(s=>s.EndsWith("candidate.mp4")) ?
+            record["look"]=record.A("argv").Strings().Any(ReleaseFiles.IsCandidate) ?
                 $"gia review {n} --frames {joined} --sheet" : $"gia direct {n} rehearse {joined}";
         }
     }

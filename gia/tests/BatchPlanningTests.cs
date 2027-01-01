@@ -114,7 +114,7 @@ public sealed class BatchPlanningTests
     public void HistoryDoesNotBelongToANewBatchOrACandidateWithTheSameNumber()
     {
         using var w=new BatchWorld();
-        w.Set("films/5/out/candidate.mp4","a new experimental cut");
+        w.Set("films/5/out/candidate_5.mp4","a new experimental cut");
         w.Set("films/5/script.md","Marv: What is this?");
         var original=w.Text("realkevbase_analytics/learning/episodes/part5.json");
         var film=new BatchFilm(w.Store.Context,5);

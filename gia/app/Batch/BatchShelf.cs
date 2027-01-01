@@ -62,7 +62,7 @@ public sealed class BatchShelf(BatchStore store)
             var mine=batch?.O("episodes").O(n.ToString()) ?? [];
             string path=stem+".mp4";
             bool master=Files.Regular(path);
-            if (!master) path=At("out/candidate.mp4");
+            if (!master) path=ReleaseFiles.Candidate(ctx,n);
             string state=mine.S("stopped")!="" ? "held" : "missing";
             string sha="",duration="unknown",title=$"Part {n}";
             bool valid=false;

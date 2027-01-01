@@ -46,7 +46,8 @@ public static partial class Verification
         if (!Have("set.lua")) return ("filmmaker",$"write {here}/set.lua with the ready-made stage, see gia help helpers, then rehearse one shot");
         string early="out/work/early/night/workprint.mp4";
         if (!Have(early)) return (null,$"gia build {n} workprint");
-        if (!Have("out/candidate.mp4")) return ("filmmaker",$"review the early cut {here}/{early}, then gia prepare {n} --candidate");
+        string movie="out/"+ReleaseFiles.ReviewName(ctx.Out,n);
+        if (!Have(movie)) return ("filmmaker",$"review the early cut {here}/{early}, then gia prepare {n} --candidate");
         string sha;
         string[] missing;
         try
@@ -57,7 +58,7 @@ public static partial class Verification
                 return (null,$"gia prepare {n} --candidate • the movie is older than the prepared film");
             sha=report.S("movie");
             if (!Have("out/candidate.sha256") || CandidateSidecar.Read(n,FileAt("out/candidate.sha256"))!=sha ||
-                sha!=Files.Sha(FileAt("out/candidate.mp4")))
+                sha!=Files.Sha(FileAt(movie)))
                 return (null,$"gia prepare {n} --candidate • the movie has not passed every check, fix what failed first");
             if (verified==false || (verified==null ? Proof(ctx) : Jobs.Read(FileAt("out/checks/evidence-index.json")))?.S("sha256")!=sha)
                 return (null,$"gia verify {n} • evidence missing or stale");
@@ -66,7 +67,7 @@ public static partial class Verification
         catch (Exception ex) when (ReviewFiles.Missing(ex)) { return (null,$"gia verify {n} • evidence missing or stale"); }
         if (missing.Contains("packet-stale")) return (null,$"gia evidence {n} --packet • write the review packet for this movie");
         var steps=new List<string>();
-        if (missing.Contains("notes-missing")) steps.Add($"watch {here}/out/candidate.mp4 and write what you saw and heard under its heading in {here}/notes.md");
+        if (missing.Contains("notes-missing")) steps.Add($"watch {here}/{movie} and write what you saw and heard under its heading in {here}/notes.md");
         if (missing.Contains("card-unfinished")) steps.Add($"finish {here}/card.md");
         string gate=$"gia gate {n} --sha {sha}";
         if (steps.Count>0) return ("filmmaker",string.Join(", ",steps)+", then "+gate);

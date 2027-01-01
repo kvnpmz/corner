@@ -18,13 +18,16 @@ public sealed class CandidateSidecarTests
     }
 
     [Theory]
-    [InlineData("  films/26/out/candidate.mp4\n",true)]
-    [InlineData("  films/26/out/candidate.mp4",true)]
-    [InlineData("  films/26/out/candidate.mp4\n\n",false)]
-    [InlineData("  films/26/out/candidate.mp4\r\n",false)]
-    [InlineData("  films/26/out/candidate.mp4 ",false)]
-    [InlineData(" films/26/out/candidate.mp4",false)]
-    [InlineData("  films/25/out/candidate.mp4",false)]
+    [InlineData("  films/26/out/candidate_26.mp4\n",true)]
+    [InlineData("  films/26/out/candidate_26.mp4",true)]
+    [InlineData("  films/26/out/candidate_26.mp4\n\n",false)]
+    [InlineData("  films/26/out/candidate_26.mp4\r\n",false)]
+    [InlineData("  films/26/out/candidate_26.mp4 ",false)]
+    [InlineData(" films/26/out/candidate_26.mp4",false)]
+    [InlineData("  films/25/out/candidate_25.mp4",false)]
+    [InlineData("  films/26/out/candidate_25.mp4",false)]
+    [InlineData("  films/26/out/candidate.mp4",false)]
+    [InlineData("  candidate_26.mp4",false)]
     [InlineData("  candidate.mp4",false)]
     [InlineData("",false)]
     public void ProductionReadersAgreeOnOneRecord(string suffix,bool valid)
@@ -50,5 +53,25 @@ public sealed class CandidateSidecarTests
             Assert.Equal(3,Assert.Throws<Failure>(Check).Code);
             Assert.Equal(3,Assert.Throws<Failure>(()=>Ratchet.CandidateRecord(p.Ctx,26)).Code);
         }
+    }
+
+    [Fact]
+    public void AnEarlierFilmKeepsItsNameAndANumberedMovieComesFirst()
+    {
+        using var p=new ReviewProject();
+        p.Prepare();
+        string numbered=p.Movie,earlier=p.Local("candidate.mp4"),side=p.Local("candidate.sha256"),sha=p.Sha;
+        string Current()=>Cut.At(p.Ctx,"candidate").MoviePath;
+        string? Recorded()=>Preflight.Run(p.Ctx,26,null,["candidate"]).O("facts")["sidecar_sha256"]?.Str();
+        Assert.Equal((numbered,sha),(Current(),Recorded()));
+        File.Move(numbered,earlier);
+        Assert.Equal((earlier,null),(Current(),Recorded()));
+        Files.Write(side,sha+"  films/26/out/candidate.mp4\n");
+        Assert.Equal((earlier,sha),(Current(),Recorded()));
+        Assert.Equal(sha,new BatchFilm(p.Ctx,26).Fingerprint());
+        Assert.Contains(26,BatchFilm.Parts(p.Ctx));
+        File.Copy(earlier,numbered);
+        Assert.Equal((numbered,null),(Current(),Recorded()));
+        Assert.Null(new BatchFilm(p.Ctx,26).Fingerprint());
     }
 }

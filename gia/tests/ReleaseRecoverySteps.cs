@@ -49,7 +49,7 @@ public sealed partial class ReleaseStepsTests
     {
         Assert.Throws<Failure>(() => Run(ctx).Execute(from:"promote"));
         NoFile();
-        Assert.True(File.Exists(Output("candidate.mp4")));
+        Assert.True(File.Exists(Output("candidate_16.mp4")));
     }
 
     [Then("withdrawal of the wrong hash or a published film is refused")]
@@ -67,7 +67,7 @@ public sealed partial class ReleaseStepsTests
         Ready();
         Assert.Throws<Interrupted>(() => Run(ctx,"published").Execute());
         Assert.Equal(source,Commit);
-        Assert.True(Files.SameFile(Movie,Output("candidate.mp4")));
+        Assert.True(Files.SameFile(Movie,Output("candidate_16.mp4")));
     }
 
     [When("the operator retries with the same hash and unchanged matching files")]
@@ -95,7 +95,7 @@ public sealed partial class ReleaseStepsTests
         string before = Commit;
         Assert.Contains("git commit failed",Assert.Throws<Failure>(() => Run(ctx2).Execute()).Message);
         Assert.Equal(before,Commit);
-        Assert.Equal(ReleaseProject.Sha(17),Files.Sha(Path.Combine(ctx2.Out,"candidate.mp4")));
+        Assert.Equal(ReleaseProject.Sha(17),Files.Sha(Path.Combine(ctx2.Out,"candidate_17.mp4")));
         Assert.True(File.Exists(Path.Combine(ctx2.Out,"direction.json")));
         Assert.True(File.Exists(Path.Combine(ctx2.Film,"script.md")));
         Assert.False(File.Exists(project.At("masters/part17.mp4")));

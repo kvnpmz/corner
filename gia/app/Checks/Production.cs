@@ -66,7 +66,7 @@ public static partial class Production
             if (name == "checks")
                 Require(report.S("status") == "pass" && report.S("full_decode") == "pass",name,"movie did not pass");
         }
-        var line = CandidateSidecar.Format(ctx.Episode!.Value,digest);
+        var line = CandidateSidecar.Format(ReleaseFiles.Relative(ctx,cut.MoviePath),digest);
         RenderCut.Writable(ctx);
         Directed.Publish(ctx.Out,new Dictionary<string,byte[]> { ["candidate.sha256"] = line });
         var stored = Files.Inside(ctx.Out,"candidate.sha256");

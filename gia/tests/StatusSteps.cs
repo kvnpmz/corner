@@ -50,7 +50,7 @@ public sealed class StatusSteps : IDisposable
     public void Mismatch()
     {
         Files.Save(project.FileAt(33,"out/checks/release/state.json"),new {steps=new {approve=new {status="ok",approved_sha256=approved}}});
-        Files.Write(project.FileAt(33,"out/candidate.mp4"),"A replacement");
+        Files.Write(project.FileAt(33,"out/candidate_33.mp4"),"A replacement");
         explanation="approval-stale";
     }
 

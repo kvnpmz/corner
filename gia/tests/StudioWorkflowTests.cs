@@ -39,7 +39,7 @@ public sealed class StudioWorkflowTests
             new { id="wait",speaker="G",start=2,end=17,text="Wait here." },
             new { id="late",speaker="M",start=48,end=86,text="I'm late." }
         });
-        string review=project.FileAt("out/candidate.mp4");
+        string review=project.FileAt("out/candidate_32.mp4");
         ProcessTool.Run("ffmpeg",["-v","error","-f","lavfi","-i","color=c=green:s=108x192:r=30:d=3",
             "-an","-c:v","libx264","-threads","1","-pix_fmt","yuv420p",review],project.Root).Require("movie");
         var learn=Command(project,0,"learn");

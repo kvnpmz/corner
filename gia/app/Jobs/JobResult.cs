@@ -69,7 +69,7 @@ public static partial class Jobs
         result.Note($"{kind} {n}{(mode.Length==0 ? "" : " "+mode)} {(rc==0 ? "ok" : "failed")} exit={rc} secs={secs:F1}"+
             (attached ? " (attached)" : ""));
         if (kind!="direct")
-            foreach (var name in new[]{"candidate.mp4","candidate.sha256","contact_sheet.jpg"})
+            foreach (var name in new[]{ReleaseFiles.ReviewName(ctx.Out,n),"candidate.sha256","contact_sheet.jpg"})
             {
                 string path=Files.Inside(ctx.Out,name);
                 if (Files.Singular(path)) result.Artifacts[Path.GetRelativePath(ctx.Root,path)]=path;

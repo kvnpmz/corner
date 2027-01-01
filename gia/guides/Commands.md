@@ -98,7 +98,7 @@ GIA also makes recovery copies after `approve`, `prep`, `workprint` and `candida
 
 ## Looking and listening
 
-`./gia review N` looks at the review movie, or another cut inside this film’s `out` with `--movie PATH`. Use `--movie films/N/out/work/early/night/workprint.mp4` for the early cut. GIA looks beside it for its records. If needed, supply the matching `--board FILE` and `--checks FILE`. When a build finishes, review of `candidate.mp4` needs a matching `candidate.sha256` and passing checks, even with `--movie`. See [how to inspect a failure](Directing-Review.md#look-at-your-work).
+`./gia review N` looks at the review movie, or another cut inside this film’s `out` with `--movie PATH`. Use `--movie films/N/out/work/early/night/workprint.mp4` for the early cut. GIA looks beside it for its records. If needed, supply the matching `--board FILE` and `--checks FILE`. When a build finishes, review of `candidate_N.mp4` needs a matching `candidate.sha256` and passing checks, even with `--movie`. See [how to inspect a failure](Directing-Review.md#look-at-your-work).
 
 | Option | Shows |
 |---|---|

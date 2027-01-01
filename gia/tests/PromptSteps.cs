@@ -19,9 +19,9 @@ public sealed class PromptSteps : IDisposable
         Files.Write(project.Draft,"## This film\n### Story\nA missing bus.\n### Fixed\nKeep the ending.\n### References\nUse the blue sign.\n");
         project.Begin();
         project.Claim();
-        Files.Write(project.FileAt("out/candidate.mp4"),"private candidate bytes");
-        sha = Files.Sha(project.FileAt("out/candidate.mp4"));
-        Files.Write(project.FileAt("out/candidate.sha256"),sha+"  films/11/out/candidate.mp4\n");
+        Files.Write(project.FileAt("out/candidate_11.mp4"),"private candidate bytes");
+        sha = Files.Sha(project.FileAt("out/candidate_11.mp4"));
+        Files.Write(project.FileAt("out/candidate.sha256"),sha+"  films/11/out/candidate_11.mp4\n");
         Files.Write(project.FileAt("notes.md"),$"## Candidate {sha}\nPrivate to this cut. Check the last word.\n");
     }
 

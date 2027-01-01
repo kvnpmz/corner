@@ -83,7 +83,7 @@ public static partial class Verification
         int n=ctx.Episode!.Value;
         Contracts.Validate(ctx,n);
         if (groups.Length==0 || groups.Except(Groups).Any()) throw Failure.Usage("Unknown verification group");
-        string number=n.ToString(),candidate=CandidateSidecar.Name(n);
+        string number=n.ToString(),candidate=ReleaseFiles.Relative(ctx,ReleaseFiles.Candidate(ctx,n));
         bool have=Files.Regular(ctx.PathTo(candidate)),standard=groups.Contains("standard"),
             episode=groups.Contains("episode"),release=groups.Contains("release");
         var steps=new List<JsonObject>();

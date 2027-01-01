@@ -12,14 +12,15 @@ public sealed record Cut(Context Context,string Mode,string Destination,string M
 
     public static Cut At(Context ctx,string mode)
     {
+        string output = ctx.Out;
         var (folder,name) = mode switch
         {
             "workprint" => ("work/early/night","work/early/night/workprint.mp4"),
             "look" => ("work/look","work/look/night.mp4"),
-            "candidate" => ("checks","candidate.mp4"),
+            "candidate" => ("checks",ReleaseFiles.ReviewName(output,ctx.Episode!.Value)),
             _ => throw Failure.Usage("Choose workprint, look or candidate")
         };
-        return new(ctx,mode,Files.Inside(ctx.Out,folder),Files.Inside(ctx.Out,name));
+        return new(ctx,mode,Files.Inside(output,folder),Files.Inside(output,name));
     }
 }
 

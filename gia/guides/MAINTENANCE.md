@@ -127,7 +127,7 @@ In the promoted workspace, the commit subject `Record Part N conform SHA` names 
 
 ## Rebuilding an old film
 
-A remake is for study only. Keep the release unchanged. The old films can all be searched. Only a film translated to GIA can be built here. The four complete translations are 31, 47, 53 and 56. The older history and its record of what is missing are in `/workspace/archive/python-corner/corner/history/README.md`.
+A remake is for study only. Keep the release unchanged. The old films can all be searched. Only a film translated to GIA can be built here. The four complete translations are 31, 47, 53 and 56. Their review movies are still called `candidate.mp4`. The older history and its record of what is missing are in `/workspace/archive/python-corner/corner/history/README.md`.
 
 1. Use `./gia index film N` to locate the original and `./gia index frames N 0,90` for pictures. After a clean checkout use `./gia convert 56 --records` on a complete translation to restore missing take choices and the earlier clock. The plain converter imports documents, voices and scene data only. The director still has to translate custom sets, camera work, movement, sound and checks.
 2. Check recordings and media by SHA-256. Restore missing items only from a verified matching copy. Keep any different file and investigate. For a GIA release, `./gia evidence N --check-archive` checks the retained files and names its source commit. Keep a historical checkout isolated, with its own configuration, locks, caches and Git inside GIA.

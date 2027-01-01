@@ -162,8 +162,11 @@ public static partial class Verification
         return Kept.Digest(new {plan=Choices(plan),runtime=runtime ?? Runtime(ctx),extra,inputs=VerifyCache.Declared(ctx,"inputs")});
     }
 
-    public static string? Movie(Context ctx) => Files.Regular(Files.Inside(ctx.Out,"candidate.mp4"))
-        ? Files.Sha(Files.Inside(ctx.Out,"candidate.mp4")) : null;
+    public static string? Movie(Context ctx)
+    {
+        string path=Files.Inside(ctx.Out,ReleaseFiles.ReviewName(ctx.Out,ctx.Episode!.Value));
+        return Files.Regular(path) ? Files.Sha(path) : null;
+    }
 
     internal static void Quality(Context ctx,string movie)
     {

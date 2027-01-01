@@ -18,7 +18,7 @@ public sealed class VerificationContractTests
     public void DirectedV1KeepsItsOrderedChecks(string groups,bool candidate,string expected)
     {
         using var p=new JobProject();
-        Files.Write(p.FileAt(33,"out/candidate.mp4"),"movie");
+        Files.Write(p.FileAt(33,"out/candidate_33.mp4"),"movie");
         var plan=Verification.Plan(p.Context(),Verification.ParseGroups(groups),candidate);
         var steps=plan.A("steps").Select(Data.Obj).ToArray();
         Assert.Equal(expected.Split(),steps.Select(s=>s.S("name")));
@@ -27,7 +27,7 @@ public sealed class VerificationContractTests
             Assert.Contains(step.S("name"),Parts.Checks.Keys);
             Assert.Null(step["skip"]);
             Assert.Null(step["blocked"]);
-            if (step.B("movie_review")) Assert.Equal("films/33/out/candidate.mp4",step.A("argv").Last().Str());
+            if (step.B("movie_review")) Assert.Equal("films/33/out/candidate_33.mp4",step.A("argv").Last().Str());
         });
         Assert.Equal("gia-directed-v1",Contracts.Current);
         Assert.Equal(["delivery-encode","direction-verify","direction-candidate","production-gates","production-models","production-screen"],
@@ -45,6 +45,6 @@ public sealed class VerificationContractTests
         Assert.Equal("review-missing",steps["review-must"].O("blocked").S("key"));
         Assert.Equal("absent",steps["review-optional"].S("skip"));
         foreach (string name in new[]{"engine-check","review-direction-candidate","review-delivery-encode","review-production-screen"})
-            Assert.Equal("needs films/33/out/candidate.mp4",steps[name].S("skip"));
+            Assert.Equal("needs films/33/out/candidate_33.mp4",steps[name].S("skip"));
     }
 }

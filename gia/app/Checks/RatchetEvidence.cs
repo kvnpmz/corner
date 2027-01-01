@@ -24,7 +24,7 @@ public static partial class Ratchet
             $"expected Part {n} in card.md");
         var checks = Read(Files.Inside(ctx.Out,"checks","checks.json"));
         var render = Read(Files.Inside(ctx.Out,"checks","render.json"));
-        string path = Local(Files.Inside(ctx.Out,"candidate.mp4"));
+        string path = Local(ReleaseFiles.Candidate(ctx,n));
         string sha = Files.Sha(path), name = Path.GetRelativePath(ctx.Root,path);
         Need(checks.S("sha256") == sha && Size(checks,path),"checks do not describe the current candidate");
         Need(CandidateSidecar.Read(n,Local(ReleaseFiles.Sidecar(ctx,n))) == sha &&
@@ -45,7 +45,7 @@ public static partial class Ratchet
         string name = Path.Combine("masters",$"part{n}.mp4");
         checks["file"] = name;
         var record = Data.Object(new { episode = n, approval, verified, checks, render = summary });
-        Validate(record,n,Files.Inside(ctx.Out,"candidate.mp4"),name);
+        Validate(record,n,ReleaseFiles.Candidate(ctx,n),name);
         return record;
     });
 

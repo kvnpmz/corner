@@ -23,7 +23,7 @@ public static class Gate
         if (!Recovery.Sha(sha)) throw Refuse("--sha must be exactly 64 hex characters");
         if (!Files.Singular(sidecar)) throw Refuse("Candidate sidecar is missing at "+Path.GetRelativePath(ctx.Root,sidecar));
         byte[] line=File.ReadAllBytes(sidecar);
-        string recorded=CandidateSidecar.Parse(n,line) ??
+        string recorded=CandidateSidecar.Parse(relative,line) ??
             throw Refuse("Candidate sidecar is malformed at "+Path.GetRelativePath(ctx.Root,sidecar)+". Sidecar must name "+relative);
         if (!Files.Regular(movie)) throw Refuse("Candidate file is missing at "+relative);
         if (recorded!=sha) throw Refuse($"Named SHA {sha[..12]}… does not match sidecar {recorded[..12]}…");

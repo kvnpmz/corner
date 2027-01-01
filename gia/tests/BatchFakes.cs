@@ -19,7 +19,7 @@ internal sealed partial class BatchWorld
           *) n=$2 ;;
         esac
         dir="$PWD/films/$n"
-        movie="$dir/out/candidate.mp4"
+        movie="$dir/out/candidate_$n.mp4"
         state=free
         if [ -e "$dir/brief.md" ]; then state=planned; fi
         if [ -e "$dir/card.md" ]; then state=production; fi
@@ -42,7 +42,7 @@ internal sealed partial class BatchWorld
               check=sidecar_ok
               valid=false
               if [ "$kind" = master ]; then check=verified; valid=true
-              elif printf '%s  films/%s/out/candidate.mp4\n' "$sha" "$n" | cmp -s - "$dir/out/candidate.sha256"; then valid=true; fi
+              elif printf '%s  films/%s/out/candidate_%s.mp4\n' "$sha" "$n" "$n" | cmp -s - "$dir/out/candidate.sha256"; then valid=true; fi
               printf '{"stage":"%s","media":{"path":"%s","duration":55.0},"%s":{"path":"%s","sha256":"%s","%s":%s}}\n' "$stage" "$movie" "$kind" "$movie" "$sha" "$check" "$valid"
             else printf '{"stage":"%s"}\n' "$stage"
             fi

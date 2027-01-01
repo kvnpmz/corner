@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using static Gia.Repository;
 
 namespace Gia;
@@ -21,8 +22,21 @@ internal static partial class ReleaseFiles
     public static string Finished(Context ctx,int n) => PathIn(ctx,n,"finished.json");
     public static string Journal(Context ctx,int n) => PathIn(ctx,n,"journal.jsonl");
     public static string Approval(Context ctx,int n) => Record(ctx,n,"approval.json");
-    public static string Candidate(Context ctx,int n) => Work(ctx,n,"candidate.mp4");
+    public static string Candidate(Context ctx,int n) => Work(ctx,n,ReviewName(Work(ctx,n),n));
     public static string Sidecar(Context ctx,int n) => Work(ctx,n,"candidate.sha256");
+
+    [GeneratedRegex(@"\Acandidate(?:_\d+)?\.mp4\z",RegexOptions.CultureInvariant)]
+    private static partial Regex ReviewNames();
+
+    /// A review movie carries its part number. An earlier film that only has candidate.mp4 keeps that name, like its records.
+    public static string ReviewName(string folder,int n)
+    {
+        string name = $"candidate_{n}.mp4",earlier = "candidate.mp4";
+        return !Path.Exists(Path.Combine(folder,name)) && Path.Exists(Path.Combine(folder,earlier)) ? earlier : name;
+    }
+
+    public static bool IsCandidate(string path) => ReviewNames().IsMatch(Path.GetFileName(path));
+
     public static string Stamp() => DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ");
     public static string Text(JsonObject value) => value.ToJsonString(Files.Pretty)+"\n";
 

@@ -8,7 +8,7 @@ namespace Gia;
 /// Keep the release evidence verifiable after temporary work has moved aside.
 public static class Durable
 {
-    static readonly HashSet<string> Separate = ["out/checks/delivery.json","out/candidate.mp4","card.md","out/checks/release/state.json"];
+    static readonly HashSet<string> Separate = ["out/checks/delivery.json","card.md","out/checks/release/state.json"];
 
     static JsonObject Entry(string path,string storage,string name)
     {
@@ -28,11 +28,12 @@ public static class Durable
         var inputs = Ratchet.Read(Work(ctx,n,"direction.json")).O("inputs");
         string root = Part(ctx,n);
         Contracts.Unlinked(root);
+        string movie = Path.GetRelativePath(root,Candidate(ctx,n));
         var files = Directory.EnumerateFiles(root,"*",SearchOption.AllDirectories).Order(StringComparer.Ordinal);
         foreach (string path in files)
         {
             string name = Path.GetRelativePath(root,path);
-            if (Separate.Contains(name) || name.StartsWith("out/checks/cli/",StringComparison.Ordinal) ||
+            if (name == movie || Separate.Contains(name) || name.StartsWith("out/checks/cli/",StringComparison.Ordinal) ||
                 name.StartsWith("out/checks/release/logs/",StringComparison.Ordinal) ||
                 name.StartsWith("out/release/",StringComparison.Ordinal) ||
                 name.StartsWith("out/discard/",StringComparison.Ordinal)) continue;

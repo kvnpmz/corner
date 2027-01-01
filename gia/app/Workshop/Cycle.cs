@@ -109,7 +109,7 @@ public static class Cycle
 
     public static Stamp[] Output(Context copy)
     {
-        return new[]{"candidate.mp4","candidate.sha256","checks/evidence-index.json"}.Select(name=>
+        return new[]{ReleaseFiles.ReviewName(copy.Out,copy.Episode!.Value),"candidate.sha256","checks/evidence-index.json"}.Select(name=>
         {
             string path=Files.Inside(copy.Out,name);
             if (!Files.Singular(path)) throw Failure.Refuse($"Rehearsal did not make {name}");

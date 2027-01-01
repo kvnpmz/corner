@@ -18,7 +18,7 @@ public sealed class ViewedFilm
         Number=n;
         Folder=ctx.PathTo("films",n.ToString(),"out");
         string released=ctx.PathTo("masters",$"part{n}.mp4");
-        Movie=Files.Regular(released) ? released : Files.Inside(Folder,"candidate.mp4");
+        Movie=Files.Regular(released) ? released : ReleaseFiles.Candidate(ctx,n);
         Closed=ReleaseState.Read(ctx,n).Frozen;
         if (!Files.Regular(Movie))
         {

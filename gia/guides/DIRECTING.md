@@ -57,7 +57,7 @@ Extra Lua files and any paint shader sit beside these. Use `media/` only for thi
 |---|---|
 | Shot, gesture or contact preview | `out/work/detail/` |
 | Early cut | `out/work/early/night/workprint.mp4` |
-| Review movie, fingerprint, subtitles | `out/candidate.mp4`, `out/candidate.sha256`, `out/candidate.srt` |
+| Review movie, fingerprint, subtitles | `out/candidate_N.mp4`, `out/candidate.sha256`, `out/candidate.srt` |
 | Measurements, changes and remaining questions | `out/checks/review-packet.md` |
 | What each round found | `./gia evidence N --history` |
 | Earlier reviews | `out/versions/` |

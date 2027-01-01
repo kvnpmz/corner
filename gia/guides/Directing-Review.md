@@ -58,7 +58,7 @@ The review packet, `out/checks/review-packet.md`, puts everything GIA measured o
 ./gia review N --speech
 ./gia review N --line minutes,moved
 ./gia listen films/N/out/checks/night/0-minutes.wav --local
-./gia listen films/N/out/candidate.mp4@12:14.5 --local --json
+./gia listen films/N/out/candidate_N.mp4@12:14.5 --local --json
 ```
 
 The last two commands transcribe one recording or part of one. Times after `@` are seconds. With `--json` you also see word starts on the clock of the file. A separate transcription leaves the take, checks and listener record alone.
@@ -69,8 +69,8 @@ The last two commands transcribe one recording or part of one. Times after `@` a
 
 ```sh
 ./gia listen films/N/out/checks/night/0-minutes.wav films/N/out/checks/night/1-minutes.wav --ask "Which recording pauses longer after the word said?"
-./gia listen films/N/out/candidate.mp4 --ask "Where does the music make a line hard to follow? Give times."
-./gia listen films/N/out/candidate.mp4@12:14.5 --ask "Is there a click or a dropout?" --choices yes,no
+./gia listen films/N/out/candidate_N.mp4 --ask "Where does the music make a line hard to follow? Give times."
+./gia listen films/N/out/candidate_N.mp4@12:14.5 --ask "Is there a click or a dropout?" --choices yes,no
 ./gia review N --speech --listen
 ./gia review N --line minutes,moved --listen
 ./gia review N --line moved --ask "Which word is hardest to make out?"

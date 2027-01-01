@@ -38,4 +38,16 @@ public sealed class DeliveryTests
         Durable.Complete(ctx,16);
         Assert.Equal(["custom"],Repository.ExtraReviews(ctx,16));
     }
+
+    [Fact]
+    public void AnEarlierMovieWithoutItsNumberStillReleases()
+    {
+        using var sample = new ReleaseProject();
+        var ctx = sample.Ready(16,file:"candidate.mp4");
+        Assert.Equal(0,Run(ctx).Execute().Code);
+        Assert.Equal(ReleaseProject.Sha(16),Files.Sha(sample.At("masters/part16.mp4")));
+        Assert.False(Path.Exists(Path.Combine(ctx.Out,"candidate.mp4")));
+        var archive = Durable.Verify(ctx,16,Ratchet.Read(sample.At("masters/part16.checks.json")));
+        Assert.DoesNotContain("out/candidate.mp4",archive.A("files").Select(f => f.Obj().S("path")));
+    }
 }

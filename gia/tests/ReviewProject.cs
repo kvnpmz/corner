@@ -5,7 +5,7 @@ namespace Gia.Tests;
 internal sealed class ReviewProject : IDisposable
 {
     public readonly Context Ctx;
-    public string Movie => Local("candidate.mp4");
+    public string Movie => Local($"candidate_{Ctx.Episode}.mp4");
     public string Sha => Files.Sha(Movie);
     public string CardPath => Files.Inside(Ctx.Film,"card.md");
     public string NotesPath => Files.Inside(Ctx.Film,"notes.md");

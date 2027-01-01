@@ -66,7 +66,7 @@ public static partial class Jobs
         result.Note($"{again[4..]} is running{(attached ? " (attached)" : "")} • {Progress.Describe(progress)}").Note("log "+log);
         if (job.S("kind") is "build" or "prepare") result.Summary.AddRange(Risks(ctx,n,log));
         result.Next.AddRange([reader ?? again,$"gia status {n} --brief"]);
-        if (reached && until=="movie" && again.Contains("candidate") && File.Exists(Files.Inside(ctx.Out,"candidate.mp4")))
+        if (reached && until=="movie" && again.Contains("candidate") && File.Exists(ReleaseFiles.Candidate(ctx,n)))
         {
             result.Next.Insert(0,$"gia review {n} --shot ID --sheet");
             result.Note($"NEXT look at the movie now while the checks go on. {result.Next[0]}. Then {again}");

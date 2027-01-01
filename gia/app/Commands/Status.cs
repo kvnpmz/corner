@@ -167,7 +167,7 @@ public static partial class Status
             string candidate=ReleaseFiles.Candidate(ctx,n);
             long bytes=new FileInfo(candidate).Length;
             result.Data["candidate"]=new {path=candidate,bytes,sha256=s.Sha,sidecar_ok=s.Matches};
-            result.Note($"Candidate films/{n}/out/candidate.mp4 {bytes} bytes SHA-256 {s.Sha} sidecar {state}");
+            result.Note($"Candidate {ReleaseFiles.Relative(ctx,candidate)} {bytes} bytes SHA-256 {s.Sha} sidecar {state}");
             if (s.Stage=="candidate-ready") result.Note("Candidate verifies, waiting for SHA approval");
             Media(result,ctx,candidate);
         }

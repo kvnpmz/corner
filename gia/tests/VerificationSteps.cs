@@ -10,7 +10,7 @@ public sealed class VerificationSteps : IDisposable
     readonly JobProject p=new();
     Context Ctx=>p.Context();
     string CheckFile=>p.FileAt(33,"checks.lua");
-    string Candidate=>p.FileAt(33,"out/candidate.mp4");
+    string Candidate=>p.FileAt(33,"out/candidate_33.mp4");
     JsonObject plan=[],report=[],prior=[],previous=[],full=[],again=[],answer=[];
     string[] seen=[];
     readonly List<string> failed=[];

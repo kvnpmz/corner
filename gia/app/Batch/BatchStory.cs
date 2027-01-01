@@ -8,7 +8,8 @@ public sealed class BatchStory(BatchStore store,int n)
 {
     public const string Blind="After one listen, what is the problem, why does it happen, what changes at the end and what did you have to guess?";
     public static readonly string[] Dimensions=["clarity","hook","comedy and rhyme","performance","face and wardrobe","blocking and motion","paint","sound","subtitles","timing"];
-    const string Early="out/work/early/night/workprint.mp4",Movie="out/candidate.mp4",Captions="out/candidate.srt";
+    const string Early="out/work/early/night/workprint.mp4",Captions="out/candidate.srt";
+    string Movie => "out/"+ReleaseFiles.ReviewName(Film("out"),n);
     string Film(string path) => store.Context.PathTo("films",n.ToString(),path);
     string Home(string file) => store.PathAt("hands_off","part"+n,file);
     public string Marker => Home("story-v2.json");

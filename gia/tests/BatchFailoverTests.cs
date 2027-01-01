@@ -78,13 +78,13 @@ public sealed class BatchFailoverSteps : IDisposable
         Assert.NotNull(batch.O("episodes").O("9101")["finished"]);
         plan=batch.S("plan_sha");
         direction=batch.O("episodes").O("9102").S("page_sha");
-        Remember(w.At("films/9101/out/candidate.mp4"));
+        Remember(w.At("films/9101/out/candidate_9101.mp4"));
         Remember(w.Hands(9101,"review.json"));
         Remember(w.Plans.Script(9102));
         Remember(w.Plans.Brief(9102));
         Remember(w.Hands(9102,"workprint.json"));
         Remember(w.At("films/9102/out/work/early/night/workprint.mp4"));
-        Remember(w.At("films/9102/out/candidate.mp4"));
+        Remember(w.At("films/9102/out/candidate_9102.mp4"));
     }
 
     [When("the supervisor restarts during the Opus attempt")]

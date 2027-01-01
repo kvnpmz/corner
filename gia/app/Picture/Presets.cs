@@ -28,7 +28,7 @@ public static partial class Presets
         string name = Path.GetFileName(path);
         if (mode == "release" || ReleaseName().IsMatch(name))
             throw Failure.Refuse("Release copies the approved candidate without encoding");
-        if (name == "candidate.mp4")
+        if (ReleaseFiles.IsCandidate(name))
         {
             if (!IsDelivery(Preset(ctx, mode))) throw Failure.Refuse("An iteration mode cannot write the candidate");
             string directory = Path.GetDirectoryName(path)!;

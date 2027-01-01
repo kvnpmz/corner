@@ -63,7 +63,7 @@ public static partial class Stop
             if (fresh!=null && fresh.O("resources").S("id")==run) Jobs.Reported(ctx,n,fresh);
         }
         string command=last.S("command");
-        bool kept=File.Exists(Files.Inside(ctx.Out,"candidate.mp4"));
+        bool kept=File.Exists(ReleaseFiles.Candidate(ctx,n));
         var result=new Result {Log=last.S("log")};
         result.Next.AddRange([hint,command]);
         return result.Note($"Stopped {command[4..]} while {seen.S("doing","it was starting")}, after {seen.I("elapsed")} s")

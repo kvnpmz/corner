@@ -24,7 +24,7 @@ public sealed class CycleSteps : IDisposable
         Files.Write(project.FileAt("script.md"),"G: Hello.\n");
         Files.Write(project.FileAt("card.md"),"# Part 19 • Hello\n");
         Files.Write(project.FileAt("media/flag.png"),"staged image");
-        Files.Write(project.FileAt("out/candidate.mp4"),"previous review");
+        Files.Write(project.FileAt("out/candidate_19.mp4"),"previous review");
         Files.Write(project.FileAt("out/checks/release/approval.json"),"old receipt");
         Files.Write(project.FileAt("out/saved-times.json"),"[]");
         Files.Write(project.FileAt("out/take-decisions.json"),"{\"choices\":{}}");
@@ -57,7 +57,7 @@ public sealed class CycleSteps : IDisposable
         Assert.Equal("simulated speech",File.ReadAllText(copy.PathTo(take)));
         Assert.False(File.Exists(copy.PathTo("library/vo/cache/spare.wav")));
         Assert.False(Files.SameFile(copy.PathTo(take),original.PathTo(take)));
-        Assert.False(File.Exists(Files.Inside(copy.Out,"candidate.mp4")));
+        Assert.False(File.Exists(Files.Inside(copy.Out,"candidate_19.mp4")));
         Assert.False(File.Exists(Files.Inside(copy.Out,"checks/release/approval.json")));
         Assert.Equal(copy.PathTo(".build/locks"),Locks.Folder(copy));
         Assert.Equal("",copy.Settings.Text("limits.cache_dir"));
@@ -73,7 +73,7 @@ public sealed class CycleSteps : IDisposable
     {
         Film();
         Copy();
-        string movie=Files.Inside(copy.Out,"candidate.mp4");
+        string movie=Files.Inside(copy.Out,"candidate_19.mp4");
         Files.Write(movie,"new private review");
         Files.Write(Files.Inside(copy.Out,"candidate.sha256"),Files.Sha(movie)+"  candidate.mp4");
         Files.Write(Files.Inside(copy.Out,"checks/evidence-index.json"),"{}");
@@ -99,7 +99,7 @@ public sealed class CycleSteps : IDisposable
             broken[key]=value;
             Assert.Throws<Failure>(()=>Cycle.Same(before,Cycle.Output(copy),broken));
         }
-        Files.Write(Files.Inside(copy.Out,"candidate.mp4"),"the wrong picture");
+        Files.Write(Files.Inside(copy.Out,"candidate_19.mp4"),"the wrong picture");
         Assert.Throws<Failure>(()=>Cycle.Same(before,Cycle.Output(copy),verify));
         File.Delete(Files.Inside(copy.Out,"candidate.sha256"));
         Assert.Throws<Failure>(()=>Cycle.Output(copy));
@@ -140,7 +140,7 @@ public sealed class CycleSteps : IDisposable
         Assert.Throws<Failure>(()=>Cycle.Project(original,Work(),19,"another",false));
         Files.Write(original.PathTo(take),"other speech");
         Assert.Throws<Failure>(()=>Cycle.Project(original,Work(),19,null,false));
-        Assert.Equal("previous review",File.ReadAllText(project.FileAt("out/candidate.mp4")));
+        Assert.Equal("previous review",File.ReadAllText(project.FileAt("out/candidate_19.mp4")));
         Assert.Equal("old receipt",File.ReadAllText(project.FileAt("out/checks/release/approval.json")));
     }
 

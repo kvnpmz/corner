@@ -78,7 +78,7 @@ public static class CutChecks
         try
         {
             var render = Files.Load(Files.Inside(ctx.Out,dest,"render.json")).Obj();
-            string report = Path.GetFileName(path) == "candidate.mp4" ? "checks.json" : "checks/checks.json";
+            string report = ReleaseFiles.IsCandidate(path) ? "checks.json" : "checks/checks.json";
             var checks = Files.Load(Files.Inside(ctx.Out,dest,report)).Obj();
             if (render["direction"].Str() == now["direction"].Str() && checks.S("status") == "pass" &&
                 checks.S("full_decode") == "pass" && checks.S("sha256") == render.S("movie") &&

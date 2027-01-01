@@ -1,11 +1,11 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-276 files and 1851 entries.
+276 files and 1850 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
 app/Checks/
   AudioEvidence LevelsPass SyncPass Invalid Read
-  CandidateSidecar Name Format Parse Read ReviewDigest
+  CandidateSidecar Format Parse Read ReviewDigest
   Clearance Unexplained Survey Contacts Run
   Constraints Contact Clearance Foley Ownership Eyeline Continuity Dialogue
   CutChecks Fingerprint Changed Plan Remember Jumps Run
