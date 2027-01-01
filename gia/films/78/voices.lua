@@ -13,10 +13,10 @@ return {lines={
  over={pick=1,why="The stretched four gives his partner a second to consider.",gap=9,direction="Do the calculation",reads={"What if he goes four?","What if he goes four."}},
  cap={pick=0,why="He spends less than a second on it and the p still pops.",gap=17,direction="State the risk, level",reads={"I lose the cap.","I lose, the cap.","I lose the cap."}},
  train={pick=2,why="He gets as far as one drop before the pause, then names the cargo.",gap=266,direction="Survey the result, give the drop its full weight",reads={"You used a freight train to squeeze out one drop of goon lotion.","You used a freight train, to squeeze out one drop of goon lotion.","You used a freight train to squeeze out one drop, of goon lotion."}},
- empty={pick=0,why="Just audible stress on you. Empty runs down smoothly.",gap=6,direction="Remind him of his mistake",reads={"You said it was empty.","You said, it was empty."}},
+ empty={pick=1,why="The extra frame on you separates the vowel from said. He still lands empty inside a second.",gap=6,direction="Remind him of his mistake",reads={"You said it was empty.","You said, it was empty."}},
  order={pick=0,why="Slow and distinct on just, a practical alternative.",gap=12,direction="Offer the economical solution",reads={"Why didn't you just order more?","Why didn't you just order more."}},
  did={pick=0,why="No drawn out vowel. The shortest possible answer.",gap=6,direction="Obviously",reads={"I did.","I did..."}},
  where={pick=0,why="One question, no long stop after so.",gap=7,direction="Ask after the delivery",reads={"So where is it?","So, where is it?"}},
  eight={pick=0,why="The clipped t on eight makes the deadline sharp.",gap=18,direction="Quote the delivery terms, low",reads={"I paid to have it here by eight.","I paid to have it here, by eight."}},
- freight={pick=0,why="A low ending and a clean t to match eight.",pick=0,why="The clipped t on eight makes the deadline sharp.",gap=10,direction="A customer quietly assigns the blame",reads={"Some asshole's holding up the freight.","Some asshole's holding up the freight...","Some asshole's holding up, the freight."}}
+ freight={pick=0,why="A low ending and a clean t to match eight.",gap=10,direction="A customer quietly assigns the blame",reads={"Some asshole's holding up the freight.","Some asshole's holding up the freight...","Some asshole's holding up, the freight."}}
 }}

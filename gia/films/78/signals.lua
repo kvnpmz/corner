@@ -48,16 +48,16 @@ function s.lever(f)
 end
 local function engineer(p,f)
     local target=s.lever(f)
-    local arm=d.touching("R",target,{-.6,-1,-.43},{.62,-.06,.89},{.81,-.31,-.58},"hold","fingers")
+    local arm=d.touching("R",target,{-.985,-1,-.43},{.31,.145,.98},{.856,-.4,-.245},"hold","fingers")
     return d.repose(p,{R=arm})
 end
 local function gus(p,f)
     local u=ease(f,302,333)-ease(f,373,405)
     if u==0 then return p end
     local clench=ease(f,326,344)-ease(f,350,363)
-    local W=vec(.237,1.332+.049*clench,.362)
+    local W=vec(.193,1.34+.043*clench,.362)
     local function flex(hand)
-        return d.spec(W,{-.85,-1,-.33},{-.13,.98,.26},{.45,.31,-.89},hand)
+        return d.spec(W,{-.57,-1,-.33},{.368,.86,.47},{.45,.31,-.89},hand)
     end
     local r=d.blend(d.hang(p,-1),{u*(1-clench),flex("flat")},{u*clench,flex("fist")})
     r.wrist=r.wrist+Z*(.105*sin(pi*u))
@@ -67,9 +67,9 @@ local function marv(p,f)
     local w=ease(f,681,727)-ease(f,754,790)
     local signal=ease(f,863,890)-ease(f,1020,1049)
     local stop=ease(f,1006,1016)
-    local W=vec(-.15+.116*w,1.462+.098*signal+.053*stop,.365-.031*stop)
+    local W=vec(-.15+.101*w,1.462+.098*signal+.053*stop,.365-.031*stop)
     local function show(kind) return d.spec(W,{1,-.92,-.16},{.12,1,.06},{-.27,-.04,1},kind) end
-    local measure=d.spec(W,{1,-.79,-.31},{-.87,.48,.21},{.22,-.003,1},"trigger")
+    local measure=d.spec(W,{1.3,-1,.47},{-.74,.78,.19},{-.06,.1,.98},"trigger")
     local L=d.blend(d.hang(p,1),{w,measure},{signal*(1-stop),show("flat")},{signal*stop,show("fist")})
     L.wrist=L.wrist+vec(.094,0,.105)*sin(pi*(w+signal))
     local arms={L=L}
