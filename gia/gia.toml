@@ -20,6 +20,11 @@ workers = 3
 [drawing]
 path = "native"
 
+[encoding]
+# Both use CRF 15. Choose "fast" for AQ strength 0.6 or "veryfast" for subme 3 and 20 frames of lookahead.
+# Changing this setting requires a new candidate and fresh checks.
+delivery = "veryfast"
+
 [limits]
 output_lines = 15
 status_lines = 20

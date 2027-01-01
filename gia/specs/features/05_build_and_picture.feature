@@ -233,6 +233,14 @@ Feature: Produce and inspect a cut without losing previous work
     And the new movie must pass review
     But a changed renderer, subtitle, movie or missing proof requires a fresh picture
 
+  @B20 @tested
+  Scenario: Change the delivery preset after a candidate has been encoded
+    Given a finished candidate whose review was interrupted
+    When the project switches from fast to tuned veryfast delivery
+    Then the old candidate cannot be reused under the new preset
+    And the replacement uses veryfast at CRF 15 with subme 3 and looks ahead 20 frames
+    And the workprint still uses superfast
+
   @Marv67 @tested
   Scenario: Keep the approved Marv from Part 67 onward
     Given Marv and Gus in the same staged shot for Parts 66, 67, 68 and 100

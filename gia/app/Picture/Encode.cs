@@ -16,7 +16,7 @@ public static class Encode
     static string[] Picture(string preset) =>
         ["-vf", "scale=out_color_matrix=bt709,format=yuv420p", "-color_primaries", "bt709",
          "-color_trc", "bt709", "-colorspace", "bt709", "-c:v", "libx264", "-preset", preset, "-crf", "15",
-         ..(preset == "fast" ? new[] { "-aq-strength", "0.6" } : [])];
+         ..Parts.Encoders[preset].Options];
 
     static string Seconds(int frames) => (frames / 30.0).ToString("R", CultureInfo.InvariantCulture);
 
@@ -141,7 +141,7 @@ public static class Encode
         Publish(ctx, path, temp =>
         {
             int count = 0;
-            Invoke("ffmpeg", [..Input(720, 1280), ..Picture("fast"), temp], cancel, pipe =>
+            Invoke("ffmpeg", [..Input(720, 1280), ..Picture(Presets.Preset(ctx, "candidate")), temp], cancel, pipe =>
             {
                 foreach (var image in images)
                 {

@@ -45,7 +45,8 @@ public static partial class Production
         Movie.CheckPipeline(report.O("pipeline"),show.Plan.Frames);
         var source = Directed.Binding(ctx);
         string digest = Files.Sha(cut.MoviePath);
-        Require(report.S("direction") == source.S("direction") && report.S("audio") == source.S("mix") &&
+        Require(report.S("preset") == Presets.Preset(ctx,"candidate") &&
+            report.S("direction") == source.S("direction") && report.S("audio") == source.S("mix") &&
             report.S("movie") == digest && (movie == null || Files.Sha(movie) == digest),"candidate","render again");
         return digest;
     }

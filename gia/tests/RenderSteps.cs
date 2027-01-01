@@ -19,6 +19,7 @@ public sealed class RenderSteps : IDisposable
 
     public RenderSteps()
     {
+        Files.Write(Path.Combine(folder,"gia.toml"),"[encoding]\ndelivery = \"fast\"\n");
         context = new Context(Program.Home,["--project",folder]) { Episode = 34 };
         cut = Cut.At(context,"candidate");
         Directory.CreateDirectory(cut.Destination);
@@ -160,6 +161,41 @@ public sealed class RenderSteps : IDisposable
         Assert.NotNull(Reuse());
         File.Delete(cut.FileAt("checks.json"));
         Assert.Null(Reuse());
+    }
+
+    Context changed = null!;
+
+    [When("the project switches from fast to tuned veryfast delivery")]
+    public void SwitchPreset()
+    {
+        Assert.True(RenderCut.Current(cut,source,engine,Count));
+        Files.Write(Path.Combine(folder,"gia.toml"),"[encoding]\ndelivery = \"veryfast\"\n");
+        changed = new Context(Program.Home,["--project",folder]) { Episode = 34 };
+    }
+
+    [Then("the old candidate cannot be reused under the new preset")]
+    public void RejectOldPreset()
+    {
+        Assert.False(RenderCut.Current(Cut.At(changed,"candidate"),source,engine,Count));
+        Assert.Throws<Failure>(() => Presets.Delivery(cut.MoviePath,"veryfast"));
+    }
+
+    [Then("the replacement uses veryfast at CRF 15 with subme 3 and looks ahead 20 frames")]
+    public void NewDelivery()
+    {
+        Presets.Encode(changed,Frame,cut.MoviePath,90,0,Count,mix,"candidate");
+        var actual = Presets.Delivery(cut.MoviePath,"veryfast");
+        Assert.Equal("15.0",actual["crf"]);
+        Assert.Equal("3",actual["subme"]);
+        Assert.Equal("20",actual["rc_lookahead"]);
+        Assert.Throws<Failure>(() => Presets.Delivery(cut.MoviePath,"fast"));
+    }
+
+    [Then("the workprint still uses superfast")]
+    public void SameWorkprint()
+    {
+        Assert.Equal("superfast",Presets.Preset(changed,"workprint"));
+        Assert.Throws<Failure>(() => Presets.Check(changed,cut.MoviePath,"workprint"));
     }
 
     public void Dispose() => Directory.Delete(folder,true);

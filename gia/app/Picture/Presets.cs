@@ -6,7 +6,15 @@ namespace Gia;
 /// Select the iteration encoder only for work that cannot become a delivery.
 public static partial class Presets
 {
-    public static string Preset(string? mode) => Parts.Encoders.Single(p => p.Value(mode)).Key;
+    public static bool IsDelivery(string preset) =>
+        Parts.Encoders.TryGetValue(preset, out var encoder) && encoder.Delivery != null;
+
+    public static string Preset(Context ctx, string? mode)
+    {
+        if (mode is "turn" or "fit" or "clip" or "workprint") return "superfast";
+        string preset = ctx.Settings.Text("encoding.delivery", "fast");
+        return IsDelivery(preset) ? preset : throw Failure.Usage($"Unknown delivery encoder {preset}");
+    }
 
     [GeneratedRegex(@"\Apart\d+\.mp4\z", RegexOptions.CultureInvariant)]
     private static partial Regex ReleaseName();
@@ -22,7 +30,7 @@ public static partial class Presets
             throw Failure.Refuse("Release copies the approved candidate without encoding");
         if (name == "candidate.mp4")
         {
-            if (Preset(mode) == "superfast") throw Failure.Refuse("An iteration mode cannot write the candidate");
+            if (!IsDelivery(Preset(ctx, mode))) throw Failure.Refuse("An iteration mode cannot write the candidate");
             string directory = Path.GetDirectoryName(path)!;
             if (File.Exists(Files.Inside(directory, "checks", "release", "approval.json"))
                 || File.Exists(Files.Inside(directory, "release", "approval.json")))
@@ -36,7 +44,7 @@ public static partial class Presets
                               string mix, string? mode = null, CancellationToken cancel = default)
     {
         path = Check(ctx, path, mode);
-        Gia.Encode.Video(ctx, render, path, width, first, end, mix, Preset(mode), cancel);
+        Gia.Encode.Video(ctx, render, path, width, first, end, mix, Preset(ctx, mode), cancel);
     }
 
     /// Read x264's SEI from the first video packet, without trusting the MP4 metadata.
@@ -57,19 +65,25 @@ public static partial class Presets
         return values;
     }
 
-    static readonly Dictionary<string, string> Expected = new()
+    static readonly Dictionary<string, string> Common = new()
     {
-        ["ref"] = "2", ["me"] = "hex", ["subme"] = "6", ["mixed_ref"] = "1", ["trellis"] = "1",
-        ["rc_lookahead"] = "30", ["mbtree"] = "1", ["weightp"] = "1", ["rc"] = "crf", ["crf"] = "15.0"
+        ["me"] = "hex", ["mbtree"] = "1", ["weightp"] = "1", ["rc"] = "crf", ["crf"] = "15.0"
     };
 
-    /// Verify the distinguishing options of the delivery preset and CRF 15.
-    public static Dictionary<string, string> Delivery(string movie)
+    /// Require one complete delivery profile in the bitstream, matching the selected preset when supplied.
+    public static Dictionary<string, string> Delivery(string movie, string? preset = null)
     {
+        if (preset != null && !IsDelivery(preset)) throw new Failure($"Invalid delivery preset {preset}");
         var actual = Settings(movie);
-        var wrong = Expected.Where(k => actual.GetValueOrDefault(k.Key) != k.Value)
-            .Select(k => $"{k.Key}={actual.GetValueOrDefault(k.Key, "missing")}").ToArray();
-        if (wrong.Length != 0) throw new Failure($"{movie} is not the delivery encode: {string.Join(", ", wrong)}");
-        return actual;
+        var errors = new List<string>();
+        foreach (var (name, encoder) in Parts.Encoders)
+        {
+            if (encoder.Delivery == null || preset != null && preset != name) continue;
+            var wrong = Common.Concat(encoder.Delivery).Where(k => actual.GetValueOrDefault(k.Key) != k.Value)
+                .Select(k => $"{k.Key}={actual.GetValueOrDefault(k.Key, "missing")}").ToArray();
+            if (wrong.Length == 0) return actual;
+            errors.Add($"{name} ({string.Join(", ", wrong)})");
+        }
+        throw new Failure($"{movie} fails delivery settings for {string.Join(" and ", errors)}");
     }
 }

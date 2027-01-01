@@ -38,7 +38,7 @@ public static partial class RenderCut
                 (cut.Mode != "workprint" || JsonNode.DeepEquals(Files.Load(cut.FileAt("inputs/engine.json")),engine)) &&
                 report["direction"].Str() == source["direction"].Str() && report["audio"].Str() == source["mix"].Str() &&
                 JsonNode.DeepEquals(report["engine"],engine) && JsonNode.DeepEquals(Files.Load(cut.FileAt("candidate-engine.json")),engine) &&
-                report.S("preset") == Presets.Preset(cut.Mode) && report.S("movie") == Files.Sha(cut.MoviePath);
+                report.S("preset") == Presets.Preset(cut.Context,cut.Mode) && report.S("movie") == Files.Sha(cut.MoviePath);
         }
         catch (Exception e) when (Unavailable(e)) { return false; }
     }
