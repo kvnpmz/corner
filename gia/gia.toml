@@ -65,7 +65,7 @@ goose_cutoff = "2026-12-12 22:00"
 
 [batch]
 runner = "goose"
-goose = "goose"
+goose = "/root/.local/opt/goose/Goose-linux-x64/resources/bin/goose"
 production_provider = "codex-acp"
 production_model = "gpt-6.3-astra"
 production_failover = true
