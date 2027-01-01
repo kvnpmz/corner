@@ -1,7 +1,7 @@
-# Corner idea index
+# GIA idea index
 
 A searchable index of the 157 videos in the folder above, for an AI writer looking for new premises for
-The Corner (Marv and Gus). 86 are memes or jokes, 71 are not.
+GIA (Marv and Gus, formerly The Corner). 86 are memes or jokes, 71 are not.
 Built on 2026-12-28 and corrected the same day after a second review. The original videos were not changed.
 
 ## Files
@@ -16,13 +16,11 @@ Built on 2026-12-28 and corrected the same day after a second review. The origin
 
 ## How to use it (for the writer)
 
-1. Read the show's `WRITING.md` and `FILMMAKING.md` first. They outrank anything here.
+1. Start with the [owner’s rules](../../../gia/guides/MASTER.md) and [writing guide](../../../gia/guides/WRITING.md). They outrank anything here.
 2. Read `MEME_CONCEPTS.md`. For more, filter `concepts.json` by `corner_fit` of 4 or 3, or by `joke_type`.
 3. Take the **mechanism** of a joke, never its wording, footage, music or performer. The show needs original material.
 4. Treat each adaptation line as a seed. It has no script and no rhyme yet.
-5. Check the premise against earlier films so it is not repeated. Only the cards for Parts 26 to 53 (`films/partN.md`)
-   have a `Story` line. For the rest, read the scripts in `corner/scripts/` and `archive/corner/partN/`. Notes that say
-   "Close to Part N" are a start, not a full check.
+5. From the `gia/` folder, run `./gia batch stories` to check for similar premises. Use `./gia index film N` for an earlier release or `./gia index film N --local` for a GIA release. See [release history](../../../gia/guides/history/README.md) for scripts and cards. The “Close to Part N” notes only cover the original review.
 6. Skip anything marked `Do not adapt` or `Already a film`.
 
 ## Scores

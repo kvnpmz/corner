@@ -12,7 +12,7 @@ internal sealed record ProductionModels(ProductionChat Primary,ProductionChat? F
         return new(primary,fallback);
     }
 
-    public static ProductionModels Current(Context ctx,bool ten=false)
+    public static ProductionModels Current(Context ctx)
     {
         var primary=ProductionChat.Current(ctx);
         var settings=ctx.Settings;
@@ -21,7 +21,7 @@ internal sealed record ProductionModels(ProductionChat Primary,ProductionChat? F
         bool configured=provider!="" || model!="";
         bool enabled=settings.Text("batch.production_failover") switch
         {
-            ""=>configured || ten && primary==ProductionChat.Astra,
+            ""=>configured || primary==ProductionChat.Astra,
             "true"=>true,
             "false"=>false,
             _=>throw Failure.Usage("Set batch.production_failover to true or false.")

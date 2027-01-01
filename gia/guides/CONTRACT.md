@@ -16,7 +16,7 @@ Read [MASTER.md](MASTER.md) before you start. It's the owner's own short list of
 * **Original material.** The filmmaking agent may study reference films, faces, recordings and songs for technique but must keep them out of the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
 * **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
-* **No dashes in subtitles.** If a speaker pauses, [start a new subtitle](DIRECTING.md#the-scene-file) or use ordinary sentence punctuation. Delivery cues belong in the voice readings.
+* **No dashes in subtitles.** If a speaker pauses, [start a new subtitle](Directing-Script.md#the-scene-file) or use ordinary sentence punctuation. Delivery cues belong in the voice readings.
 * **Numbers in subtitles are figures.** Write `38 times`, `4 minutes`, `12:06`, `$6000` and `$2 million` in the script, never `thirty-eight times`, because the subtitle shows the script word for word. Keep a brief’s fixed wording exact. Show its numbers as figures too. Keep spoken slang such as `12 grand`. Names and words that are not a count stay as they are, `Fifth Street`, `this one`. Spell the number out in the line's `reads` when the voice needs it.
 
 ## The filmmaking agent's workspace
@@ -32,9 +32,9 @@ Read [MASTER.md](MASTER.md) before you start. It's the owner's own short list of
 The review movie is the full-quality film the owner will consider for release. The filmmaking agent completes these steps independently, without stopping for the owner's approval of a plan, a script, the voices or an early cut.
 
 1. Run `gia prepare N --candidate` and wait for `RESULT ok` without `state=running`. GIA builds the movie, runs every automatic check and writes the **review packet**, `out/checks/review-packet.md`. The packet says what GIA measured, what changed since the last cut, which lines to listen to, what the listener said, what the checks never looked at and how earlier problems ended.
-2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as the available tools allow. Then run `gia look N`, which has a [fresh viewer](DIRECTING.md#look-at-your-work) look for broken bodies and clothes, and repair what it calls broken.
+2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as the available tools allow. Then run `gia look N`, which has a [fresh viewer](Directing-Review.md#look-at-your-work) look for broken bodies and clothes, and repair what it calls broken.
 3. In `notes.md`, record what the filmmaking agent saw, heard, fixed and couldn't judge. Use the heading GIA added for this movie. Notes about an earlier version don't count.
-4. Finish the film's card, `card.md`. [Directing](DIRECTING.md#the-films-card) shows the format.
+4. Finish the film's card, `card.md`. [Directing](Directing-Review.md#the-films-card) shows the format.
 5. Run `gia gate N --sha SHA` with the full SHA-256 of the movie. GIA changes nothing. It confirms that the movie, packet, notes and card belong together and that a release would work, or it names the repair.
 6. Show the owner the movie's path, its full SHA-256, its running time, what changed since the owner's last review, what is still open and what the filmmaking agent couldn't judge. Then stop and wait for the owner.
 
@@ -68,7 +68,7 @@ These instructions are for the filmmaking agent.
 * **If an error is unclear**, `gia explain "the message" --episode N` gives the cause of a known failure and what is safe to do about it.
 * **If shared files have uncommitted changes**, somebody else is probably working on them. Don't commit them and don't undo them. Wait, or tell the owner.
 * **Fix the cause.** Don't hand-edit anything GIA wrote as proof, such as a SHA-256 file, the review packet, an approval or a release record. Don't skip or loosen a check to get past it.
-* **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](DIRECTING.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.
+* **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](Directing-Checks.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.
 * **Stop and tell the owner** if the approved SHA-256 doesn't match, if something the brief names is missing, or if the film is blocked by something the filmmaking agent isn't allowed to change.
 
 ## What the software takes care of

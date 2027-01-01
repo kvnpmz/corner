@@ -34,7 +34,7 @@ internal sealed record CommandHelp(string Description,params string[] Examples)
     public static readonly CommandHelp Library=new("Find approved assets and recorded versions","gia library","gia library 66 --json");
     public static readonly CommandHelp Storage=new("Measure films and estimate ten-film capacity","gia storage","gia storage 57-66 --json");
     public static readonly CommandHelp Cleanup=new("Review verified delivery leftovers","gia cleanup --preview","gia cleanup restore N ID");
-    public static readonly CommandHelp Batch=new("Make batches and learn","gia batch status","gia batch ask --traits","gia batch film 37","gia batch prepare PARTS","gia batch run BATCH");
+    public static readonly CommandHelp Batch=new("Make ten films and learn","gia batch prompt","gia batch ten PARTS","gia batch status","gia batch watch BATCH","gia batch report BATCH","gia batch film 37");
     public static readonly CommandHelp Build=new("Build and wait", "gia build 56 voices", "gia build 56 approve", "gia build 56 prep", "gia build 56 workprint", "gia build 56 look");
     public static readonly CommandHelp Check=new("Test the scene", "gia check 56", "gia check 56 --deep", "gia check 56 --replay");
     public static readonly CommandHelp Convert=new("Import a film", "gia convert 56", "gia convert 56 --records");

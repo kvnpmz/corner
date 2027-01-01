@@ -12,11 +12,11 @@ Work in `/workspace/gia`. Use the film number the owner gave you. Lock your take
 
 The first is the normal check. It runs `checks.constraints`, including the distances you gave for a touch. A pass from `./gia direct N trial` covers the movement, the pairs of shapes in `crossings`, `checks.check` and the `test_` functions. A hand can clear a glass and still be too far away to pick it up. The deep check tries more cases and compares pictures. The early cut and review run them for you. Use these commands while working on a problem. A failure names the rule and the frame or case. Try the saved cases again with `--replay`. A replay helps find the cause. It never earns a pass.
 
-The checker works with numbers and small raw pictures. Watch and listen to the movie for the mix, lip sync, readable text, acting, how a hand looks around an object and how a movement feels. See [Look at your work](DIRECTING.md#look-at-your-work).
+The checker works with numbers and small raw pictures. Watch and listen to the movie for the mix, lip sync, readable text, acting, how a hand looks around an object and how a movement feels. See [Look at your work](Directing-Review.md#look-at-your-work).
 
 ## Rules of your own
 
-Add a rule for something easy to break without noticing. Use `checks.lua` in your film. Here is a complete version for [Late Bus](DIRECTING.md#script-and-voices). It tests a bench creak against the real foley track, follows Gus through the cuts and checks what happens if the driver’s last line changes length. It also asks for two frames and measures the wall behind the bench.
+Add a rule for something easy to break without noticing. Use `checks.lua` in your film. Here is a complete version for [Late Bus](Directing-Script.md#script-and-voices). It tests a bench creak against the real foley track, follows Gus through the cuts and checks what happens if the driver’s last line changes length. It also asks for two frames and measures the wall behind the bench.
 
 ```lua
 local checks = {
@@ -88,7 +88,7 @@ c.dialogue("takes",nil,{duration_frames={-2,4},lines={"offer","reply"}})
 
 ## Other tests
 
-Each `test_` function may use up to 2,048 poses. Read both hands from a single `play.pose(key,f)`. For a long check with several actors, [split the work by shot or gesture](DIRECTING.md#extra-checks).
+Each `test_` function may use up to 2,048 poses. Read both hands from a single `play.pose(key,f)`. For a long check with several actors, [split the work by shot or gesture](Directing-Checks.md#extra-checks).
 
 Use `properties` for a fact that must hold across many possible values. A row gives the name, choices, function and optional settings. A pair of whole numbers here includes **both** ends, so the example above subtracts one from the end frame. Or use `{choices={"L","R"}}`. `required` lists cases that must run. `budget` sets the usual number of tries, 32 by default. Deep checks try up to four times as many. GIA uses CsCheck for the generated cases.
 

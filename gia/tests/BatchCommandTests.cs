@@ -7,44 +7,28 @@ namespace Gia.Tests;
 public sealed class BatchCommandTests
 {
     [Fact]
-    public void FullBriefAndReportAreAvailableInBothTerminalAndJson()
+    public void TheReportIsAvailableInBothTerminalAndJson()
     {
         using var w=new BatchWorld();
-        string text=w.Ok("prepare","54","to","55","--lanes","1/1/0");
-        Assert.Contains("# Brief for the next batch",text);
-        Assert.Contains("NEXT: fill in",text);
-        Assert.Contains(File.ReadAllText(w.InBatch(BatchPages.Brief)),text);
-        Assert.DoesNotContain("more lines (use --json)",text);
+        w.Ready();
+        w.Finished();
         string Head(string s) => s[..s.LastIndexOf("RESULT ",StringComparison.Ordinal)];
         JsonObject Answer(params string[] args) => JsonNode.Parse(w.Ok([..args,"--json"])).Obj();
-        var json=Answer("prepare",Name,"--lanes","1/1/0");
-        Assert.True(json.B("ok"));
-        Assert.Equal(15,json.A("summary").Count);
-        Assert.Equal(Head(text),json.S("text"));
-        Assert.Equal(json.S("text"),string.Join('\n',json.A("lines").Strings())+"\n");
         Assert.Contains("5 Men argue (called out, agency)",w.Ok("stories"));
-        var refused=w.Run("check",Name);
-        Assert.Equal(1,refused.Code);
-        Assert.Contains("the direction has 0 words",refused.Stdout);
-        Files.Write(w.InBatch(BatchPlans.Plan),Plan);
-        Assert.Contains($"NEXT: gia batch run {Name}",w.Ok("check",Name));
-        Assert.Contains("works in the background",w.Ok("run",Name));
-        int polls=0;
-        ToolOutput seen;
-        while ((seen=w.Run("watch",Name,"--minutes","0.1")).Code==5)
-        {
-            Assert.Contains($"NEXT: gia batch watch {Name}",seen.Stdout);
-            Assert.True(++polls<20);
-        }
-        Assert.Equal(0,seen.Code);
-        Assert.Contains($"NEXT: gia batch report {Name}",seen.Stdout);
-        w.Finish();
         string report=w.Ok("report",Name);
         Assert.Contains("2 of 2 review movies are ready",report);
-        Assert.Equal(Head(report),Answer("report",Name).S("text"));
+        Assert.DoesNotContain("more lines (use --json)",report);
+        var json=Answer("report",Name);
+        Assert.True(json.B("ok"));
+        Assert.Equal(Head(report),json.S("text"));
+        Assert.Equal(json.S("text"),string.Join('\n',json.A("lines").Strings())+"\n");
         Assert.Contains(Name+": finished",w.Ok("status"));
+        var watched=w.Run("watch",Name,"--minutes","0.1");
+        Assert.Equal(0,watched.Code);
+        Assert.Contains($"NEXT: gia batch report {Name}",watched.Stdout);
         Assert.Contains("has nothing left",w.Ok("run",Name));
         Assert.Single(w.Ok("status",Name,"--quiet").Split('\n',StringSplitOptions.RemoveEmptyEntries));
+        Assert.Empty(w.Calls());
     }
 
     [Fact]

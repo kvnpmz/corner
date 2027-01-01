@@ -3,9 +3,11 @@ using System.Text.Json.Nodes;
 
 namespace Gia;
 
-/// Study finished films or carry a checked batch through to the review movies.
+/// Study finished films or carry ten films through to the review movies.
 public static class BatchCommand
 {
+    internal const string Retired="The earlier batch routine is retired. Ten films are made with gia batch ten PARTS.";
+
     public static Result Run(Context ctx) => Run(ctx,Console.Out);
 
     public static Result Run(Context ctx,TextWriter progress)
@@ -18,18 +20,18 @@ public static class BatchCommand
             "replay"=>ctx.Parse("","as-of into"),
             "confirm" or "link"=>ctx.Parse("other-edit","because"),
             "posts"=>ctx.Parse("all"),
-            "reference" or "story" or "open" or "history"=>ctx.Parse(),
+            "reference" or "story" or "open" or "history" or "prompt"=>ctx.Parse(),
             "ten"=>ctx.Parse("dry-run","request"),
             "recover"=>ctx.Parse("","sha line"),
-            "prepare"=>ctx.Parse("","lanes"),
+            "prepare" or "check"=>throw Failure.Usage(Retired),
             "refresh"=>ctx.Parse("collect","wait"),
             "describe"=>ctx.Parse("missing"),
             "watch"=>ctx.Parse("","minutes"),
             "revise"=>ctx.Parse("fresh"),
             "stop"=>ctx.Parse("now"),
-            "learn" or "stories" or "film" or "reject" or "status" or "check" or "report" or "run" or "work" or "drop" or
+            "learn" or "stories" or "film" or "reject" or "status" or "report" or "run" or "work" or "drop" or
                 "produce"=>ctx.Parse(),
-            _=>throw Failure.Usage("Choose status, prepare, check, recover, run, watch, stop, drop, report, learn, refresh, describe, film, stories, posts, confirm, reject, link, ask, question, replay, produce or revise")
+            _=>throw Failure.Usage("Choose prompt, ten, status, watch, report, open, revise, run, stop, drop, recover, story, reference, history, learn, film, stories, posts, confirm, reject, link, ask, question, replay, refresh or describe")
         };
         switch (command)
         {
@@ -40,7 +42,7 @@ public static class BatchCommand
             case "describe":
                 if (args.Count==1 && !args.Has("missing")) throw Failure.Usage("describe needs an episode number or --missing");
                 break;
-            case "prepare": args.Require(2,int.MaxValue); break;
+            case "prompt": args.Require(1,int.MaxValue); break;
             case "ask": args.Require(1,3); break;
             case "produce": args.Require(2,4); break;
             case "story": case "revise": case "recover": args.Require(3); break;

@@ -12,40 +12,18 @@ public sealed class BatchSteps : IDisposable
     string answer="";
     public void Dispose() => w?.Dispose();
 
-    [Given("an empty film in a project belonging to the workspace owner")]
-    public void WorkspaceOwner()
-    {
-        w=new();
-        if (OperatingSystem.IsLinux() && ProcessTool.Run("id",["-u"],w.Root).Require("id")=="0")
-        {
-            Assert.StartsWith(Files.Inside(Gia.Program.Home,".build","batch-tests")+"/",w.Root);
-            ProcessTool.Run("chown",["1000:1000",w.Root],w.Root).Require("chown");
-        }
-    }
-
-    [When("one production command writes, plans and makes the film")]
-    public void CombinedRun() => w.Ok("produce","54","all");
-
-    [Then("the planner and filmmaker each receive a folder and draft owned by the workspace owner")]
-    public void DraftOwners()
-    {
-        string owner=ProcessTool.Run("stat",["-c","%u:%g",w.Root],w.Root).Require("stat");
-        foreach (string step in new[]{"Plan","Make"})
-            Assert.Equal(new[]{owner,owner},w.Rows(step+"-54.owners"));
-    }
-
     [Given("a batch plan with two different stories and a private reason for choosing them")]
     public void PlanTwo()
     {
         w=new();
-        w.Ok("prepare",Name,"--lanes","1/1/0");
+        w.Plans.Prepare([54,55],"1/1/0");
         Files.Write(w.InBatch(BatchPlans.Plan),Plan);
     }
 
-    [When("the producer checks the batch plan")]
-    public void Check() => w.Ok("check",Name);
+    [When("the plan is checked")]
+    public void Check() => w.Plans.Check(Name);
 
-    [Then("the first writer sees the request for a bow tie and the early line to keep")]
+    [Then("the first direction page carries the request for a bow tie and the early line to keep")]
     public void WriterPage()
     {
         string text=File.ReadAllText(w.InBatch("part54.md"));
@@ -62,95 +40,12 @@ public sealed class BatchSteps : IDisposable
             Assert.DoesNotMatch(@"%|\bviews\b|stayed|YouTube|TikTok|Instagram",File.ReadAllText(w.InBatch($"part{n}.md")));
     }
 
-    [Then("the writers have not started")]
+    [Then("no chat has started")]
     public void NoWriters()
     {
         Assert.Empty(w.Rows("starts"));
         Assert.False(File.Exists(w.Plans.Script(54)));
         Assert.False(File.Exists(w.Plans.Script(55)));
-    }
-
-    [Given("a checked batch with a writer page for each of two films")]
-    public void Ready()
-    {
-        w=new();
-        w.Ready();
-    }
-
-    [When("someone changes the first writer page and tries to start the batch")]
-    public void Edit()
-    {
-        File.AppendAllText(w.InBatch("part54.md"),"Someone changed the direction.");
-        response=w.Run("run",Name);
-    }
-
-    [Then("the producer is asked to check the changed page")]
-    public void CheckAgain()
-    {
-        Assert.Equal(1,response.Code);
-        Assert.Contains("was changed after the check",response.Stdout);
-        Assert.Contains("gia batch check "+Name,response.Stdout);
-    }
-
-    [When("the batch supervisor dies during writing and a new supervisor takes over")]
-    public void Restart()
-    {
-        w.Set("slow-Write","1.5");
-        w.Ok("run",Name);
-        w.Until(()=>w.Rows("starts").Count(l=>l.StartsWith("Write "))==2);
-        w.Interrupt();
-        Assert.Equal("interrupted",w.Runner.Standing(Name).Word);
-        w.Ok("run",Name);
-        w.Finish();
-    }
-
-    [Then("each writer and planner finishes one assignment")]
-    public void Once()
-    {
-        foreach (int n in new[]{54,55})
-        {
-            Assert.Single(w.Calls($"Write {n} "));
-            Assert.Single(w.Calls($"Plan {n} "));
-            Assert.Single(w.Calls($"Make {n} "));
-            Assert.Single(w.Calls($"Describe {n} "));
-        }
-    }
-
-    [Then("both review movies and their descriptions reach the batch report")]
-    public void Movies()
-    {
-        string report=w.Report();
-        Assert.Contains("2 of 2 review movies are ready",report);
-        foreach (int n in new[]{54,55})
-        {
-            Assert.Contains(Files.Sha(w.At($"films/{n}/out/candidate.mp4")),report);
-            Assert.Contains($"Story: Film {n} is about being late.",report);
-            Assert.Equal("current",w.Records.State(w.Records.Load(n)));
-        }
-    }
-
-    [Then("neither film leaves the studio or gains release approval")]
-    public void NoApproval()
-    {
-        Assert.False(Directory.Exists(w.At("masters")));
-        Assert.DoesNotContain(w.Rows("requests"),r=>r.Contains("release") || r.Contains("approve") || r.Contains("numbers"));
-    }
-
-    [When("the fresh viewer asks for a sleeve repair on just one movie")]
-    public void Sleeve()
-    {
-        w.Set("broken55","1");
-        w.Ok("run",Name);
-        w.Finish();
-    }
-
-    [Then("the batch repairs that movie once and checks it again")]
-    public void CheckRepair()
-    {
-        Assert.Equal([0,1],w.Looks(55));
-        Assert.Equal([0],w.Looks(54));
-        Assert.StartsWith("Continue 55 ok ",Assert.Single(w.Calls("Continue ")));
-        Assert.Contains("right sleeve",w.Text("Continue-55.prompts"));
     }
 
     [Given("five posting days where half of the films said goon early")]
@@ -237,11 +132,11 @@ public sealed class BatchSteps : IDisposable
     [When("the producer assigns each idea to a different writer")]
     public void AssignIdeas()
     {
-        var prompt=w.Ok("prepare",Name,"--lanes","1/1/0");
-        Assert.Contains(Personal,prompt);
-        Assert.Contains(Device,prompt);
-        Assert.DoesNotContain("PRIVATE CAPTION",prompt);
-        var ideas=w.Plans.Load(Name)!.O("ideas");
+        var ideas=w.Plans.Prepare([54,55],"1/1/0").Batch.O("ideas");
+        string offered=ideas.ToJsonString(new() {Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping});
+        Assert.Contains(Personal,offered);
+        Assert.Contains(Device,offered);
+        Assert.DoesNotContain("PRIVATE CAPTION",offered);
         string first=ideas.First().Key,second=ideas.Last().Key;
         string plan=Plan.Replace(Direction,"Gus needs his favorite suit cleaned but the laundromat insists his pelican must go through a separate machine.")
             .Replace("Undercover as a librarian, Gus has to whisper a warning while the whole reading room listens and takes notes.",
@@ -249,9 +144,9 @@ public sealed class BatchSteps : IDisposable
         void Submit(string id) => Files.Write(w.InBatch(BatchPlans.Plan),plan
             .Replace("[part54]",$"[part54]\nidea = \"{first}\"").Replace("[part55]",$"[part55]\nidea = \"{id}\""));
         Submit(first);
-        Assert.Contains("unknown or reserved idea",w.Run("check",Name).Stdout);
+        Assert.Contains("unknown or reserved idea",Assert.Throws<Failure>(()=>w.Plans.Check(Name)).Message);
         Submit(second);
-        w.Ok("check",Name);
+        w.Plans.Check(Name);
     }
 
     [Then("each writer sees only the selected inspiration")]

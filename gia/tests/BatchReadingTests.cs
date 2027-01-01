@@ -65,7 +65,7 @@ public sealed class BatchReadingTests
     public void DescriptionKeepsTheWritersOriginalTextAndUsesOnlyMusicThatWasPlayed()
     {
         using var w=new BatchWorld(false);
-        w.Ok("produce","54");
+        w.Cut(54,evidence:false);
         const string home="films/54/";
         w.Set(home+"out/briefs/draft.md","Gus: Why are you late?\nMarv: The first idea.\n## Timing\nMarv: Not dialogue.");
         w.Set(home+"script.md","M: I was gooning.");

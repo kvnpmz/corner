@@ -17,12 +17,15 @@ public sealed class BatchSummary(BatchStore store)
         var record=records.Load(n) ?? [];
         var told=record["described"] as JsonObject ?? [];
         var meant=record["intended"] as JsonObject ?? [];
+        var source=new BatchFilm(store.Context,n);
         bool fits=told.S("film_sha256")==now.S("sha256");
-        yield return $"### Part {n} • {(record.S("title") is {Length:>0} title ? title : "untitled")}";
+        string title=source.Title is {Length:>0} named ? named : record.S("title");
+        string story=fits ? told.S("premise") : source.Card().GetValueOrDefault("Story") ?? "";
+        yield return $"### Part {n} • {(title!="" ? title : "untitled")}";
         yield return "";
         yield return $"* Movie: `{now.S("movie")}`, {now.N("seconds"):F1} seconds";
         yield return $"* SHA-256: `{now.S("sha256")}`";
-        if (fits) yield return "* Story: "+told.S("premise");
+        if (story!="") yield return "* Story: "+story;
         if (now.A("recurring").Count>0)
             yield return "* Rule 13 • "+string.Join(", ",now.A("recurring").Strings());
         if (meant.S("lane") is {Length:>0} lane)
@@ -104,7 +107,9 @@ public sealed class BatchSummary(BatchStore store)
         List<string> trouble=[];
         foreach (var (n,item) in batch.O("episodes"))
             foreach (var trial in item.Obj().A("earlier").Concat(item.Obj().A("tries")).Select(Data.Obj))
-                if (!trial.B("ok")) trouble.Add($"* Part {n}: {BatchRunner.Stages[trial.S("step")]} took more than one try");
+                if (!trial.B("ok")) trouble.Add(trial.S("sha256")!="" ?
+                    $"* Part {n}: nobody noted what the film contains yet. `gia batch describe {n}` does it." :
+                    $"* Part {n}: {BatchRunner.Stages[trial.S("step")]} took more than one try");
         var after=batch["guides_after"] as JsonObject ?? plans.Guides();
         foreach (var (file,hash) in batch.O("guides"))
             if (after.S(file)!=hash.Str()) trouble.Add($"* {file} was changed while the batch was running, so later episodes may follow newer rules.");

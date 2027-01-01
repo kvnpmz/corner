@@ -12,4 +12,4 @@
 | Research | [References](ref/) |
 | Earlier work | [Python Corner](archive/python-corner/corner/README.md), [archive](archive/README.md) and [items for review](discard/README.md) |
 
-GIA reads the earlier masters and recordings from [Python Corner](archive/python-corner/) and the original film records from [archive/corner](archive/corner/). Keep both in place. The active private numbers live in `gia/realkevbase_analytics/`. Keep private data, libraries, movies, working media and local archives backed up separately from Git.
+GIA reads the earlier masters and recordings from [Python Corner](archive/python-corner/) and the original film records from [archive/corner](archive/corner/). Keep both in place. Open `gia/realkevbase_analytics/LATEST.md` for the latest private report. The top-level `realkevbase_analytics/` is an earlier snapshot. Keep private data, libraries, movies, working media and local archives backed up separately from Git.

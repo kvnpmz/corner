@@ -1,40 +1,33 @@
 # GIA
 
-GIA is the Goon Intelligence Agency. Marv and Gus are special agents. Each of their comedies tells one whole story in 50 to 60 seconds. You get a single upright movie with subtitles, ready to post.
+Marv and Gus are special agents in the Goon Intelligence Agency. Each comedy tells a complete story in 50 to 60 seconds. You choose the story, review the subtitled vertical movie and decide whether to release it. You handle posting.
 
-You choose the idea and decide whether to release the film. You can ask for scripts, plan an episode together or supervise a batch. The filmmaking agent makes the movie here, watches it, fixes it and brings it back to you. GIA keeps the recordings, runs the checks and delivers the exact movie you approve. You handle posting.
-
-**Start by watching [House Rules](masters/56-House-Rules.mp4).** Corner plays on the left, GIA on the right. GIA's sound plays first. Switch audio tracks to hear Corner. Try [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4) too. These are comparisons. The original releases are still in place. [Read the findings](REPORT.md) or [see how much time and chat space each command takes](guides/Costs.md).
+**[Open the latest review playlist](PLAYLISTS.md)** · [Find a released film](guides/history/README.md) · [Read the owner’s rules](guides/MASTER.md)
 
 ## Studio controls
 
+Work in `/workspace/gia`. Use the episode number for N, ten unused numbers for PARTS and the batch name for NAME. A dry run checks availability without reserving them.
+
 | Task | Command |
 |---|---|
-| Check capacity and availability without starting | `./gia batch ten 67-76 --dry-run` |
+| Check capacity and availability without starting | `./gia batch ten PARTS --dry-run` |
 | Check active work and the next action | `./gia status`, `./gia status N --resume`, `./gia batch status` |
 | Locate the review playlist, released films and individual checks | `./gia batch open latest`, `./gia batch open N` |
 | Inspect a candidate and its dependencies | `./gia review N --overview`, `./gia explain changes --episode N` |
 | Find the approved library or a film's recorded versions | `./gia library`, `./gia library N --json` |
 | Measure disk usage and preview eligible files | `./gia storage`, `./gia cleanup --preview` |
-| Review batch performance | `./gia batch report 58-66` with the desired range |
+| Review batch performance | `./gia batch report NAME` |
 
-Keep production supervised. Follow [Producing](guides/PRODUCING.md) to start a batch. [Storage and recovery](guides/MAINTENANCE.md#storage-and-recovery) covers retention, restoration and operational measurements.
+For ten films, follow [Producing](guides/PRODUCING.md). For retention and restoration, see [Storage and recovery](guides/MAINTENANCE.md#storage-and-recovery).
 
 ## From idea to movie
 
-1. **Pick a story.** Bring your own idea or ask a writing agent for three to five scripts. Choose the ones you like and give each an unused number. You can also go straight to planning.
-2. **Plan it together.** The planning agent asks one short question at a time. You can fix a line, a song, an outfit or a whole ending. You can leave the rest open.
-3. **Read your brief.** The agent writes down the story, your decisions, what the filmmaker may change, references and the hard parts to try first. It shows you those pages in chat. Correct anything you like. There's nothing to approve yet.
-4. **Hand it to a fresh filmmaking chat.** The agent writes the script, tries readings, builds the set and moves the actors. It puts sound on a small version of the whole film, the **early cut**. It checks the cuts, timing and performances and makes repairs.
-5. **Watch the review movie.** You get the full-size file, its length, its fingerprint and a short account of what changed and where to look or listen closely. The agent stops here. For more detail, open the review packet beside the film's checks.
-6. **Send notes or approve.** “Let Gus stare at the pot a little longer” is enough. Your latest note wins even if the brief says otherwise. An edit means another movie, another check and another decision.
-7. **Release only the movie you picked.** Say in chat that you approve it for release and include its full fingerprint. The agent delivers the file to `masters/`. All the working material stays in `films/N/`.
-
-A **fingerprint** is the 64-character code beside the movie, labelled SHA-256. A change of one byte changes the code. Passing checks, praise, silence or approval of a previous cut never count. Only you can approve. You can withdraw approval up to delivery. You also decide whether to change the series look or delete anything.
+1. **Choose a story.** Bring an idea or ask for five scripts. Give each selection an unused episode number. Plan one film together or ask for a [batch](guides/PRODUCING.md).
+2. **Make a brief.** The planner asks one question at a time and records the story, fixed choices, suggestions, references and risks. Correct anything you like. A fresh filmmaking chat takes it from there.
+3. **Watch the review cut.** The filmmaker rehearses, builds an early cut with sound, then checks the full movie. You get its path, length, SHA-256 fingerprint, changes and anything the filmmaker couldn’t judge.
+4. **Send notes or approve.** Notes lead to a new cut and another review. To release a cut, explicitly approve its full 64-character SHA-256 in chat. Approval applies only to those exact bytes. You can withdraw it before delivery. [Approval and release](guides/CONTRACT.md#approval)
 
 ## What to say
-
-Start in `/workspace/gia`. Replace N with the number you picked. The numbers of the 56 earlier films are for history and comparisons here.
 
 | You want to | Say something like |
 |---|---|
@@ -44,29 +37,14 @@ Start in `/workspace/gia`. Replace N with the number you picked. The numbers of 
 | Make it | Make GIA Part N from its brief in films/N/brief.md. Show me the checked review movie and stop. |
 | Revise it in a new chat | Continue GIA Part N from `./gia status N --resume --brief`. Make a new checked movie and stop. *Your notes* |
 | Approve it | I approve GIA Part N for release, SHA-256 *all 64 characters*. |
-| Start a whole batch | Produce GIA Parts *your range*, following /workspace/gia/guides/PRODUCING.md. |
+| Start a whole batch | Produce GIA Parts *ten unused numbers*, following /workspace/gia/guides/PRODUCING.md. |
 | Look back | Audit GIA Parts 42 to 46, following /workspace/gia/guides/AUDITING.md. |
 
-For a ready-to-paste message, use `./gia prompt write`, `./gia prompt plan N` or `./gia prompt produce N`. For a change, `./gia prompt iterate N --notes "More room for the pause"` brings in the current cut and the film's notes. `./gia prompt release N --sha SHA` checks the code and prints the wording. **Printing a message approves nothing.** Use `./gia prompt audit` after a batch, or `./gia prompt keep N` to try one improvement between films.
-
-A handoff looks like this. Here the filename and time illustrate the format.
-
-> Your movie is ready in `films/N/out/candidate.mp4`, 54.2 seconds.
->
-> SHA-256 *the full code*
->
-> Gus waits a little longer before “We live here now.” Please listen for the driver's last line at 0:41. I couldn't tell if it's clear on a phone speaker.
->
-> Send notes or approve this exact version for release.
+For a ready-to-paste message, use `./gia batch prompt` for the next ten films, or `./gia prompt write`, `./gia prompt plan N` and `./gia prompt produce N` for a single one. For a change, `./gia prompt iterate N --notes "More room for the pause"` brings in the current cut and the film's notes. `./gia prompt release N --sha SHA` checks the code and prints the wording. **Printing a message approves nothing.** Use `./gia prompt audit` after a batch, or `./gia prompt keep N` to try one improvement between films.
 
 ## What gets checked
 
-* A film has its own number, folder, jobs and recordings. Different episodes can finish in any order. A job that stops can be resumed.
-* The script, set, movement, voices and sound for a review have to be current. GIA checks the movie from the first frame to the last for size, running time, loudness and sync. It checks the subtitles against the script and tests the contacts named by the filmmaker.
-* The local listener checks words and their timing. It tries doubtful lines again with silence around them. A transcript can be wrong. For a normal production the agent can ask an outside listener about GIA's own sound and a fresh viewer about bodies and clothes. [The rules](guides/CONTRACT.md) say exactly what may leave the computer.
-* The **gate** checks that the movie, measurements, notes and card all belong together. The release keeps every byte of the approved movie. A finished film stays put.
-
-A sheet of pictures can hide an awkward movement. A microphone measurement can't say whether a line works on your phone. The agent tells you what it saw, what it could hear and where it's unsure. You decide whether the joke lands.
+GIA checks that the inputs are current and measures running time, picture size, loudness, sync, subtitles and the contacts the filmmaker specified. The filmmaker watches and listens, records limits and repairs, and runs the gate against the full fingerprint. [The rules](guides/CONTRACT.md) cover review, outside services and approval.
 
 ## Your video numbers
 
@@ -83,9 +61,9 @@ Start with [your own short list](guides/MASTER.md). It wins over every other gui
 | Write | [Writing episodes](guides/WRITING.md) | [Ideas](guides/IDEAS.md), `./gia index find fern` |
 | Plan | [Planning an episode](guides/PLAN_NEXT.md) and just the pages it names | [Brief](guides/Brief.md) after the questions |
 | Make a film | Its brief, [the rules](guides/CONTRACT.md), [filmmaking](guides/FILMMAKING.md) | [Directing and a worked example](guides/DIRECTING.md), [commands](guides/Commands.md), [scene checks](guides/Scenes.md) |
-| Produce a batch | [Producing](guides/PRODUCING.md) and the brief it leads to | [How batches work](guides/Batches.md), [desktop readings](guides/Desktop.md) |
+| Produce a batch | [Ten films](guides/PRODUCING.md#ten-films) | [How batches work](guides/Batches.md), [one film in a batch](guides/Story.md), [desktop readings](guides/Desktop.md) |
 | Audit a batch | [Auditing](guides/AUDITING.md) | Draft and records from `./gia metrics --audit 42-46` |
-| Repair shared tools | [Maintenance](guides/MAINTENANCE.md) | [Earlier releases](guides/history/README.md), [shared map](REPO_MAP.txt), [build record](PROGRESS.md) |
+| Repair shared tools | [Maintenance](guides/MAINTENANCE.md) | [Earlier releases](guides/history/README.md), [shared map](REPO_MAP.txt) |
 
 ## Where things are
 
@@ -100,34 +78,12 @@ Start with [your own short list](guides/MASTER.md). It wins over every other gui
 
 This folder is built. In a clean local checkout, run `./gia bootstrap`, `./gia doctor` and `./gia test`. The build uses .NET 10, Zig 0.17.0, NuGet, the graphics and movie tools and local copies of the original assets. The doctor makes a one-second test movie. The tests include the 171 original scenarios about software. The other 46 stay as reading. The [extended comparison](guides/MAINTENANCE.md#before-you-change-anything-shared) requires a separate private backup of the answer key.
 
-Type `./gia help` to get started. [gia.toml](gia.toml) holds the series name, paths and the choice of listener. Nano uses the graphics chip. On a machine without Vulkan, choose `cpu` explicitly. `./gia publish-numbers` makes just the desktop package in `.exports/gia-numbers-linux-x64.tar.gz`. Keep the archive here. [The plan](PLAN.md) and [the assignment](TASK.md) describe the experiment.
+Type `./gia help` to get started. [gia.toml](gia.toml) holds the series name, paths and the choice of listener. Nano uses the graphics chip. On a machine without Vulkan, choose `cpu` explicitly. `./gia publish-numbers` makes just the desktop package in `.exports/gia-numbers-linux-x64.tar.gz`. Keep the archive here.
 
 ## What still runs outside GIA
 
-The small command launcher and desktop packager are shell scripts. The five files that still use Python or JavaScript have to run inside their host programs. Blender reads the poses with `scripts/import_poses.py`. Firefox uses `scripts/calendar.js`, `scripts/instagram.js`, `scripts/panels.js` and `scripts/tiktok.js` to read the signed-in pages. The comparison scripts under `.golden` are test equipment. The studio works without them.
+The small command launcher and desktop packager are shell scripts. The five files that still use Python or JavaScript have to run inside their host programs. Blender reads the poses with `scripts/import_poses.py`. Firefox uses `scripts/calendar.js`, `scripts/instagram.js`, `scripts/panels.js` and `scripts/tiktok.js` to read the signed-in pages. The optional comparison scripts require a private backup of `.golden`.
 
 Pocket TTS and Phonon still speak. FFmpeg still encodes. The optional external reviews and batch chats use the existing clients. GIA reads the earlier recordings from the original library and puts new takes in this copy. Back up the library, masters and private numbers separately. Those large or personal files stay out of Git.
 
-`./gia build N voices` runs one audition at a time with up to three Pocket TTS workers on a hardware Vulkan GPU. Marv uses the approved `marv` voice and Gus uses `javert`. Jean is retired. `./gia doctor` identifies the GPU. `pocket.workers` in `gia.toml` sets the worker count. See [Pocket TTS setup](../tools/pocket-tts/README.md#gia-auditions-on-vulkan) for the model and Vulkan worker build.
-
-## Which workshop files stayed behind
-
-I checked all 36 Python files in the old kit. The engine still needs the first one’s work. The other 35 are earlier experiments, measurements and asset builders. No current guide asks a filmmaker to run them. They remain in place for reference.
-
-| Use | Files under kit | Purpose |
-|---|---|---|
-| Shared | `glb.py` | Read binary glTF and its data arrays, write textures, materials, meshes and the file. GIA uses app/Model/Glb.cs and GlbWriter.cs. |
-| Study | `_accept.py`, `_r3.py` | Check the old street scene against geometric targets and measure distant buildings against the sky. |
-| Study | `_detect.py`, `_detect2.py`, `_horizon.py` | Try out subject and horizon detectors, diagnose rejected regions and test horizon measures at different aspect ratios. |
-| Study | `_diag.py`, `_diag2.py` | Find inconsistent GLB vertex counts and explain failed sky and subject tests on old masters. |
-| Study | `_skyref.py`, `_skysteps.py`, `_tilesheet.py` | Sample the reference sky, test brightness steps and inspect texture seams in a sheet. |
-| Study | `cast.py`, `cast_rig.py`, `animate.py` | Build early parametric figures and atlases, measure that skeleton and compose its walk and seat clips. |
-| Study | `cast_export.py`, `cast_export_local.py` | Export the older animated cast and an alternate version with different arm keys. |
-| Study | `head_mh.py`, `head_paint.py`, `preview.py` | Shape a MakeHuman head, paint that layout and inspect faces in the old software renderer. |
-| Study | `bake_hand.py`, `cast_sh2_manifest.py` | Blender utilities for the Part 4 dial insert and a clip measurement sheet for the SH2 cast. Neither is part of today’s Blender pose check. |
-| Study | `car_audit.py`, `coupe_landmarks.py`, `glbmesh.py` | Inspect an old car shell, compare its silhouette and recover welded triangles for those tests. The current coupe comes ready-made. |
-| Study | `seat_fit.py`, `seat_margin.py` | Fit a rider to the old cabin, then study headroom with the silhouette model. |
-| Study | `composition.py`, `palette.py`, `measure.py` | Measure subject height and regional colour against early reference pictures for their acceptance table. |
-| Study | `gate.py`, `repro_check.py` | Apply the old 900-frame picture checks and compare two runs of its build script. |
-| Study | `street.py`, `textures.py`, `uvbake.py` | Construct an early crossroads, paint its tiles and project textures onto sculta meshes. |
-| Study | `texel_tex.py`, `texel_uv.py` | Generate the blocky Part 4 tiles and prepare a mesh for tiling in the earlier renderer. |
+`./gia build N voices` runs one audition at a time with up to three Pocket TTS workers on a hardware Vulkan GPU. Marv uses the approved `marv` voice and Gus uses `javert`. Jean is retired. `./gia doctor` identifies the GPU. `pocket.workers` in `gia.toml` sets the worker count. For the model and worker build, see “GIA auditions on Vulkan” in `/workspace/tools/pocket-tts/README.md`.

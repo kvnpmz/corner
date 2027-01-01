@@ -26,6 +26,10 @@ Starting cut and production notes, for context only
 
 I approve {SERIES} Part {N} for release, SHA-256 {SHA}. Release exactly that file by following the release steps in {ROOT}/guides/CONTRACT.md.
 
+## Batch
+
+Produce GIA Parts {PARTS}, following {ROOT}/guides/PRODUCING.md.
+
 ## Audit
 
 Audit {SERIES} {PARTS}, following {ROOT}/guides/AUDITING.md.

@@ -22,10 +22,17 @@ public static partial class Catalog
 
     static string Told(string title,string doc) => Short(string.IsNullOrEmpty(doc) ? title : title+" • "+doc);
 
+    internal static readonly string[] DirectingChapters=[
+        "Directing-Script.md","Directing-Movement.md","Directing-Set.md","Directing-Sound.md",
+        "Directing-Review.md","Directing-Checks.md","Directing-Cast.md"];
+
+    static bool DirectingGuide(string name) =>
+        name.Equals("DIRECTING.md",StringComparison.OrdinalIgnoreCase) || DirectingChapters.Contains(name);
+
     static readonly HashSet<string> WorkingGuides=new(StringComparer.OrdinalIgnoreCase)
     {
-        "MASTER.md","CONTRACT.md","FILMMAKING.md","DIRECTING.md","Commands.md","Scenes.md","Brief.md","viewer.md",
-        "WRITING.md","PLAN_NEXT.md","PLAN_ALONE.md","WRITE_ALONE.md","PRODUCING.md","Batches.md","Desktop.md","AUDITING.md","MAINTENANCE.md"
+        "MASTER.md","CONTRACT.md","FILMMAKING.md","Commands.md","Scenes.md","Brief.md","viewer.md",
+        "WRITING.md","PLAN_NEXT.md","Story.md","PRODUCING.md","Batches.md","Desktop.md","AUDITING.md","MAINTENANCE.md"
     };
 
     public static IEnumerable<(string Guide,string Title,string[] Text)> Sections(Context ctx,bool includeFilms=true)
@@ -36,10 +43,10 @@ public static partial class Catalog
             var folder=Files.Inside(root,"guides");
             var files=Directory.Exists(folder) ? Directory.EnumerateFiles(folder,"*.md") : [];
             foreach(string guide in files.Concat([Files.Inside(root,"README.md"),Files.Inside(root,"DIRECTING.md")])
-                .OrderBy(path=>!Path.GetFileName(path).Equals("DIRECTING.md",StringComparison.OrdinalIgnoreCase)).ThenBy(path=>path,StringComparer.Ordinal))
+                .OrderBy(path=>!DirectingGuide(Path.GetFileName(path))).ThenBy(path=>path,StringComparer.Ordinal))
             {
                 string name=Path.GetFileName(guide);
-                if(!includeFilms && !WorkingGuides.Contains(name)) continue;
+                if(!includeFilms && !DirectingGuide(name) && !WorkingGuides.Contains(name)) continue;
                 if(name.StartsWith('.') || !Files.Singular(guide) || !listed.Add(name)) continue;
                 var body=new List<string>();
                 string? title=null;

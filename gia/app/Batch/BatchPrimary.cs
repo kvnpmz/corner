@@ -14,7 +14,7 @@ public sealed partial class BatchHands
         bool script=Written(plans.Script(part)),brief=Written(plans.Brief(part));
         string revision=mine.S("revision");
         if (revision=="" && !script && !brief && (mine.A("sessions").Count==1 || !Directory.Exists(store.Context.PathTo("films",number))))
-            return "Write a fresh script, then plan the brief. Use gia fork only for a new film.";
+            return "Write a fresh script, save the brief and claim the film as guides/Story.md says. Use gia fork only for a new film.";
         string next=brief ? "Keep the chosen brief." : script ? "Plan from the existing script. Preserve the owner's words." :
             "Finish any draft in progress. Write only what is missing.";
         if (revision!="") next+=" Revise this film using these exact owner notes: "+mine.O("revisions").O(revision).S("text");
@@ -33,7 +33,8 @@ public sealed partial class BatchHands
             """;
     }
 
-    int Primary(string ticket)
+    /// Take the attempt the supervisor scheduled under this ticket, a batch name and an attempt ID.
+    public int Primary(string ticket)
     {
         string[] fields=ticket.Split('/');
         if (fields.Length!=2) throw new Failure("Missing scheduled attempt ID.");
@@ -62,7 +63,8 @@ public sealed partial class BatchHands
         string text=$"""
             Make {Title} through checked review. {BatchReference.Rules}
             {BatchReference.Cast}
-            Follow guides/MASTER.md, guides/CONTRACT.md and guides/Story.md in this order. Work only on films/{part}/.
+            Follow guides/MASTER.md, guides/CONTRACT.md and guides/Story.md in this order. Story.md is your page for the whole job.
+            Work only on films/{part}/ and the scratch file that page names.
             Read your direction page if supplied: {mine.S("page","use the existing owner files")}
             {BatchRecurring.Direction(mine.S("recurring"))}
             {Continue(mine,story)}
@@ -271,7 +273,8 @@ public sealed partial class BatchRunner
         {
             var movie=Verified(n,mine);
             session["sha256"]=movie.S("sha256");
-            Finish(n,mine,movie);
+            Finish(mine,movie);
+            mine["describe"]=true;
             mine.Remove("issue");
             mine.Remove("revision");
         }

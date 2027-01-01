@@ -1,16 +1,14 @@
-# Waiting for review
+# Items for review
 
-The owner decides what to delete. Nothing empties this folder automatically.
+The owner decides what to delete. Nothing empties this folder automatically. As of January 1, 2027, only this README remains here.
 
-## What goes here
+## Where released films went
 
-From Part 26 on, a release may create `corner/partN/` here for temporary work, pose meshes, Python caches and extra copies of the movie. The episode's archived `checks/delivery.json` lists those files and their SHA-256 hashes. The delivered MP4 lives in [corner/films](../corner/films/) and has a separate backup.
+The original Corner releases are in [the Python studio archive](../archive/python-corner/corner/films/). From Part 26 onward, Corner could stage temporary files here. See [Part 47’s delivery record](../archive/corner/part47/checks/delivery.json) for an example.
 
-On December 28, 2026, the only material left here for review was `corner/part47/` through `corner/part51/` (about 2.8 GiB). See [Part 47's delivery record](../archive/corner/part47/checks/delivery.json) for an example.
+GIA keeps [released films](../gia/masters/) and [episode work](../gia/films/) in the studio. See [storage and recovery](../gia/guides/MAINTENANCE.md#storage-and-recovery) before reviewing generated files.
 
-## ACE-Step
-
-Keep [ACE-Step](../tools/ACE-Step-1.5/) in `tools/` with its `.venv/` and `checkpoints/`. It was never part of the cleanup. The launchers now use the installation in `tools/` directly. You can remove the `/workspace/ACE-Step-1.5` symlink without touching the installation or models.
+Keep [ACE-Step](../tools/ACE-Step-1.5/) in `tools/` with its `.venv/` and `checkpoints/`. The launchers use that installation directly.
 
 ## December 28 cleanup
 

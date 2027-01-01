@@ -1,6 +1,6 @@
 # What GIA heard
 
-[Back to the report](../REPORT.md)
+This study belongs to the rebuild report at `/workspace/archive/gia/rebuild-trial/REPORT.md`.
 
 The script and subtitles keep the writer’s figures. For the speech check, “40,000” and “forty thousand” agree. When the first reading differs, the check tries once more with silence at both ends. A correct second answer clears the line. Low correlation with the original recording still calls for inspection.
 

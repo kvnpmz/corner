@@ -1,6 +1,6 @@
 # Time and tokens by command
 
-Read the first column of the first table as the words after `./gia`. All 31 commands are built in. All appear in `gia help` and `gia doctor`. Each command can be replaced in `app/Parts.cs`. The last column names the extra choices inside that job. “None” means there is no separate strategy to choose. The scenario column gives examples covering the command or its shared work. Where a command has only lower-level tests, the table says so. The 46 originals about policy or observations stay as reading.
+This benchmark covers the 31 commands available during the original comparison. Of the 34 commands registered in `app/Parts.cs` on January 1, 2027, only `library`, `storage` and `cleanup` lack timings here. See `./gia help` for the current list. Each example gives the words after `./gia`. The last column names the extra choices inside that job. “None” means there is no separate strategy to choose. The scenario column gives examples covering the command or its shared work. Where a command has only lower-level tests, the table says so. The 46 originals about policy or observations stay as reading.
 
 **Starting GIA.** In 13 alternating pairs after one warm-up pair, `./gia help --quiet` took 43.55 ms and returned about 14 tokens. `./gia help --json` took 50.15 ms and returned about 892 tokens. Looking up a film, reading its evidence or making a map takes longer. See `.golden/Speed/startup.py`.
 
@@ -47,7 +47,7 @@ All these calls used **zero tokens from an outside chat service**. They ran loca
 * Film 56 had a complete review cut. `status` and `gate` check its evidence. A side-by-side movie in `masters` is separate from a released master. `release --status` asks where delivery stands. It gives no approval.
 * `convert` checked a previously converted Part 56 in a disposable project. `save` retried a failed milestone in a local test repository with a changed script each time. `stop` examined an idle number in that project. No job was killed for timing.
 * `look --tell` reads existing advice. `listen` compared two copies of the same one-second tone, so it could answer without asking a judge. Live reviews and the writing and production chats cost whatever the outside service reports. I did not start any of them to time this test.
-* A graphics test, a fresh probe of the model or a check on another program can take longer than a plain command. [The hearing tests](Listening.md) include their own processor and elapsed times. [The build log](../PROGRESS.md) records the startup comparisons including the native build experiments.
+* A graphics test, a fresh probe of the model or a check on another program can take longer than a plain command. [The hearing tests](Listening.md) include their own processor and elapsed times.
 * The script here was `.golden/Speed/fees.py`. Its private results in `.work/Costs/commands.json` contain only timings, counts and names of these tests. The table contains no personal analytics.
 
 ## The batch commands
@@ -81,6 +81,8 @@ The test ran once to check the setup and three more times in new projects. Each 
 | `produce` | 0.305 | 14 | Take a third film from writing through the look for broken poses |
 | `revise` | 0.180 | 14 | Give that third film a note |
 | `describe` | 0.242 | 20 | Request a fresh description for it |
+
+The rows for `prepare`, `check` and `produce` were measured on the earlier batch routine, which is retired. Ten films now start with `gia batch ten`.
 
 The private trial script is `.golden/Speed/batch.py`. The question in the first table uses this installation’s saved history.
 

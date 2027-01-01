@@ -28,15 +28,6 @@ internal sealed partial class BatchWorld
           prompt)
             case "$2" in
               check) printf '{"state":"%s"}\n' "$state" ;;
-              produce)
-                printf 'Make Studio Sample Part %s from the brief in %s/brief.md.\n' "$n" "$dir"
-                if [ "$state" = production ]; then echo 'Production already started. Use gia status to resume.'; fi
-                echo 'RESULT ok'
-                ;;
-              iterate)
-                notes=$(head -n 1 "${5#@}")
-                printf '{"prompt":"Continue Studio Sample Part %s with the notes below.\n\n%s"}\n' "$n" "$notes" | awk 'NR==1{printf "%s",$0;next}{printf "\\n%s",$0} END{print ""}'
-                ;;
             esac
             ;;
           status)
@@ -57,29 +48,14 @@ internal sealed partial class BatchWorld
             fi
             ;;
           look)
-            repairs=0
-            if [ -e calls ]; then repairs=$(grep -c "^Continue $n ok " calls || :); fi
-            broken=0
-            if [ -e "broken$n" ]; then broken=$(cat "broken$n"); fi
             case "${3:-}" in
-              --repair)
-                if [ ! -e wordless ]; then echo 'Gus, right sleeve: it ends in a hollow ring.'; fi
-                echo 'RESULT ok'
-                ;;
               --tell)
                 if [ -e delay_report ]; then echo "$n" >> reporting; sleep "$(cat delay_report)"; fi
                 if [ -e blind ]; then line='Nobody could check this version.'
-                elif [ "$repairs" -lt "$broken" ]; then line='Still broken at 0:03.'
                 else line='A fresh viewer found none.'; fi
                 printf '{"summary":["%s"]}\n' "$line"
                 ;;
-              *)
-                printf '%s %s\n' "$n" "$repairs" >> looks
-                if [ -e look_seconds ]; then sleep "$(cat look_seconds)"; fi
-                if [ -e blind ]; then echo 'Nobody could look.'; exit 4; fi
-                if [ "$repairs" -lt "$broken" ]; then echo 'One thing is broken.'; exit 1; fi
-                echo 'Nothing is broken.'
-                ;;
+              *) exit 82 ;;
             esac
             ;;
           *) exit 81 ;;
@@ -111,45 +87,11 @@ internal sealed partial class BatchWorld
         prev=0
         if [ -e calls ]; then prev=$(grep -c "^$kind $n " calls || :); fi
         if [ -e "fail-$key" ] && [ "$prev" -lt "$(cat "fail-$key")" ]; then
-          if [ "$kind" = Make ]; then echo 'Half finished' > "$dir/card.md"; fi
           finish failed
           echo 'usage limit reached'
           exit 0
         fi
-        page=$(printf '%s\n' "$text" | sed -n 's/^.*Its direction is in \(.*\)\.$/\1/p')
-        if [ -n "$page" ] && [ ! -s "$page" ]; then exit 87; fi
         case "$kind" in
-          Write)
-            mkdir -p "$dir"
-            {
-              printf '# Film %s\n' "$n"
-              if [ -n "$page" ]; then awk '/^## (What the owner asked for|Experiment)$/{getline; getline; print}' "$page"; fi
-              printf '\nGus: Why are you late?\nMarv: I was gooning.\n'
-            } > "$dir/script.md"
-            ;;
-          Plan)
-            stat -c '%u:%g' "$dir" "$dir/script.md" > "$key.owners"
-            cat "$dir/script.md" > "$dir/brief.md"
-            if [ -n "$page" ]; then awk '/^## Experiment$/{getline; getline; print "Experiment: "$0}' "$page" >> "$dir/brief.md"; fi
-            ;;
-          Make|Continue)
-            if [ "$kind" = Make ] && [ -f "$dir/brief.md" ]; then stat -c '%u:%g' "$dir" "$dir/brief.md" > "$key.owners"; fi
-            mkdir -p "$dir/out"
-            at=90
-            if [ -e "late$n" ]; then at=400; fi
-            printf '[{"speaker":"G","text":"Why are you late?","start":30,"end":80},{"speaker":"M","text":"I was gooning.","start":%s,"end":%s},{"speaker":"M","text":"I came, I saw, I goon by law.","start":1500,"end":1560}]\n' "$at" "$((at+30))" > "$dir/out/performance.json"
-            echo '{"frames":1650,"shots":[{"start":0,"end":800,"set":"office"},{"start":800,"end":1650,"set":"street"}]}' > "$dir/out/shots.json"
-            printf '# Studio Sample • Part %s • Film %s\n' "$n" "$n" > "$dir/card.md"
-            echo "fake cut $key $start" > "$dir/out/candidate.mp4"
-            sha256sum "films/$n/out/candidate.mp4" > "$dir/out/candidate.sha256"
-            if [ -n "${GIA_SPLIT_BATCH:-}" ]; then
-              sha=$(cut -d' ' -f1 "$dir/out/candidate.sha256")
-              mkdir -p "$dir/out/audio" "$dir/out/checks"
-              printf '{"candidate":{"sha256":"%s","frames":1650}}\n' "$sha" > "$dir/out/checks/review-packet.json"
-              printf '["library/props/marv_pistol/sync.wav"]\n' > "$dir/out/audio/sources.json"
-              printf '## Candidate %s\nRule 13 • gunshot • 150 • The starter pistol pops above the empty track.\n' "$sha" > "$dir/notes.md"
-            fi
-            ;;
           Describe)
             place="$SHOWRUNNER_LEARNING/describe/part$n"
             [ -e "$place/film.md" ] && [ -s "$place/opening.jpg" ] && [ -s "$place/story.jpg" ] || exit 88

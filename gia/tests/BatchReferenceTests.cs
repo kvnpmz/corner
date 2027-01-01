@@ -16,6 +16,21 @@ public class BatchReferenceTests
     }
 
     [Fact]
+    public void DirectingChaptersChangeTheExistingSnapshotWithoutAddingKeys()
+    {
+        using var w=new BatchWorld();
+        const string index="guides/DIRECTING.md",chapter="guides/Directing-Sound.md";
+        var before=w.Plans.Guides();
+        w.Set(index,"[Sound](Directing-Sound.md)");
+        Assert.Contains(chapter,Assert.Throws<Failure>(()=>w.Plans.Guides()).Message);
+        w.Set(chapter,"First version");
+        var first=w.Plans.Guides();
+        Assert.Equal(before.Keys().Order(),first.Keys().Order());
+        w.Set(chapter,"New version");
+        Assert.NotEqual(first.S(index),w.Plans.Guides().S(index));
+    }
+
+    [Fact]
     public void ReleasedReferenceAndAdviceAreSeparate()
     {
         var home=Program.Home;

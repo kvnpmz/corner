@@ -78,7 +78,7 @@ Logs are in `films/N/out/checks/cli/`. Read the digest first. It usually has all
 | `./gia direct N eyes table,reply` | samples encoded eye colour without a build. Warnings are advisory |
 | `./gia reference find WORDS`, `./gia reference frames PART 90,910` | finds film card mentions and source leads, or displays labelled frames from a verified master |
 | `./gia direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |
-| `./gia direct N trial 120:240` | checks eyelines, faces, overlaps, `checks.check` and `test_` functions. For `checks.constraints` run `./gia check N` after prep. Leave off the range for all shots. A range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](DIRECTING.md#looks-hands-props-and-walks) |
+| `./gia direct N trial 120:240` | checks eyelines, faces, overlaps, `checks.check` and `test_` functions. For `checks.constraints` run `./gia check N` after prep. Leave off the range for all shots. A range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](Directing-Movement.md#looks-hands-props-and-walks) |
 | `./gia direct N levels hook,120:150` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
 | `./gia direct actions` | lists every look, mood, grip, pose, gait and gesture the scene file can ask for |
 | `./gia prepare N` | commits the episode's own sources, assembles the film and records the edit. In the workspace checkout the edit stays on disk and Git holds its SHA-256. See [recovery](MAINTENANCE.md#models-voices-and-textures) |
@@ -98,7 +98,7 @@ GIA also makes recovery copies after `approve`, `prep`, `workprint` and `candida
 
 ## Looking and listening
 
-`./gia review N` looks at the review movie, or another cut inside this film’s `out` with `--movie PATH`. Use `--movie films/N/out/work/early/night/workprint.mp4` for the early cut. GIA looks beside it for its records. If needed, supply the matching `--board FILE` and `--checks FILE`. When a build finishes, review of `candidate.mp4` needs a matching `candidate.sha256` and passing checks, even with `--movie`. See [how to inspect a failure](DIRECTING.md#look-at-your-work).
+`./gia review N` looks at the review movie, or another cut inside this film’s `out` with `--movie PATH`. Use `--movie films/N/out/work/early/night/workprint.mp4` for the early cut. GIA looks beside it for its records. If needed, supply the matching `--board FILE` and `--checks FILE`. When a build finishes, review of `candidate.mp4` needs a matching `candidate.sha256` and passing checks, even with `--movie`. See [how to inspect a failure](Directing-Review.md#look-at-your-work).
 
 | Option | Shows |
 |---|---|
@@ -117,7 +117,7 @@ For `./gia review N --contacts --sheet`, supply your own list of frames in `film
 
 Add `--sheet` for one labelled picture of up to sixteen frames, `--crop X,Y,W,H` for a detail and `--page 2` for the next sixteen. A sheet is never larger than about 720 by 1280 pixels, so few frames are shown large and many small. `--wide` doubles that. `--listen` adds the listener's advice to `--speech` and `--line`, and `--ask "QUESTION"` puts a question of your own to each line you name.
 
-`./gia listen FILE --local` transcribes one file on this computer. `FILE@12:14.5` selects a portion in seconds. With `--json` it includes word starts. See [the listening guide](DIRECTING.md#listen-to-it) for how far to trust it.
+`./gia listen FILE --local` transcribes one file on this computer. `FILE@12:14.5` selects a portion in seconds. With `--json` it includes word starts. See [the listening guide](Directing-Review.md#listen-to-it) for how far to trust it.
 
 `./gia listen FILE --ask "Where does the music mask the voice?"` asks an outside service to listen. Use clips FFmpeg can read, up to six and three minutes in all. `--choices sung,spoken` offers fixed choices for one. `--effort` can be `low`, `medium` or `high`. `--fresh` ignores saved answers. Reference footage is always refused. `--ours` is only for sound made by this studio in a place that cannot show its origin.
 
@@ -161,7 +161,7 @@ If a test always gives the same answer for the same files, declare its other inp
 checks.verify={test_cut={inputs=array{},outputs=array{},gpu=false}}
 ```
 
-List any additional files by path relative to the film and set `gpu=true` when the test uses the graphics chip. Leave out a test that depends on anything live. For how to measure a hand meeting a prop or a sound meeting a frame see [Extra checks](DIRECTING.md#extra-checks).
+List any additional files by path relative to the film and set `gpu=true` when the test uses the graphics chip. Leave out a test that depends on anything live. For how to measure a hand meeting a prop or a sound meeting a frame see [Extra checks](Directing-Checks.md#extra-checks).
 
 ## Releasing
 
@@ -190,9 +190,11 @@ For recovery use the same SHA. The names for `--from` and `--until` are `approve
 
 | Command | What it does |
 |---|---|
+| `./gia batch prompt` | Prints the message that starts the next ten films. Give ten numbers to choose them yourself. |
+| `./gia batch ten PARTS --dry-run` | Checks capacity and the ten numbers without reserving them. Without `--dry-run` it plans and makes the ten films through review. |
 | `./gia batch status` | Shows progress, freshness and where a batch stopped. [Making a batch](Batches.md) covers all the actions, recovery and feedback. |
 | `./gia batch learn` | Matches posts to earlier releases and writes the two pages of advice from saved readings. |
-| `./gia batch ask --traits` | Lists questions to investigate. See [Producing](PRODUCING.md) before preparing or running an actual batch. |
+| `./gia batch ask --traits` | Lists questions to investigate. See [Producing](PRODUCING.md) before starting an actual batch. |
 | `./gia numbers` | Collects missing channels for today in the background on the host PC. It needs Firefox, geckodriver and the signed-in profile. Follow [Desktop](Desktop.md) first. |
 | `./gia numbers history` | Shows the attempts and coverage saved locally. `report`, `path` and `reindex` also work offline. `daily` and `pull` use headless Firefox. |
 | `./gia index status` | Shows the counts of films, shots and spoken lines. |

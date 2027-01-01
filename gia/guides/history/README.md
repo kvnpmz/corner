@@ -25,7 +25,7 @@ The index covers the 56 Corner releases and completed local GIA films. For the s
 | Earlier script, source, voices or subtitles | `/workspace/archive/corner/partN/`. Parts 5–16 can have another `partN/` inside. Part 1 has no separate script. Some early films have a storyboard. |
 | A file moved years or folders away | `/workspace/archive/python-corner/corner/history/index.json` records moves of Parts 1–18. The old history page points to the continuity notes, the series state and other lists. |
 
-The older films are read-only. The demonstrations in `films/31`, `films/47`, `films/53` and `films/56` are separate translations. The side-by-side movies in `masters/` have their own names. The early cuts and previous versions inside each GIA film never stand for a master.
+The older films are read-only. The demonstrations in `films/31`, `films/47`, `films/53` and `films/56` are separate translations. The side-by-side movies are in `/workspace/archive/gia/rebuild-trial/masters/`. The early cuts and previous versions inside each GIA film never stand for a master.
 
 ## Missing files or commits
 

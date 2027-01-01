@@ -44,45 +44,36 @@ public sealed partial class BatchRunner
 
     /// Start a detached supervisor, or take back the request to stop one already running.
     public bool Start(string name) => Start(name,plans.Load(name) ??
-        throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first."));
+        throw new Failure($"There is no batch {name}. Start one with gia batch ten PARTS."));
 
     internal bool Start(string name,JsonObject batch)
     {
         string stop=StopFile(name);
         if (Running(name)) { if (Existing(stop)!=null) File.Delete(stop); return true; }
+        if (batch.S("contract")!=BatchTen.Contract)
+        {
+            if (batch.S("state")=="finished") return false;
+            throw Failure.Refuse(Retired(name));
+        }
         BatchReference.Current(batch,plans,store.Context.Home);
         if (!BatchServices.Available(services.Chat.Program(store.Context)))
             throw new Failure("Films can only be made where goose is available.");
         string state=batch.S("state");
-        bool preparing=state=="planning" && batch.S("contract")==BatchTen.Contract;
-        if (!preparing && state=="planning") throw new Failure($"The plan of batch {name} has not been checked. Run gia batch check {name} first.");
+        bool preparing=state=="planning";
         var episodes=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
-        bool ten=batch.S("contract")==BatchTen.Contract;
-        if (plans.Everything().Any(b=>b.S("name")!=name && (ten || b.S("contract")==BatchTen.Contract) &&
+        if (plans.Everything().Any(b=>b.S("name")!=name &&
             (Running(b.S("name")) || b.O("episodes").Any(k=>store.Held("produce"+k.Key)))))
             throw new Failure("Another supervisor has the film slots.");
-        if (ten)
-        {
-            _=ProductionModels.Saved(batch.O("budget"));
-            Repository.RequireSharedBaseline(store.Context);
-            if (!preparing && Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
-            if (!preparing) Reconcile(batch);
-            if (state=="finished" && episodes.Values.All(m=>m["finished"]!=null)) { plans.Save(batch); return false; }
-            batch["supervisors"]=batch.I("supervisors")+1;
-            batch.Remove("producer_hold");
-        }
-        if (!ten && state=="finished" && !episodes.Values.Any(m=>m.S("stopped")!="")) return false;
-        if (!ten && batch["production"]==null)
-        {
-            var profiles=new JsonObject();
-            ProductionModels.Current(store.Context).Freeze(profiles);
-            batch["production"]=profiles;
-        }
+        _=ProductionModels.Saved(batch.O("budget"));
+        Repository.RequireSharedBaseline(store.Context);
+        if (!preparing && Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
+        if (!preparing) Reconcile(batch);
+        if (state=="finished" && episodes.Values.All(m=>m["finished"]!=null)) { plans.Save(batch); return false; }
+        batch["supervisors"]=batch.I("supervisors")+1;
+        batch.Remove("producer_hold");
         if (preparing || state=="planned")
         {
             plans.Claim(episodes.Keys.ToArray(),name);
-            foreach (var (n,mine) in episodes)
-                if (!ten && PageChanged(name,n,mine)) throw new Failure($"The page of Part {n} was changed after the check. Run gia batch check {name} again.");
             var doctor=services.Reply("doctor");
             var wrong=doctor.A("capabilities").Select(Data.Obj).Where(c=>!c.B("ok")).Select(c=>c.S("name")+": "+c.S("detail")).ToArray();
             if (wrong.Length!=0) throw new Failure("GIA is not ready to make films. Ask for a repair first:\n- "+string.Join("\n- ",wrong));
@@ -92,16 +83,7 @@ public sealed partial class BatchRunner
             batch["began"]??=Iso(store.Now);
         }
         else if (state is not ("started" or "finished")) throw new Failure("Only a checked plan can start.");
-        foreach (var mine in episodes.Values)
-        {
-            if (ten)
-            {
-                mine.Remove("stopped");
-                continue;
-            }
-            mine["earlier"]=Data.Array(mine.A("earlier").Concat(mine.A("tries")));
-            foreach (string key in new[]{"tries","stopped","wait_until","quick_since"}) mine.Remove(key);
-        }
+        foreach (var mine in episodes.Values) mine.Remove("stopped");
         if (!preparing) batch["state"]="started";
         batch.Remove("guides_after");
         if (Existing(stop)!=null) File.Delete(stop);
@@ -184,17 +166,13 @@ public sealed partial class BatchRunner
             if (alive && batch.O("now")[n] is JsonObject job)
             {
                 text=$"{Stages[job.S("step")]}, {(Now-job.N("since"))/60:F0} min so far";
-                if (mine.A("sessions").LastOrDefault() is JsonObject session && session.ContainsKey("model"))
+                if (job.S("step")=="primary" && mine.A("sessions").LastOrDefault() is JsonObject session && session.ContainsKey("model"))
                     text+=$" with {session.S("provider")} {session.S("model")}";
             }
             else if (mine.S("stopped")!="") text="stopped: "+mine.S("stopped");
             else if (mine["finished"] is JsonObject) (review,text)=Current(part,mine);
             else if (mine.N("wait_until")>Now) text=$"waits {(mine.N("wait_until")-Now)/60:F0} min before the next try";
-            else text=Stage(part,mine) switch
-            {
-                "primary"=>"waiting for a film slot","write"=>"not started","plan"=>"script ready, the brief comes next","build"=>"brief ready, waits for its turn",
-                _=>"waiting for the description"
-            };
+            else text=Stage(mine)=="primary" ? "waiting for a film slot" : "not made";
             yield return (part,$"Part {n}: {text}",review);
         }
     }

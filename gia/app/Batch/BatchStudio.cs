@@ -19,23 +19,21 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
             case "status" when args.Count==1: return Status();
             case "refresh": return Refresh(args);
             case "describe": return Describe(args);
-            case "prepare": return Prepare(args);
+            case "prompt":
+                lines.Add(new BatchTen(store).Kickoff(string.Join(' ',args.Words.Skip(1))));
+                return 0;
             case "ten":
                 new BatchTen(store).Begin(Name(args[1]),args.Get("request"),lines,flush,args.Has("dry-run"));
                 return 0;
-            case "revise" when plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
-                    Parse(args[1]).Any(part=>b.O("episodes").ContainsKey(part.ToString()))):
+            case "revise":
                 new BatchTen(store).Revise(Parse(args[1]),args[2],args.Has("fresh"));
                 lines.Add("Revision request recorded once.");
                 return 0;
-            case "produce": case "revise":
-                if (args.Has("fresh")) throw Failure.Usage("--fresh requires a finished ten-film batch.");
+            case "produce":
                 if (!int.TryParse(args[1],out int n) || n<=0) throw Failure.Usage("Give a positive film number.");
-                if (args.Words.ElementAtOrDefault(2)!="primary" && plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
-                    b.O("episodes").ContainsKey(n.ToString()))) throw new Failure("Resume this film through its supervisor.");
-                var hands=new BatchHands(store,n);
-                int code=args[0]=="produce" ? hands.Produce(args.Words.ElementAtOrDefault(2) ?? "all",args.Words.ElementAtOrDefault(3)) :
-                    hands.Revise(args[2]);
+                if (args.Words.ElementAtOrDefault(2)!="primary" || args.Words.ElementAtOrDefault(3) is not string ticket)
+                    throw Failure.Usage(BatchCommand.Retired);
+                int code=new BatchHands(store,n).Primary(ticket);
                 if (code==BatchHands.Busy) lines.Add($"Part {n} is already being made");
                 return code;
         }
@@ -43,7 +41,6 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
         switch (args[0])
         {
             case "status": return Show(name);
-            case "check": return Check(name);
             case "recover":
                 string sha=args.Get("sha") ?? "";
                 if (!int.TryParse(args[2],out int attempt) || attempt<1 || sha.Length!=64 || !sha.All(char.IsAsciiHexDigitLower))
@@ -143,49 +140,6 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
         return failed.Count>0 ? 1 : 0;
     }
 
-    int Prepare(Arguments args)
-    {
-        int[] parts=Parse(string.Join(' ',args.Words.Skip(1)));
-        string name=NameOf(parts);
-        JsonObject batch;
-        BatchPreparation? info;
-        using (store.Lock("prepare")) (batch,info)=plans.Prepare(parts,args.Get("lanes"));
-        if (info==null)
-        {
-            lines.Add($"Batch {name} has a fixed plan already.");
-            return Show(name);
-        }
-        lines.AddRange(learning.Missing(info.Numbers,info.Undescribed,info.Gaps));
-        if (fresh.Current(info.Numbers).Count==0 || info.Undescribed.Length!=0)
-            lines.Add($"After that, run gia batch prepare {name} again, so the brief knows about it. If it cannot be done, go on.");
-        var owner=batch.O("episodes").Where(k=>k.Value.Obj().S("start")!="free").Select(k=>int.Parse(k.Key)).ToArray();
-        if (owner.Length!=0) lines.Add($"There is a script or brief for {BatchFresh.Parts(owner)} already. It will be made as it is.");
-        string lanes=string.Join(", ",batch.A("lanes").Strings());
-        lines.AddRange(["",new string('-',70),info.Text.TrimEnd(),new string('-',70),"",
-            $"The lanes of this batch: {(lanes=="" ? "none" : lanes)}.","Kinds of story for \"family\":"]);
-        lines.AddRange(store.Words.O("family").O("values").Select(k=>$"  {k.Key}: {k.Value}"));
-        lines.Add("Places for \"place\":");
-        lines.AddRange(store.Words.O("place").O("values").Select(k=>$"  {k.Key}: {k.Value}"));
-        if (batch.O("ideas").Count>0)
-        {
-            lines.Add("Optional ideas. Put the ID in idea once if used. Direct requests and personal ideas come first.");
-            foreach (var (id,value) in batch.O("ideas")) lines.Add($"  {id} {value!.ToJsonString()}");
-        }
-        lines.AddRange([$"NEXT: fill in {plans.Home(name,Plan)}",$"      then run: gia batch check {name}"]);
-        return 0;
-    }
-
-    int Check(string name)
-    {
-        JsonObject batch;
-        using (store.Lock("prepare")) batch=plans.Check(name);
-        lines.Add($"The plan of batch {name} is fixed. Each episode has a page for its writer and planner:");
-        foreach (var (n,mine) in batch.O("episodes"))
-            lines.Add($"  Part {n}: "+(mine.Obj().S("page") is {Length:>0} page ? page : "made from the script or brief that is already there"));
-        lines.AddRange(["If the owner wants to see the plan first, show it and stop here.",$"NEXT: gia batch run {name}"]);
-        return 0;
-    }
-
     int Show(string name)
     {
         var (batch,word)=runner.Standing(name);
@@ -195,9 +149,8 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
         lines.AddRange(runner.Rows(batch).Select(row=>"  "+row));
         string hint=word switch
         {
-            "planning" when batch.S("contract")==BatchTen.Contract=>$"gia batch run {name} resumes the producer within the saved budget",
-            "planning"=>$"fill in {plans.Home(name,Plan)}, then gia batch check {name}",
-            "planned"=>$"gia batch run {name}. To plan anew with newer numbers: gia batch drop {name}, then prepare again",
+            "planning"=>$"gia batch run {name} resumes the producer within the saved budget",
+            "planned"=>$"gia batch run {name}",
             "running"=>$"gia batch watch {name}",
             "interrupted"=>$"gia batch run {name}, which picks up where it stopped",
             "incomplete"=>$"gia batch report {name}. To try the stopped episodes again: gia batch run {name}",

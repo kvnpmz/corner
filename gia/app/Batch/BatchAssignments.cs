@@ -196,7 +196,7 @@ public sealed partial class BatchPlans
 
     internal JsonObject Check(string name,string? producerId,string? expected=null,string? lines=null)
     {
-        var batch=Load(name) ?? throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first.");
+        var batch=Load(name) ?? throw new Failure($"There is no batch {name}.");
         if (batch.S("state") is not ("planning" or "planned")) throw new Failure($"Batch {name} has started, so its plan is fixed.");
         bool ten=batch.S("contract")==BatchTen.Contract;
         if (ten!=(producerId!=null) || ten && batch.S("state")!="planning")

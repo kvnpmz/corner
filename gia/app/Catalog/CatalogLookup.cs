@@ -50,13 +50,16 @@ public static partial class Catalog
         var sections=Sections(ctx,includeFilms).ToArray();
         if(topic.ToLowerInvariant() is "directing" or "directing.md")
         {
-            var headings=sections.Where(s=>s.Guide.Equals("directing.md",StringComparison.OrdinalIgnoreCase)).Select(s=>s.Title).ToArray();
+            var headings=new[]{"DIRECTING.md"}.Concat(DirectingChapters)
+                .SelectMany(name=>sections.Where(s=>s.Guide.Equals(name,StringComparison.OrdinalIgnoreCase)).Skip(1))
+                .Select(s=>s.Title).ToArray();
             if(headings.Length>0)
                 return ["gia help helpers for staging calls • gia help \"HEADING\" for one section of DIRECTING.md",
-                        ..headings.Skip(1).Chunk(4).Select(group=>string.Join(" • ",group))];
+                        ..headings.Chunk(4).Select(group=>string.Join(" • ",group))];
         }
         foreach(var (guide,title,body) in sections)
-            if(topic.Equals(title,StringComparison.OrdinalIgnoreCase) || topic.Equals(guide+"#"+title,StringComparison.OrdinalIgnoreCase))
+            if(topic.Equals(title,StringComparison.OrdinalIgnoreCase) || topic.Equals(guide+"#"+title,StringComparison.OrdinalIgnoreCase) ||
+                DirectingGuide(guide) && topic.Equals("DIRECTING.md#"+title,StringComparison.OrdinalIgnoreCase))
             {
                 var twin=Modules(ctx).Select(m=>m.Rel).FirstOrDefault(file=>Path.GetFileNameWithoutExtension(file).Equals(title,StringComparison.OrdinalIgnoreCase));
                 return [$"{guide} \"{title}\"",..Symbols.Rows(string.Join('\n',body).Trim()),

@@ -84,11 +84,7 @@ These include the ones from Parts 29 to 31, which are favorites of mine. Write n
 
 ## Things that come back
 
-Follow [Rule 13](MASTER.md). Build at least one of these into each story. Aim for all three. Check each pair of consecutive parts, including across batch boundaries. Each pair needs a comic shot the audience can see and hear. Keep the shot absurd, non-graphic and away from people. Make it earn a laugh.
-
-- The pink coupe.
-- Marv's pistol and a bit of comic gunfire.
-- My own music, on the car radio or under a scene.
+Use [Rule 13](MASTER.md) when choosing the premise. Give each recurring element a job in the story. For an assigned shot, write what the viewer sees, hears and laughs at. Check the neighboring episodes before settling on the beat.
 
 To avoid repeating a premise, you can skim the Story line of an earlier card. Read `masters/partN.md` here or use `gia index film N` to find the original.
 
@@ -98,15 +94,13 @@ Act as my comedy writing partner. Come up with original episode concepts and ful
 
 Look in [IDEAS.md](IDEAS.md) first. My own ideas are at the top, and ideas from Instagram are below them.
 
-Give me three to five episodes at a time. Make each premise distinct, creative, and memorable.
+Start with five new scripts unless I ask for a different number. Make each premise distinct, creative, and memorable.
 
 Feel free to incorporate interrogations, undercover missions, performance reviews, government scandals, holidays, office politics, espionage, emergencies, and everyday situations.
 
 Avoid generic AI humor, forced internet slang, excessive exposition, predictable punchlines, and overly complicated setups. Write dialogue that sounds natural when spoken aloud.
 
 Prioritize genuinely funny exchanges, comedic escalation, character consistency, and memorable endings.
-
-Start by giving me five completely new episodes.
 
 ## When I pick one
 

@@ -21,7 +21,7 @@ Two people carry the series.
 
 Neither of them is stupid. Each has a sensible reason for what he is doing, even when it is absurd.
 
-Their NO PLANS TODAY shirts, black for Marv and white for Gus, are [part of who they are](CONTRACT.md#the-film). GIA [dresses them for you](DIRECTING.md#ready-made-pieces).
+Their NO PLANS TODAY shirts, black for Marv and white for Gus, are [part of who they are](CONTRACT.md#the-film). GIA [dresses them for you](Directing-Cast.md#ready-made-pieces).
 
 Play an ordinary problem completely straight. Try a bus that smells of eggs, an argument by text message or a sofa stuck in a doorway. Nobody winks at the audience or plays for a laugh. The comedy comes from how seriously they take it. The owner prefers grounded, everyday setups to surreal turns, and enjoys implied innuendo and mild swearing.
 
@@ -29,13 +29,7 @@ Keep it safe for YouTube and TikTok. Suggest things and let the audience finish 
 
 ### Things that come back
 
-Follow [Rule 13](MASTER.md). Include at least one of these in every film and aim for all three. Keep the planned comic shots so that every pair of consecutive episodes includes at least one. Check the finished cut with picture and sound. Record where each element appears in your review.
-
-* **The pink coupe.**
-* **Comic gunfire** the viewer can see and hear. Keep people out of the line of fire. Show an absurd, non-graphic consequence that makes the joke work. A gun held or mentioned alone does not count.
-* **The owner's music**, `library/music/neon_drive.wav` or `library/music/skyline_car.mp3`, on a radio or quietly under the scene, with every line still clear.
-
-The coupe and Marv's pistol are [ready-made](DIRECTING.md#ready-made-pieces).
+Check [Rule 13](MASTER.md) against the finished cut with picture and sound. Keep every beat assigned in the plan. The coupe and Marv's pistol are [ready-made](Directing-Cast.md#ready-made-pieces). For the owner's music, use `library/music/neon_drive.wav` or `library/music/skyline_car.mp3` on the radio or under the scene. Keep every line clear.
 
 For a batch with Rule 13 assignments, put a line in `notes.md` under the current candidate hash for each element you verified. Use `Rule 13 • coupe • 240 • The pink coupe pulls up behind Gus.` Replace `coupe` with `music` or `gunshot` as appropriate. Use the actual frame number counting from zero. Describe the beat in at least six words.
 
@@ -199,7 +193,7 @@ Many people watch without sound, so GIA draws every spoken line into the picture
 * **Write lines that can be read.** A long speech fills the screen and pulls the eye off the acting. Spell words the way a reader expects, whatever the voice needed to say them well.
 * **Look at them at phone size**, over the brightest shot and the darkest one.
 
-[Directing](DIRECTING.md#the-scene-file) shows how to move them and how to choose the breaks.
+[Directing](Directing-Script.md#the-scene-file) shows how to move them and how to choose the breaks.
 
 ## The look
 
@@ -212,7 +206,7 @@ The owner has asked for these details.
 * **The pink coupe** shows rough, painted strokes. The owner liked it in "Cover Me", and "Wait for the Flush" uses the same finish.
 * **The city** feels old, dense and European, as it did in Episode 1.
 
-See [where to copy these from](DIRECTING.md#places-to-copy-from).
+See [where to copy these from](Directing-Cast.md#places-to-copy-from).
 
 ## How to work on a film
 
@@ -236,7 +230,7 @@ The five steps from the workspace’s general filmmaking skill work here as foll
 | 4. Look, name, change | This is where most of the work happens. |
 | 5. Deliver what you saw | Make and check the review movie, show it to the owner and stop. Start the release only after the owner explicitly approves that exact movie in chat, naming its full SHA-256. |
 
-The series and brief settle most questions about subject, cast, look and sound. GIA handles drawing and encoding locally. Use [the listening tools](DIRECTING.md#listen-to-it) to judge sound.
+The series and brief settle most questions about subject, cast, look and sound. GIA handles drawing and encoding locally. Use [the listening tools](Directing-Review.md#listen-to-it) to judge sound.
 
 ## Judge your own film
 
@@ -250,9 +244,9 @@ The series and brief settle most questions about subject, cast, look and sound. 
 | Both sides of each cut, the fastest movement and every contact, full size | Does anything jump, slide, pass through or vanish? |
 | The same moment, before and after a change | Is it better, or only different? |
 
-Single frames show poses and contacts well and timing poorly. If you could only step through frames, look at runs of consecutive ones and say so in your report. [The review commands](DIRECTING.md#look-at-your-work) find each of these moments for you.
+Single frames show poses and contacts well and timing poorly. If you could only step through frames, look at runs of consecutive ones and say so in your report. [The review commands](Directing-Review.md#look-at-your-work) find each of these moments for you.
 
-**Ask about sound.** Use `gia listen line.wav --local` for the words. With a question, `gia listen line.wav --ask "Where does the voice break?"` sends the clip to GPT-6.3 Astra, a model that can hear, and prints its answer. Only send GIA’s own sound as [the rules](CONTRACT.md#the-filmmaking-agents-workspace) allow. The model is good at a pointed comparison between two recordings and unreliable on open questions such as "does this sound natural?" Ask about takes, songs, effects and the whole soundtrack, whether or not GIA flagged anything. Treat the answers as one listener's advice. See [how to ask well](DIRECTING.md#listen-to-it).
+**Ask about sound.** Use `gia listen line.wav --local` for the words. With a question, `gia listen line.wav --ask "Where does the voice break?"` sends the clip to GPT-6.3 Astra, a model that can hear, and prints its answer. Only send GIA’s own sound as [the rules](CONTRACT.md#the-filmmaking-agents-workspace) allow. The model is good at a pointed comparison between two recordings and unreliable on open questions such as "does this sound natural?" Ask about takes, songs, effects and the whole soundtrack, whether or not GIA flagged anything. Treat the answers as one listener's advice. See [how to ask well](Directing-Review.md#listen-to-it).
 
 Tell the owner plainly what you could not judge. The owner has the final say on whether the film is funny, whether a performance feels right and whether the film is finished.
 

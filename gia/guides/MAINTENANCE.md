@@ -1,6 +1,6 @@
 # Maintenance
 
-This page is for the shared studio, the series look and the records. A person making a film can go straight to [Directing](DIRECTING.md). Read [MASTER.md](MASTER.md) first. Its last three items say how the owner wants the work done.
+This page is for the shared studio, the series look and the records. A person making a film can go straight to [Directing](DIRECTING.md). Read [MASTER.md](MASTER.md) first, including [how the owner wants the work done](MASTER.md#important-how-to-work).
 
 ## Before you change anything shared
 
@@ -144,7 +144,7 @@ If a release stops halfway, follow [the rules](CONTRACT.md#release). The same co
 
 The master, card and release record belong in `masters`. The sources and working material of a film stay in `films/N`. `./gia index refill` rebuilds the film index and private numbers from files. It works offline. An index cannot prove approval.
 
-The original studio keeps its fixed history index, protected list, story ledger through Part 18, benchmark reports, workshop studies and early film records. The archive and discard folders and the other experiments in this workspace stay untouched. They record the past. Never treat old instructions there as current. Leave decisions about deletion to the owner. GIA’s own measurements are in [the report](../REPORT.md) and [the build record](../PROGRESS.md).
+The original studio keeps its fixed history index, protected list, story ledger through Part 18, benchmark reports, workshop studies and early film records. The archive and discard folders and the other experiments in this workspace stay untouched. They record the past. Never treat old instructions there as current. Leave decisions about deletion to the owner. GIA’s own measurements are in the comparison report at `/workspace/archive/gia/rebuild-trial/REPORT.md` and [the command benchmarks](Costs.md).
 
 ## Measuring
 
@@ -155,5 +155,7 @@ Render times on this laptop can vary by half with temperature and other work. Al
 ## Changing these documents
 
 Change [MASTER.md](MASTER.md) only at the owner’s request and show the exact change. If a guide disagrees with it, fix that guide. Write in plain words. Give each fact one home and link to it from [the overview](../README.md#which-document-to-read). A choice that worked once becomes a rule only if the owner says so.
+
+Keep [Directing](DIRECTING.md) as the index. If you add or rename a chapter, update `DirectingChapters` in `app/Catalog/Search.cs`. Help and batch revisions use the same list.
 
 Name the command and what it promises. The shared part of [Brief.md](Brief.md) goes into each new brief, so keep it short. Lint warns at 28,000 bytes for FILMMAKING.md, 4,096 for PLAN_NEXT.md and 10,240 for a film brief. After a change run `./gia test --filter "FullyQualifiedName~Guide"` to check commands, paths, links, quoted messages, the shared map and the printed sample. Then read the change as the person who will use it.

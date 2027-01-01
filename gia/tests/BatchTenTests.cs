@@ -58,6 +58,16 @@ internal sealed partial class BatchWorld
             case "$1" in
             """));
         Tool("goose",$$"""
+            case "$7" in
+              Describe*)
+                n=$(printf '%s' "$7" | sed 's/^.*Part \([0-9]*\).*/\1/')
+                place="$SHOWRUNNER_LEARNING/describe/part$n"
+                [ -s "$place/film.md" ] && [ -s "$place/opening.jpg" ] && [ -s "$place/story.jpg" ] || exit 88
+                echo "$n" >> described
+                if [ -e "undescribed$n" ]; then exit 1; fi
+                cp told.json "$place/description.json"
+                exit 0 ;;
+            esac
             printf '%s %s %s\n' "$3" "$5" "$GIA_BATCH_REVIEW_ONLY" >> profiles
             case "$7" in
               Plan*)
@@ -86,7 +96,15 @@ internal sealed partial class BatchWorld
               echo "usage limit reset at $(date -u -d '+3 seconds' +%FT%TZ)" >&2
               exit 1
             fi
-            if [ -e "delay$n" ]; then sleep 2; fi
+            if [ -f "detach$n" ]; then
+              setsid /bin/sh -c 'echo $$ > nested; exec sleep 60' &
+              wait
+            fi
+            if [ -e "delay$n" ]; then
+              pause=$(cat "delay$n")
+              case "$pause" in yes) pause=2 ;; esac
+              sleep "$pause"
+            fi
             draft=source
             case "${10}" in *"Revise this film"*) draft=second ;; esac
             mkdir -p "films/$n"

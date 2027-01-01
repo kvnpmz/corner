@@ -22,7 +22,7 @@ public sealed class BatchTen(BatchStore store)
     public JsonObject Budget()
     {
         var settings=store.Knobs.O("batch");
-        var models=ProductionModels.Current(store.Context,ten:true);
+        var models=ProductionModels.Current(store.Context);
         int parallel=Capacity();
         int tries=Math.Min(2,settings.I("tries"));
         double hours=Math.Min(3,settings.N("film_hours"));
@@ -30,6 +30,33 @@ public sealed class BatchTen(BatchStore store)
             credits="unknown",usage="session cap, token and spend meters unavailable"});
         models.Freeze(budget);
         return budget;
+    }
+
+    /// Ten numbers after the highest one any film, batch or record has used.
+    int[] Next()
+    {
+        var taken=BatchFilm.Parts(store.Context).Concat(new BatchRecords(store).Everything().Keys)
+            .Concat(plans.Everything().SelectMany(b=>b.O("episodes").Keys().Select(int.Parse))).ToHashSet();
+        string films=store.Context.PathTo("films");
+        if (Directory.Exists(films))
+            foreach (string folder in Directory.EnumerateDirectories(films))
+                if (int.TryParse(Path.GetFileName(folder),out int n) && n>0) taken.Add(n);
+        return Enumerable.Range(taken.DefaultIfEmpty(0).Max()+1,10).ToArray();
+    }
+
+    /// Word the message that starts a ten-film batch in a new chat. Nothing is reserved.
+    public string Kickoff(string wanted)
+    {
+        int[] parts=wanted.Trim()=="" ? Next() : Parse(wanted);
+        if (parts.Length!=10) throw Failure.Usage("Give exactly ten distinct episode numbers.");
+        List<string> runs=[];
+        for (int i=0;i<parts.Length;i++)
+        {
+            int from=parts[i];
+            while (i+1<parts.Length && parts[i+1]==parts[i]+1) i++;
+            runs.Add(from==parts[i] ? from.ToString() : $"{from} to {parts[i]}");
+        }
+        return Prompt.Fill(store.Context,"batch",parts:BatchPages.Listed(runs));
     }
 
     public void Begin(string name,string? request,List<string> lines,Action flush,bool dry=false)
@@ -242,7 +269,7 @@ public sealed class BatchTen(BatchStore store)
     {
         using var guard=store.Lock("prepare");
         var batch=plans.Everything().LastOrDefault(b=>b.S("contract")==Contract && parts.All(n=>b.O("episodes").ContainsKey(n.ToString())))
-            ?? throw new Failure("Choose parts from one ten-film batch.");
+            ?? throw new Failure("Choose parts from one ten-film batch. For notes on any other film, gia prompt iterate N --notes TEXT prints the message for its chat.");
         string name=batch.S("name");
         var runner=new BatchRunner(store);
         if (runner.Running(name)) throw new Failure("Pause the batch before editing a checked cut.");
@@ -297,7 +324,7 @@ public sealed class BatchTen(BatchStore store)
         if (fresh)
         {
             if (batch.I("calls")+changed.Count>budget.I("batch_calls")) throw Failure.Refuse("Batch calls exhausted.");
-            if (!guides!.Keys().Order().SequenceEqual(batch.O("rules").Keys().Order()))
+            if (!guides!.Keys().Order().SequenceEqual(batch.O("rules").Keys().Where(BatchPlans.Tracks).Order()))
                 throw Failure.Refuse("Restore the complete guide set before a fresh revision.");
             batch["revision_round"]=Data.Object(new {parts=changed,rules=guides,at=BatchStore.Iso(now)});
         }

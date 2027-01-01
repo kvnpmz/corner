@@ -54,10 +54,12 @@ Worth a look when you wonder how something was worked out.
 | [films-early](films-early/), [films-tactical-old](films-tactical-old/), [tactical](tactical/), [ref](ref/) | the first 3D film, the tactical films and models made for them |
 | [shorts](shorts/) | short-film projects from late November and early December 2026 |
 | [disabled-skills](disabled-skills/), [goose-recipes](goose-recipes/), [tools-unused](tools-unused/) | retired skills, workflows and tools |
+| [gia/rebuild-trial](gia/rebuild-trial/) | the December 2026 trial that rebuilt the studio as GIA: [its report](gia/rebuild-trial/REPORT.md), six side-by-side movies, the trial film of Part 54 and the two tools that ran the comparison. The study pages the report cites are still in `gia/guides/` |
+| [gia/earlier-batch-routine](gia/earlier-batch-routine/), [gia/old-page-names](gia/old-page-names/) | the two pages of the batch routine with three chats for each film, and three pages that only forwarded old links |
 
 ## What waits to be deleted
 
-[discard](../discard/README.md) receives scratch files from new releases and lists what remains from earlier cleanups. The owner decides what to delete.
+[Discard](../discard/README.md) records earlier cleanups. For current GIA films, see [storage and recovery](../gia/guides/MAINTENANCE.md#storage-and-recovery). The owner decides what to delete.
 
 ## Finding something that moved
 
@@ -76,3 +78,4 @@ rg "tools-unused" archive/moves/*.tsv
 | 24 December | the owner retired Agentcraft, the container's `/agt` workflow and Raea | The Agentcraft projects, nested Git history, architecture reviews, archived agent-pair recipes and Raea package were deleted. The [thinking proxy source](tools-unused/goose-thinking-proxy/) remains |
 | 24 December | the owner approved deleting Keep Warm, its `/kwm` recipe and the Lemo Opuscar styleboard | The [first 3D film](films-early/001-first-3d-film/) remains. Older project notes refer to the removed tools and styleboard |
 | 28 December | 2,691 items (13.9 GB) moved to `discard/cleanup-2026-12-28/` for review. That folder is no longer there | [Move log](moves/discard-cleanup-2026-12-28.tsv) and [current status](../discard/README.md#december-28-cleanup). Git commit `951e84a` contains `archive/DISCARD_PLAN.md` and `archive/DISCARD_PLAN.tsv` |
+| 1 January 2027 | GIA makes films only in ten-film batches. The earlier batch routine's pages, three forwarding pages and the rebuild trial moved here | [Move log](moves/gia-ten-film-tidy-2027-01-01.tsv). From `/workspace`, `python3 tools/move.py --undo gia-ten-film-tidy-2027-01-01` puts everything back |

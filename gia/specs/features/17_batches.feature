@@ -2,34 +2,12 @@ Feature: Learn from finished films and make a batch for the owner to review
   Only saved readings and completed films are evidence. The owner decides on releases.
 
   @BATCH01 @tested
-  Scenario: Hand out a separate direction for each writer
+  Scenario: Hand out a separate direction for each film
     Given a batch plan with two different stories and a private reason for choosing them
-    When the producer checks the batch plan
-    Then the first writer sees the request for a bow tie and the early line to keep
+    When the plan is checked
+    Then the first direction page carries the request for a bow tie and the early line to keep
     And the private measurements stay in the planning record
-    And the writers have not started
-
-  @BATCH02 @tested
-  Scenario: Protect the checked directions
-    Given a checked batch with a writer page for each of two films
-    When someone changes the first writer page and tries to start the batch
-    Then the producer is asked to check the changed page
-    And the writers have not started
-
-  @BATCH03 @tested
-  Scenario: Resume two films after the batch supervisor is lost
-    Given a checked batch with a writer page for each of two films
-    When the batch supervisor dies during writing and a new supervisor takes over
-    Then each writer and planner finishes one assignment
-    And both review movies and their descriptions reach the batch report
-    And neither film leaves the studio or gains release approval
-
-  @BATCH04 @tested
-  Scenario: A fresh viewer spots an open sleeve
-    Given a checked batch with a writer page for each of two films
-    When the fresh viewer asks for a sleeve repair on just one movie
-    Then the batch repairs that movie once and checks it again
-    And both review movies and their descriptions reach the batch report
+    And no chat has started
 
   @BATCH05 @tested
   Scenario: Compare what audiences actually saw
@@ -50,12 +28,6 @@ Feature: Learn from finished films and make a batch for the owner to review
     Given the batch has no fresh readings for two platforms
     When the producer asks for the latest numbers from the studio
     Then the producer requests the missing platforms from the owner without starting a browser
-
-  @BATCH08 @tested
-  Scenario: Hand back drafts between chats in a single production run
-    Given an empty film in a project belonging to the workspace owner
-    When one production command writes, plans and makes the film
-    Then the planner and filmmaker each receive a folder and draft owned by the workspace owner
 
   @BATCH09 @tested
   Scenario: Turn a saved joke into an original story alongside the owner's idea
@@ -79,6 +51,42 @@ Feature: Learn from finished films and make a batch for the owner to review
 
   @BATCH12 @tested
   Scenario: Revise selected checked films under a new owner rule
-    Given a finished ten-film batch with expired film windows and an earlier guide
+    Given a finished ten-film batch with expired film windows, an earlier guide and a page retired since
     When the owner requests fresh revisions of two exact cuts
     Then only the two requested cuts change and the original production limits stay recorded
+
+  @BATCH13 @tested
+  Scenario: Name and describe each film of a ten-film batch
+    Given ten planned films whose cards carry a title and a story
+    When the ten-film batch reaches review
+    Then each checked cut is described once for the learning record
+    And the batch report gives every film its title and story
+    And a film without a description still shows the title and story from its card
+
+  @BATCH14 @tested
+  Scenario: Hand the owner the message that starts the next ten films
+    Given finished films up to Part 6 and a batch that holds Parts 54 and 55
+    When the owner asks for the message that starts the next batch
+    Then the message names Parts 56 to 65 and the producing guide
+    And nothing is reserved and no chat has started
+
+  @BATCH15 @tested
+  Scenario: Stop a ten-film batch at once and pick it up later
+    Given a ten-film batch at work with one chat in a session of its own
+    When the owner stops the batch at once
+    Then every chat has ended, including the one in its own session
+    And a later run brings all ten films to review
+
+  @BATCH16 @tested
+  Scenario: Take back a pause and drop only a batch at rest
+    Given a ten-film batch at work with one slow chat
+    When the owner pauses the batch and starts it again before the chats finish
+    Then the batch goes on to ten review movies
+    And it could not be dropped while it was running
+
+  @BATCH17 @tested
+  Scenario: Keep the earlier routine out of reach
+    Given a batch of two films planned with the earlier routine
+    When someone tries its commands and tries to run that batch
+    Then each one is refused and no chat has started
+    And the report of a batch finished that way can still be read

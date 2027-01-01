@@ -60,7 +60,7 @@ internal sealed partial class BatchWorld : IDisposable
             string path="house/batch-"+k+".lua";
             Files.Write(At(path),File.ReadAllText(Files.Inside(Gia.Program.Home,path)));
         }
-        foreach (string guide in new[]{"DESCRIBE","WRITING","WRITE_ALONE","PLAN_ALONE","PLAN_NEXT","Brief","CONTRACT","DIRECTING"})
+        foreach (string guide in new[]{"DESCRIBE","WRITING","PLAN_NEXT","Brief","CONTRACT","DIRECTING"})
             Set($"guides/{guide}.md","# "+guide);
         Tool("goose",Chat);
         Tool("gateway",Gateway);
@@ -86,7 +86,7 @@ internal sealed partial class BatchWorld : IDisposable
             return {
               compare_from_part=1,
               mix={proven=70,variation=20,experiment=10},
-              batch={films_at_once=2,tries=2,film_hours=1,pause_minutes=.002,patience_hours=1,quick_seconds=0,busy_seconds=.15},
+              batch={films_at_once=2,tries=2,film_hours=1,pause_minutes=.002,busy_seconds=.15},
               data={fresh_hours=12,wait_minutes=1},
               describe={provider="{{describe.S("provider")}}",model="{{describe.S("model")}}",minutes=1,at_once=2}
             }
@@ -139,14 +139,46 @@ internal sealed partial class BatchWorld : IDisposable
         info.Environment.Remove("WAYLAND_DISPLAY");
         info.Environment.Remove("REEL_ANALYTICS_PROFILE");
         info.Environment.Remove("SHOWRUNNER_SETTINGS");
-        foreach (string kind in new[]{"WRITE","PLAN","BUILD"}) info.Environment.Remove($"HANDS_OFF_{kind}_SECONDS");
         return info;
     }
 
     public string Report(string name=Name) => File.ReadAllText(InBatch(BatchSummary.FileName,name));
     public string Hands(int n,string file) => Store.PathAt("hands_off","part"+n,file);
-    public int[] Looks(int n) => Rows("looks").Where(s=>s.StartsWith(n+" ",StringComparison.Ordinal))
-        .Select(s=>int.Parse(s.Split(' ')[1])).ToArray();
+
+    /// Lay down what a checked review cut leaves behind, without starting a chat.
+    public string Cut(int n,bool late=false,bool evidence=true)
+    {
+        string home=$"films/{n}/";
+        int at=late ? 400 : 90;
+        Set(home+"out/performance.json","[{\"speaker\":\"G\",\"text\":\"Why are you late?\",\"start\":30,\"end\":80},"+
+            $"{{\"speaker\":\"M\",\"text\":\"I was gooning.\",\"start\":{at},\"end\":{at+30}}},"+
+            "{\"speaker\":\"M\",\"text\":\"I came, I saw, I goon by law.\",\"start\":1500,\"end\":1560}]");
+        Set(home+"out/shots.json","""{"frames":1650,"shots":[{"start":0,"end":800,"set":"office"},{"start":800,"end":1650,"set":"street"}]}""");
+        Set(home+"card.md",$"# Studio Sample • Part {n} • Film {n}");
+        Set(home+"out/candidate.mp4","fake cut "+n);
+        string sha=Files.Sha(At(home+"out/candidate.mp4"));
+        Set(home+"out/candidate.sha256",$"{sha}  films/{n}/out/candidate.mp4");
+        if (!evidence) return sha;
+        Set(home+"out/checks/review-packet.json",Data.Object(new {candidate=new {sha256=sha,frames=1650}}).ToJsonString());
+        Set(home+"out/audio/sources.json","""["library/props/marv_pistol/sync.wav"]""");
+        Set(home+"notes.md",$"## Candidate {sha}\nRule 13 • gunshot • 150 • The starter pistol pops above the empty track.");
+        return sha;
+    }
+
+    /// Record checked cuts for a batch of the earlier routine, the way its supervisor once did.
+    public JsonObject Finished(string name=Name,params int[] late)
+    {
+        var batch=Plans.Load(name)!;
+        foreach (var (key,mine) in batch.O("episodes"))
+        {
+            int n=int.Parse(key);
+            Cut(n,late.Contains(n));
+            mine!["finished"]=Runner.Ready(n) ?? throw new InvalidOperationException("The fixture cut is not ready.");
+        }
+        batch["state"]="finished";
+        Plans.Save(batch);
+        return batch;
+    }
 
     public void Change(string before,string after)
     {

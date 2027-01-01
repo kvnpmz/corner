@@ -10,8 +10,6 @@ return ordered{
     "tries", 2,
     "film_hours", 3,
     "pause_minutes", 15,
-    "patience_hours", 6,
-    "quick_seconds", 120,
     "busy_seconds", 60,
   },
   "data", ordered{

@@ -73,84 +73,12 @@ public sealed class StudioWorkflowTests
     }
 
     [Fact]
-    public void EachChatUsesTheRealBriefAndTheRealStatusBeforeItCanProceed()
-    {
-        if (!OperatingSystem.IsLinux()) return;
-        using var project=new PlanningProject(38);
-        string Pin(string name,string body)
-        {
-            string target=project.Ctx.PathTo(name);
-            Files.Write(target,"#!/bin/sh\nset -eu\n"+body+"\n");
-            if (OperatingSystem.IsLinux()) File.SetUnixFileMode(target,UnixFileMode.UserRead|UnixFileMode.UserExecute);
-            return target;
-        }
-        string gateway=Pin("local-films","""
-            test "$1" = --project
-            test "$2" = "$PWD"
-            case "$3" in
-                prompt|status) exec "$GIA_ROOT/gia" "$@" ;;
-                *) exit 64 ;;
-            esac
-            """);
-        string chat=Pin("local-chats","""
-            test "$1" = run
-            test "$HOME" = "$PWD"
-            test "$9" = -t
-            test "$3" = codex-acp
-            test "$5" = gpt-6.3-astra
-            printf '%s\n' "$7" >> calls
-            case "$7" in
-                'Write Example Part 38')
-                    mkdir -p films/38
-                    printf 'M: Late again.\n' > films/38/script.md
-                    ;;
-                'Plan Example Part 38')
-                    test -s films/38/script.md
-                    "$GIA_ROOT/gia" --project "$PWD" prompt save 38 draft.md --title "Late Bus"
-                    ;;
-                'Make Example Part 38')
-                    printf '%s\n' "${10}" >> starts
-                    if [ ! -f films/38/card.md ]; then
-                        "$GIA_ROOT/gia" --project "$PWD" fork 38
-                    fi
-                    ;;
-                'Continue Example Part 38')
-                    printf '%s\n' "${10}" >> revisions
-                    ;;
-                *) exit 64 ;;
-            esac
-            """);
-        File.AppendAllText(project.Ctx.PathTo("gia.toml"),$"[batch]\ngateway = \"{gateway}\"\ngoose = \"{chat}\"\n");
-        string Record(string leaf) => File.ReadAllText(project.Ctx.PathTo("realkevbase_analytics/learning/hands_off/part38",leaf));
-        var first=Command(project,1,"produce","38");
-        Assert.Contains("without a finished review movie",first.S("text"));
-        Assert.Equal("stopped\n",Record("done"));
-        Assert.Contains("Late Bus",File.ReadAllText(project.Brief));
-        Assert.Equal("M: Late again.\n",File.ReadAllText(project.FileAt("out/briefs/draft.md")));
-        Assert.Contains("Make Example Part 38 from the brief in "+project.Brief,File.ReadAllText(project.Ctx.PathTo("starts")));
-        Assert.Contains("in-production",Record("status.txt"));
-        var second=Command(project,1,"produce","38");
-        Assert.Contains("without a finished review movie",second.S("text"));
-        Assert.Contains("Production already started.",File.ReadAllText(project.Ctx.PathTo("starts")));
-        string notes=project.Ctx.PathTo("revision.txt");
-        Files.Write(notes,"Keep the hat.");
-        Command(project,0,"revise","38",notes);
-        Assert.Contains("Keep the hat.",File.ReadAllText(project.Ctx.PathTo("revisions")));
-        Assert.Equal("finished\n",Record("done"));
-        Assert.False(File.Exists(project.FileAt("out/candidate.mp4")));
-        Assert.False(File.Exists(project.FileAt("out/release/finished.json")));
-        Assert.Equal(["Write","Plan","Make","Make","Continue"],
-            File.ReadAllLines(project.Ctx.PathTo("calls")).Select(s=>s.Split(' ')[0]));
-    }
-
-    [Fact]
     public void SubcommandHelpAndEarlyFailuresDoNotStartAChatOrEditTheProject()
     {
         using var project=new PlanningProject(21);
         var original=project.Snapshot();
-        string[] groups=["status","learn","film","stories","posts","confirm","reject","link","ask","question","replay",
-            "refresh","describe","prepare","check","run","watch","stop","drop","report","produce","revise",
-            "ten","story","history","open","reference"];
+        string[] groups=["prompt","ten","status","watch","report","open","revise","run","stop","drop","recover","story","reference",
+            "history","learn","film","stories","posts","confirm","reject","link","ask","question","replay","refresh","describe"];
         var page=Command(project,0,"--help");
         Assert.Equal(groups.Order(),page.A("subcommands").Select(s=>s.Obj().S("name")).Order());
         foreach (string[] args in new string[][] {

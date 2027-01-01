@@ -12,7 +12,7 @@ public sealed class BatchFreshRevisionTests : IDisposable
     JsonObject before=null!,after=null!;
     public void Dispose() => w.Dispose();
 
-    [Given("a finished ten-film batch with expired film windows and an earlier guide")]
+    [Given("a finished ten-film batch with expired film windows, an earlier guide and a page retired since")]
     public void Finished()
     {
         if (!Available) return;
@@ -25,6 +25,7 @@ public sealed class BatchFreshRevisionTests : IDisposable
             entry["until"]=DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeSeconds();
         }
         before.O("rules")["guides/MASTER.md"]=Files.Digest("earlier owner rule");
+        before.O("rules")["guides/WRITE_ALONE.md"]=Files.Digest("a page of the earlier routine");
         w.Plans.Save(before);
     }
 

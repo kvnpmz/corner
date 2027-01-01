@@ -12,10 +12,13 @@ public sealed partial class BatchPlans(BatchStore store)
     public const string Plan="plan.toml",State="batch.json",Owner="owner";
     public static readonly string[] LaneNames=["proven","variation","experiment"];
     public static readonly string[] Fields=["lane","builds_on","family","place","direction","wish","test","side","why","idea","recurring"];
-    static readonly string[] Shared=["MASTER","Story","WRITING","PLAN_NEXT","Brief","Prompts","FILMMAKING","CONTRACT","DIRECTING","WRITE_ALONE","PLAN_ALONE"];
+    static readonly string[] Shared=["MASTER","Story","WRITING","PLAN_NEXT","Brief","Prompts","FILMMAKING","CONTRACT","DIRECTING"];
     readonly BatchServices services=new(store);
     readonly BatchRecords records=new(store);
     readonly BatchLinks links=new(store);
+
+    /// A page an earlier batch froze may have been retired since. Only pages still tracked can go stale.
+    public static bool Tracks(string file) => Shared.Any(guide=>file==$"guides/{guide}.md");
 
     public string Meaning(string lane) => lane switch
     {
@@ -200,7 +203,7 @@ public sealed partial class BatchPlans(BatchStore store)
     public JsonObject ReadPlan(string name)
     {
         string path=Home(name,Plan);
-        if (BatchStore.Existing(path)==null) throw new Failure($"There is no plan at {path}. Run gia batch prepare {name} first.");
+        if (BatchStore.Existing(path)==null) throw new Failure($"There is no plan at {path}.");
         if (OperatingSystem.IsLinux()) File.SetUnixFileMode(path,UnixFileMode.UserRead|UnixFileMode.UserWrite);
         Files.Own(path,store.Root);
         try { return new SessionRegistry(File.ReadAllText(path),Plan).Parse(false); }
@@ -214,7 +217,21 @@ public sealed partial class BatchPlans(BatchStore store)
         {
             string name=$"guides/{guide}.md";
             string path=Files.Inside(store.Context.Home,name);
-            if (BatchStore.Existing(path)!=null) found[name]=Files.Digest(File.ReadAllText(path).ReplaceLineEndings("\n"));
+            if (BatchStore.Existing(path)==null) continue;
+            string text=File.ReadAllText(path).ReplaceLineEndings("\n");
+            // Keep the original snapshot key so older batches can request a fresh revision.
+            if (guide=="DIRECTING")
+            {
+                foreach (string chapter in Catalog.DirectingChapters)
+                {
+                    string file=Files.Inside(store.Context.Home,"guides",chapter);
+                    if (BatchStore.Existing(file)!=null)
+                        text+="\n"+chapter+" "+Files.Digest(File.ReadAllText(file).ReplaceLineEndings("\n"));
+                    else if (text.Contains("("+chapter+")",StringComparison.Ordinal))
+                        throw Failure.Refuse($"Restore guides/{chapter} before starting a batch.");
+                }
+            }
+            found[name]=Files.Digest(text);
         }
         return found;
     }

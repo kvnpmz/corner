@@ -1,18 +1,41 @@
-# Make a batch and learn from the finished films
+# Batch controls and results
 
-From the GIA folder type `./gia` where this page says `gia`. Run `gia batch status` to see where things stand. Run `gia batch learn` to turn saved numbers into advice. These read the files already here. Keep the whole private `realkevbase_analytics/` folder backed up with your films. Git deliberately leaves it out.
+Work in `/workspace/gia`. Type `./gia` where this guide says `gia`. Use the batch name for NAME and the episode number for N.
 
 ## Ten at once
 
-For a supervised run to review use `gia batch ten PARTS --request "owner’s exact words"`. Omit the request if empty. This uses saved numbers, one producer and a primary session per film. It does not wait for a plan decision. The split workflow below remains available on request.
+**Films are made ten at a time, in one supervised run through review.** `gia batch prompt` prints the message for the next ten unused numbers. Add any wishes to it.
 
-Use `gia batch status NAME`, `gia batch stop NAME` to pause new starts and `gia batch run NAME` to resume. Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number. See [playlists](../PLAYLISTS.md) or run `gia batch open latest`. Only the owner approves each full hash.
+> Produce GIA Parts PARTS, following /workspace/gia/guides/PRODUCING.md.
+
+[Start a ten-film run](PRODUCING.md#ten-films) using the saved readings. GIA assigns one producer and one primary session per film.
+
+## Keep an eye on the batch
+
+Use `gia batch status` to find your batch. A chat ending does not stop the films.
+
+- `gia batch status NAME` shows where each one stands. `gia batch watch NAME` waits for a change.
+- `gia batch stop NAME` lets the chats already at work finish. Add `--now` to stop them straight away.
+- `gia batch run NAME` continues the same plan after a stop. `gia batch report NAME` shows movies, checks, remaining trouble and choices for you.
+- `gia batch drop NAME` sets a stopped batch aside. It tells you which numbers are free again. Scripts, briefs and finished films stay.
+
+Open [the playlists](../PLAYLISTS.md) with `gia batch open latest` or use `gia batch open NAME`. Watch each movie and send notes or [approve the exact cut](CONTRACT.md#approval) with its full SHA-256. Posting stays with the owner.
+
+## Revisions and recovery
+
+Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number.
 
 For new owner notes on a finished ten-film batch after a film window closed or the owner changed a guide, use `gia batch revise PARTS FILE --fresh`. Give a local JSON object keyed by the selected part numbers. Each value has the checked movie's full `sha256`, the requested `notes` and space-separated Rule 13 choices in `recurring`. Keep any assigned gunshot. The command verifies the selected cuts before starting under a new snapshot of the current guides. Each revision gets its own film window within the saved batch deadline and call limits. The original plan, cast, guide snapshot and film deadlines stay in the record. Resume an interrupted round with `gia batch run NAME`. Keep the previous cuts locally. A revised cut needs its own review and owner approval.
 
+Once the batch deadline has passed, notes go film by film. `gia prompt iterate N --notes "TEXT"` prints the message for a chat of its own.
+
+### Producer records
+
 Each producer saves a private `producer-N.toml`. Its `.txt` and `.err` logs stay separate. Only a complete plan that fails the planning rules uses a creative retry. Each chat still uses a call.
 
-New batches follow [Rule 13](MASTER.md). The [plan](PRODUCING.md#the-plan) names at least one recurring element per film and covers every pair of consecutive part numbers with a visible, audible comic gunshot. Pairs overlap and continue across batch boundaries. Each assigned shot must reach the review cut. The [filmmaker's notes](FILMMAKING.md#things-that-come-back) identify the frame under the movie's SHA-256. Review checks the notes and recorded sound sources. Older checked cuts keep their original review evidence.
+The [producer](PRODUCING.md#the-plan) checks [Rule 13](MASTER.md) across the batch. Review checks [the filmmaker’s notes](FILMMAKING.md#things-that-come-back) and recorded audio sources against the submitted cut. Older checked cuts keep their original review evidence.
+
+### Recover a plan
 
 For a stopped batch still in planning, `gia batch recover NAME N --sha SHA256` checks the latest producer file and stops before production. Use the attempt number and full lowercase digest. For a legacy submission in `producer-N.txt`, add `--line FIRST-LAST` and hash exactly those lines, counting from 1 and including their original line endings. Recovery keeps the call counts, retries and deadline. Resume an accepted plan with `gia batch run NAME`.
 
@@ -34,30 +57,13 @@ Ten-film batches save both choices before planning. Resumes and owner revisions 
 
 If neither provider is available, the supervisor waits until the earliest reset. An unknown reset uses `pause_minutes` from the batch settings, at least one minute. If the wait would miss a deadline or the calls run out, GIA holds the work. Check `gia batch status NAME` before resuming with `gia batch run NAME`. The report lists attempts in order. The private `batch.json` and `production.json` keep provider, model and quota details.
 
-Split and individual production commands use the configured fallback within the same job lock and timeout. If both providers are unavailable, these commands leave the work for a later run. They record `model-attempts.json` in the private batch or individual film log folder. In a project with no fallback settings, only new ten-film batches using the default Astra profile enable automatic failover.
+In a project with no fallback settings, only new batches using the default Astra profile enable automatic failover.
 
 ## Your part
 
 Post the films as usual. Films posted on the same day make the best comparisons. Run `gia numbers` on the host PC or let its scheduled job run each day. Firefox works in the background with a temporary copy of your signed-in profile. You can read an existing report with `gia numbers report`.
 
-When you want a batch, choose unused part numbers and start a new chat. Replace PARTS below with your choice. Add any requests in the same message.
-
-> Produce GIA Parts PARTS, following guides/PRODUCING.md. Show me the plan before starting.
-
-A script or brief you left in `films/N` wins. A remake of an already published number is a separate experiment. It cannot take the original's place in a batch.
-
-Watch each movie. Say which parts you want changed. Only you can approve a release. Send the exact approval line and full SHA-256 printed in that film’s report.
-
-## Keep an eye on the batch
-
-Use the short batch name printed by the command in place of NAME. A chat that ends does not stop the films.
-
-- `gia batch status NAME` shows where each one stands. `gia batch watch NAME` waits for a change.
-- `gia batch stop NAME` lets the chats already at work finish. Add `--now` to stop them straight away.
-- `gia batch run NAME` continues the same plan after a stop. `gia batch report NAME` shows movies, checks, remaining trouble and choices for you.
-- `gia batch drop NAME` sets a stopped batch aside. It tells you which numbers are free again. Scripts, briefs and finished films stay.
-
-For planning, the producer starts with `gia batch prepare PARTS`, fills in the private plan it names and uses `gia batch check NAME`. That gives each writer a page of direction without the performance numbers. `gia batch describe --missing` starts separate chats for unseen or changed films. They use the finished cut, timed lines, pictures and available draft. No approval is implied by a description or a repair.
+Use `gia batch learn` to update the advice pages from saved readings. A script or brief you left in `films/N` wins. A remake of a published film stays separate from a new batch.
 
 ## What the answers mean
 
@@ -83,7 +89,7 @@ Between batches, edit `house/batch-settings.lua` for the mix, chat limits and da
 
 ## Who reads what
 
-The [producer](PRODUCING.md) reads the brief and chooses directions. Separate [writing](WRITE_ALONE.md) and [planning](PLAN_ALONE.md) chats use those directions. A fresh filmmaker follows [the rules](CONTRACT.md). The supervisor waits, tries interrupted work again and asks for up to two repairs if a review finds broken bodies or clothing. A [description chat](DESCRIBE.md) studies a finished film without seeing its results.
+In a ten-film run the [producer](PRODUCING.md#the-plan) chooses directions, then each primary session follows [its own page](Story.md) from the script and brief to the film and its review evidence. Once a film has passed its checks, a [description chat](DESCRIBE.md) studies it without seeing its performance numbers. `gia batch describe --missing` catches up on earlier films.
 
 GIA calculates wins for pairs from the same day and looks for a result over several days. It compares each site on its own terms. The first sixteen parts told a continuing story in another style. They still appear in history. YouTube supplies a date. When possible the hour comes from the same film on another site. Choosing a description takes judgment. Two earlier readers agreed on 27 of 33 fixed choices over three films.
 
@@ -93,6 +99,7 @@ Type `gia help batch` to see every action. Use your own numbers and post address
 
 | Request | What it does |
 |---|---|
+| `gia batch prompt` | Print the message that starts the next ten films |
 | `gia batch learn` | Measure the films, match posts and rewrite the two advice pages |
 | `gia batch refresh --wait 9` | Wait up to nine minutes for a desktop collection |
 | `gia batch confirm 45 instagram ID` | Accept the match with the post ID or address |

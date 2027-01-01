@@ -122,7 +122,6 @@ public sealed class BatchPlanningTests
         Assert.Equal(w.At("history/films/part5.mp4"),film.Movie);
         Assert.Null(film.Draft);
         Assert.Contains("Part 5 is not free",Assert.Throws<Failure>(()=>w.Plans.Prepare([5,54])).Message);
-        Assert.Equal(1,w.Run("produce","5").Code);
         w.Set("masters/part5.mp4","a different, local release");
         Assert.Equal(w.At("masters/part5.mp4"),Contracts.Master(w.Store.Context,5));
         Assert.Equal(film.Movie,new BatchFilm(w.Store.Context,5).Movie);
@@ -130,7 +129,6 @@ public sealed class BatchPlanningTests
         Assert.Equal([5],w.Records.Refresh([5]).Missing);
         w.Clear("masters/part5.mp4");
         Assert.Equal([5],w.Records.Refresh([5]).Missing);
-        Assert.Equal(1,w.Run("produce","5").Code);
         Assert.Equal(1,w.Run("describe","5").Code);
         Assert.Contains("published",Assert.Throws<Failure>(()=>w.Plans.Prepare([5,54])).Message);
         Assert.Equal(original,w.Text("realkevbase_analytics/learning/episodes/part5.json"));
@@ -188,22 +186,32 @@ public sealed class BatchPlanningTests
     }
 
     [Fact]
-    public void AChangedPageAChangedMovieOrABrokenStudioStopsTheStart()
+    public void AReleasedNumberIsNotFreeForACheckedPlan()
     {
         using var w=new BatchWorld();
         w.Ready();
-        File.AppendAllText(w.InBatch("part54.md"),"a late edit");
-        Assert.Contains("changed",Assert.Throws<Failure>(()=>w.Runner.Start(Name)).Message);
-        w.Plans.Check(Name);
-        w.Set("doctor.json","""
-            {"ok":false,"capabilities":[{"name":"voices","ok":false,"detail":"pocket-tts is gone"}]}
-            """);
-        Assert.Contains("pocket-tts is gone",Assert.Throws<Failure>(()=>w.Runner.Start(Name)).Message);
-        w.Clear("doctor.json");
         w.Film(54);
-        Assert.Contains("not free",Assert.Throws<Failure>(()=>w.Runner.Start(Name)).Message);
         Assert.Contains("not free",Assert.Throws<Failure>(()=>w.Plans.Check(Name)).Message);
         Assert.Equal("planned",w.Plans.Load(Name)!.S("state"));
         Assert.Empty(w.Calls());
+    }
+
+    [Fact]
+    public void ABrokenStudioStopsTheTenFilmStartBeforeAnyChat()
+    {
+        if (!Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"))) return;
+        using var w=new BatchWorld(false);
+        w.StandIns();
+        w.Set("doctor.json","""
+            {"ok":false,"capabilities":[{"name":"voices","ok":false,"detail":"pocket-tts is gone"}]}
+            """);
+        var command=w.Client("ten",BatchWorld.Ten);
+        command.Environment["GIA_ROOT"]=Program.Home;
+        command.Environment.Remove("SHOWRUNNER_NOW");
+        var refused=BatchWorld.Call(command);
+        Assert.Equal(1,refused.Code);
+        Assert.Contains("pocket-tts is gone",refused.Stdout);
+        Assert.Empty(w.Rows("sessions"));
+        Assert.Equal("planning",w.Plans.Load(BatchWorld.Ten)!.S("state"));
     }
 }

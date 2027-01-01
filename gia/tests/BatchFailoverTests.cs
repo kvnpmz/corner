@@ -13,6 +13,7 @@ internal sealed partial class BatchWorld
         Tool("complete",Text("bin/goose").Replace("cp -R ","cp -R --update=none "));
         Tool("goose",$$"""
             [ "$GIA_BATCH_REVIEW_ONLY" = 1 ] || exit 83
+            case "$7" in Describe*) exec ./bin/complete "$@" ;; esac
             if [ "$3" = claude-acp ]; then [ "$CLAUDE_CODE_DISABLE_AUTO_MEMORY" = 1 ] || exit 84; fi
             case "$7" in
               Plan*) n=plan ;;
@@ -154,27 +155,6 @@ public sealed class BatchFailoverTests
 {
     const string Astra="gpt-6.3-astra",Opus="opus";
     static bool Available=>Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"));
-
-    [Fact]
-    public void SplitJobsShareTheConfiguredFallbackAndLeaveDescriptionsAlone()
-    {
-        using var w=new BatchWorld();
-        w.Set("gia.toml",w.Text("gia.toml")+"production_failover = true");
-        w.Change("films_at_once=2","films_at_once=1");
-        w.Ready();
-        w.Set("fail-Write-54","1");
-        w.Ok("run",Name);
-        var batch=w.Finish();
-        Assert.All(batch.O("episodes"),item=>Assert.NotNull(item.Value!["finished"]));
-        var log=Files.Load(w.InBatch("model-attempts.json")).Obj();
-        var attempts=log.O("attempts").Select(k=>k.Value.Obj()).ToArray();
-        Assert.Equal(7,attempts.Length);
-        Assert.Equal(Astra,attempts[0].S("model"));
-        Assert.Equal("quota",attempts[0].S("failure"));
-        Assert.All(attempts.Skip(1),item=>Assert.Equal(Opus,item.S("model")));
-        Assert.Equal(2,w.Rows("starts").Count(row=>row.StartsWith("Describe ") && row.Contains("codex-acp "+Astra)));
-        Assert.Equal(2,w.Calls("Make ").Length);
-    }
 
     [Fact]
     public void ChangedDraftStopsOnlyItsFilmAfterBothProvidersReachQuota()

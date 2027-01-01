@@ -6,7 +6,7 @@ public sealed partial class GuideCommands
 {
     static IEnumerable<string> Pages() =>
         Directory.EnumerateFiles(Files.Inside(Root,"guides"),"*.md",SearchOption.AllDirectories)
-            .Prepend(Files.Inside(Root,"REPORT.md")).Prepend(Files.Inside(Root,"README.md"));
+            .Prepend(Files.Inside(Root,"README.md"));
 
     static string Prose(string path) => Regex.Replace(File.ReadAllText(path),@"(?ms)^```.*?^```[ \t]*\r?$","");
 
@@ -105,9 +105,31 @@ public sealed partial class GuideCommands
     }
 
     [Fact]
+    public void DirectingChaptersStayAvailableByHeadingWithoutFilmExamples()
+    {
+        var ctx=new Context(Root,["help","directing","--no-films"]);
+        string index=string.Join('\n',Catalog.LookUp(ctx,"directing",false));
+        var chapters=Directory.GetFiles(Files.Inside(Root,"guides"),"Directing-*.md");
+        Assert.NotEmpty(chapters);
+        foreach (string file in chapters)
+        {
+            string name=Path.GetFileName(file);
+            Assert.Contains("("+name+")",Read("guides/DIRECTING.md"));
+            foreach (Match heading in Regex.Matches(Prose(file),@"(?m)^## (.+)$"))
+            {
+                string title=heading.Groups[1].Value.Trim();
+                Assert.Contains(title,index);
+                string[] answer=Catalog.LookUp(ctx,title,false);
+                Assert.StartsWith(name+" ",answer[0]);
+                Assert.Equal(answer,Catalog.LookUp(ctx,"DIRECTING.md#"+title,false));
+            }
+        }
+    }
+
+    [Fact]
     public void PrintedMessagesAndTimingStayInStepWithTheStudio()
     {
-        var directing=Read("guides/DIRECTING.md");
+        var directing=Read("guides/Directing-Review.md");
         var code=string.Join("\n",Directory.EnumerateFiles(Files.Inside(Root,"app"),"*.cs",SearchOption.AllDirectories).Select(File.ReadAllText));
         foreach (string words in new[]{"no audible difference","inconclusive","cannot tell","identical samples","Listening unavailable","What the listener said"})
         {

@@ -25,7 +25,7 @@ public sealed partial class GuideCommands
     [Fact]
     public void ThePrintedWheelAndRadioPositionsReachTheInstalledCar()
     {
-        string paragraph=Read("guides/DIRECTING.md").Split("**Reaching for the wheel or radio.**")[1].Split('\n')[0];
+        string paragraph=Read("guides/Directing-Cast.md").Split("**Reaching for the wheel or radio.**")[1].Split('\n')[0];
         string[] terms=Regex.Matches(paragraph,@"\x60([^\x60]+)\x60").Select(m=>m.Groups[1].Value).ToArray();
         Assert.Equal(8,terms.Length);
         using var film=new ReviewProject();
@@ -70,7 +70,7 @@ public sealed partial class GuideCommands
     [InlineData(1.05,21,21.3,581,127,527,101)]
     public void TheSeatBeltStaysJoinedWhenACameraSeesItEdgeOn(double height,double low,double high,int x0,int y0,int x1,int y1)
     {
-        string guide=Read("guides/DIRECTING.md").Split("**Seat belt.**")[1].Split("**Reaching for the wheel")[0];
+        string guide=Read("guides/Directing-Cast.md").Split("**Seat belt.**")[1].Split("**Reaching for the wheel")[0];
         string call=Regex.Match(guide,@"\x60(m:belt.+?)\x60").Groups[1].Value;
         string command=Regex.Match(guide,@"\x60(\./gia direct .+?)\x60").Groups[1].Value;
         var ctx=new Context(Root,Split(command.Replace(" N "," 42 "))[1..]);
@@ -120,7 +120,8 @@ public sealed partial class GuideCommands
 
     static Dictionary<string,string> LateBus()
     {
-        string guide=Read("guides/DIRECTING.md").ReplaceLineEndings("\n");
+        string guide=string.Join("\n",new[]{"Script","Set","Sound","Review"}
+            .Select(chapter=>Read($"guides/Directing-{chapter}.md"))).ReplaceLineEndings("\n");
         return Regex.Matches(guide,@"(?m)^\*\*Sample file\*\* \x60([a-z]+\.[a-z]+)\x60\n\n\x60{3}(lua|markdown)\n([\s\S]*?)^\x60{3}$")
             .ToDictionary(m=>m.Groups[1].Value,m=>m.Groups[3].Value);
     }
@@ -134,7 +135,7 @@ public sealed partial class GuideCommands
     [Fact]
     public void ThePrintedGuestBringsHerOwnPaintingAndActing()
     {
-        string[] shown=Snippets("DIRECTING","Adding a character");
+        string[] shown=Snippets("Directing-Cast","Adding a character");
         Assert.Equal(2,shown.Length);
         using var film=new WorkshopGuestFilm();
         film.Write("checks",shown[0]);
@@ -150,7 +151,7 @@ public sealed partial class GuideCommands
     [Fact]
     public void ThePrintedCueListMovesTheDishAndTheWalker()
     {
-        string snippet=Assert.Single(Snippets("DIRECTING","Looks, hands, props and walks"));
+        string snippet=Assert.Single(Snippets("Directing-Movement","Looks, hands, props and walks"));
         using var p=new ReviewProject();
         var ctx=p.Ctx;
         Files.Write(Files.Inside(ctx.Film,"scene.lua"),"local scene="+snippet+"""
@@ -175,7 +176,7 @@ public sealed partial class GuideCommands
     [Fact]
     public void AHandCanBeClearWhileThePrintedBodyCheckFindsAnOverlap()
     {
-        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.crossings"));
+        string snippet=Snippets("Directing-Checks","Extra checks").Single(sample=>sample.Contains("function checks.crossings"));
         string checks="local checks={}\n"+snippet+"\nreturn checks";
         using var film=new ClearanceFilm();
         JsonObject scene=BusinessFilm.Scene("{}");
@@ -220,7 +221,7 @@ public sealed partial class GuideCommands
     public void APhoneIsAlreadyInThePocketWhenTheMovePeaks()
     {
         string condition="if f<when(\"cue.away.peak\") then";
-        Assert.Contains(condition,Read("guides/DIRECTING.md"));
+        Assert.Contains(condition,Read("guides/Directing-Checks.md"));
         using var film=new ClearanceFilm();
         var scene=BusinessFilm.Scene("""{"phone":{"at":[0.18,1.37,0.36]}}""");
         scene["actions"]=JsonNode.Parse("""
@@ -265,7 +266,7 @@ public sealed partial class GuideCommands
     [InlineData(.024,14,79)]
     public void TheThumbCanMissWhileTheOtherFingersHoldOn(double x,int roll,int miss)
     {
-        string example=Snippets("DIRECTING","Extra checks").Single(s=>s.Contains("function checks.test_thumb"));
+        string example=Snippets("Directing-Checks","Extra checks").Single(s=>s.Contains("function checks.test_thumb"));
         string checks="local checks={}\n"+example+"\nreturn checks";
         using var film=new ClearanceFilm();
         var scene=BusinessFilm.Scene("""{"phone":{"at":[0.18,1.37,0.36]}}""");
@@ -325,7 +326,7 @@ public sealed partial class GuideCommands
     [InlineData(70,90,23.4,51)]
     public void ThePrintedWristCheckSpotsTheWorstFrame(int turn,int roll,double degrees,int frame)
     {
-        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_wrist"));
+        string snippet=Snippets("Directing-Checks","Extra checks").Single(sample=>sample.Contains("function checks.test_wrist"));
         string checks="local checks={}\n"+snippet+"\nreturn checks";
         using var film=new ClearanceFilm();
         var scene=BusinessFilm.Scene("""{"phone":{"at":[0.18,1.37,0.36]}}""");
@@ -385,7 +386,7 @@ public sealed partial class GuideCommands
     [Fact]
     public void ThePrintedHandChecksShareTheWorkAcrossSeparateCalls()
     {
-        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));
+        string snippet=Snippets("Directing-Checks","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));
         string checks="local checks={}\n"+snippet+"""
             function checks.test_limit(play)
                 return hands(play,0,1024)
@@ -412,7 +413,7 @@ public sealed partial class GuideCommands
     [Fact]
     public void TheSecondHalfFindsTheLastHandBelowTheFloor()
     {
-        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));
+        string snippet=Snippets("Directing-Checks","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));
         string checks="local checks={}\n"+snippet+"\nreturn checks";
         string set="""
             local d=require("house.drawing")
@@ -506,7 +507,7 @@ public sealed partial class GuideCommands
         Assert.Empty(Worth.Missing(ctx,26,facts[Worth.Label]));
         string final=Card.Final(ctx,sample["card.md"],26,Card.Generated.ToDictionary(k=>k,k=>"a fact"));
         Assert.Contains(Card.Heading(ctx,26,"Late Bus"),final);
-        string wait=Snippets("DIRECTING","Extra checks").Single(block=>block.Contains("function checks.test_wait"));
+        string wait=Snippets("Directing-Checks","Extra checks").Single(block=>block.Contains("function checks.test_wait"));
         Files.Write(Files.Inside(ctx.Film,"checks.lua"),sample["checks.lua"].Replace("return checks",wait+"\nreturn checks",StringComparison.Ordinal));
         using (var paused=new Play(ctx,show))
         {
