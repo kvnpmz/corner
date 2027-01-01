@@ -25,9 +25,9 @@ Open [the playlists](../PLAYLISTS.md) with `gia batch open latest` or use `gia b
 
 Use `gia batch revise N NOTES` for a text file, or a range and a JSON file keyed by part number.
 
-For new owner notes on a finished ten-film batch after a film window closed or the owner changed a guide, use `gia batch revise PARTS FILE --fresh`. Give a local JSON object keyed by the selected part numbers. Each value has the checked movie's full `sha256`, the requested `notes` and space-separated Rule 13 choices in `recurring`. Keep any assigned gunshot. The command verifies the selected cuts before starting under a new snapshot of the current guides. Each revision gets its own film window within the saved batch deadline and call limits. The original plan, cast, guide snapshot and film deadlines stay in the record. Resume an interrupted round with `gia batch run NAME`. Keep the previous cuts locally. A revised cut needs its own review and owner approval.
+For new owner notes on a finished ten-film batch after a film window closed or the owner changed a guide, use `gia batch revise PARTS FILE --fresh`. Give a local JSON object keyed by the selected part numbers. Each value has the checked movie's full `sha256`, the requested `notes` and space-separated Rule 13 choices in `recurring`. Keep any assigned gunshot. The command verifies the selected cuts before starting under a new snapshot of the current guides. Each revision gets its own film window, even after the batch deadline, within the saved call limits. The original plan, cast, guide snapshot and film deadlines stay in the record. Resume an interrupted round with `gia batch run NAME`. Keep the previous cuts locally. A revised cut needs its own review and owner approval.
 
-Once the batch deadline has passed, notes go film by film. `gia prompt iterate N --notes "TEXT"` prints the message for a chat of its own.
+You can send notes this way until the film is released. For a film made outside a ten-film batch, `gia prompt iterate N --notes "TEXT"` prints the message for a chat of its own.
 
 ### Producer records
 

@@ -281,7 +281,7 @@ public sealed class BatchTen(BatchStore store)
         var now=store.Now;
         var limits=store.Knobs.O("batch");
         var guides=fresh ? plans.Guides() : null;
-        double end=Math.Min(batch.N("deadline"),now.AddHours(Math.Min(limits.N("film_hours"),budget.N("hours"))).ToUnixTimeSeconds());
+        double end=now.AddHours(Math.Min(limits.N("film_hours"),budget.N("hours"))).ToUnixTimeSeconds();
         if (fresh && (batch.S("state")!="finished" || batch.O("episodes").Any(k=>k.Value!["finished"]==null)))
             throw Failure.Refuse("Fresh revisions require a completed batch. Resume unfinished work first.");
         foreach (int n in parts)
@@ -295,7 +295,7 @@ public sealed class BatchTen(BatchStore store)
             var history=(mine["revisions"]??=new JsonObject()).Obj();
             if (history.ContainsKey(id)) continue;
             if (mine["finished"]==null || BatchFilm.Master(store.Context,n)!=null) throw new Failure($"Part {n} needs an unreleased checked cut.");
-            if ((fresh ? end : Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline"))))<=now.ToUnixTimeSeconds())
+            if (!fresh && Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline")))<=now.ToUnixTimeSeconds())
                 throw Failure.Refuse($"Part {n}: the production window has ended. No review cuts were replaced.");
             var entry=Data.Object(new {text,at=BatchStore.Iso(now),before=mine["finished"]});
             if (request!=null)

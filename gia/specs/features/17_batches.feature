@@ -51,7 +51,7 @@ Feature: Learn from finished films and make a batch for the owner to review
 
   @BATCH12 @tested
   Scenario: Revise selected checked films under a new owner rule
-    Given a finished ten-film batch with expired film windows, an earlier guide and a page retired since
+    Given a finished ten-film batch past its deadline, an earlier guide and a page retired since
     When the owner requests fresh revisions of two exact cuts
     Then only the two requested cuts change and the original production limits stay recorded
 

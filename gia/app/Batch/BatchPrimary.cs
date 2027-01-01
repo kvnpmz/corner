@@ -75,7 +75,7 @@ public sealed partial class BatchHands
             Keep earlier cuts. If held, report the exact problem. Stop at review.
             """;
         string output=At(id+".txt"),errors=At(id+".err");
-        double remaining=Math.Min(batch.N("deadline"),session.N("until"))-store.Now.ToUnixTimeSeconds();
+        double remaining=session.N("until")-store.Now.ToUnixTimeSeconds();
         if (remaining<=0) throw new Failure("Film deadline reached.");
         int code;
         try
@@ -185,7 +185,7 @@ public sealed partial class BatchRunner
         var budget=batch.O("budget");
         var sessions=(mine["sessions"]??=new JsonArray()).Arr();
         var revision=mine.O("revisions").O(mine.S("revision"));
-        double end=Math.Min(batch.N("deadline"),revision.N("until",mine.N("until",batch.N("deadline"))));
+        double end=revision.N("until",Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline"))));
         void Hold(string reason) => mine["stopped"]=reason;
         var pending=sessions.LastOrDefault() as JsonObject;
         if (pending?["ended"]!=null) pending=null;

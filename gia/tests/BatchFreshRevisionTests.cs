@@ -12,7 +12,7 @@ public sealed class BatchFreshRevisionTests : IDisposable
     JsonObject before=null!,after=null!;
     public void Dispose() => w.Dispose();
 
-    [Given("a finished ten-film batch with expired film windows, an earlier guide and a page retired since")]
+    [Given("a finished ten-film batch past its deadline, an earlier guide and a page retired since")]
     public void Finished()
     {
         if (!Available) return;
@@ -24,6 +24,7 @@ public sealed class BatchFreshRevisionTests : IDisposable
             Assert.NotNull(entry!["finished"]);
             entry["until"]=DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeSeconds();
         }
+        before["deadline"]=DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeSeconds();
         before.O("rules")["guides/MASTER.md"]=Files.Digest("earlier owner rule");
         before.O("rules")["guides/WRITE_ALONE.md"]=Files.Digest("a page of the earlier routine");
         w.Plans.Save(before);
@@ -65,7 +66,8 @@ public sealed class BatchFreshRevisionTests : IDisposable
             Assert.Equal(original.Obj().N("until"),now.N("until"));
             var history=Assert.Single(now.O("revisions")).Value.Obj();
             Assert.True(history.N("until")>now.N("until"));
-            Assert.True(history.N("until")<=after.N("deadline"));
+            Assert.True(history.N("until")>after.N("deadline"));
+            Assert.Equal(history.N("until"),now.A("sessions").Last().Obj().N("until"));
             Assert.True(JsonNode.DeepEquals(original!["finished"],history["before"]));
             Assert.NotEqual(history.O("before").S("sha256"),now.O("finished").S("sha256"));
             Assert.Contains("gunshot",now.O("finished").A("recurring").Strings());

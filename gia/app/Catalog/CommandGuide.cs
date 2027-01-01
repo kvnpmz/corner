@@ -19,7 +19,7 @@ public static class CommandGuide
         new("report BATCH","Show the review movies, hashes, decisions and problems"),
         new("open latest|BATCH|N","Find the local index and separate review and release playlists"),
         new("revise PARTS NOTES [--fresh]","Send the owner’s notes on checked films of a ten-film batch",
-            "NOTES is a text file for one film. With --fresh it is JSON keyed by part with sha256, notes and recurring, and the films start a new window under the current guides, within the original batch budget."),
+            "NOTES is a text file for one film. With --fresh it is JSON keyed by part with sha256, notes and recurring, and the films start a new window under the current guides, even after the batch deadline, within the original call limits."),
         new("run BATCH","Resume the film chats in the background",
             "This starts outside chats. The brief and plan stay fixed after work starts."),
         new("stop BATCH [--now]","Pause new starts, or end the working chats with --now"),

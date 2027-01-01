@@ -60,6 +60,6 @@ An episode marked `owner` already has a script or brief. It needs no direction a
 * **An episode stopped.** The others go on. When they are done, `gia batch run NAME` tries the stopped ones again. If that doesn't help, put it in the report.
 * **The owner wants a pause.** `gia batch stop NAME` lets the chats at work finish and starts no new ones.
 * **The owner wants other episodes.** After a stop, `gia batch drop NAME` sets the batch aside and says which numbers are free again. Then start the new ten.
-* **The owner sends notes or approves a film.** While the batch's time lasts, notes go through [`gia batch revise`](Batches.md#revisions-and-recovery). After that each film is a job for a chat of its own. `gia prompt iterate N --notes "TEXT"` and `gia prompt release N --sha SHA` print the message for it.
+* **The owner sends notes or approves a film.** Notes go through [`gia batch revise`](Batches.md#revisions-and-recovery) until the film is released. `gia prompt release N --sha SHA` prints the message for a release.
 
 See [batch controls and recovery](Batches.md#keep-an-eye-on-the-batch) for more options.
