@@ -1,0 +1,23 @@
+return {lines={
+ dig={at=1,pick=3,why="A short look after the name, then straight through vault to goon.",direction="A field report to a friend. Keep the disbelief for goon music.",reads={"Marv, thieves are digging into our vault to your goon music.","Marv. Thieves are digging into our vault to your goon music.","Marv, thieves are digging into our vault, to your goon music.",{delivery="Marv, thieves are digging into our vault to your goon music.",tag="dig-0",shorten={24,36}}}},
+ private={gap=4,pick=0,why="The clipped private is the whole objection.",direction="Low and level. The real crime.",reads={"That's a private playlist.","That's a private play list."}},
+ bass={gap=4,pick=1,why="I hear the low musical bass. This has the shortest pause after vault.",direction="Explain it patiently, stress right over.",reads={"You park right over the vault. They follow the bass from your radio.","You park right over the vault, they follow the base from your radio.","You park right over the vault. They follow the base from your radio."}},
+ test={gap=4,pick=1,why="The extra vowel gives the question a beat before the click.",direction="An experiment, eyes on the dial.",reads={"What if I turn it off.","What if I turn it off?"}},
+ stopped={gap=34,pick=0,why="No hesitation between stopped and digging.",direction="Record the result.",reads={"They stopped digging.","They stopped, digging."}},
+ when={gap=6,pick=1,why="Lower of the two close readings. The contractions run together in his usual drawl.",direction="Quietly returning to the security breach.",reads={"How'd they know when I'd be here?","How'd they know when I'd be here.","How did they know when I'd be here.","How'd they know, when I'd be here."}},
+ paint={gap=5,pick=0,why="Room after Marv for the downward look, then a single thought.",direction="City works has already answered that.",reads={"Marv, the city painted the parking space around your car.","Marv. The city painted the parking space around your car."}},
+ raid={gap=12,pick=1,why="The final syllable of tunnel is still firm.",direction="Propose the most obvious solution."},
+ follow={gap=5,pick=2,why="The extra syllable carries the conditional clearly and stays low.",direction="Something easier occurs to him.",reads={"Think they'd follow me.","Think they'd follow me?","Think they would follow me.","Think they'd, follow me."}},
+ horn={gap=4,pick=1,why="The slight weight on good fits the size of the horn.",direction="A dry assessment of the apparatus."},
+ court={gap=5,pick=0,why="Flat, compressed question with the last syllable still there.",direction="Low check before firing.",reads={"Courthouse empty?","Courthouse empty."}},
+ weekend={gap=4,pick=0,why="Weekend falls low and leaves clean air for the draw.",direction="No one around."},
+ bell={gap=98,pick=1,why="Immediate report under the dying bell.",direction="Note the change with professional interest.",reads={"They're digging toward the bell.","They're digging toward the bell."}},
+ van={gap=4,pick=1,why="The direction runs into manhole without an extra gap.",direction="Give the other half of the plan.",reads={"Park the prison van over that manhole.","Park the prison van, over that manhole."}},
+ plan={gap=4,pick=0,why="Short turn back to his partner.",direction="Verify his part of the job."},
+ mobile={gap=5,pick=0,why="I hear goon break clearly, then the drop on block.",direction="Plainly exercising a right.",reads={"I'm taking my goon break around the block.","I'm taking my goon break, around the block."}},
+ pace={gap=45,pick=1,why="Leaves a beat to see the feet without splitting the thought.",direction="Like talking somebody into a parking space.",reads={"Slow down, Marv. They're on foot.","Slow down Marv, they're on foot."}},
+ wait={gap=4,pick=2,why="The final consonant makes the pair easier to hear.",direction="Accommodating and still flat.",reads={"I'll wait for 'em.","I'll wait for em.","I'll wait for them."}},
+ here={gap=23,pick=1,why="The brake can take the short pause instead of a long wait.",direction="Mark where to stop, keep it quiet.",reads={"Stop. Right there.","Stop, right there."}},
+ caught={gap=80,pick=0,why="Both and prison van stand out in a single report.",direction="Give the arrest report to the driver.",reads={"Both thieves just dug their way into my prison van.","Both thieves, just dug their way into my prison van."}},
+ rhyme={gap=11,pick=2,why="The listener split on the variants. This gives bass a firm long A and a little space before they.",direction="Low and unmoved, equal weight on bass and case.",reads={"I drop the base. They catch a case.","I drop the bass. They catch a case.","I drop the base, they catch a case."}}
+}}
