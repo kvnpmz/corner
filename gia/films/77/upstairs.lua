@@ -100,19 +100,43 @@ function u.chute(m)
     m:at(w.hamper,trim)
 end
 local function parcel(m,i)
-    local c=({cream,"ce5d51","e6b872","f5e4be","a83541",cream})[i]
-    local r=i==6 and .377 or .328
-    m:lathe(O,{{-.115,.021,.01},{-.106,r*.82,.156},{-.067,r*.95,.192},{0,r,.211},{.081,r*.94,.193},{.108,r*.84,.152},{.119,0}},c,"cloth",24,.58,0,nil,nil,nil,0,.52)
-    m:lathe(O,{{-.011,r+.002,.212},{.005,r+.003,.214},{.012,r+.001,.212}},i==6 and red or "f8d090","rib",24,.31,0,nil,nil,nil,0,.52)
     if i==6 then
+        m:lathe(O,{{-.104,.01},{-.087,.261,.131},{-.046,.347,.18},{0,.398,.213},{.041,.35,.196},{.09,.259,.14},{.128,.026},{.129,0}},cream,"cloth",24,.76,0,nil,nil,nil,0,.49)
+        m:lathe(O,{{-.012,.392,.209},{0,.405,.221},{.013,.389,.214}},red,"cloth",24,.58,0,nil,nil,nil,0,.49)
         for j=-1,1 do m:at({j*.176,.001,.215},function() rose(m,.043) end) end
+        return
+    end
+    local c=({"f0ddbd","c17e72","e7d9c5","8faba5","fae6bb"})[i]
+    for j=-1,1 do
+        local r=(i==1 and .264 or .313)-.008*j+.011*sin(i*3+j)
+        local z=(i==1 and .167 or .197)+.012*cos(i+3*j)
+        local h=.069*j
+        m:lathe({.012*sin(i+j),h,.008*cos(i-j)},{{-.048,0},{-.048,r*.88,z*.92},{-.033,r,z},{.004,r+.008,z+.008},{.036,r,z},{.041,r*.9,z*.94},{.042,0}},c,"twill",20,.5,0,nil,nil,nil,0,.34)
+    end
+end
+--- Each hem unrolls after its own folded bundle meets the pile.
+local function hem(m,i,j)
+    if i<3 or i==6 then return end
+    local l=(i==5 and .443 or .224)*(.52+.48*ease(j,-2,7))
+    local x=(i%2==0 and .119 or -.153)
+    local function edge(k,b)
+        local u=k/14
+        local y=.093-u*l*(.84+.16*sin(k*.44+i))+.01*sin(8*u+b)
+        local z=.116+.137*ease(u,0,.34)+.028*u+.037*u*sin(i+u*4.2+k*0.01+j*.42)*(1-ease(j,0,10))+.016*cos(1.37*b+i)
+        return {x+.028*b+.018*sin(u*4.1+i)+.023*u*b/5,y,z}
+    end
+    for k=0,13 do
+        for b=-5,4 do
+            local c=k==12 and (i%2==1 and red or cream) or ({"e6b89a","e8d2a8","e5b0a1","dae2cb","f4deb6"})[i]
+            m:quad({edge(k+1,b),edge(k+1,b+1),edge(k,b+1),edge(k,b)},c,"cloth")
+        end
     end
 end
 function u.land(i) return when("moment.spill")+17+(i-1)*7 end
 --- A soft landing compresses the pile. The last pillow rocks once on the others.
 function u.height(i,f)
     local t=f-u.land(i)
-    local rest=.218+.184*(i-1)
+    local rest=.232+.183*(i-1)
     if t<0 then return rest+(2.25-rest)*(1-((t+17)/17)^2) end
     local v=math.max(0,1.34*t/30-4.9*(t/30)^2)
     return rest+v*.82-.024*(ease(t,0,1)-ease(t,1,5))
@@ -132,6 +156,7 @@ function u.delivery(m,f)
                 local twist=6*sin(i*7.38)+(-1)^i*(15*sin(fall*math.pi)+7*(ease(j,0,4)-ease(j,4,11)))
                 m:at({.037*sin(i*3.7)*fall,u.height(i,f),.023*cos(i)*fall},rz(twist)*ry(sin(i*5)*13*fall)*rx(58*(1-fall)),function()
                     m:part("linen"..i,function() parcel(m,i) end)
+                    hem(m,i,j)
                 end)
             end
         end

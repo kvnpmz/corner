@@ -7,17 +7,17 @@ local c={
     turn={-.43,1.533,1.425,.554,1.446,.044,41},
     quote={-.211,1.585,1.127,.52,1.564,.064,34},
     defense={.178,1.572,1.26,-.59,1.49,.017,38},
-    evidence={from={-1.304,.765,.135,-1.015,.462,-.73,71},to={.917,.765,.134,.648,.462,-.73,71},curve="ease"},
+    evidence={from={-1.304,.765,.135,-1.015,.462,-.73,71},to={.764,.765,.134,.646,.462,-.73,71},curve="ease"},
     machine={1.25,.845,2.423,1.284,.59,.55,49},
     shirts={from={-.468,1.614,1.159,.525,1.51,.046,36},to={-.138,1.387,1.107,.532,1.413,.073,45},at=748,over=33},
-    gear={-.06,1.39,2.28,.874,1.055,.205,48},
-    aim={-.96,1.76,2.15,.065,.851,.865,39},
+    gear={-.224,1.62,1.344,.534,1.519,.064,37},
+    aim={-1.31,2.02,1.90,.204,.777,.871,41},
     rug={-.059,.398,1.162,.001,.243,.096,48},
     shock={.045,1.312,1.48,-.588,1.515,.017,35},
     plunger={.941,1.292,1.097,1.051,1.122,.445,39},
-    chute={from={-1.539,1.376,2.691,-1.363,1.284,.528,65},to={-1.48,1.108,2.318,-1.363,.964,.528,61},at=1258,over=30},
-    linen={-1.85,1.18,1.66,-.886,1.096,.129,52},
-    rhyme={from={-.315,1.53,1.38,.535,1.45,.049,39},to={-.225,1.604,.98,.53,1.54,.061,36},at=1487,over=29}
+    chute={from={-1.539,1.376,2.691,-1.363,1.284,.528,65},to={-1.48,1.117,2.392,-1.209,1.009,.528,61},at=1258,over=30},
+    reaction={-.218,1.65,1.37,-.598,1.564,.009,36},
+    rhyme={from={-.315,1.53,1.38,.535,1.45,.049,39},to={-.271,1.596,1.104,.53,1.513,.058,38},at=1487,over=29}
 }
 local shots={}
 local function cut(id,t,cast,cam,height,place,hold)
@@ -33,12 +33,13 @@ cut("identification",332,"M","turn")
 cut("gooning",398,"G","g")
 cut("duty",462,"M","quote")
 cut("garage",504,"pair","both")
-cut("mask",551,nil,"machine",277)
+cut("mask",551,nil,"machine",1040)
 cut("terms",596,"M","m")
 cut("queue",656,nil,"evidence",288)
 cut("only",728,"M","shirts",1040)
 cut("count",794,"G","defense")
-cut("motor",883,"M","gear")
+cut("motor",895,"M","gear")
+cut("clutch",930,nil,"machine")
 cut("report",946,"M","aim")
 cut("quiet",1002,nil,"rug",nil,"flat","Wait on the still broom. She heard nothing.")
 cut("coast",1044,nil,"machine")
@@ -46,11 +47,11 @@ cut("listening",1096,"G","shock")
 cut("squeeze",1122,"M","plunger")
 cut("answer",1160,nil,"rug",nil,"flat")
 cut("overhead",1196,"pair","both")
-cut("delivery",1220,nil,"chute")
-cut("heard",1290,"G","g")
+cut("delivery",1220,"G","chute")
+cut("heard",1297,"G","reaction")
 cut("service",1342,"M","turn")
 cut("estimate",1392,"G","defense")
-cut("gratis",1459,"M","rhyme")
+cut("gratis",1459,"M","rhyme",1040)
 local scene={
     version=1,title="Full Loads Only",["end"]="line.price.end+25",
     actors=ordered{"M",{stand={.56,0,-37},idle="calm",tempo=.95},"G",{stand={-.63,-.043,39},idle="still",tempo=.88}},
@@ -87,8 +88,8 @@ local scene={
         {"sums","G","blink",805},
         {"works","G","look",830,{to="lid",cheat=8}},
         {"doubts","G","feel",852,{mood="neutral"}},
-        {"yes","M","look",888,{to="lid",cheat=15}},
-        {"down","M","look",928,{to={.23,.695,1.09},cheat=7}},
+        {"yes","M","look",919,{to="lid",cheat=16}},
+        {"down","M","look",940,{to={.23,.695,1.09},cheat=7}},
         {"draw","M","hand",946,{side="R",to="gun",grip="pistol",rise=0,["until"]=1001,fall=0}},
         {"kick","M","lean",980,{values={bx=-3},rise=3,fall=11}},
         {"wait","G","look",992,{to="ceiling",cheat=12}},
@@ -98,10 +99,12 @@ local scene={
         {"press","M","hand",1141,{side="L",to="plunger",grip="tap",offset={0,.003,0},rise=29,arc=.275,["until"]=1158,fall=24}},
         {"above","M","look",1174,{to="ceiling",manner="snap",cheat=8,share=.94,free=1}},
         {"alarm","G","look",1177,{to="ceiling",manner="snap",cheat=7,share=.94,free=1}},
-        {"falls","G","look",1210,{to="cart",cheat=21}},
+        {"hatch","G","look",1210,{to={-1.365,2.09,.58},manner="whole",cheat=13}},
+        {"falls","G","look",1243,{to="cloth",manner="whole",cheat=17}},
+        {"top","G","look",1277,{to={-1.365,1.43,.58},manner="whole",cheat=12}},
         {"falls2","M","look",1227,{to="cloth",cheat=14}},
         {"gape","G","feel",1273,{mood="quizzical",strength=.51}},
-        {"tiny","G","look",1303,{to="M",cheat=12}},
+        {"tiny","G","look",1308,{to="M",cheat=12,head=18,eyes=6}},
         {"fee","M","look",1359,{to="G",cheat=12}},
         {"tally","G","feel",1398,{mood="doubt",strength=.37}},
         {"waitforit","M","blink",1506},

@@ -12,12 +12,13 @@ local function shadows(f)
     return g.shadows()
 end
 local light={cool={.632,.634,.704},warm={.53,.411,.26},sun={-.13,.59,.89},haze={.76,.52,.31,.55},far={2.6,10},sky={.6,.72,.84},car={1,.99,1},street=0}
-local set={extra=shadows,sets={garage=garage,flat=u.room},light={garage=light,flat='inside'},car={garage={pos={-.96,0,-2.47},rot=ry(68)}},props={gun=demo.pistol,plunger=demo.cap}}
+local set={paint="spark.glsl",extra=shadows,sets={garage=garage,flat=u.room},light={garage=light,flat='inside'},car={garage={pos={-.96,0,-2.47},rot=ry(68)}},props={gun=demo.pistol,plunger=demo.cap}}
 function set.maps()
     local maps={
         parcel=d.sign("LAUNDRY",512,128,"ede2bd","20303c","b6894b"):grain(3),
         brand=d.sign("LIDO",336,100,"f1e7d4","23505a"):grain(3),
         lotion=d.sign("LOTION",480,192,"ffefd4","163946","e9915e"):grain(4),
+        wash=d.sign("WASH",310,135,"172531","afd7ee"):grain(3),
         spin=d.sign("SPIN",310,135,"172531","ffd06c"):grain(4),
         done=d.sign("END",310,135,"182e2c","9efabe"):grain(4),
         sand=d.sign("SAND",320,144,"fae3b9","532a21","904834"):grain(4)
@@ -30,5 +31,8 @@ function set.moving(m,f)
     u.delivery(m,f)
     w.wash(m,f)
     demo.sand(m,f)
+end
+function set.values(f)
+    return {spark=({[0]=.83,[1]=.59,[2]=.25,[3]=.115,[4]=.036})[f-when("moment.bang")] or 0}
 end
 return set

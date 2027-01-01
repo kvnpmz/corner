@@ -4,7 +4,7 @@ local u=require("upstairs")
 local checks={
     cast=ordered{"M","shirt","G","shirt"},
     hidden={report="A tight profile of the firing hand, downward barrel and sand.",squeeze="Only the lotion pump and Marv's reaching fingers."},
-    silence={{"music","shot.motor.start"},{"dialogue","shot.report.start","shot.heard.start"},{"foley","shot.quiet.start","shot.coast.start"}},
+    silence={{"music","shot.motor.start"},{"dialogue","shot.report.start","line.pump.start"},{"foley","shot.quiet.start","shot.coast.start"}},
     audible={{"music",0,"shot.count.start"},{"foley","moment.bang","moment.bang+13"},{"foley","moment.ek","moment.ek+8"}},
     lands={{"foley","moment.bang"},{"foley","moment.ding"},{"foley","moment.ek"},{"foley","moment.thump"},{"foley","moment.second"}},
     match={0,54,123,188,360,516,630,742,976,977,980,1080,1148,1170,1286,1500,1540}

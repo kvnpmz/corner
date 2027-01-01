@@ -81,7 +81,7 @@ function laundry.wash(m,f)
         m:part("glass",glass)
         local going=f<when("moment.ding")
         m:ball({.313,.872,.404},{.019,.019,.007},going and "ffaa42" or "8cedaa","grain",10,.55,-1)
-        m:hang(going and "spin" or "done",.186,.082,{.006,.877,.388},false,-1)
+        m:hang(f<when("moment.rev") and "wash" or going and "spin" or "done",.186,.082,{.006,.877,.388},false,-1)
     end)
 end
 function laundry.pump(m)
