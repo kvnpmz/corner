@@ -1,0 +1,20 @@
+return {lines={
+ winter={at=2,pick=0,why="Only this one gives Nano both If and nights and keeps goon low.",direction="Audit the rota, low and matter of fact",reads={"If I work nights all winter, when do I goon?","If I work nights all winter, when do I goon.","If I work nights all winter... when do I goon?"}},
+ wager={gap=5,pick=1,why="One beat to introduce the stone during the pause, with a clean final nights.",direction="Name the terms as two simple facts",reads={"One throw. That stone ends up in a ring, I'll work nights.","One throw, that stone ends up in a ring, I'll work nights.","One throw. That stone ends up in a ring? I'll work nights."}},
+ any={gap=11,pick=1,why="The lower ending makes the question sound like confirmation.",direction="Check the fine print",reads={"Any ring?","Any ring."}},
+ deal={gap=6,pick=2,why="Eleven quiet frames to look back at the house between the concession and the penalty.",direction="Concede any, clarify the penalty",reads={"Any ring. You miss, you work nights.","Any ring, you miss, you work nights.",{tag="deal-0",delivery="Any ring. You miss, you work nights.",shorten={30,60}}}},
+ polish={gap=24,pick=0,why="Level low question, with a whole beat on lotion.",direction="Recognize something from work"},
+ blend={gap=5,pick=0,why="Both words sit at the same height. End on the d.",direction="The premium one",reads={"Winter blend.","Winter blend."}},
+ friction={gap=7,pick=0,why="Let him look at the coating in the shorter pause then ask how.",direction="Just the mechanics of deceleration",reads={"With that much lotion, how do you stop?","With that much lotion... how do you stop?"}},
+ call={gap=12,pick=0,why="The flattest answer keeps the stress off usually.",direction="Give him the credit without pleasure",reads={"Usually you call.","Usually, you call.","Usually you call."}},
+ miss={gap=104,pick=0,why="Every follows missed without a long hesitation.",direction="Certify a result",reads={"You missed every ring.","You missed, every ring."}},
+ trouble={gap=6,pick=2,why="The only version to transcribe the full first word followed by headed.",direction="A correction about the destination",reads={"It's headed straight for your car.","It's headed straight for your car.","It's headed, straight for your car.","It's headed straight for your car..."}},
+ dam={gap=4,pick=1,why="The lower measured pitch on the action makes the absurd remedy sound routine.",direction="Solve the more pressing problem",reads={"I'll drop that snowbank in its path.","I'll drop that snow bank in its path."}},
+ ramp={gap=72,pick=1,why="A fraction after nice, then the quiet identification of the jump.",direction="Respect the craftsmanship",reads={"Nice ski jump.","Nice, ski jump."}},
+ clear={gap=98,pick=0,why="Lower in the middle, the whole of inch in the clear.",direction="Measure the clearance"},
+ keys={gap=16,pick=1,why="Gentle downward reading after the landing, with a distinct tail on keys.",direction="Ask a favor, as if getting lunch",reads={"Can I borrow your keys?","Can I borrow your keys."}},
+ final={gap=6,pick=2,why="A short address with a beat for the motionless handle before the prohibition.",direction="Remind him the contest is over",reads={"Marv, the stone stopped. You can't move it.","Marv. The stone stopped, you can't move it.",{tag="final-1",delivery="Marv. The stone stopped, you can't move it.",shorten={23,61}}}},
+ drive={gap=7,pick=0,why="Moving comes straight off the pronoun, plenty of weight on car.",direction="Correct just the noun",reads={"I'm moving the car.","I'm moving the car."}},
+ tracks={gap=192,pick=1,why="Clean run into tire without a break.",direction="One last objection for the record"},
+ spring={gap=12,pick=2,why="Both comparisons heard the whole rhyme. This read gives nights a longer consonant and lets spring trail out.",direction="Quote him back then assign the shift in the same breath",reads={"You said any ring. You're on nights till spring.","You said any ring, you're on nights till spring.","You said, any ring. You're on nights till spring."}}
+}}
