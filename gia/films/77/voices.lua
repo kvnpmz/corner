@@ -1,0 +1,20 @@
+return {lines={
+    building={at=4,pick=1,why="He weighs whole and then studies the washing.",direction="Count the tenants with your eyes. A question for a partner."},
+    privacy={gap=8,pick=0,why="One low breath, good final n on goon.",direction="The price of privacy. Drop right down on goon.",reads={"If I don't, my landlady upstairs can hear me goon.","If I don't... my landlady upstairs can hear me goon.","If I don't, my landlady upstairs can hear me goon."}},
+    floor={gap=16,pick=1,why="Firm attack on concrete and a low question.",direction="Look at the thickness of the ceiling."},
+    tape={gap=9,pick=1,why="Clean consonants with a dry drop.",direction="Statement of evidence."},
+    alibi={gap=18,pick=0,why="Light and credible, gives him an out.",direction="Offer him a plausible defense.",reads={"Could've been anybody.","Could've been anybody."}},
+    badge={gap=10,pick=1,why="Name and number arrive as separate facts.",direction="Give each credential the same weight.",reads={"I gave my name and badge number.","I gave my name, and badge number."}},
+    during={gap=21,pick=0,why="The long while lets the implication sink in.",direction="Weigh the timing.",reads={"While you were gooning?","While you were gooning."}},
+    shift={gap=14,pick=1,why="Small stress on duty with no apology.",direction="Of course. Leave it there."},
+    deal={gap=31,pick=0,why="Voice has a soft final nasal, the washer and drown out are distinct. The outside ear also heard gooning.",direction="Back to the terms of the agreement.",reads={"I told her the washer would drown out the gooning.","I told her the washer would drown out the gooning.","I told her, the washer would drown out the gooning."}},
+    rule={gap=12,pick=2,why="A small wait before her condition and a clean loads.",direction="Quote her water policy.",reads={"She said, full loads only.","She said full loads only.","She said... full loads only."}},
+    tenants={gap=16,pick=1,why="He weighs everybody against the evidence.",direction="Add up the baskets."},
+    uniform={gap=13,pick=0,why="Dry direct address, name and shirts clear.",direction="Give him a moment to count.",reads={"Gus. How many shirts have you seen me in?","Gus, how many shirts have you seen me in?","Gus. How many shirts have you seen me in."}},
+    test={gap=41,pick=1,why="The low drawn out washer sets up the demonstration.",direction="Doubt the machinery."},
+    spin={gap=18,pick=0,why="One clipped answer with a distinct s.",direction="Give the precise setting.",reads={"On spin.","On spin.","On... spin."}},
+    pump={gap=366,pick=0,why="The low stress on heard recalls the gun.",direction="Look from the little pump to the ceiling."},
+    sheets={gap=15,pick=0,why="Low, unbothered, and the final consonants on sheets come through.",direction="Identify the linen on sight.",reads={"She wants her sheets done.","She wants her sheets done.","She wants her sheets done."}},
+    rate={gap=19,pick=0,why="Measured as if he is pricing the job.",direction="Estimate what a load like that is worth."},
+    price={gap=16,pick=5,why="A distinct held me, enough time to connect dirt to the recording, then the fee comes out in one breath.",direction="Matter of fact, rest on me then land free low.",reads={"She's got dirt on me. I wash it for free.","She's got dirt on me, I wash it for free.","She's got dirt on me. I wash it for free.","She's got dirt on me... I wash it for free.","She's got dirt on me... I wash it for free.",{tag="price-4",delivery="She's got dirt on me... I wash it for free.",shorten={42,69}},"She's got dirt on me. I wash it, for free.","She's got dirt on me... I wash it, for free."}}
+}}
