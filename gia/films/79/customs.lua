@@ -71,7 +71,9 @@ function staff.rank(p,f)
  local u=ease(f,401,433)-ease(f,448,468)
  local press=.025*(1-pulse(f,439,3))
  local index=d.touching("R",p.S+p.C*vec(.056,-.129,.156+press),{-.77,-1,.39},{.87,.34,-.32},{-.4,-.2,-.92},"point","index")
- return d.repose(p,{R=d.blend(d.hang(p,-1),{u,index,{.018,-.005,.174}})})
+ local hand=d.blend(d.hang(p,-1),{u,index,{.018,-.005,.158}})
+ hand.fwd=norm(hand.fwd+sin(pi*u)*vec(-.08,0,.48))
+ return d.repose(p,{R=hand})
 end
 --- Bring the flare above the eave before the single discharge.
 function staff.gun(f)

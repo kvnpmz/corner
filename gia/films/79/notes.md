@@ -1,0 +1,3 @@
+## Candidate 5598adeb39522c891d1421d3a514bdc2bf2d2750566996c38a86e7fbaae7c6b4
+
+I reviewed this first candidate from the sock through ON BREAK using consecutive frame sheets, both sides of each cut, full-size contact frames, the entire decoded soundtrack in order and gia listen. The flare and the answering TAXI bell work at 0:27 and 0:28. Free and key are the last rhyme. The new seat take clears the trailing hiss. Looking at 68 pictures, gia look found no breakage. I see the small bite out of Gus's belt and the cuffs bending away from the wrists at frames 418, 1503 and 1572. I kept this cut for comparison while testing a better shoulder fit and arm paths. I did not play it on a physical phone.

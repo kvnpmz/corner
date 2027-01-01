@@ -54,7 +54,15 @@ function set.pose(k,f)
 end
 function set.details(k,m,p)
  if k=="B" or k=="Q" then staff.uniform(k,m,p) end
- if d.shot(p.frame).set=="road" and k~="Q" and k~="B" then m:belt(p,k=="G" and 1 or -1,{0,0,travel(p.frame)}) end
+ if d.shot(p.frame).set=="road" and k~="Q" and k~="B" then
+  local driver=k=="G"
+  local anchor=vec(.522,.975,-.21)
+  local turn=driver and ry(-23)*rx(15) or identity()
+  local shift=driver and vec(.024,.007,0)+anchor-turn*anchor or O
+  m:at(driver and {-.009,.01,.019} or O,function()
+   m:belt(p,driver and 1 or -1,shift+vec(0,0,travel(p.frame)),turn)
+  end)
+ end
 end
 function set.moving(m,f)
  if d.shot(f).set=="road" then

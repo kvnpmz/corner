@@ -48,4 +48,22 @@ function checks.test_swap(play)
  assert(worst<.013,"Pinch distance "..worst)
  return string.format("PASS passport on the desk, four in the car, last words in the booth. Key ring within %.1f mm.",1000*worst)
 end
+--- Given the medal and the ring, when each hand rises and drops, then the wrist follows the forearm.
+function checks.test_cuffs(play)
+ local function bend(who,side,first,last)
+  local angle,at=0,first
+  for f=first,last do
+   local p=play.pose(who,f).P
+   local wrist=p["wrist."..side]
+   local arm=norm(wrist-p["lowerarm01."..side])
+   local hand=norm(p["finger3-1."..side]-wrist)
+   local a=deg(acos(clip(dot(arm,hand),-1,1)))
+   if a>angle then angle,at=a,f end
+  end
+  local result=string.format("%s wrist %.1f degrees at %d",who,angle,at)
+  assert(angle<55,result)
+  return result
+ end
+ return "PASS "..bend("B","R",415,458)..", "..bend("M","L",1492,1579)
+end
 return checks
