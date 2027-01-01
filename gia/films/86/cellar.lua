@@ -87,6 +87,12 @@ function h.build(m)
         for x=-22,8,2 do m:tube({{x,y,2.007},{x+.091,y,2.007}},.053,"ca9258","metal",7) end
     end
     m:at({-1.285,-1.877,.66},lock)
+    for j=-3,3 do
+        m:box({1.023+.424*j,-3.179,2.33},{.422,.148,1.412},j%2==0 and "563731" or "63382c","elm")
+        m:ball({1.023+.424*j,-3.11,2.944},.038,"473337","metal",6)
+    end
+    m:box({1.023,-3.283,3.015},{3.088,.202,.157},"453437","metal")
+    for i=0,6 do m:ball({-.238+.417*i,-3.284,3.094},.036,"9f6439","metal",6) end
 end
 --- Brass listening trumpet, with a dark throat and a rolled rim.
 local function trumpet(m)

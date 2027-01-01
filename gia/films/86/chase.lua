@@ -17,7 +17,7 @@ function c.rig(f)
     return 1.431-dx+1.07*ease(f,900,969)-.96*ease(f,1016,1106)-10.96*(roll*.17+fall*.83)
 end
 function c.direction(f)
-    local whirl=1-(1-clip((f-868)/51))^2
+    local whirl=1-(1-clip((f-872)/47))^2
     local nose=20+4*sin(f*.113)+4*sin(.037*f)
     local search=57*sin((f-344)*.097)*(ease(f,338,362)-ease(f,405,435))
     return nose+search+896*whirl+186*ease(f,1103,1136)-2*ease(f,1140,1192)+10*pulse(f,918,6)-83*ease(f,1287,1327)
@@ -45,7 +45,7 @@ function c.draw(m,f)
     local aim=-10*ease(f,335,355)+14*ease(f,362,390)-4*ease(f,393,414)-30*ease(f,1293,1326)
     local spin=c.direction(f)
     local pivot=ease(f,900,923)-ease(f,1079,1102)
-    local front=vec(x,-2.475,1.499)
+    local front=vec(x,-2.475,1.499-.233*sin(pi*pivot))
     m:at(front,ry(-180*pivot),function()
         for j=1,2 do pair.walker(m,j,f,phase+(j-1)*1.75,rattle*(.43+.57*rush),shock,lean,scan,pivot) end
         m:at({0,.012*rattle*sin(f*1.87),0},function()

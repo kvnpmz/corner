@@ -1,3 +1,4 @@
+local remote=require("switch")
 local d=require("house.drawing")
 local chase=require("chase")
 local block=require("block")
@@ -38,6 +39,7 @@ end
 function set.pose(k,f)
     if k=="M" and f>=1101 then return driver(f) end
     local p=d.crew(k,f)
+    if k=="M" and f>=294 and f<=342 then return remote.pose(p,f) end
     if k=="M" and f>=815 and f<=881 then return court.arm(p,f) end
     return p
 end
@@ -53,6 +55,7 @@ local handlers={
     quay=van.draw
 }
 function set.moving(m,f)
+    if f>=294 and f<=342 then remote.draw(m,f) end
     local fn=handlers[d.shot(f).set]
     if fn then fn(m,f) end
 end

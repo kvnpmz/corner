@@ -59,7 +59,7 @@ function b.draw(m,f)
         local o,R=b.gun(f)
         m:at(o,R,function() d.pistol(851,1.37)(m,f) end)
     end
-    local t=math.max(0,(f-854)/30)
+    local t=math.max(0,(f-858)/30)
     m:at(b.pivot,rz(34*sin(t*8)*exp(-t*1.41)),function()
         m:part("brass",bell)
         m:at(O,rz(-19*sin(t*10.1)*exp(-t*.97)),function()
@@ -67,7 +67,7 @@ function b.draw(m,f)
             m:ball({0,-1.46,0},.171,"85472a","metal",10)
         end)
     end)
-    if f>=854 and t<.43 then
+    if f>=858 and t<.43 then
         for j=1,28 do
             local a=j*2.4
             local v=vec(-1.03+.82*cos(a),sin(a),cos(a))*(1+j%4)
