@@ -53,3 +53,27 @@ Feature: Passenger Side
     When Marv finishes his rhyme
     Then only the passenger gets privacy
 ```
+
+## Candidate e1847995afc8457c0ddf8a622c0fc6b778aa007fbf0fd8d34252c3e284f6fc4d
+
+### Owner revision at 47 seconds
+
+Both partners are seated before Gus speaks. I changed “We work in that car.” to “We work in this car.” in the script, the Javert reading and subtitle 27. At frame 1411 I can see Gus looking at Marv over the wheel as he finishes “this.” The caption stays readable across the cut from the pink hood to his white shirt.
+
+I compared the old take and two new ones. The paired listening test split. I picked the second new reading because “work” comes through firmly and Gus eases off on “this car.” On the whole movie the listener also heard the strongest stress on “work.” The local transcription places “this” at 46.92 to 47.10 seconds.
+
+Gus starts at 1387 as before. His take is 960 samples shorter, taking 46 frames in place of 47. I gave the extra frame to the pause before “You drive.” It went from 10 to 11 frames. All 22 other recordings, their sample positions and every subtitle time match the previous cut. Marv starts at 1444, “I ride.” appears at 1471 and the final line begins at 1498. The shade still starts at 1548.
+
+### What I checked
+
+I stepped through all 1,587 frames of the workprint and then the candidate, listening to each soundtrack in order in sections. I checked both sides of the 31 cuts and revisited the hand contacts, moving target and car at full size. The rope is up before Gus starts his question. The clock makes the noon deadline urgent. At 528 Gus points to the M below an empty time sheet. The pause after “red button” lets us see the lock before the long view down the lane. The bell finishes before “Bullseye.” Gus has time to look back at Marv before announcing the result.
+
+Rule 13 • coupe • 1377 • Both partners are already visible in the painted pink coupe outside GIA. Gus holds the wheel and Marv has the passenger seat.
+Rule 13 • music • 1377 • I matched the bass, short chords and high notes on the radio by ear to the owner's Neon Drive. I heard both “ride” and “side” over it.
+Rule 13 • gunshot • 1048 • I saw the flash at full size and heard the studio pistol crack in sync. The decoded peak at 34.935 seconds falls on the flash. Marv shoots the lock button to avoid walking and accidentally passes his own test. The lane is empty and both agents stay behind the line. Only confetti and the button fall.
+
+The original scene, cameras, sound design and animation cues are unchanged. The first 1,370 pictures decode identically. GIA reports differences in all 217 encoded coupe frames. I compared the cuts. The new speech drives Gus's mouth and the radio level recovers 20 ms sooner during the pause. The mix matches sample for sample from frame 1441 onward. Marv's animation matches throughout. The small compression differences outside the caption have no visible effect on his reply, the belt or the shade. Only the passenger disappears and Gus turns to read the sign. “Side” remains the last word.
+
+The fresh viewer found no break and flagged the same angular cuff as before. I inspected frames 86, 106, 700, 722, 744, 797, 817, 1313, 1336 and 1358 at native size. The pointed edge is visible where the sleeve meets the hand. The wrist stays connected and the bottle stays in his grasp. I left it alone. The existing card still describes this cut. The preceding movie, workprint, sources and review records are in out/kept/range03.
+
+I heard a mono mix and reviewed consecutive frames. I could not judge stereo placement or real time playback on a physical phone. The owner has the final call on the performance and the laugh.

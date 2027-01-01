@@ -1,4 +1,10 @@
 # Part 80 • Goon Intelligence Agency • Passenger Side
+Master • masters/part80.mp4
+SHA-256 • e1847995afc8457c0ddf8a622c0fc6b778aa007fbf0fd8d34252c3e284f6fc4d
+Source commit • 03b30d73fc928d265c027c230970b67be6870609
+Script • films/80/script.md
+Frames • 1587 at 30 fps
+Duration • 0:52.900
 Story • Marv closes the firing range to goon. Gus says he can't goon where he works, then admits Marv has never worked here. A door button hides Marv's qualifying target.
 Cast • Special agents Marv (M, Pocket marv) and Gus (G, Pocket javert).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his coiled earpiece and white for Gus.
