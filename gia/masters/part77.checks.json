@@ -1,0 +1,305 @@
+{
+  "episode": 77,
+  "approval": {
+    "episode": 77,
+    "approved_sha256": "2b34a42045d7e7df4b7125ac9e7d7e9859f121ef65be0d7fb5647217207469ac",
+    "candidate_sha256": "2b34a42045d7e7df4b7125ac9e7d7e9859f121ef65be0d7fb5647217207469ac",
+    "candidate_sidecar_sha256": "786870cd6936c014aae143688f2dae1e5588e4988d448191d3d9cd2ce43cac80",
+    "commit": "d854bcb53029c0a64e6bd8ee5aaeb1cb458b99d6"
+  },
+  "verified": {
+    "master_sha256": "2b34a42045d7e7df4b7125ac9e7d7e9859f121ef65be0d7fb5647217207469ac",
+    "checks": 11,
+    "status": "ok",
+    "at": "2027-01-01T22:09:05.5268696Z"
+  },
+  "checks": {
+    "shots": 28,
+    "voices": 18,
+    "cast": {
+      "G": "javert",
+      "M": "marv"
+    },
+    "onscreen_curves": [
+      "M",
+      "G"
+    ],
+    "camera_frames": 1567,
+    "silent_shots": [
+      "report",
+      "quiet",
+      "coast",
+      "listening",
+      "squeeze",
+      "answer",
+      "overhead",
+      "delivery"
+    ],
+    "no_dialogue_ranges": [
+      [
+        0,
+        4
+      ],
+      [
+        79,
+        87
+      ],
+      [
+        158,
+        174
+      ],
+      [
+        225,
+        234
+      ],
+      [
+        270,
+        288
+      ],
+      [
+        326,
+        336
+      ],
+      [
+        391,
+        412
+      ],
+      [
+        454,
+        468
+      ],
+      [
+        496,
+        527
+      ],
+      [
+        588,
+        600
+      ],
+      [
+        649,
+        665
+      ],
+      [
+        722,
+        735
+      ],
+      [
+        786,
+        827
+      ],
+      [
+        892,
+        910
+      ],
+      [
+        932,
+        1298
+      ],
+      [
+        1337,
+        1352
+      ],
+      [
+        1387,
+        1406
+      ],
+      [
+        1451,
+        1467
+      ],
+      [
+        1542,
+        1567
+      ]
+    ],
+    "overlaps": [],
+    "offscreen_lines": [
+      "deal",
+      "tenants",
+      "spin"
+    ],
+    "across_cuts": [
+      "deal",
+      "spin"
+    ],
+    "min_median_max_gap_seconds": [
+      0.26667,
+      0.54333,
+      12.22333
+    ],
+    "file": "masters/part77.mp4",
+    "sha256": "2b34a42045d7e7df4b7125ac9e7d7e9859f121ef65be0d7fb5647217207469ac",
+    "bytes": 16627930,
+    "faststart": true,
+    "frames": 1567,
+    "duration_seconds": 52.233333333333334,
+    "track_seconds": {
+      "video": 52.233333,
+      "audio": 52.233,
+      "file": 52.233333
+    },
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0,
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 263013,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.4,
+    "true_peak_dBTP": -1.8,
+    "mix_samples_per_channel": 2507200,
+    "decoded_samples_including_padding": 2507776,
+    "sync_windows": [
+      {
+        "start_sample": 39424,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999973960083454
+      },
+      {
+        "start_sample": 845674,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9996946273831676
+      },
+      {
+        "start_sample": 2352725,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9995384126065316
+      }
+    ],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "noncut_extrema_frame_value": {
+      "mean": [
+        [
+          793,
+          52.43215654481132
+        ],
+        [
+          1123,
+          146.94085069444444
+        ]
+      ],
+      "contrast": [
+        [
+          1161,
+          25.567357490627245
+        ],
+        [
+          1154,
+          64.67410402892575
+        ]
+      ],
+      "motion": [
+        [
+          1004,
+          0
+        ],
+        [
+          1276,
+          21.565364583333334
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0
+        ],
+        [
+          502,
+          0.002097194098929708
+        ]
+      ],
+      "near_white": [
+        [
+          83,
+          0
+        ],
+        [
+          1136,
+          0.012621527777777778
+        ]
+      ]
+    },
+    "min_std_any_frame": 25.567357490627245,
+    "darkest": 793,
+    "brightest": 1122,
+    "suspect_exposure": [],
+    "large_changes": [],
+    "intentional_holds": [
+      {
+        "start": 1002,
+        "end": 1044,
+        "why": "Wait on the still broom. She heard nothing.",
+        "shot": "quiet"
+      }
+    ],
+    "duplicate_frames": [
+      1005,
+      1008,
+      1012,
+      1013,
+      1016,
+      1017,
+      1020,
+      1021,
+      1024,
+      1025,
+      1028,
+      1029,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1038,
+      1041,
+      1043
+    ],
+    "unexpected_duplicates": [],
+    "zero_motion_noncut_frames": 21,
+    "still_ranges": [
+      [
+        512,
+        524
+      ],
+      [
+        1002,
+        1044
+      ],
+      [
+        1080,
+        1096
+      ]
+    ],
+    "undeclared_stills": [],
+    "near_freeze_ranges": [],
+    "status": "pass",
+    "failures": [],
+    "verification_seconds": 32.1
+  },
+  "render": {
+    "movie": "2b34a42045d7e7df4b7125ac9e7d7e9859f121ef65be0d7fb5647217207469ac",
+    "frames": 1567,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "contract": {
+    "schema": 1,
+    "episode": 77,
+    "contract": "gia-directed-v1",
+    "style": "style-1",
+    "definition_sha256": "649a661be951bea02eab8194cb57fb11074ba551882074076ad7bd0cb08000e3",
+    "templates_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "manifest_sha256": "98878456bbb012f333adf39d5c79735c26de81fd9a76ca3d27eed6a70e395337"
+}
